@@ -10,7 +10,7 @@ const webPage = webPageJsonLd({
   name: 'Privacy Policy – Appaw Store',
   url: 'https://appaw.store/privacy/',
   datePublished: '2026-04-17',
-  dateModified: '2026-11-07',
+  dateModified: '2026-11-30',
   publisher: { '@type': 'Organization', name: 'Appaw Store', url: 'https://appaw.store' },
   inLanguage: 'en',
 });
@@ -41,7 +41,7 @@ export default function PrivacyPage() {
           <h1 className="text-4xl md:text-5xl font-bold font-display text-text-primary leading-tight mb-4">
             Privacy Policy
           </h1>
-          <p className="text-text-secondary text-sm">Last updated: 7 November 2026</p>
+          <p className="text-text-secondary text-sm">Last updated: 30 November 2026</p>
         </div>
       </section>
 
@@ -125,9 +125,9 @@ export default function PrivacyPage() {
                 Settings (that action also wipes the scan cache).
               </li>
               <li>
-                The app shows banner ads through <strong>Google AdMob</strong>. Google may collect device and
-                advertising-related data (such as a device advertising identifier, advertising data, and product
-                interaction) to deliver and measure ads. See{' '}
+                The app shows non-personalized banner ads through <strong>Google AdMob</strong>. It does not
+                access the device advertising identifier (IDFA), and it does not use data to track you across
+                other companies&apos; apps and websites. See{' '}
                 <a
                   href="https://policies.google.com/privacy"
                   target="_blank"
@@ -136,8 +136,7 @@ export default function PrivacyPage() {
                 >
                   Google&apos;s Privacy Policy
                 </a>
-                . The app does not track you across other companies&apos; apps and websites for
-                advertising.
+                .
               </li>
             </ul>
             <p className="text-text-secondary text-sm leading-relaxed mb-6">
@@ -180,8 +179,8 @@ export default function PrivacyPage() {
               submission tracking and display.
             </p>
             <p className="text-text-secondary text-sm leading-relaxed">
-              In the mobile app, Google AdMob uses device and advertising-related data to show and measure banner
-              ads. We do not sell or rent your personal data.
+              In the mobile app, Google AdMob shows non-personalized banner ads. Those ads are not used to
+              track you across other companies&apos; apps and websites. We do not sell or rent your personal data.
             </p>
           </div>
 
@@ -201,7 +200,7 @@ export default function PrivacyPage() {
                   {[
                     { name: 'Google Analytics 4', purpose: 'Website analytics', url: 'https://policies.google.com/privacy', label: 'google.com/policies' },
                     { name: 'Microsoft Clarity', purpose: 'Session replay, heatmaps, and behavioral analytics', url: 'https://www.microsoft.com/privacy/privacystatement', label: 'microsoft.com/privacy' },
-                    { name: 'Google AdMob', purpose: 'Banner ads in the Card Centering Tools mobile app', url: 'https://policies.google.com/privacy', label: 'google.com/policies' },
+                    { name: 'Google AdMob', purpose: 'Non-personalized banner ads in the Card Centering Tools mobile app', url: 'https://policies.google.com/privacy', label: 'google.com/policies' },
                     { name: 'Etsy', purpose: 'E-commerce platform', url: 'https://www.etsy.com/legal/privacy', label: 'etsy.com/legal/privacy' },
                     { name: 'Carousell', purpose: 'Secondary marketplace', url: 'https://support.carousell.com/hc/en-us/articles/360000045203', label: 'carousell.com/privacy' },
                     { name: 'WhatsApp (Meta)', purpose: 'Customer contact', url: 'https://www.whatsapp.com/legal/privacy-policy', label: 'whatsapp.com/legal' },

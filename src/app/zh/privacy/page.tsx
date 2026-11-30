@@ -23,7 +23,7 @@ export default function ZhPrivacyPage() {
         <h1 className="text-3xl md:text-4xl font-bold font-display text-text-primary mb-2">
           私隱保護政策
         </h1>
-        <p className="text-text-muted text-sm mb-10">最後更新：2026年11月7日</p>
+        <p className="text-text-muted text-sm mb-10">最後更新：2026年11月30日</p>
 
         <div className="mb-10">
           <SectionDivider num="01" />
@@ -92,8 +92,8 @@ export default function ZhPrivacyPage() {
               直至你在設定中清除查詢記錄（此操作亦會清除掃描圖快取）。
             </li>
             <li>
-              App 會透過 <strong>Google AdMob</strong> 顯示橫幅廣告。Google 可能收集裝置及廣告相關資料（例如廣告識別碼、
-              廣告資料、產品互動）以投放及衡量廣告。詳見{' '}
+              App 會透過 <strong>Google AdMob</strong> 顯示非個人化橫幅廣告。本 App 不讀取廣告識別碼（IDFA），
+              亦不會用資料跨其他公司的 App 或網站追蹤你。詳見{' '}
               <a
                 href="https://policies.google.com/privacy"
                 target="_blank"
@@ -102,7 +102,7 @@ export default function ZhPrivacyPage() {
               >
                 Google 私隱政策
               </a>
-              。本 App 不會跨其他公司的 App 或網站追蹤你作廣告用途。
+              。
             </li>
           </ul>
           <p className="text-text-secondary text-sm leading-relaxed mb-6">
@@ -154,7 +154,7 @@ export default function ZhPrivacyPage() {
             送件追蹤與顯示。
           </p>
           <p className="text-text-secondary text-sm leading-relaxed">
-            在流動 App 內，Google AdMob 會使用裝置及廣告相關資料以顯示及衡量橫幅廣告。我們不會出售或出租你的個人資料。
+            在流動 App 內，Google AdMob 顯示非個人化橫幅廣告。這些廣告不用來跨其他公司的 App 或網站追蹤你。我們不會出售或出租你的個人資料。
           </p>
         </div>
 
@@ -176,7 +176,7 @@ export default function ZhPrivacyPage() {
           <ul className="list-disc list-inside space-y-1 text-text-secondary text-sm mb-4">
             <li>Google Analytics 4 — 網站分析</li>
             <li>Microsoft Clarity — 行為分析與工作階段重播</li>
-            <li>Google AdMob — 卡牌置中 App 橫幅廣告</li>
+            <li>Google AdMob — 卡牌置中 App 非個人化橫幅廣告</li>
             <li>WhatsApp（Meta）— 顧客聯絡</li>
             <li>Etsy / Carousell — 購買處理</li>
           </ul>
