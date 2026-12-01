@@ -149,7 +149,7 @@ export default function SupportPage() {
                 <LocalLink href="/business/psa-grading/track" className="text-accent-link hover:underline">
                   PSA grading track
                 </LocalLink>
-                {' — '}look up Appaw Store consignments on the web
+                {' — '}look up PSA grading submission batches on the web
               </li>
             </ul>
           </div>

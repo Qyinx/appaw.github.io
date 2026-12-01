@@ -2,13 +2,14 @@
 /collection/p/*  /collection/p/view/  200!
 /zh/collection/p/*  /zh/collection/p/view/  200!
 
-# Marketplace card URLs listed after build — existing SSG files win; unknown ids hit the SPA view shell.
-/business/card-trading/sell  /business/card-trading/sell/  200
-/zh/business/card-trading/sell  /zh/business/card-trading/sell/  200
-/business/card-trading/view  /business/card-trading/view/  200
-/zh/business/card-trading/view  /zh/business/card-trading/view/  200
-/business/card-trading/*  /business/card-trading/view/  200
-/zh/business/card-trading/*  /zh/business/card-trading/view/  200
+# Card trading / consignment discontinued — hide all marketplace routes.
+# GitHub Pages ignores this file — production 301s must be Cloudflare Redirect Rules.
+/business/card-trading  /business/  301
+/business/card-trading/  /business/  301
+/business/card-trading/*  /business/  301
+/zh/business/card-trading  /zh/business/  301
+/zh/business/card-trading/  /zh/business/  301
+/zh/business/card-trading/*  /zh/business/  301
 
 # PSA grading admin detail pages — static view shell, client reads id from URL path.
 /admin/psa-grading/orders/*  /admin/psa-grading/orders/view/  200!

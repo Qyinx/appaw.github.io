@@ -6,7 +6,7 @@ Phase 1 uses scroll-scrubbed **still images**. Phase 2 can swap in MP4 video leg
 
 | File | Step | Scene |
 |------|------|-------|
-| `scene-0-intake.webp` | 01 | 138 Arena intake counter |
+| `scene-0-intake.webp` | 01 | POKU intake counter |
 | `scene-1-outbound.webp` | 02 | Batch consolidation / outbound |
 | `scene-2-grading.webp` | 03 | Grading bench |
 | `scene-3-pickup.webp` | 04 | Return shelf / pickup |

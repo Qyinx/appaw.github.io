@@ -25,7 +25,7 @@ export function storeJsonLd() {
     name: 'Appaw Store',
     legalName: 'Appaw Store Limited',
     alternateName: ['Appaw', 'APPAW Store'],
-    description: 'Hong Kong brand for 35PT PSA/CGC slab protectors and PSA grading submission. Face-to-face work at partner venue 138 Arena: venue and payment by 138 Arena; service and follow-up by Appaw.',
+    description: 'Hong Kong brand for 35PT PSA/CGC slab protectors and PSA grading submission. Face-to-face work at partner venue POKU: venue and payment by POKU; service and follow-up by Appaw.',
     slogan: 'Protect What Matters. Display What You Love.',
     foundingDate: '2024',
     url: SITE_ORIGIN,
@@ -72,7 +72,6 @@ export function storeJsonLd() {
     makesOffer: [
       { '@type': 'Offer', url: 'https://appaw.store/products/psa-protectors/', name: 'Graded Slab UV Glass Protector' },
       { '@type': 'Offer', url: 'https://appaw.store/business/psa-grading/', name: 'PSA grading submission (Hong Kong)' },
-      { '@type': 'Offer', url: 'https://appaw.store/business/card-trading/', name: 'Graded card marketplace (Hong Kong)' },
     ],
   };
 }

@@ -71,7 +71,7 @@ export function buildPsaProtectorsStructuredData(locale: PsaProtectorsLocale) {
     url,
     availableAtOrFrom: {
       '@type': 'Place',
-      name: '138 Arena',
+      name: 'POKU',
       address: {
         '@type': 'PostalAddress',
         streetAddress: '1/F, 522 Jaffe Road',

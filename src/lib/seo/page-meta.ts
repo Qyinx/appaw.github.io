@@ -24,24 +24,13 @@ export const PAGE_META: Record<string, LocaleMeta> = {
   },
   '/business': {
     en: {
-      title: 'Services – Graded Slab Protector & TCG Trading',
+      title: 'Services – Graded Slab Protector & PSA Submission',
       description:
-        'Explore Appaw Store services: premium graded slab UV glass protectors and trusted TCG trading for graded Pokémon, sports, and MTG cards.',
+        'Explore Appaw Store services: premium graded slab UV glass protectors and PSA grading submission at POKU, Causeway Bay.',
     },
     zh: {
-      title: '服務 – 鑑定卡保護殼及卡牌交易 | Appaw Store',
-      description: 'Appaw Store 服務：磁吸防UV鑑定卡保護殼及 TCG 鑑定卡交易、寄售服務。',
-    },
-  },
-  '/business/card-trading': {
-    en: {
-      title: 'PSA Pokémon Cards Hong Kong | Buy Rare Graded Cards – Appaw Store',
-      description:
-        'Hong Kong marketplace for investment-grade PSA 10 Pokémon cards. Consignment at 138 Arena with a flat 5% commission covering listing and payment fees.',
-    },
-    zh: {
-      title: '香港 PSA 寵物小精靈(寶可夢)鑑定卡 | 購買稀有鑑定卡 – Appaw Store',
-      description: '香港投資級 PSA 10 寵物小精靈(寶可夢)鑑定卡市集。於 138 Arena 寄賣，佣金一律成交價 5%，已包括上架費及支付手續費。',
+      title: '服務 – 鑑定卡保護殼及 PSA評級代送鑑定 | Appaw Store',
+      description: 'Appaw Store 服務：磁吸防UV鑑定卡保護殼，以及銅鑼灣 POKU PSA評級代送鑑定。',
     },
   },
   '/tools/card-centering': {
@@ -73,11 +62,11 @@ export const PAGE_META: Record<string, LocaleMeta> = {
     en: {
       title: 'Terms of Service | Appaw Store',
       description:
-        'Terms of service for Appaw Store covering PSA grading submission, payment at 138 Arena, storage and pickup, protectors, and consignment.',
+        'Terms of service for Appaw Store covering PSA grading submission, payment at POKU, storage and pickup, and protectors.',
     },
     zh: {
       title: '服務條款 | Appaw Store',
-      description: 'Appaw Store 服務條款，說明 PSA評級代送鑑定、於 138 Arena 繳費、保管與取件、鑑定卡保護殼及卡牌寄賣。',
+      description: 'Appaw Store 服務條款，說明 PSA評級代送鑑定、於 POKU 繳費、保管與取件，以及鑑定卡保護殼。',
     },
   },
   '/collection': {

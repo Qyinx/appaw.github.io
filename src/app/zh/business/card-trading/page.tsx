@@ -1,1 +1,5 @@
-export { default } from '../../../business/card-trading/page';
+import { redirect } from 'next/navigation';
+
+export default function Page() {
+  redirect('/zh/business/');
+}

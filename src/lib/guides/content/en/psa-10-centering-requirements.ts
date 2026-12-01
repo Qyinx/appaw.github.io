@@ -88,7 +88,7 @@ const guide: GuideContent = {
         'Factory cut drift is the most frequent culprit: the production trim cuts one side wider than the other. Screen every raw purchase with a centering tool instead of discovering the drift at grading checkout.',
         'Print shift is subtler. The border math can look close while the artwork itself sits off-center, so check overall eye appeal from multiple angles rather than trusting the ruler alone.',
         'Narrow-border TCG designs such as Pokémon leave very little room for error, because the 55/45 tolerance translates into a fraction of a millimeter on each side.',
-        'Before submitting, send only copies that pass centering plus strong corners, surface, and edges. Hong Kong collectors drop off at [138 Arena](/business/psa-grading/), which handles the venue and collects payment, while Appaw Store runs the PSA grading submission and follow-up. The preliminary inspection on arrival is a reference only, and batch tracking is available online. Save your measurements and photos as a paper trail.',
+        'Before submitting, send only copies that pass centering plus strong corners, surface, and edges. Hong Kong collectors drop off at [POKU](/business/psa-grading/), which handles the venue and collects payment, while Appaw Store runs the PSA grading submission and follow-up. The preliminary inspection on arrival is a reference only, and batch tracking is available online. Save your measurements and photos as a paper trail.',
       ],
     },
     {
@@ -130,13 +130,13 @@ const guide: GuideContent = {
   midCta: {
     afterSectionId: 'psa-10-standard',
     title: 'Measure your copy against PSA 10 now',
-    body: 'Upload a flat scan or seller photo and compare front and back margins to the 55/45 and 75/25 thresholds. Hong Kong collectors can then book online and complete intake at 138 Arena if they decide the fee is worth paying.',
+    body: 'Upload a flat scan or seller photo and compare front and back margins to the 55/45 and 75/25 thresholds. Hong Kong collectors can then book online and complete intake at POKU if they decide the fee is worth paying.',
     primary: { label: 'Free Centering Calculator', href: '/tools/card-centering/' },
     secondary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
   },
   cta: {
     title: 'Check your margins in minutes',
-    body: 'If the margins pass, Hong Kong collectors who want to submit for grading book online, then complete intake face to face at 138 Arena. 138 Arena handles the venue and collects payment, while Appaw Store runs the PSA grading submission and follow-up. The preliminary inspection on arrival is a reference only, and PSA sets the final grade.',
+    body: 'If the margins pass, Hong Kong collectors who want to submit for grading book online, then complete intake face to face at POKU. POKU handles the venue and collects payment, while Appaw Store runs the PSA grading submission and follow-up. The preliminary inspection on arrival is a reference only, and PSA sets the final grade.',
     primary: { label: 'Free Centering Calculator', href: '/tools/card-centering/' },
     secondary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
   },

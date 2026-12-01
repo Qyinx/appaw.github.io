@@ -1,4 +1,4 @@
-/** Official marketplace listings — staff email only. Public consign via 138 Arena. */
+/** Official marketplace listings — staff email only. Public consign via POKU. */
 
 export function isMarketplaceSellerEmail(mail: string | null | undefined): boolean {
   if (typeof mail !== 'string') return false;

@@ -230,7 +230,6 @@ export default function Header() {
       children: [
         { href: '/business/psa-grading', label: t.nav.psaGrading },
         { href: '/products/psa-protectors', label: t.nav.psaProtector },
-        { href: '/business/card-trading', label: t.nav.cardTrading },
         { href: '/collection', label: t.nav.collection },
       ],
     },

@@ -1,22 +1,22 @@
-/** Canonical Google Calendar appointment link for PSA drop-off at 138 Arena. */
+/** Canonical Google Calendar appointment link for PSA drop-off at POKU. */
 export const PSA_SUBMISSION_APPOINTMENT_URL =
   'https://calendar.app.google/zq1mn6H7d8GGtQpq9';
 
 /** Questions only — not intake or quotes. */
 export const PSA_SUBMISSION_WHATSAPP_URL = 'https://wa.me/85292851189';
 
-/** Google Maps link for 138 Arena drop-off. */
+/** Google Maps link for POKU drop-off. */
 export const PSA_DROP_OFF_MAPS_URL =
   'https://maps.app.goo.gl/Gybs958UrANZSM3Z7';
 
-/** 138 Arena pin used by the embed (WGS84). */
+/** POKU pin used by the embed (WGS84). */
 export const ARENA_MAP_COORDS = {
   lat: 22.281091907715602,
   lng: 114.1827235657966,
 } as const;
 
 /**
- * Official Google Maps embed for 138 Arena.
+ * Official Google Maps embed for POKU.
  * Tile colors / feature visibility / cloud themes need a Maps JS Map ID —
  * the public iframe cannot take those. Surrounding chrome uses Appaw tokens.
  */

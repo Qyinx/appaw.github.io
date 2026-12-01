@@ -10,7 +10,7 @@ type ArenaMapProps = {
 };
 
 export default function ArenaMap({ language, title, className }: ArenaMapProps) {
-  const iframeTitle = title || '138 Arena map';
+  const iframeTitle = title || 'POKU map';
   const src = arenaMapsEmbedSrc(language);
 
   return (

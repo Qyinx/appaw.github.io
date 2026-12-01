@@ -16,9 +16,9 @@
 
 ## PSA grading submission (Hong Kong)
 
-[PSA Collectibles Submission](https://appaw.store/business/psa-grading/) — face-to-face drop-off and pickup at 138 Arena, Causeway Bay. [Book a drop-off slot](https://calendar.app.google/zq1mn6H7d8GGtQpq9). Appaw submits to PSA on your behalf. Service tiers from **HKD 790** (REG) · 1550 (EXP) · 3200 (SPX) · 5200 (WALK). No mailed submissions.
+[PSA Collectibles Submission](https://appaw.store/business/psa-grading/) — face-to-face drop-off and pickup at POKU, Causeway Bay. [Book a drop-off slot](https://calendar.app.google/zq1mn6H7d8GGtQpq9). Appaw submits to PSA on your behalf. Service tiers from **HKD 790** (REG) · 1550 (EXP) · 3200 (SPX) · 5200 (WALK). No mailed submissions.
 
-[Track submission](https://appaw.store/business/psa-grading/track/) — phone number + BAT reference code from your 138 Arena receipt.
+[Track submission](https://appaw.store/business/psa-grading/track/) — phone number + BAT reference code from your POKU receipt.
 
 ## Collector guides
 
@@ -35,9 +35,8 @@
 
 ## Purchase (Hong Kong)
 
-1. 138 Arena, Causeway Bay — 1/F, 522 Jaffe Road
-2. Partner: Card The Land (咭之島), Hung Hom
-3. Online: Etsy · Carousell · WhatsApp +852-9285-1189
+1. POKU (formerly 138 Arena), Causeway Bay — 1/F, 522 Jaffe Road
+2. Online: Etsy · Carousell · WhatsApp +852-9285-1189
 
 ## Contact
 

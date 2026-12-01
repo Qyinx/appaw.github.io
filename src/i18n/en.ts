@@ -26,12 +26,12 @@ export const en = {
         { text: 'Showcase Your Passion.', accent: true },
         { text: 'Protect Your Investment.', accent: false },
       ],
-      h1Keyword: 'Graded Card Protectors & Trading Card Supplies in Hong Kong',
+      h1Keyword: 'Graded Card Protectors & PSA Submission in Hong Kong',
       subtitle: 'UV glass, N52 magnets, 35PT PSA and CGC fit. Designed in Hong Kong.',
-      description: 'Appaw Store offers UV glass protectors and a card trading service to help collectors protect and manage their collections.',
+      description: 'Appaw Store offers UV glass protectors and face-to-face PSA grading submission to help collectors protect and manage their collections.',
       cta: 'Shop Now',
       shopUrl: 'https://appawstore.etsy.com/',
-      learnMore: 'Browse Cards',
+      learnMore: 'PSA Grading',
       trustIndicators: {
         uvProtection: 'UV Protection',
         n52Magnets: 'N52 Magnets',
@@ -121,14 +121,14 @@ export const en = {
     },
     cta: {
       title: 'Ready to Upgrade Your Display?',
-      description: 'Whether you want to protect your collection or trade graded cards, Appaw Store can help.',
+      description: 'Whether you want to protect your collection or submit cards for PSA grading, Appaw Store can help.',
       button: 'Shop Now',
       shopUrl: 'https://appawstore.etsy.com/',
     },
     services: {
       badge: 'Our Services',
       title: 'Ways We Serve Collectors',
-      subtitle: 'From UV glass protection to trusted trading, Appaw Store covers every stage of your collection.',
+      subtitle: 'From UV glass protection to PSA grading submission, Appaw Store covers every stage of your collection.',
       protector: {
         badge: 'UV Protection',
         subtitle: 'Tempered UV glass protection and clean display presentation for your PSA graded cards.',
@@ -151,7 +151,7 @@ export const en = {
         badge: 'PSA Grading Submission',
         title: 'PSA grading submission (Hong Kong)',
         description:
-          'Hong Kong TCG face-to-face PSA intake at 138 Arena, Causeway Bay. Condition advice before you ship, tiers from HKD 390. Track every batch online.',
+          'Hong Kong TCG face-to-face PSA intake at POKU, Causeway Bay. Condition advice before you ship, tiers from HKD 390. Track every batch online.',
         cta: 'View PSA grading submission',
       },
       guidesLink: 'Guides on slab fit, UV storage, centering, and regrade vs reholder',
@@ -181,16 +181,16 @@ export const en = {
   // About Page
   about: {
     title: 'About Us',
-    subtitle: 'Graded slab protectors, PSA submission, and consignment in Hong Kong',
+    subtitle: 'Graded slab protectors and PSA submission in Hong Kong',
     story: {
       title: 'Our Story',
-      content: 'Appaw Store opened in Hong Kong in 2024. We sell magnetic UV glass graded-slab protectors (tempered glass, metal frame, N52 magnets) sized for standard 35PT PSA and CGC holders. For grading, drop-off is face to face at 1/F, 522 Jaffe Road, Causeway Bay (138 Arena): 138 Arena handles the floor and payment; Appaw Store handles intake, preliminary inspection, forwarding to PSA, and tracking. Consignment commission is a flat 5% of the sale price, handled by 138 Arena.',
+      content: 'Appaw Store opened in Hong Kong in 2024. We sell magnetic UV glass graded-slab protectors (tempered glass, metal frame, N52 magnets) sized for standard 35PT PSA and CGC holders. For grading, drop-off is face to face at 1/F, 522 Jaffe Road, Causeway Bay (POKU, formerly 138 Arena): POKU handles the floor and payment; Appaw Store handles intake, preliminary inspection, forwarding to PSA, and tracking.',
       founderName: 'Appaw Store',
       founderRole: 'Founded 2024 · Hong Kong',
     },
     mission: {
       title: 'Our Mission',
-      content: 'Supply UV glass graded-slab protectors, and run PSA grading submission plus face-to-face consignment drop-off at 138 Arena.',
+      content: 'Supply UV glass graded-slab protectors, and run face-to-face PSA grading submission at POKU.',
     },
     values: {
       title: 'Our Values',
@@ -200,26 +200,26 @@ export const en = {
       },
       integrity: {
         title: 'Checkable Facts',
-        description: 'Consign commission, submission pricing, and venue address are published for verification.',
+        description: 'Submission pricing and venue address are published for verification.',
       },
       passion: {
         title: 'Collector-run',
-        description: 'The team collects too; intake and consignment steps stay checkable.',
+        description: 'The team collects too; intake and pickup steps stay checkable.',
       },
       service: {
         title: 'Clear Roles',
-        description: 'Protectors, PSA submission, and 138 Arena floor duties are spelled out separately.',
+        description: 'Protectors, PSA submission, and POKU floor duties are spelled out separately.',
       },
     },
     trust: {
       badge: 'How we work',
-      title: 'Three things, kept distinct',
-      description: 'Protectors, PSA grading submission, and 138 Arena consignment each have a defined scope.',
+      title: 'Two things, kept distinct',
+      description: 'Protectors and PSA grading submission each have a defined scope.',
       facts: {
         hk: { label: 'Hong Kong', body: 'Designed and operated in Hong Kong for local collectors first.' },
-        arena: { label: '138 Arena', body: 'Face-to-face intake and consignment at Causeway Bay with our partner venue.' },
+        arena: { label: 'POKU', body: 'Face-to-face PSA intake and pickup at Causeway Bay with our partner venue. Formerly known as 138 Arena.' },
         protector: { label: 'UV Glass Protector', body: 'Tempered UV glass, metal frame, and N52 magnets, sized for standard 35PT PSA/CGC slabs.' },
-        market: { label: 'Marketplace', body: 'Appaw Store listings sit in public collection portfolios. Flat 5% consign via 138 Arena.' },
+        market: { label: 'Collection tools', body: 'Free collection manager and centering tool for collectors who track and screen cards.' },
       },
     },
   },
@@ -227,21 +227,23 @@ export const en = {
   // Business Page
   business: {
     title: 'Our Services',
-    subtitle: 'Premium Card Protection & TCG Trading',
+    subtitle: 'Premium Card Protection & PSA Grading Submission',
     hero: {
       line1: 'Protect.',
       line2Collect: 'Collect.',
       line2Trade: 'Trade.',
+      line2Grade: 'Grade.',
       psaProtectorPill: 'Graded Slab Protector',
       cardTradingPill: 'Card Trading',
+      psaGradingPill: 'PSA Grading',
     },
     service01Label: 'Service 01: Protection',
     psaGrading: {
       badge: 'PSA Grading Submission',
       title: 'PSA grading submission in Hong Kong',
       description:
-        'Face-to-face PSA grading submission from 138 Arena, Causeway Bay. We help you decide whether a card should go to PSA, then track every batch online.',
-      chips: ['138 Arena', 'From HKD 390', 'Face-to-face only', 'Batch tracking'],
+        'Face-to-face PSA grading submission from POKU, Causeway Bay. We help you decide whether a card should go to PSA, then track every batch online.',
+      chips: ['POKU', 'From HKD 390', 'Face-to-face only', 'Batch tracking'],
       cta: 'View PSA grading submission',
       trackCta: 'Track a batch',
       bookCta: 'Book drop-off',
@@ -292,13 +294,13 @@ export const en = {
     },
     cardTrading: {
       title: 'TCG Trading & Brokerage',
-      description: 'A trusted marketplace for buying, selling, and brokering premium graded trading cards. Whether you\'re looking to acquire a grail or liquidate a collection, we handle the process with transparency and expertise. Consignment is landed mainly at 138 Arena, and the same cards are also consigned in parallel on marketplaces.',
+      description: 'A trusted marketplace for buying, selling, and brokering premium graded trading cards. Whether you\'re looking to acquire a grail or liquidate a collection, we handle the process with transparency and expertise. Consignment is landed mainly at POKU, and the same cards are also consigned in parallel on marketplaces.',
       badge: 'Trading Desk',
       featureTitles: ['Buy & Sell', 'Price Appraisal', 'Consignment', 'Authenticity Check'],
-      chips: ['Flat 5% commission', 'PSA & CGC', 'HK Face-to-Face', '138 Arena consignment'],
+      chips: ['Flat 5% commission', 'PSA & CGC', 'HK Face-to-Face', 'POKU consignment'],
       features: [
         'Buy & sell PSA/CGC graded Pokémon, sports, and MTG cards',
-        'Consignment at 138 Arena, flat 5% of the sale price, including listing and payment fees',
+        'Consignment at POKU, flat 5% of the sale price, including listing and payment fees',
         'Professional price appraisal based on real-time market data',
         'Secure transactions with full buyer/seller protection',
       ],
@@ -327,10 +329,12 @@ export const en = {
       protectorHeading: 'Protect Your Collection',
       tradingLabel: 'Card Trading',
       tradingHeading: 'Start Your Trade Today',
+      gradingLabel: 'PSA Grading Submission',
+      gradingHeading: 'Submit Cards Face to Face',
     },
     cta: {
       title: 'Ready to Get Started?',
-      description: "Whether you want to protect your collection with our premium UV glass cases or trade graded cards through our brokerage service, we're here to help.",
+      description: "Whether you want to protect your collection with our premium UV glass cases or submit cards for PSA grading at POKU, we're here to help.",
       whatsapp: 'WhatsApp Us',
       email: 'Email Us',
     },
@@ -352,7 +356,7 @@ export const en = {
       badge: 'Collector Guide',
       title: 'How to choose a 35PT graded card case',
       body: [
-        'Designed in Hong Kong for TCG collectors who display slabs at home, shows, or 138 Arena. The N52 magnetic closure swaps cards in seconds with no screws. Check centering before you grade, then protect the returned slab for long-term display.',
+        'Designed in Hong Kong for TCG collectors who display slabs at home, shows, or POKU. The N52 magnetic closure swaps cards in seconds with no screws. Check centering before you grade, then protect the returned slab for long-term display.',
       ],
       fullGuideLink: 'Read the full 35PT slab case guide',
       guideLinks: [
@@ -516,7 +520,7 @@ export const en = {
   tradingGuide: {
     badge: 'Buy & Consign',
     title: 'How buying and consignment work',
-    subtitle: 'WhatsApp to buy. Consign at 138 Arena for a flat 5% of the sale price (listing and payment fees included).',
+    subtitle: 'WhatsApp to buy. Consign at POKU for a flat 5% of the sale price (listing and payment fees included).',
     buyTab: 'Buying',
     sellTab: 'Selling',
     buy: {
@@ -540,7 +544,7 @@ export const en = {
         items: [
           {
             q: 'Where can we meet for a card transaction in Hong Kong?',
-            a: 'Card trading meetups are usually at 138 Arena (partner venue), 1/F, 522 Jaffe Road, Causeway Bay. WhatsApp +852-9285-1189 to confirm a time.',
+            a: 'Card trading meetups are usually at POKU (partner venue), 1/F, 522 Jaffe Road, Causeway Bay. WhatsApp +852-9285-1189 to confirm a time.',
           },
           {
             q: 'What payment methods do you accept when buying graded cards?',
@@ -561,12 +565,12 @@ export const en = {
       title: 'How to consign a card',
       rules: [
         {
-          heading: 'Deliver to 138 Arena',
-          body: 'Consignment is handled by 138 Arena, 1/F, 522 Jaffe Road, Causeway Bay. Check Instagram @138arena for hours and the latest intake details. High-value cards: face-to-face preferred.',
+          heading: 'Deliver to POKU',
+          body: 'Consignment is handled by POKU, 1/F, 522 Jaffe Road, Causeway Bay. Check Instagram @poku.hk for hours and the latest intake details. High-value cards: face-to-face preferred.',
         },
         {
           heading: 'Flat 5% Commission',
-          body: 'Commission is a flat 5% of the final sale price. This already includes listing fees and payment-processor fees. Deducted from proceeds at sale. Confirm the latest terms with 138 Arena.',
+          body: 'Commission is a flat 5% of the final sale price. This already includes listing fees and payment-processor fees. Deducted from proceeds at sale. Confirm the latest terms with POKU.',
         },
         {
           heading: 'Quarterly Stocktake',
@@ -590,7 +594,7 @@ export const en = {
           },
           {
             q: 'How is the card consignment commission rate determined?',
-            a: 'A flat 5% of the final sale price. This includes listing fees and payment-processor charges. Deducted at sale. Confirm the latest rate with 138 Arena (Instagram @138arena, 1/F, 522 Jaffe Road, Causeway Bay).',
+            a: 'A flat 5% of the final sale price. This includes listing fees and payment-processor charges. Deducted at sale. Confirm the latest rate with POKU (Instagram @poku.hk, 1/F, 522 Jaffe Road, Causeway Bay).',
           },
           {
             q: 'Can I get my unsold consigned card back?',
@@ -613,7 +617,7 @@ export const en = {
   cardMarketplace: {
     badge: 'Marketplace',
     title: 'HK graded card marketplace',
-    aeoAnswer: 'Appaw Store lists PSA, BGS, CGC, and TAG graded trading cards for sale in Hong Kong. Buy over WhatsApp with face-to-face meetup in Causeway Bay; overseas enquiries confirmed case by case. Consignment is handled by 138 Arena at a flat 5% of the sale price, including listing and payment-processor fees.',
+    aeoAnswer: 'Appaw Store lists PSA, BGS, CGC, and TAG graded trading cards for sale in Hong Kong. Buy over WhatsApp with face-to-face meetup in Causeway Bay; overseas enquiries confirmed case by case. Consignment is handled by POKU at a flat 5% of the sale price, including listing and payment-processor fees.',
     subtitle: 'PSA / BGS / CGC / TAG · WhatsApp · consign at 5%',
     hero: {
       statsAvailable: 'Cards in stock',
@@ -735,7 +739,7 @@ export const en = {
         },
         {
           title: 'Flat 5% consignment',
-          body: '138 Arena handles consignment. Commission is a flat 5% of the sale price, including listing and payment-processor fees. Confirm terms on Instagram @138arena.',
+          body: 'POKU handles consignment. Commission is a flat 5% of the sale price, including listing and payment-processor fees. Confirm terms on Instagram @poku.hk.',
           linkText: 'See commission details',
         },
         {
@@ -765,8 +769,8 @@ export const en = {
       signIn: 'Sign in to continue',
       deniedTitle: 'Staff listings only',
       deniedBody:
-        'Public marketplace listings are limited to @appaw.store accounts. To consign a card, contact 138 Arena, which handles consignment at a flat 5% of the sale price (listing and payment fees included).',
-      arenaCta: '138 Arena on Instagram',
+        'Public marketplace listings are limited to @appaw.store accounts. To consign a card, contact POKU, which handles consignment at a flat 5% of the sale price (listing and payment fees included).',
+      arenaCta: 'POKU on Instagram',
       arenaAddress: '1/F, 522 Jaffe Road, Causeway Bay',
       loadError: 'Could not load your cards.',
       empty: 'No cards in your collection yet.',
@@ -782,22 +786,23 @@ export const en = {
 
   psaGradingPage: {
     badge: 'PSA Grading Submission',
-    dropOffAddress: '138 Arena, 1/F, 522 Jaffe Road, Causeway Bay',
+    dropOffAddress: 'POKU, 1/F, 522 Jaffe Road, Causeway Bay',
+    renameNotice: 'Formerly known as 138 Arena.',
     lastUpdatedLabel: 'Last updated',
     lastUpdated: '2026-10-01',
     aeo: {
       title: 'How do I submit cards for PSA grading submission in Hong Kong?',
       answer:
-        'Hong Kong TCG collectors book an in-person slot at 138 Arena in Causeway Bay to drop off raw or sleeved cards. Appaw provides free preliminary card inspection, condition evaluation, and grade prediction, alongside basic cleaning & maintenance to reduce point deduction risks. We confirm your PSA service tier, handle proxy submission, and provide a reference code to track batch progress online.',
+        'Hong Kong TCG collectors book an in-person slot at POKU in Causeway Bay to drop off raw or sleeved cards. Appaw provides free preliminary card inspection, condition evaluation, and grade prediction, alongside basic cleaning & maintenance to reduce point deduction risks. We confirm your PSA service tier, handle proxy submission, and provide a reference code to track batch progress online.',
     },
     whoThisIsFor: {
       title: 'Who this service is for',
       body:
-        'Designed for Hong Kong collectors submitting Pokémon TCG, One Piece, sports cards, or MTG for PSA grading submission. We provide face-to-face intake at 138 Arena with free preliminary card inspection, grade prediction, and basic cleaning & maintenance to minimize deduction risks before confirming your service tier and proxy submission.',
+        'Designed for Hong Kong collectors submitting Pokémon TCG, One Piece, sports cards, or MTG for PSA grading submission. We provide face-to-face intake at POKU with free preliminary card inspection, grade prediction, and basic cleaning & maintenance to minimize deduction risks before confirming your service tier and proxy submission.',
     },
     dropOff: {
       title: 'Drop-off location',
-      hoursNote: 'Store hours posted on Instagram @138arena.',
+      hoursNote: 'Store hours posted on Instagram @poku.hk.',
     },
     relatedReading: {
       title: 'Related reading',
@@ -814,7 +819,7 @@ export const en = {
       // SEO FROZEN (2026-10-29): changing the H1 triggers Google re-evaluation and weeks of ranking fluctuation. Confirm with owner before editing.
       title: 'PSA Grading in Hong Kong',
       definition:
-        'In-person PSA grading submission at 138 Arena, Causeway Bay (partner venue). 138 Arena handles the venue and payment; Appaw Store handles the service and follow-up: condition check, tier, shipping to PSA, and tracking. Final grades are set by PSA; we do not guarantee scores.',
+        'In-person PSA grading submission at POKU, Causeway Bay (partner venue). POKU handles the venue and payment; Appaw Store handles the service and follow-up: condition check, tier, shipping to PSA, and tracking. Final grades are set by PSA; we do not guarantee scores.',
       ctaBook: 'Book drop-off',
       ctaTrack: 'Track progress',
       ctaAdvisor: 'Condition advice',
@@ -861,11 +866,11 @@ export const en = {
       badge: 'What you can verify',
       title: 'You see the process before you leave the cards',
       lead:
-        'Before you hand over cards, check three things: the face-to-face venue at 138 Arena, 1/F, 522 Jaffe Road, Causeway Bay; the reference code on your receipt; and live batch status online. 138 Arena handles the floor and collects payment. Appaw Store runs PSA grading submission and follow-up.',
+        'Before you hand over cards, check three things: the face-to-face venue at POKU, 1/F, 522 Jaffe Road, Causeway Bay; the reference code on your receipt; and live batch status online. POKU handles the floor and collects payment. Appaw Store runs PSA grading submission and follow-up.',
       items: [
         {
           title: 'Face-to-face only',
-          body: 'Drop-off and pickup both take place at 138 Arena, 1/F, 522 Jaffe Road, Causeway Bay. Mailed raw-card submissions are not accepted, so cards are not left to open-mail loss or damage risk.',
+          body: 'Drop-off and pickup both take place at POKU, 1/F, 522 Jaffe Road, Causeway Bay. Mailed raw-card submissions are not accepted, so cards are not left to open-mail loss or damage risk.',
         },
         {
           title: 'Track with your reference code',
@@ -873,24 +878,24 @@ export const en = {
         },
         {
           title: 'Process you can follow',
-          body: 'From local intake through outbound shipping to the United States and PSA return, each stage stays visible on the Track page. Venue hours and the latest intake notes are on Instagram @138arena.',
+          body: 'From local intake through outbound shipping to the United States and PSA return, each stage stays visible on the Track page. Venue hours and the latest intake notes are on Instagram @poku.hk.',
         },
       ],
-      igLabel: '138 Arena on Instagram',
-      igHref: 'https://www.instagram.com/138arena/',
+      igLabel: 'POKU on Instagram',
+      igHref: 'https://www.instagram.com/poku.hk/',
     },
     aftercare: {
       badge: 'After pickup',
-      title: 'Optional consignment after pickup',
+      title: 'Protect the slab after pickup',
       body:
-        'After pickup, if you want to sell or consign a graded card, raise it at handover or see the card trading page. Consignment is mainly handled at 138 Arena.',
-      cta: 'Browse card trading',
-      ctaHref: '/business/card-trading/',
+        'After pickup, keep the graded slab in a UV glass protector for display and long-term storage. Card trading and consignment are no longer offered.',
+      cta: 'View protectors',
+      ctaHref: '/products/psa-protectors/',
     },
     batchBoard: {
       title: 'Current progress of PSA grading batches',
       lead:
-        'Intake cutoff and where each BAT round sits. Drop-off is face-to-face only at 138 Arena in Causeway Bay; mailed raw cards are not accepted. Track any batch with the registered phone number and reference number.',
+        'Intake cutoff and where each BAT round sits. Drop-off is face-to-face only at POKU in Causeway Bay; mailed raw cards are not accepted. Track any batch with the registered phone number and reference number.',
       phases: {
         intake: 'Intake open',
         atPsa: 'Intake Closed',
@@ -901,7 +906,7 @@ export const en = {
         intake: 'Accepting cards for this round',
         atPsa: 'Intake closed for this round',
         returning: 'Grades ready or heading back',
-        pickup: 'Collect at 138 Arena',
+        pickup: 'Collect at POKU',
       },
       closesIn: 'Closes in {days}d {hours}h',
       closesInHours: 'Closes in {hours}h {minutes}m',
@@ -934,9 +939,10 @@ export const en = {
         'We provide free on-site card inspection, grade prediction, and basic cleaning & maintenance to help you confirm the optimal PSA service tier and declared value.',
         'Registered phone number and reference number for batch status lookup.',
       ],
-      locationTitle: '138 Arena',
+      locationTitle: 'POKU',
+      renameNotice: 'Formerly known as 138 Arena.',
       directionsLink: 'Get directions',
-      mapIframeTitle: 'Map of 138 Arena drop-off in Causeway Bay',
+      mapIframeTitle: 'Map of POKU drop-off in Causeway Bay',
       ctaBook: 'Book appointment',
       questionsPrefix: 'Questions?',
       questionsWhatsApp: 'WhatsApp us',
@@ -951,8 +957,8 @@ export const en = {
       next: 'Next quote',
       items: [
         {
-          body: 'Face-to-face only at 138 Arena, with no mailed submissions.',
-          attribution: '138 Arena team',
+          body: 'Face-to-face only at POKU, with no mailed submissions.',
+          attribution: 'POKU team',
         },
         {
           body: 'Track each batch with your registered phone number and reference number.',
@@ -960,7 +966,7 @@ export const en = {
         },
         {
           body: 'Each PSA service tier gets its own reference code.',
-          attribution: '138 Arena team',
+          attribution: 'POKU team',
         },
       ],
     },
@@ -968,14 +974,14 @@ export const en = {
       badge: 'How it works',
       title: 'From drop-off to graded slab',
       subtitle:
-        'From face-to-face intake at 138 Arena through PSA grading to pickup, every stage is tracked so you know where the cards are.',
+        'From face-to-face intake at POKU through PSA grading to pickup, every stage is tracked so you know where the cards are.',
       trackLink: 'Track your batch',
       stepLabel: 'Step',
       steps: [
         {
-          title: 'Drop off at 138 Arena',
+          title: 'Drop off at POKU',
           tagline: 'Received locally',
-          body: 'Face-to-face intake at 138 Arena. We conduct free preliminary card inspection, grade prediction, and basic cleaning & maintenance to reduce deduction risks, then confirm your PSA tier and assign a batch reference code.',
+          body: 'Face-to-face intake at POKU. We conduct free preliminary card inspection, grade prediction, and basic cleaning & maintenance to reduce deduction risks, then confirm your PSA tier and assign a batch reference code.',
         },
         {
           title: 'Submission to PSA',
@@ -990,14 +996,14 @@ export const en = {
         {
           title: 'Pick up in Causeway Bay',
           tagline: 'Ready for pickup',
-          body: 'Graded slabs return to 138 Arena for pickup.',
+          body: 'Graded slabs return to POKU for pickup.',
         },
       ],
     },
     faq: {
       badge: 'FAQ',
       title: 'Common questions',
-      subtitle: 'Booking, tracking, and fees, before and after your drop-off at 138 Arena.',
+      subtitle: 'Booking, tracking, and fees, before and after your drop-off at POKU.',
       statLabel: 'questions answered',
       quickLinks: {
         title: 'Quick links',
@@ -1012,23 +1018,23 @@ export const en = {
           items: [
             {
               q: 'How do I hand in my cards?',
-              a: 'Do not ship them to the United States yourself. Bring them to 138 Arena in Causeway Bay. 138 Arena is the drop-off point. Appaw handles submission and follow-up.',
+              a: 'Do not ship them to the United States yourself. Bring them to POKU in Causeway Bay. POKU is the drop-off point. Appaw handles submission and follow-up.',
             },
             {
               q: 'Can Hong Kong TCG cards be submitted to PSA?',
-              a: 'Yes. Pokémon TCG (PTCG), One Piece, MTG, and sports cards in raw or sleeved form are accepted at 138 Arena through Appaw PSA grading submission.',
+              a: 'Yes. Pokémon TCG (PTCG), One Piece, MTG, and sports cards in raw or sleeved form are accepted at POKU through Appaw PSA grading submission.',
             },
             {
               q: 'How do I book a drop-off?',
-              a: 'Use the Book appointment button to pick a time at 138 Arena, Causeway Bay. Face-to-face only — no mailed submissions. Bring your cards; Appaw confirms tier and intake on-site.',
+              a: 'Use the Book appointment button to pick a time at POKU, Causeway Bay. Face-to-face only — no mailed submissions. Bring your cards; Appaw confirms tier and intake on-site.',
             },
             {
-              q: 'Where is Causeway Bay PSA / 138 Arena PSA drop-off and pickup?',
-              a: 'Drop-off and pickup both take place at 138 Arena, 1/F, 522 Jaffe Road, Causeway Bay — the partner venue. 138 Arena handles venue operations and charging; Appaw Store handles the service and follow-up. Venue hours are published on Instagram @138arena.',
+              q: 'Where is Causeway Bay PSA / POKU PSA drop-off and pickup?',
+              a: 'Drop-off and pickup both take place at POKU (formerly 138 Arena), 1/F, 522 Jaffe Road, Causeway Bay — the partner venue. POKU handles venue operations and charging; Appaw Store handles the service and follow-up. Venue hours are published on Instagram @poku.hk.',
             },
             {
               q: 'Is face-to-face PSA submission required? Can I mail raw cards?',
-              a: 'Face-to-face only. Drop-off and pickup are at 138 Arena in Causeway Bay. Mailed raw-card submissions are not accepted, so cards are not left to open-mail loss or damage risk.',
+              a: 'Face-to-face only. Drop-off and pickup are at POKU in Causeway Bay. Mailed raw-card submissions are not accepted, so cards are not left to open-mail loss or damage risk.',
             },
             {
               q: 'Are any types of cards NOT accepted for submission?',
@@ -1054,7 +1060,7 @@ export const en = {
             },
             {
               q: 'What do the timeline steps mean?',
-              a: '"Card Recorded at 138 Arena" is intake. "Submitted to PSA" means your batch left for PSA. Middle steps sync from PSA. "Ready for Pickup at 138 Arena" means slabs are back.',
+              a: '"Card Recorded at POKU" is intake. "Submitted to PSA" means your batch left for PSA. Middle steps sync from PSA. "Ready for Pickup at POKU" means slabs are back.',
             },
           ],
         },
@@ -1072,19 +1078,19 @@ export const en = {
             },
             {
               q: 'What does PTCG / PSA Value grading submission cost in Hong Kong?',
-              a: 'Full fees are on the pricing table on this page. Value is HKD 390 per card, with a max declared value of USD 500 and ~90–100 day turnaround. Fees are collected at 138 Arena. The table on the booking date applies.',
+              a: 'Full fees are on the pricing table on this page. Value is HKD 390 per card, with a max declared value of USD 500 and ~90–100 day turnaround. Fees are collected at POKU. The table on the booking date applies.',
             },
             {
               q: 'What does PTCG / PSA Standard grading submission cost in Hong Kong?',
-              a: 'Full fees are on the pricing table on this page. Standard is HKD 560 for 1–4 cards and HKD 550 for 5+ through 3 Oct 2026; from 4 Oct 2026 it is HKD 580 per card. Fees are collected at 138 Arena. The table on the booking date applies.',
+              a: 'Full fees are on the pricing table on this page. Standard is HKD 560 for 1–4 cards and HKD 550 for 5+ through 3 Oct 2026; from 4 Oct 2026 it is HKD 580 per card. Fees are collected at POKU. The table on the booking date applies.',
             },
             {
               q: 'Where is payment collected for PSA grading submission?',
-              a: 'Fees for PSA grading submission are collected at 138 Arena, which operates the venue and handles charging. Appaw Store provides the service and the follow-up. Because of that service arrangement, Appaw Store may adjust the final price, and the adjusted figure is the amount payable.',
+              a: 'Fees for PSA grading submission are collected at POKU, which operates the venue and handles charging. Appaw Store provides the service and the follow-up. Because of that service arrangement, Appaw Store may adjust the final price, and the adjusted figure is the amount payable.',
             },
             {
               q: 'When can I pick up my cards?',
-              a: 'After PSA returns the graded slabs, Appaw Store keeps them in its custody. When tracking shows that the cards are ready for pickup at 138 Arena, Appaw Store notifies you by WhatsApp or email. The fourteen-day collection window starts on the date that notice is issued, not from the PSA return date alone. Collection is then arranged at 138 Arena, the partner venue where handover takes place.',
+              a: 'After PSA returns the graded slabs, Appaw Store keeps them in its custody. When tracking shows that the cards are ready for pickup at POKU, Appaw Store notifies you by WhatsApp or email. The fourteen-day collection window starts on the date that notice is issued, not from the PSA return date alone. Collection is then arranged at POKU, the partner venue where handover takes place.',
             },
             {
               q: 'What happens if I do not pick up within 14 days?',
@@ -1099,7 +1105,7 @@ export const en = {
               a: {
                 intro: 'When PSA issues an upcharge, Appaw Store contacts you with two options.',
                 options: [
-                  'Pay the difference between the original tier fee and the higher tier that now applies. That difference is paid to 138 Arena at pickup. If an adjustment is involved, Appaw Store confirms the final amount.',
+                  'Pay the difference between the original tier fee and the higher tier that now applies. That difference is paid to POKU at pickup. If an adjustment is involved, Appaw Store confirms the final amount.',
                   'Within the pickup window that runs from Appaw Store\'s notice, waive the card.',
                 ],
               },
@@ -1120,7 +1126,7 @@ export const en = {
             },
             {
               q: 'Is Appaw a PSA Authorized Dealer?',
-              a: 'No. Appaw Store is not a PSA Authorized Dealer and is not an official PSA partner. 138 Arena is the partner venue for floor and payment. Appaw Store provides PSA grading submission and follow-up. Final grades are set by PSA.',
+              a: 'No. Appaw Store is not a PSA Authorized Dealer and is not an official PSA partner. POKU is the partner venue for floor and payment. Appaw Store provides PSA grading submission and follow-up. Final grades are set by PSA.',
             },
             {
               q: 'Do you guarantee a PSA 10?',
@@ -1128,15 +1134,15 @@ export const en = {
             },
             {
               q: 'What happens after I get a PSA 10 back?',
-              a: 'You may collect the slab at 138 Arena in the ordinary way. A card trading platform is also available through Appaw Store. Consignment is landed mainly at 138 Arena, and the same cards are consigned in parallel on marketplaces. You may raise this at pickup, or open the card trading page.',
+              a: 'Collect the slab at POKU as usual. For display and storage, use a Graded Slab UV Glass Protector. Appaw Store no longer offers card trading or consignment.',
             },
           ],
         },
       ],
     },
     cta: {
-      title: 'Hand your cards in at 138 Arena',
-      body: '138 Arena in Causeway Bay is the drop-off point. We handle submission and follow-up. After that, track the batch with the registered phone number and reference number. PSA decides the grade.',
+      title: 'Hand your cards in at POKU',
+      body: 'POKU in Causeway Bay is the drop-off point. We handle submission and follow-up. After that, track the batch with the registered phone number and reference number. PSA decides the grade.',
       book: 'Book appointment',
       track: 'Track submission',
       guide: 'PSA grading standards',
@@ -1166,7 +1172,7 @@ export const en = {
       includedItems: [
         'Initial inspection',
         'Required submission supplies',
-        'Round-trip shipping (to 138 Arena)',
+        'Round-trip shipping (to POKU)',
       ],
       footnote1: 'Fees may change without notice.',
       footnote2:
@@ -1275,9 +1281,9 @@ export const en = {
           pickup: '03',
         },
         phases: {
-          intake: '138 Arena drop-off',
+          intake: 'POKU drop-off',
           psa: 'PSA processing',
-          pickup: '138 Arena pickup',
+          pickup: 'POKU pickup',
         },
         previous: 'Previous step',
         next: 'Next step',
@@ -1294,9 +1300,9 @@ export const en = {
       },
       tabsLabel: 'Results view',
       steps: {
-        appawRecorded: 'Card recorded at 138 Arena',
+        appawRecorded: 'Card recorded at POKU',
         appawSentToPsa: 'Submitted to PSA',
-        appawPickup: 'Ready for pickup at 138 Arena',
+        appawPickup: 'Ready for pickup at POKU',
         psa1: 'Order Arrived',
         psa2: 'Order Prep',
         psa3: 'Research & ID',
@@ -1372,18 +1378,18 @@ export const en = {
     label: 'Legal',
     title: 'Terms of Service',
     lastUpdatedPrefix: 'Last updated',
-    lastUpdated: '3 September 2026',
+    lastUpdated: '1 December 2026',
     brLabel: 'Business Registration No.',
     hongKong: 'Hong Kong',
     intro:
-      'These terms set out how Appaw Store Limited provides services through the website at appaw.store, and how that work is carried out with 138 Arena as the partner venue. They cover PSA grading submission, payment, storage and pickup, graded-card protectors, and card consignment. Please read them before you book a drop-off, place an order, or consign a card.',
+      'These terms set out how Appaw Store Limited provides services through the website at appaw.store, and how that work is carried out with POKU as the partner venue. They cover PSA grading submission, payment, storage and pickup, and graded-card protectors. Please read them before you book a drop-off or place an order.',
     sections: [
       {
         num: '01',
         heading: 'Parties and roles',
         body: [
-          'Appaw Store Limited, trading as Appaw Store, provides PSA grading submission, follow-up with the customer, and related collector services. 138 Arena in Causeway Bay is the partner venue for face-to-face work.',
-          '138 Arena is responsible for venue operations and for collecting payment. Appaw Store is responsible for the service itself and for follow-up. Because of that service relationship, Appaw Store may adjust the final price payable on a booking.',
+          'Appaw Store Limited, trading as Appaw Store, provides PSA grading submission, follow-up with the customer, and related collector services. POKU in Causeway Bay is the partner venue for face-to-face work.',
+          'POKU is responsible for venue operations and for collecting payment. Appaw Store is responsible for the service itself and for follow-up. Because of that service relationship, Appaw Store may adjust the final price payable on a booking.',
         ],
       },
       {
@@ -1398,7 +1404,7 @@ export const en = {
         num: '03',
         heading: 'PSA grading submission',
         body: [
-          'PSA grading submission is booked through the website and completed face to face at 138 Arena. Raw cards are not accepted by mail. The customer brings the cards to the partner venue, where intake, a preliminary inspection, and confirmation of the service tier take place.',
+          'PSA grading submission is booked through the website and completed face to face at POKU. Raw cards are not accepted by mail. The customer brings the cards to the partner venue, where intake, a preliminary inspection, and confirmation of the service tier take place.',
           'Service tiers follow only the pricing table published on the PSA grading submission page: Value, Standard, Priority, Express, Super Express, Premier, and Reholder. Fees and declared-value limits are those shown on that table at the time of booking.',
           'Final grades are set by PSA. Appaw Store does not guarantee a score. A preliminary inspection and any grade discussion at intake are references only. They are not a promise of a PSA 10 or of any other result.',
         ],
@@ -1407,8 +1413,8 @@ export const en = {
         num: '04',
         heading: 'Fees and payment',
         body: [
-          'Money for PSA grading submission is collected at 138 Arena. Appaw Store may adjust the final price because of the service relationship between the parties. Where an adjustment applies, Appaw Store confirms the amount and 138 Arena collects it.',
-          'If PSA issues an upcharge because a card grades above the declared-value limit of the chosen tier, two options are available. The customer may pay the difference between the original tier fee and the higher tier at pickup. That difference is paid to 138 Arena; if an adjustment is involved, Appaw Store confirms the final amount. Alternatively, within the pickup window the customer may waive the card.',
+          'Money for PSA grading submission is collected at POKU. Appaw Store may adjust the final price because of the service relationship between the parties. Where an adjustment applies, Appaw Store confirms the amount and POKU collects it.',
+          'If PSA issues an upcharge because a card grades above the declared-value limit of the chosen tier, two options are available. The customer may pay the difference between the original tier fee and the higher tier at pickup. That difference is paid to POKU; if an adjustment is involved, Appaw Store confirms the final amount. Alternatively, within the pickup window the customer may waive the card.',
           'Published fees can change when PSA changes its own charges, service list, or processing times. The figures on the pricing table at booking apply unless a later PSA change or an upcharge requires a different amount.',
         ],
       },
@@ -1417,7 +1423,7 @@ export const en = {
         heading: 'Storage and pickup',
         body: [
           'Returned PSA slabs are stored by Appaw Store. The fourteen-day pickup window starts when Appaw Store begins notifying the customer, by WhatsApp or email, that the cards are ready. It does not start from the PSA return date alone.',
-          'Handover is arranged at 138 Arena. Appaw Store holds the cards and, within fourteen days after the pickup notice is issued, arranges return at that partner venue.',
+          'Handover is arranged at POKU. Appaw Store holds the cards and, within fourteen days after the pickup notice is issued, arranges return at that partner venue.',
           'If the cards are not collected within those fourteen days, they are treated as abandoned. Appaw Store sends an abandonment notice. Fees already paid are not refunded.',
         ],
       },
@@ -1425,7 +1431,7 @@ export const en = {
         num: '06',
         heading: 'Protectors',
         body: [
-          'The Graded Slab UV Glass Protector is a third-party case sized for standard 35PT PSA and CGC slabs. It is not manufactured by PSA. Purchase channels include Etsy, Carousell, WhatsApp, and pickup at 138 Arena.',
+          'The Graded Slab UV Glass Protector is a third-party case sized for standard 35PT PSA and CGC slabs. It is not manufactured by PSA. Purchase channels include Etsy, Carousell, WhatsApp, and pickup at POKU.',
           'If any problem arises within fourteen days after the customer receives the goods, the customer may return the protector. The buyer pays the shipping cost of the return.',
         ],
       },
@@ -1433,7 +1439,7 @@ export const en = {
         num: '07',
         heading: 'Card trading and consignment',
         body: [
-          'Appaw Store operates a card trading platform. The main landing for consignment is 138 Arena. Cards are also listed on this marketplace. Commission is a flat 5% of the final sale price, including listing fees and payment-processor fees. Meetups and handover follow the arrangements on the card trading pages.',
+          'Appaw Store no longer offers card trading or consignment. Those services have been discontinued. Existing storefront listings, if any, are not an invitation to consign new cards.',
         ],
       },
       {
@@ -1442,7 +1448,7 @@ export const en = {
         body: [
           'PSA sets grades and controls its own pipeline. Appaw Store is not liable for the grade PSA assigns, or for delays inside PSA\'s system.',
           'Shipping from Hong Kong to PSA is arranged as part of the submission. Turnaround times published on the site are estimates and are not a guarantee. The clock does not start until PSA enters the order into its grading system.',
-          'Venue hours at 138 Arena are set by the venue and published on Instagram @138arena. Appaw Store does not control those hours.',
+          'Venue hours at POKU are set by the venue and published on Instagram @poku.hk. Appaw Store does not control those hours.',
         ],
       },
       {
@@ -1456,7 +1462,7 @@ export const en = {
         num: '10',
         heading: 'Changes',
         body: [
-          'Appaw Store may update these terms from time to time. The date at the top of this page is the date of the latest revision. Continued use of the website or of the services after a change means you accept the updated terms. These terms were last updated on 3 September 2026.',
+          'Appaw Store may update these terms from time to time. The date at the top of this page is the date of the latest revision. Continued use of the website or of the services after a change means you accept the updated terms. These terms were last updated on 1 December 2026.',
         ],
       },
     ],
@@ -1474,22 +1480,17 @@ export const en = {
   retailPartners: {
     badge: 'Where to Buy',
     title: 'Purchase Channels',
-    subtitle: 'In-store stock is available for purchase.\n1/F, 522 Jaffe Road, Causeway Bay (138 Arena).',
+    subtitle: 'In-store stock is available for purchase.\n1/F, 522 Jaffe Road, Causeway Bay (POKU).',
     buyNow: 'Shop Now',
-    orVisit: 'or visit 138 Arena (partner venue)',
-    visitStore: 'Visit 138 Arena',
+    orVisit: 'or visit POKU (partner venue)',
+    visitStore: 'Visit POKU',
     visitPartner: 'Visit on Instagram',
     getDirections: 'Get Directions',
-    mapIframeTitle: 'Map of 138 Arena, Causeway Bay',
+    mapIframeTitle: 'Map of POKU, Causeway Bay',
     partners: {
-      cardtheland: {
-        name: 'Card The Land (咭之島)',
-        description: 'Authorised partner · Hung Hom',
-        location: 'Unit G1B, 3/F, Kaiser Estate Phase 2, 20–28 Man Lok Street, Hung Hom',
-      },
       arena138: {
-        name: '138 Arena',
-        description: '',
+        name: 'POKU',
+        description: 'Formerly known as 138 Arena.',
         location: '1/F, 522 Jaffe Road, Causeway Bay, Hong Kong',
       },
       appawstore: {
@@ -1498,7 +1499,8 @@ export const en = {
       },
     },
     directDesc: 'Direct from manufacturer',
-    retailHint: '138 Arena, Causeway Bay (partner venue)',
+    retailHint: 'POKU (formerly 138 Arena), Causeway Bay',
+    renameNotice: 'Formerly known as 138 Arena.',
     onlineTitle: 'Online Store',
     retailTitle: 'Partner venue',
     partnerStoresTitle: 'Partner Stores',
@@ -1519,7 +1521,7 @@ export const en = {
   shopOptions: {
     chooseWhereToBuy: 'Choose where to buy',
     localGroup: 'Local',
-    buyInStore: 'Buy in store at 138 Arena',
+    buyInStore: 'Buy in store at POKU',
     buyInStoreDesc: '1/F, 522 Jaffe Road, Causeway Bay',
     buyOnEtsy: 'Buy on Etsy',
     buyOnEtsyDesc: 'Overseas orders via Etsy',
@@ -1657,7 +1659,7 @@ export const en = {
       makePublic: 'Make this portfolio public',
       publicForSale: 'Public for sale',
       publicForSaleHint: 'Share a link to your active listings with prices and cert numbers. Buy prices stay private. Official marketplace listings require an @appaw.store account.',
-      publicForSaleStaffOnly: 'Storefront public listings are for @appaw.store accounts. For consignment, use 138 Arena (flat 5%).',
+      publicForSaleStaffOnly: 'Storefront public listings are for @appaw.store accounts. For consignment, use POKU (flat 5%).',
       create: 'Create Portfolio',
       creating: 'Creating…',
       shareLink: 'Copy link',
@@ -2078,9 +2080,9 @@ export const en = {
       whyMattersBeforeProtector:
         'Once you\u2019ve confirmed a card is well centred and worth grading, protect it on its way to and from the grader with a premium ',
       protectorLink: 'PSA UV glass protector',
-      whyMattersBeforeTrading: ', or explore our ',
-      tradingLink: 'graded card trading & brokerage',
-      whyMattersAfterTrading: ' service.',
+      whyMattersBeforeTrading: ', or book ',
+      tradingLink: 'PSA grading submission',
+      whyMattersAfterTrading: ' at POKU.',
       follow: {
         stripLabel: 'Follow Us',
         panelBadge: 'Channel',

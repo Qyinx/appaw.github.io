@@ -7,7 +7,7 @@ const guide: GuideContent = {
   lead:
     'Pokémon e-Series（又稱 e-Reader）屬雙框結構：須以兩組配對邊各自核對 45/55，不可沿用單框卡的左右互比或上下互比。量度錯誤再提交鑑定，等同白白付出成本；置中達標亦不保證取得 PSA 10。',
   metaDescription:
-    'e-Reader／e-Series 屬雙框卡：不可左右互比、不可上下互比，須由外緣至金邊內緣量度直線段，藍對（上與右）與紅對（左與下）各自落在 45/55 內方為置中達標。附計算實例、常見錯誤與免費置中計算器；置中達標不等於 PSA 10。提交鑑定前必讀，香港藏家可預約到 138 Arena 面交評估。',
+    'e-Reader／e-Series 屬雙框卡：不可左右互比、不可上下互比，須由外緣至金邊內緣量度直線段，藍對（上與右）與紅對（左與下）各自落在 45/55 內方為置中達標。附計算實例、常見錯誤與免費置中計算器；置中達標不等於 PSA 10。提交鑑定前必讀，香港藏家可預約到 POKU 面交評估。',
   published: '2026-10-13',
   updated: '2026-10-20',
   readTime: '12 分鐘',
@@ -98,7 +98,7 @@ const guide: GuideContent = {
       paragraphs: [
         '置中只是評級其中一項。邊角完整度、邊緣磨損、表面壓痕、印刷瑕疵與清潔狀態，同樣可拉低分數。e-Series 即便兩組配對邊漂亮，若四角發白或卡面有明顯刮痕，仍可能無法取得 PSA 10。',
         '量度完成後若打算提交鑑定，建議再對照站內［[PSA 10 置中要求說明](/zh/guides/psa-10-centering-requirements/)］了解一般單框卡的正背面門檻差異，並參閱［[PSA 評級標準](/zh/guides/psa-grading-standards/)］理解各等級大致扣分邏輯。經濟面可同步估算鑑定費用與目標分數的市場價差，避免在置中僅勉強達標、其餘瑕疵偏多時仍支付完整費用。',
-        '香港藏家可於 Appaw 的［[PSA評級代送鑑定](/zh/business/psa-grading/)］流程預約，再到 138 Arena 面交評估卡況及提交。現場初步檢視僅供參考，最終分數由 PSA 決定。',
+        '香港藏家可於 Appaw 的［[PSA評級代送鑑定](/zh/business/psa-grading/)］流程預約，再到 POKU 面交評估卡況及提交。現場初步檢視僅供參考，最終分數由 PSA 決定。',
       ],
       bridge: '以下整理藏家在 e-Series 上最常犯的量度與判斷錯誤，方便提交鑑定前逐項排除。',
     },
@@ -148,13 +148,13 @@ const guide: GuideContent = {
   midCta: {
     afterSectionId: 'two-paired-sides',
     title: '支付鑑定費用前先量對置中',
-    body: '以平整掃描或卡尺讀數判斷兩組配對邊後，再決定是否值得支付鑑定費用。香港藏家可網上預約 PSA評級代送鑑定，再到 138 Arena 面交評估卡況及提交。',
+    body: '以平整掃描或卡尺讀數判斷兩組配對邊後，再決定是否值得支付鑑定費用。香港藏家可網上預約 PSA評級代送鑑定，再到 POKU 面交評估卡況及提交。',
     primary: { label: '免費置中計算器', href: '/zh/tools/card-centering/' },
     secondary: { label: 'PSA評級代送鑑定', href: '/zh/business/psa-grading/' },
   },
   cta: {
     title: '邊距達標後，安排提交鑑定',
-    body: '若兩組配對邊落在 45／55 內，其餘狀況亦穩妥，可網上預約再到 138 Arena 面交評估卡況及提交。138 Arena 負責場務與收款；Appaw Store 負責 PSA評級代送鑑定與跟進。到店初步檢查僅作參考，最終分數由 PSA 決定。',
+    body: '若兩組配對邊落在 45／55 內，其餘狀況亦穩妥，可網上預約再到 POKU 面交評估卡況及提交。POKU 負責場務與收款；Appaw Store 負責 PSA評級代送鑑定與跟進。到店初步檢查僅作參考，最終分數由 PSA 決定。',
     primary: { label: 'PSA評級代送鑑定', href: '/zh/business/psa-grading/' },
     secondary: { label: 'PSA 10 置中要求說明', href: '/zh/guides/psa-10-centering-requirements/' },
   },

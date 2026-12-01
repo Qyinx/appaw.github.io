@@ -1,8 +1,6 @@
 import { MetadataRoute } from 'next';
 import { SITEMAP_ICON_URLS, SITEMAP_PUBLIC_PATHS, enUrl, zhUrl } from '@/lib/seo/sitemap-config';
 import { getIndexableGuideSlugs } from '@/lib/guides/registry';
-import { CARD_TRADING_PLACEHOLDER_ID } from '@/lib/marketplace-card-trading-static';
-import { fetchPublicMarketplaceCardIdsForSitemap } from '@/lib/marketplace/publicCards';
 
 export const dynamic = 'force-static';
 
@@ -20,22 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ];
 
-  let cardIds: string[] = [];
-  try {
-    cardIds = (await fetchPublicMarketplaceCardIdsForSitemap()).filter(
-      (id) => id !== CARD_TRADING_PLACEHOLDER_ID,
-    );
-  } catch {
-    cardIds = [];
-  }
-
-  const cardPaths = cardIds.map((id) => ({
-    path: `/business/card-trading/${id}/`,
-    changeFrequency: 'weekly' as const,
-    priority: 0.7,
-  }));
-
-  const allPaths = [...SITEMAP_PUBLIC_PATHS, ...guidePaths, ...cardPaths];
+  const allPaths = [...SITEMAP_PUBLIC_PATHS, ...guidePaths];
 
   const pageEntries: MetadataRoute.Sitemap = allPaths.flatMap(({ path, changeFrequency, priority }) => {
     const lastModified = path === '/privacy/' ? PRIVACY_LAST_MOD : now;

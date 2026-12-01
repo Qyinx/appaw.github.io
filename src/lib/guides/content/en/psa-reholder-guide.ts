@@ -25,7 +25,7 @@ const guide: GuideContent = {
       paragraphs: [
         'The PSA Reholder service covers cosmetic maintenance of the slab itself. Graders remove your card from its old case and seal it in the latest acrylic holder with fresh label stock, while the grade, certification number, and population history are preserved.',
         'Reholder fits straightforward physical wear: superficial scuffs, clouded plastic, minor edge dulling, or a fading label on an otherwise sound card. If you are satisfied with the grade and simply want a cleaner presentation, or want to unify older slab styles across a collection, Reholder is the sensible option.',
-        'The $12.99 Standard fee excludes shipping and declared shipping insurance, so the real cost per card rises with logistics, especially for international collectors. Consolidating several scuffed slabs into one batch dilutes those fixed costs. Hong Kong collectors can instead drop off at [138 Arena](/business/psa-grading/) in Causeway Bay: 138 Arena handles the venue and payment, while Appaw Store folds Reholder cards into shared PSA grading submission batches, removing the need to self-ship overseas.',
+        'The $12.99 Standard fee excludes shipping and declared shipping insurance, so the real cost per card rises with logistics, especially for international collectors. Consolidating several scuffed slabs into one batch dilutes those fixed costs. Hong Kong collectors can instead drop off at [POKU](/business/psa-grading/) in Causeway Bay: POKU handles the venue and payment, while Appaw Store folds Reholder cards into shared PSA grading submission batches, removing the need to self-ship overseas.',
       ],
       bridge: 'Reholder sounds like a simple cosmetic fix, but the transfer step carries boundaries and risks worth knowing before you pay.',
     },
@@ -56,7 +56,7 @@ const guide: GuideContent = {
         'If you are satisfied with the grade and want a clean presentation, stick to Reholder. Paying full grading fees to regrade a card just because the case is scratched adds downgrade risk with no financial upside.',
         'If your goal is a higher grade because you believe the card was underscored, a Reholder will not help. You will need to weigh an in-slab Review against cracking the card out for a new submission, which is the decision covered in our [Review vs crack and resubmit guide](/guides/psa-review-vs-crack/).',
         'The table and formula below summarise the trade-off. The rule of thumb: only chase a higher grade when the expected value reaches at least 1.5 to 2 times the current slab value. Otherwise, Reholder or simply keeping the slab is the rational choice.',
-        'For high-value PSA 9s, measure margins with the [free centering tool](/tools/card-centering/) before running this math. Hong Kong collectors can also visit 138 Arena, where Appaw checks centering, surface dents, and corners on site and advises whether Reholder, Review, or crack-and-resubmit is the rational path.',
+        'For high-value PSA 9s, measure margins with the [free centering tool](/tools/card-centering/) before running this math. Hong Kong collectors can also visit POKU, where Appaw checks centering, surface dents, and corners on site and advises whether Reholder, Review, or crack-and-resubmit is the rational path.',
       ],
       table: {
         headers: ['Factor', 'Reholder', 'Regrade (New Submission)'],
@@ -98,12 +98,12 @@ const guide: GuideContent = {
     },
     {
       q: 'Can I submit PSA Reholder through Appaw PSA grading submission in Hong Kong?',
-      a: 'Yes. Hong Kong collectors book online, then complete intake at 138 Arena in Causeway Bay. 138 Arena handles the venue and collects payment, while Appaw Store folds Reholder cards into the PSA grading submission batch and assesses whether the holder damage still fits a simple Reholder.',
+      a: 'Yes. Hong Kong collectors book online, then complete intake at POKU in Causeway Bay. POKU handles the venue and collects payment, while Appaw Store folds Reholder cards into the PSA grading submission batch and assesses whether the holder damage still fits a simple Reholder.',
     },
   ],
   cta: {
     title: 'A sound slab does not need a reholder',
-    body: 'If the slab is still sound and you are hoping for a higher grade, a reholder is the wrong tool. Hand the card in at 138 Arena in Causeway Bay for a new submission: Appaw Store will assess the card condition and explain the suitable path first, and PSA still decides the final grade.',
+    body: 'If the slab is still sound and you are hoping for a higher grade, a reholder is the wrong tool. Hand the card in at POKU in Causeway Bay for a new submission: Appaw Store will assess the card condition and explain the suitable path first, and PSA still decides the final grade.',
     primary: { label: 'Hand in the card', href: '/business/psa-grading/' },
     secondary: { label: 'Shop PSA Protectors', href: '/products/psa-protectors/' },
   },

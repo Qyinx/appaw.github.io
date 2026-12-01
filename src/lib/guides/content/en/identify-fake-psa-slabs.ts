@@ -228,7 +228,7 @@ const guide: GuideContent = {
       paragraphs: [
         'Even when the holder looks fine, check the card inside: print sharpness, colour accuracy, and whether a claimed PSA 10 actually looks gem-worthy.',
         'Seller behaviour carries its own red flags: no multi-angle video, refusing UV testing, declining PSA re-authentication, a price far below market with no story behind it, a cert number withheld until after payment, or pressure to wire money or pay crypto today with zero buyer protection.',
-        'Safer buying means preferring platforms with PSA-backed authentication or established dealers, or submitting high-value raw cards for fresh grading instead. Hong Kong collectors can drop off at [138 Arena](/business/psa-grading/), where 138 Arena handles the venue and collects payment while Appaw Store completes a preliminary inspection and may apply basic surface cleaning on request. That check is a reference only; PSA sets the final grade. First-time counterparties deserve marketplaces with dispute windows.',
+        'Safer buying means preferring platforms with PSA-backed authentication or established dealers, or submitting high-value raw cards for fresh grading instead. Hong Kong collectors can drop off at [POKU](/business/psa-grading/), where POKU handles the venue and collects payment while Appaw Store completes a preliminary inspection and may apply basic surface cleaning on request. That check is a reference only; PSA sets the final grade. First-time counterparties deserve marketplaces with dispute windows.',
         'If you already suspect a fake, photograph the label, cert, seams, and defects, save the chat logs, and screenshot any cert mismatches on psacard.com. Open a marketplace case immediately on eBay, COMC, or similar platforms, and contact PSA with documentation when needed.',
       ],
     },
@@ -295,7 +295,7 @@ const guide: GuideContent = {
   },
   cta: {
     title: 'Verify first, then protect',
-    body: 'After the five-step cross-check, a rigid outer case shields the grader label from scratches and ultraviolet during display or travel. If you are buying raw instead, Hong Kong collectors book online, then complete intake face to face at 138 Arena. 138 Arena handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up.',
+    body: 'After the five-step cross-check, a rigid outer case shields the grader label from scratches and ultraviolet during display or travel. If you are buying raw instead, Hong Kong collectors book online, then complete intake face to face at POKU. POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up.',
     primary: { label: 'Graded Slab Protector', href: '/products/psa-protectors/' },
     secondary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
   },

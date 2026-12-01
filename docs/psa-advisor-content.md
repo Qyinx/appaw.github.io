@@ -4,15 +4,15 @@ Trust for high-value card intake is built by showing the process in public, prov
 
 ## Positioning line
 
-Appaw is a high-value card grading advisor coordinating PSA grading submission at 138 Arena. We help collectors objectively evaluate card condition before submission, provide basic cleaning & prep, and track batch progress transparently online.
+Appaw is a high-value card grading advisor coordinating PSA grading submission at POKU. We help collectors objectively evaluate card condition before submission, provide basic cleaning & prep, and track batch progress transparently online.
 
 ## Core Service Value Proposition (三大核心服務優勢)
 
 1. **現場卡況初步評估 (On-site Preliminary Check):** 現場協助檢查置中比例、表面壓痕、邊角完整度，評估 PSA 10 成功率，避免白白付出鑑定成本。
 2. **基本清潔保養 (Basic Cleaning & Prep):** 提交前進行基本表面除塵與清潔保養，有效降低鑑定過程中的扣分風險。
 3. **銅鑼灣當面交收與批次追蹤 (Causeway Bay Face-to-Face & Batch Tracking):**
-   - **ZH:** 預約後親臨銅鑼灣謝斐道 138 Arena 當面辦理提交鑑定與取件，不接受以郵寄方式提交裸卡。138 Arena 負責場務及收費；Appaw Store 負責 PSA評級代送鑑定與跟進。每批獲參考編號，可於 `/business/psa-grading/track/` 查看批次現有進度。
-   - **EN:** Book online, then drop off and collect in person at 138 Arena, 1/F, 522 Jaffe Road, Causeway Bay. Mailed raw cards are not accepted. 138 Arena handles the floor and collects payment. Appaw Store runs PSA grading submission and follow-up. Each batch receives a reference code so status can be viewed at `/business/psa-grading/track/`.
+   - **ZH:** 預約後親臨銅鑼灣謝斐道 POKU 當面辦理提交鑑定與取件，不接受以郵寄方式提交裸卡。POKU 負責場務及收費；Appaw Store 負責 PSA評級代送鑑定與跟進。每批獲參考編號，可於 `/business/psa-grading/track/` 查看批次現有進度。
+   - **EN:** Book online, then drop off and collect in person at POKU, 1/F, 522 Jaffe Road, Causeway Bay. Mailed raw cards are not accepted. POKU handles the floor and collects payment. Appaw Store runs PSA grading submission and follow-up. Each batch receives a reference code so status can be viewed at `/business/psa-grading/track/`.
 
 ---
 
@@ -25,10 +25,10 @@ Appaw is a high-value card grading advisor coordinating PSA grading submission a
 - **Key Message:** 只有卡殼損壞且滿意現有分數時才選換殼；若懷疑被評低（Old Slab 舊編號 PSA 9 想衝 10）且 9 分與 10 分差價高於 $200 美金時，才值得重新評級。
 - **CTA:** 「想知道你的 PSA 9 值得 Reholder 還是破殼重送？詳見官網指南：`appaw.store/guides/psa-review-vs-crack/`」
 
-### 2. 138 Arena 交卡流程與現場評估 (Local Drop-off & Preliminary Assessment Walk-through)
-- **Target Queries:** `138 arena`, `香港psa鑑定`, `psa 鑑定 香港 流程`, `psa 收費`
-- **Hook:** 「首次做 PSA評級代送鑑定害怕卡牌遺失？帶你直擊 138 Arena 交卡全流程！」
-  - **Core Concept:** 展示實體門市交卡（銅鑼灣 138 Arena）、現場卡況初步評估（微距顯微鏡 / 強光燈檢測）、基本清潔保養、發放 BAT 門市收據。
+### 2. POKU 交卡流程與現場評估 (Local Drop-off & Preliminary Assessment Walk-through)
+- **Target Queries:** `POKU`, `香港psa鑑定`, `psa 鑑定 香港 流程`, `psa 收費`
+- **Hook:** 「首次做 PSA評級代送鑑定害怕卡牌遺失？帶你直擊 POKU 交卡全流程！」
+  - **Core Concept:** 展示實體門市交卡（銅鑼灣 POKU）、現場卡況初步評估（微距顯微鏡 / 強光燈檢測）、基本清潔保養、發放 BAT 門市收據。
 - **Key Message:** 不必自己準備卡套、繁瑣申報或擔心國際郵寄風險。Appaw 團隊全程跟進，專人送鑑。
 - **CTA:** 「預約門市交卡或線上手續，輸入手機與參考編號實時追蹤：`appaw.store/business/psa-grading/track/`」
 
@@ -53,7 +53,7 @@ Appaw is a high-value card grading advisor coordinating PSA grading submission a
 | 內容主題 | 社群痛點／鉤子 | 轉化目標 (On-Site CTA) | 網站落腳頁 (Landing Page) |
 |---------|----------------|----------------------|---------------------------|
 | 換殼 vs 破殼重送 | 卡殼損壞／想衝分數 | 閱讀決策指南，使用鑑定卡照片置中自測 | `/guides/psa-reholder-guide/` & `/guides/psa-review-vs-crack/` |
-| 門市交卡全流程 | 害怕郵寄風險，不熟悉流程 | 預約 138 Arena 交卡，查詢批次進度 | `/business/psa-grading/` & `/track/` |
+| 門市交卡全流程 | 害怕郵寄風險，不熟悉流程 | 預約 POKU 交卡，查詢批次進度 | `/business/psa-grading/` & `/track/` |
 | 送評置中自測 | 避免白付出鑑定費，預測分數 | 免費體驗卡牌置中工具 | `/tools/card-centering/` |
 | 鑑定卡防潮防光 | 香港濕度高，擔心標籤起霧褪色 | 購買 PSA 磁吸防 UV 鑑定卡保護殼 | `/products/psa-protectors/` |
 
@@ -64,9 +64,9 @@ Appaw is a high-value card grading advisor coordinating PSA grading submission a
 - Follow [`guides-content.md`](guides-content.md): 書面語 on zh captions; **提交鑑定** / **置中**; no **送評** in body copy.
 - Do not publish absolute hit-rate claims (e.g. “95% PSA 10”) without measured data.
 - Attribute venue vs Appaw correctly:
-  - **138 Arena**: 合作面交場地／門市地址 (1/F, 522 Jaffe Road, Causeway Bay)。
+  - **POKU**: 合作面交場地／門市地址 (1/F, 522 Jaffe Road, Causeway Bay)。
   - **Appaw Store**: 提交鑑定運作、現場卡況初步評估、基本清潔保養、BAT 批次進度系統。
 
 ## On-site page link
 
-Customer-facing advisor copy lives on `/business/psa-grading/advisor/` (hub keeps a short teaser). Venue hours: Instagram `@138arena`. Add Appaw-owned content URLs here when channels go live.
+Customer-facing advisor copy lives on `/business/psa-grading/advisor/` (hub keeps a short teaser). Venue hours: Instagram `@poku.hk`. Add Appaw-owned content URLs here when channels go live.

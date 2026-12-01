@@ -110,7 +110,7 @@ Use the following real rewrite pairs as references when adjusting tone or genera
 #### 3. Natural Context & HK Environmental Nuances (融合自然語境與香港環境語感)
 
 - **Air & Humidity:** Instead of generic "氣候潮濕", describe concrete Hong Kong experiences: 「香港室內相對濕度長年維持於 70–80%，若鑑定卡長期開架擺放且環境濕度持續高於 60%，標籤邊緣容易出現起霧，全息閃卡表面亦可能產生微小的紙張變形。」
-- **Service Value Integration:** Avoid copy-pasting identical promo templates into consecutive paragraphs. Adapt naturally according to the section focus: 「香港藏家可前往 138 Arena 門市面交，Appaw 提供專業驗卡與清潔保養服務，全力協助珍藏爭取最佳評級。」
+- **Service Value Integration:** Avoid copy-pasting identical promo templates into consecutive paragraphs. Adapt naturally according to the section focus: 「香港藏家可前往 POKU 門市面交，Appaw 提供專業驗卡與清潔保養服務，全力協助珍藏爭取最佳評級。」
 
 ### Decision Matrix & Math Framework Standards (決策矩陣與期望值分析規範)
 
@@ -181,7 +181,7 @@ CTR rules above cover SERP; these cover the article chrome once the reader lands
 Guides that describe Appaw's Hong Kong PSA grading submission workflow should follow **chronological sections**, not a single mixed outline:
 
 1. **Audience fit** — who should submit vs who should wait (economic + condition gates).
-2. **Service roles** — what the partner venue (138 Arena) vs Appaw each handle.
+2. **Service roles** — what the partner venue (POKU) vs Appaw each handle.
 3. **Drop-off / intake** — face-to-face process, BAT reference assignment, tier selection.
 4. **Pre-submit screening** — centering, surface, corners; link to centering tool and economics guides.
 5. **Tracking & pickup** — phone + BAT lookup, timeline stage meanings, pickup window.
@@ -189,15 +189,15 @@ Guides that describe Appaw's Hong Kong PSA grading submission workflow should fo
 
 Use `midCta` after the pre-submit section when the centering tool is the natural next step. Keep service fees and policy details aligned with `/business/psa-grading/` and `psa-pricing.ts`.
 
-**Partner role attribution (138 Arena + Appaw):** split venue/payment from service operations in both zh-HK and EN copy.
+**Partner role attribution (POKU + Appaw):** split venue/payment from service operations in both zh-HK and EN copy.
 
 | Situation | zh-HK | EN |
 |-----------|-------|-----|
-| Venue / hours | 138 Arena、合作面交場地 | 138 Arena, partner drop-off location |
+| Venue / hours | POKU、合作面交場地 | POKU, partner drop-off location |
 | Service provider | Appaw Store、Appaw PSA評級代送鑑定 | Appaw Store, Appaw PSA grading submission |
-| On-site payment | 於 138 Arena 現場支付服務費（收款支援） | pay the service fee on-site at 138 Arena (payment collection support) |
+| On-site payment | 於 POKU 現場支付服務費（收款支援） | pay the service fee on-site at POKU (payment collection support) |
 | Service operations | Appaw 核對清單、分配 BAT、轉送 PSA、發出取件通知 | Appaw verifies your list, assigns BAT references, forwards batches to PSA, sends pickup notices |
-| Avoid | 店員、未指明的「我們」、138 Arena 代送 | unattributed "staff", ambiguous "we", "138 Arena submits to PSA" |
+| Avoid | 店員、未指明的「我們」、POKU 代送 | unattributed "staff", ambiguous "we", "POKU submits to PSA" |
 
 Add a `service-roles` section after audience fit when the guide explains the Hong Kong PSA grading submission workflow.
 

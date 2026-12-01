@@ -17,7 +17,7 @@ export const INVOICE_ISSUER = {
 /** Partner shop — explicitly Service / Drop-off Address, not registered office. */
 export const INVOICE_SERVICE_ADDRESS = {
   label: 'Service / Drop-off Address',
-  lines: ['138 Arena, 1/F, 522 Jaffe Road, Causeway Bay, Hong Kong'] as const,
+  lines: ['POKU, 1/F, 522 Jaffe Road, Causeway Bay, Hong Kong'] as const,
 } as const;
 
 /** Credit = received > total (surplus on file). Prefer over “Overpaid”. */

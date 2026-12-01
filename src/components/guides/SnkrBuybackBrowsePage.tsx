@@ -13,13 +13,13 @@ const UI = {
     back: 'SNKR buyback reference',
     badge: 'SNKR buyback reference',
     title: 'Browse cards',
-    lead: 'Each card shows its latest posted buyback price. These amounts are not Appaw Store or 138 Arena purchase offers.',
+    lead: 'Each card shows its latest posted buyback price. These amounts are not Appaw Store or POKU purchase offers.',
   },
   zh: {
     back: 'SNKR回收價參考',
     badge: 'SNKR回收價參考',
     title: '瀏覽卡牌',
-    lead: '每張卡片顯示最近一則公布的買取參考價，並非 Appaw Store 或 138 Arena 的收卡價格。',
+    lead: '每張卡片顯示最近一則公布的買取參考價，並非 Appaw Store 或 POKU 的收卡價格。',
   },
 } as const;
 

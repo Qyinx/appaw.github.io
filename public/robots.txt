@@ -30,10 +30,8 @@ Disallow: /zh/collection/auth/
 Disallow: /zh/collection/card/
 Disallow: /zh/collection/settings/
 
-Disallow: /business/card-trading/sell/
-Disallow: /zh/business/card-trading/sell/
-Disallow: /business/card-trading/view/
-Disallow: /zh/business/card-trading/view/
+Disallow: /business/card-trading/
+Disallow: /zh/business/card-trading/
 Disallow: /404
 Disallow: /500
 
@@ -56,10 +54,8 @@ Disallow: /zh/collection/list/
 Disallow: /zh/collection/auth/
 Disallow: /zh/collection/card/
 Disallow: /zh/collection/settings/
-Disallow: /business/card-trading/sell/
-Disallow: /zh/business/card-trading/sell/
-Disallow: /business/card-trading/view/
-Disallow: /zh/business/card-trading/view/
+Disallow: /business/card-trading/
+Disallow: /zh/business/card-trading/
 Crawl-delay: 1
 
 Sitemap: https://appaw.store/sitemap.xml

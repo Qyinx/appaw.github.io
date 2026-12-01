@@ -370,7 +370,7 @@ export default function CenteringContent() {
           {c.whyMattersBeforeProtector}
           <LocalLink href="/products/psa-protectors/" className={styles.contentLink}>{c.protectorLink}</LocalLink>
           {c.whyMattersBeforeTrading}
-          <LocalLink href="/business/card-trading/" className={styles.contentLink}>{c.tradingLink}</LocalLink>
+          <LocalLink href="/business/psa-grading/" className={styles.contentLink}>{c.tradingLink}</LocalLink>
           {c.whyMattersAfterTrading}
         </p>
       </section>

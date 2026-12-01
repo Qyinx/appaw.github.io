@@ -1,12 +1,10 @@
 'use client';
 
 import React, { useRef, useState, useEffect } from 'react';
-import Image from 'next/image';
 import { ArrowRight, MapPin, Globe, Store } from 'lucide-react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faInstagram, faEtsy, faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import { useLanguage } from '@/context/LanguageContext';
-import { getImagePath } from '@/lib/utils';
 import { PSA_DROP_OFF_MAPS_URL } from '@/lib/grading/psa-booking';
 import ArenaMap from '@/components/ArenaMap';
 import CarousellIcon from '@/components/ui/CarousellIcon';
@@ -14,8 +12,7 @@ import CarousellIcon from '@/components/ui/CarousellIcon';
 const ETSY_URL = 'https://appawstore.etsy.com/';
 const CAROUSELL_URL = 'https://www.carousell.com.hk/u/appaw.store/';
 const WA_URL = 'https://wa.me/85292851189';
-const ARENA_IG = 'https://www.instagram.com/138arena/';
-const CARDTHELAND_IG = 'https://www.instagram.com/cardtheland_tcg/';
+const ARENA_IG = 'https://www.instagram.com/poku.hk/';
 
 export default function RetailPartners() {
   const { t, language } = useLanguage();
@@ -23,7 +20,6 @@ export default function RetailPartners() {
   const [visible, setVisible] = useState(false);
 
   const arena = t.retailPartners?.partners?.arena138;
-  const partner = t.retailPartners?.partners?.cardtheland;
   const online = t.retailPartners?.partners?.appawstore;
 
   useEffect(() => {
@@ -86,7 +82,7 @@ export default function RetailPartners() {
           </p>
         </div>
 
-        {/* Primary: 138 Arena */}
+        {/* Primary: POKU */}
         {arena && (
           <div className="border border-border-default bg-surface-panel relative overflow-hidden mb-px">
             <div
@@ -104,9 +100,11 @@ export default function RetailPartners() {
                 <h3 className="text-2xl md:text-4xl font-bold text-text-primary mb-2 font-display">
                   {arena.name}
                 </h3>
-                <p className="text-text-secondary text-sm md:text-base leading-relaxed mb-6 max-w-xl">
-                  {arena.description}
-                </p>
+                {(arena.description || t.retailPartners?.renameNotice) && (
+                  <p className="text-text-secondary text-sm md:text-base leading-relaxed mb-6 max-w-xl">
+                    {arena.description || t.retailPartners.renameNotice}
+                  </p>
+                )}
                 <div className="panel-raised flex items-start gap-3 p-4 mb-6 max-w-xl">
                   <MapPin className="w-5 h-5 flex-shrink-0 mt-0.5 text-accent-brand" />
                   <p className="text-text-secondary text-sm leading-relaxed">{arena.location}</p>
@@ -137,43 +135,6 @@ export default function RetailPartners() {
                 title={t.retailPartners.mapIframeTitle}
                 className="arena-map--venue"
               />
-            </div>
-          </div>
-        )}
-
-        {partner && (
-          <div className="border border-border-default bg-surface-panel mb-px p-6 md:p-7 flex flex-col">
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.22em] font-bold px-3 py-1 border border-accent-link/30 text-accent-link bg-accent-link/10 mb-4 w-fit">
-              <FontAwesomeIcon icon={faInstagram} className="w-3 h-3" />
-              {t.retailPartners?.tags?.partner ?? 'Partner'}
-            </span>
-            <div className="flex items-start gap-4 flex-1">
-              <div className="flex-1 min-w-0">
-                <h3 className="text-lg md:text-xl font-bold text-text-primary mb-1.5 font-display">
-                  {partner.name}
-                </h3>
-                <p className="text-text-muted text-xs mb-3">{partner.description}</p>
-                <p className="text-text-secondary text-sm leading-relaxed mb-4">{partner.location}</p>
-                <a
-                  href={CARDTHELAND_IG}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-accent-link hover:text-accent-brand transition-colors duration-150"
-                >
-                  <FontAwesomeIcon icon={faInstagram} className="w-4 h-4" />
-                  {t.retailPartners?.visitPartner ?? 'Visit on Instagram'}
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-              </div>
-              <div className="w-[4.5rem] h-14 flex-shrink-0 border border-border-default bg-surface-raised flex items-center justify-center p-1.5">
-                <Image
-                  src={getImagePath('/images/partners/cardtheland.png')}
-                  alt=""
-                  width={56}
-                  height={40}
-                  className="object-contain max-h-full w-auto"
-                />
-              </div>
             </div>
           </div>
         )}

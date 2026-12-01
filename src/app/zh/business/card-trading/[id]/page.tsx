@@ -7,12 +7,9 @@ import type { Metadata } from 'next';
 
 export { generateStaticParams };
 
-export async function generateMetadata(
-  props: Parameters<typeof enGenerateMetadata>[0],
-): Promise<Metadata> {
-  const meta = await enGenerateMetadata(props);
-  const { id } = await props.params;
-  return zhRouteMetadata(meta, `/business/card-trading/${id}/`);
+export async function generateMetadata(): Promise<Metadata> {
+  const meta = await enGenerateMetadata();
+  return zhRouteMetadata(meta, '/business/card-trading/');
 }
 
 export default Page;

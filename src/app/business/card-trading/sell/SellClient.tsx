@@ -18,7 +18,7 @@ import { isMarketplaceSellerEmail } from '@/lib/marketplace-seller';
 import { formatPrice } from '@/lib/card-helpers';
 
 const MARKETPLACE_PORTFOLIO_NAME = 'Marketplace';
-const ARENA_IG = 'https://www.instagram.com/138arena/';
+const ARENA_IG = 'https://www.instagram.com/poku.hk/';
 
 export default function SellClient() {
   const { t } = useLanguage();

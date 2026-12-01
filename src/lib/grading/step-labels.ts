@@ -13,9 +13,9 @@ export const PSA_STEP_LABELS: Record<PsaProgressStepId, string> = {
 };
 
 export const APPAW_STEP_LABELS = {
-  recorded: 'Card Recorded at 138 Arena',
+  recorded: 'Card Recorded at POKU',
   sentToPsa: 'Submitted to PSA',
-  pickup: 'Ready for Pickup at 138 Arena',
+  pickup: 'Ready for Pickup at POKU',
 } as const;
 
 export type FullStepLabels = {

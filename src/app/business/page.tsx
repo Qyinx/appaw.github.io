@@ -40,23 +40,9 @@ const services = itemListJsonLd('Appaw Store Services', [
     position: 2,
     item: {
       '@type': 'Service',
-      name: 'TCG Trading & Brokerage',
-      description: 'Trusted buy, sell, and consignment service for PSA and CGC graded trading cards in Hong Kong. Specialising in Pokémon, sports cards, and MTG. Consignment at 138 Arena with a flat 5% commission.',
-      provider: { '@type': 'Organization', name: 'Appaw Store', url: 'https://appaw.store' },
-      serviceType: 'Trading Card Brokerage',
-      areaServed: { '@type': 'City', name: 'Hong Kong' },
-      url: 'https://appaw.store/business/card-trading/',
-      termsOfService: 'Consignment at 138 Arena. Flat 5% of the sale price, including listing and payment fees. Quarterly stocktake every 3 months.',
-    },
-  },
-  {
-    '@type': 'ListItem',
-    position: 3,
-    item: {
-      '@type': 'Service',
       name: 'PSA Collectibles Submission',
       description:
-        'Face-to-face PSA grading submission proxy at partner venue 138 Arena, Causeway Bay. Drop-off and pickup in person only. Online batch tracking by phone and reference code. Pokémon, sports cards, and MTG accepted.',
+        'Face-to-face PSA grading submission proxy at partner venue POKU, Causeway Bay. Drop-off and pickup in person only. Online batch tracking by phone and reference code. Pokémon, sports cards, and MTG accepted.',
       provider: { '@type': 'Organization', name: 'Appaw Store', url: 'https://appaw.store' },
       serviceType: 'PSA Grading Submission',
       areaServed: { '@type': 'City', name: 'Hong Kong' },

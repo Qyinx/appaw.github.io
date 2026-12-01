@@ -35,7 +35,7 @@ const guide: GuideContent = {
         'Submitting raw is an upside play, and not every card earns the fee. A bad submit wastes money or returns a label that hurts resale.',
         'Good candidates share three traits: the condition looks Gem Mint-capable, the raw market value is $25 or more, and the expected PSA 10 resale is at least two to four times the raw price. Hot rookie sports cards and scarce TCG cards such as Pokémon or MTG, where high grades sell quickly, fit this profile, and eBay Authenticity Guarantee or PSA promo windows can reduce the risk further.',
         'Skipping submission is correct when the raw value sits under $20 to $25 and fees would eat the upside, when visible corner wear or surface scratches will likely cap the grade at PSA 8 or below, when a PSA backlog or service pause makes timing poor, or when the card is a pure long-term personal hold with zero resale intent.',
-        'Before you submit, screen the card yourself: measure centering with our free [Card Centering Tool](/tools/card-centering/) against the [PSA 10 centering requirements](/guides/psa-10-centering-requirements/), and sleeve the card for transport so it does not pick up scratches on the way. Tier selection, declared value, and paperwork are handled with Appaw on-site rather than being homework. Hong Kong collectors can book online and complete intake at partner venue [138 Arena](/business/psa-grading/) in Causeway Bay: 138 Arena handles the venue and collects payment, while Appaw Store completes intake and a preliminary inspection before confirming the PSA tier. That inspection is a reference only; PSA sets the final grade.',
+        'Before you submit, screen the card yourself: measure centering with our free [Card Centering Tool](/tools/card-centering/) against the [PSA 10 centering requirements](/guides/psa-10-centering-requirements/), and sleeve the card for transport so it does not pick up scratches on the way. Tier selection, declared value, and paperwork are handled with Appaw on-site rather than being homework. Hong Kong collectors can book online and complete intake at partner venue [POKU](/business/psa-grading/) in Causeway Bay: POKU handles the venue and collects payment, while Appaw Store completes intake and a preliminary inspection before confirming the PSA tier. That inspection is a reference only; PSA sets the final grade.',
       ],
       specs: [
         { label: 'PSA 10 front (2025+)', value: '55/45 or better' },
@@ -93,7 +93,7 @@ const guide: GuideContent = {
       paragraphs: [
         'Path A runs in a fixed order. Measure centering first, then inspect the surface and corners under a loupe. Submit only if the economics work, verify the cert on [psacard.com/cert](https://www.psacard.com/cert) when the slab returns, install an [outer protector](/products/psa-protectors/), and only then display, trade, or ship it.',
         'Path B is shorter. Match the seller\'s photos to the PSA cert database before paying, install the outer case on delivery day, and log the purchase price and cert number for your records.',
-        'High-value cards deserve the expected-value math from Path A before any fee is paid. Hong Kong collectors drop off and pick up at partner venue [138 Arena](/business/psa-grading/) (Causeway Bay, 522 Jaffe Road, 1/F): 138 Arena handles the venue and collects payment, while Appaw Store runs intake, the preliminary inspection, PSA grading submission, and follow-up. That inspection is a reference only; PSA sets the final grade. Returned slabs are held by Appaw Store, and the fourteen-day pickup window starts when the WhatsApp or email notice is issued. For fees, policies, and queue times, [PSA\'s site](https://www.psacard.com) and the Appaw pricing table are the sources of truth.',
+        'High-value cards deserve the expected-value math from Path A before any fee is paid. Hong Kong collectors drop off and pick up at partner venue [POKU](/business/psa-grading/) (Causeway Bay, 522 Jaffe Road, 1/F): POKU handles the venue and collects payment, while Appaw Store runs intake, the preliminary inspection, PSA grading submission, and follow-up. That inspection is a reference only; PSA sets the final grade. Returned slabs are held by Appaw Store, and the fourteen-day pickup window starts when the WhatsApp or email notice is issued. For fees, policies, and queue times, [PSA\'s site](https://www.psacard.com) and the Appaw pricing table are the sources of truth.',
         'New collectors should practice on low-to-mid value copies before chasing grail submissions and grail protection setups.',
       ],
     },
@@ -126,13 +126,13 @@ const guide: GuideContent = {
   midCta: {
     afterSectionId: 'when-to-submit-raw',
     title: 'Raw in hand? Measure centering before you submit',
-    body: 'Screen margins with the free tool before you pay grading fees. Hong Kong collectors can book online and complete intake at 138 Arena: 138 Arena handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. If the slab is already back, skip to the outer case.',
+    body: 'Screen margins with the free tool before you pay grading fees. Hong Kong collectors can book online and complete intake at POKU: POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. If the slab is already back, skip to the outer case.',
     primary: { label: 'Free Centering Calculator', href: '/tools/card-centering/' },
     secondary: { label: 'Graded Slab Protector', href: '/products/psa-protectors/' },
   },
   cta: {
     title: 'Slab in hand? Add the outer case',
-    body: 'Fit an outer case on slabs you already own or have just collected. Screen raw copies with the free centering tool before you pay grading fees. Hong Kong collectors who want to submit for grading book online, then complete intake face to face at 138 Arena. 138 Arena handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. The preliminary inspection on arrival is a reference only; PSA sets the final grade.',
+    body: 'Fit an outer case on slabs you already own or have just collected. Screen raw copies with the free centering tool before you pay grading fees. Hong Kong collectors who want to submit for grading book online, then complete intake face to face at POKU. POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. The preliminary inspection on arrival is a reference only; PSA sets the final grade.',
     primary: { label: 'Graded Slab Protector', href: '/products/psa-protectors/' },
     secondary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
   },

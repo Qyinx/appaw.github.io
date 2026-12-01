@@ -5,9 +5,9 @@ const guide: GuideContent = {
   title: 'SNKRDUNK Akihabara Buyback Reference Prices',
   badge: 'SNKR buyback reference',
   lead:
-    'Buyback prices below are taken from SNKRDUNK Akihabara’s daily posts for market reference only. They are not Appaw Store or 138 Arena purchase offers. Availability and final amounts follow that shop’s notice for the day.',
+    'Buyback prices below are taken from SNKRDUNK Akihabara’s daily posts for market reference only. They are not Appaw Store or POKU purchase offers. Availability and final amounts follow that shop’s notice for the day.',
   metaDescription:
-    'SNKRDUNK Akihabara daily buyback prices for market reference only. Not Appaw Store or 138 Arena purchase offers. Rows from 1 to 10 October 2026.',
+    'SNKRDUNK Akihabara daily buyback prices for market reference only. Not Appaw Store or POKU purchase offers. Rows from 1 to 10 October 2026.',
   published: '2026-10-09',
   updated: '2026-10-10',
   readTime: 'Reference',
@@ -17,7 +17,7 @@ const guide: GuideContent = {
     { label: 'Currency', value: 'Japanese yen (¥)' },
     {
       label: 'What this is',
-      value: 'A Japan market reference. Not an Appaw Store or 138 Arena purchase offer',
+      value: 'A Japan market reference. Not an Appaw Store or POKU purchase offer',
     },
   ],
   sections: [
@@ -25,14 +25,14 @@ const guide: GuideContent = {
       id: 'browse-cards',
       title: 'Browse the cards',
       paragraphs: [
-        'Each card on the browse page shows its latest posted buyback price. That amount is not an Appaw Store or 138 Arena purchase offer. [Browse the cards](/guides/psa-market-buyback-snkr/browse/).',
+        'Each card on the browse page shows its latest posted buyback price. That amount is not an Appaw Store or POKU purchase offer. [Browse the cards](/guides/psa-market-buyback-snkr/browse/).',
       ],
     },
     {
       id: 'grading-next',
       title: 'If you want a card graded',
       paragraphs: [
-        'Nothing on this page is an offer by Appaw Store or 138 Arena to buy cards at these prices.',
+        'Nothing on this page is an offer by Appaw Store or POKU to buy cards at these prices.',
         'Hong Kong collectors can book [PSA grading submission](/business/psa-grading/). After intake, [check grading progress](/business/psa-grading/track/).',
         'For the slab after it comes back, see [UV protection for graded cards](/guides/uv-protection-graded-cards/) and the [PSA reholder guide](/guides/psa-reholder-guide/).',
       ],

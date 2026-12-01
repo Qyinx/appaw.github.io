@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 const PORTFOLIO_PATH = /^\/(?:zh\/)?collection\/p\/([^/]+)\/?$/;
-const CARD_TRADING_PATH = /^\/(?:zh\/)?business\/card-trading\/([^/]+)\/?$/;
+const CARD_TRADING_PREFIX = /^\/(?:zh\/)?business\/card-trading(?:\/|$)/;
 const PORTFOLIO_RESERVED = new Set(['view', '_']);
-const CARD_TRADING_RESERVED = new Set(['view', 'sell', '_']);
 
 /**
  * Restrict /admin/* and /api/admin/* to this machine.
@@ -33,15 +32,11 @@ export function proxy(req: NextRequest) {
     }
   }
 
-  const cardMatch = pathname.match(CARD_TRADING_PATH);
-  if (cardMatch) {
-    const segment = cardMatch[1];
-    if (segment && !CARD_TRADING_RESERVED.has(segment)) {
-      const isZh = pathname.startsWith('/zh/');
-      const url = req.nextUrl.clone();
-      url.pathname = isZh ? '/zh/business/card-trading/view/' : '/business/card-trading/view/';
-      return NextResponse.rewrite(url);
-    }
+  // Card trading / consignment discontinued — hide all public routes.
+  if (CARD_TRADING_PREFIX.test(pathname)) {
+    const url = req.nextUrl.clone();
+    url.pathname = pathname.startsWith('/zh/') ? '/zh/business/' : '/business/';
+    return NextResponse.redirect(url, 308);
   }
 
   if (pathname.startsWith('/grading') && process.env.NODE_ENV === 'development') {
@@ -89,7 +84,9 @@ export const config = {
   matcher: [
     '/collection/p/:path*',
     '/zh/collection/p/:path*',
+    '/business/card-trading',
     '/business/card-trading/:path*',
+    '/zh/business/card-trading',
     '/zh/business/card-trading/:path*',
     '/admin/:path*',
     '/api/admin/:path*',

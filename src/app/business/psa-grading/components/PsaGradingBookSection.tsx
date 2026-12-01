@@ -54,6 +54,9 @@ export default function PsaGradingBookSection({ copy, dropOffAddress, hoursNote 
                     <h3 className="font-display font-semibold">{copy.locationTitle}</h3>
                   </div>
                   <p className="text-sm text-text-secondary leading-relaxed">{dropOffAddress}</p>
+                  {copy.renameNotice ? (
+                    <p className="text-xs text-text-secondary leading-relaxed">{copy.renameNotice}</p>
+                  ) : null}
                   <p className="text-xs text-text-muted">{hoursNote}</p>
                 </div>
 

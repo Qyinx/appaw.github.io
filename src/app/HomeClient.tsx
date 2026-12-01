@@ -4,7 +4,7 @@ import React from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import LocalLink from '@/components/LocalLink';
-import { ArrowRight, Check, Eye, Lock, Shield, TrendingUp } from 'lucide-react';
+import { ArrowRight, Eye, Lock, Shield } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import ShopNowButton from '@/components/ui/ShopNowButton';
 import HomeHero from '@/components/home/HomeExhibit';
@@ -41,10 +41,6 @@ export default function HomeClient() {
     trackEvent('cta_click', { category: 'homepage', action: 'psa_grading', label: 'homepage_psa_grading' });
   };
 
-  const handleTradingClick = () => {
-    trackEvent('cta_click', { category: 'homepage', action: 'browse_trading', label: 'homepage_trading_preview' });
-  };
-
   const services = [
     {
       href: '/products/psa-protectors',
@@ -79,8 +75,6 @@ export default function HomeClient() {
     { icon: Eye, ...t.home.features.trust },
     { icon: Lock, ...t.home.features.support },
   ];
-
-  const tradingBullets = t.home.tradingPreview.features.slice(0, 2);
 
   const specTiles = [
     {
@@ -180,35 +174,6 @@ export default function HomeClient() {
                 <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
               </span>
             </LocalLink>
-          </Reveal>
-
-          <Reveal visible={servicesReveal.visible} dir="up" delay={80} className="mt-6">
-            <div className="panel p-6 md:p-8 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
-              <div className="max-w-xl">
-                <h3 className="text-xl md:text-2xl font-display font-bold text-text-primary mb-2 text-balance">
-                  {t.home.services.trading.title}
-                </h3>
-                <p className="text-sm text-text-secondary leading-relaxed mb-4">
-                  {t.home.services.trading.description}
-                </p>
-                <ul className="space-y-2">
-                  {tradingBullets.map((bullet) => (
-                    <li key={bullet} className="flex items-start gap-2 text-sm text-text-secondary">
-                      <Check className="w-4 h-4 text-accent-link shrink-0 mt-0.5" aria-hidden="true" />
-                      {bullet}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <LocalLink
-                href="/business/card-trading"
-                onClick={handleTradingClick}
-                className="btn btn-secondary shrink-0 self-start"
-              >
-                <TrendingUp className="w-4 h-4" aria-hidden="true" />
-                {t.home.services.trading.cta}
-              </LocalLink>
-            </div>
           </Reveal>
 
           <Reveal visible={servicesReveal.visible} dir="up" delay={120} className="mt-6">
@@ -343,8 +308,8 @@ export default function HomeClient() {
               buttonClassName="btn btn-primary"
               chevronSize="w-4 h-4"
             />
-            <LocalLink href="/business/card-trading" onClick={handleTradingClick} className="btn btn-secondary">
-              {t.home.services.trading.cta}
+            <LocalLink href="/business/psa-grading" onClick={handlePsaGradingClick} className="btn btn-secondary">
+              {t.home.services.psaGrading.cta}
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </LocalLink>
           </div>

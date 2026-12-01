@@ -2,7 +2,7 @@ SEO Draft — Pillar Pages
 
 Last updated: 2026-08-09 — Mobile layout ops note (safe-area / tap / type) beside GSC device split; see `docs/style.md` §2.4.1.
 
-Prior batch (2026-08-08) — GSC 28-day search performance integration, intent clusters (psa 換殼, 138 arena, psa 殼損), CTR retargeting for high-impression pages, mobile SERP snippet rules.
+Prior batch (2026-08-08) — GSC 28-day search performance integration, intent clusters (psa 換殼, POKU, psa 殼損), CTR retargeting for high-impression pages, mobile SERP snippet rules.
 
 Prior batch (2026-07-20) — PSA track page SEO hygiene + humanized EN/ZH copy (duplicate H1 fix, speakable AEO, meta keywords).
 
@@ -29,7 +29,7 @@ Prior batch (2026-06-05): Full-site i18n routing (`/zh/...` mirrors), homepage H
 | Date | Area | Changes |
 |------|------|---------|
 | 2026-08-09 | Mobile layout ops | Device-split note expanded: safe-area sticky CTAs, ≥44px taps, ≥12px type on hub/guides/tools; cross-link `docs/style.md` §2.4.1. |
-| 2026-08-08 | GSC Search Intent & CTR | 28-day GSC search data integration: search intent clusters (`psa 換殼`, `138 arena`, `psa 殼損`, `psa 鑑定 香港 流程`), mobile CTR optimization (73% mobile clicks), low-CTR high-impression retargeting (`psa-grading-standards`). |
+| 2026-08-08 | GSC Search Intent & CTR | 28-day GSC search data integration: search intent clusters (`psa 換殼`, `POKU`, `psa 殼損`, `psa 鑑定 香港 流程`), mobile CTR optimization (73% mobile clicks), low-CTR high-impression retargeting (`psa-grading-standards`). |
 | 2026-07-20 | PSA track SEO | `/business/psa-grading/track/` hygiene: single H1, visible subtitle + AEO helpers, form `h2`, humanized EN/ZH meta + UI copy, track keywords/OG alt, `WebPage.speakable` → `.psa-grading-track-aeo-answer`, `llms.txt`/`index.md` soft pass. |
 | 2026-07-13 | HK TCG grading SEO | `SEO_KEYWORD_MAP` + `HK_SEO_KEYWORDS` cluster (香港 TCG 鑑定, TCG 提交鑑定). `PSA_GRADING_SEO` title/description retarget. `knowsAbout`, `llms.txt`, `guides-content.md` full-phrase zh-HK copy rules. |
 | 2026-07-12 | PSA grading submission SEO | `/business/psa-grading/` + `/track/` indexable (EN+ZH). `PSA_GRADING_SEO`, JSON-LD (Service/HowTo/FAQ/WebApplication), sitemap, llms.txt/index.md, AEO classes, live-service banner, internal links from `/`, `/business/`. |
@@ -83,8 +83,8 @@ Site OG image (used across the site): `/images/og-image.png` — recommended siz
 1. **Slab Damage & Regrade Decision (`psa 換殼`, `psa 換 殼 費用`, `psa 殼損`, `reholder`)**:
    - *User Need*: Broken/scratched slab or candidate for PSA score upgrade. Needs cost ($25-35 reholder vs $80+ regrade), risk, and turnaround comparison.
    - *Target URL*: `/guides/psa-reholder-guide/`, `/guides/psa-review-vs-crack/` & `/tools/card-centering/` (slab mode).
-2. **HK Local Submission & Trust (`138 arena`, `香港psa鑑定`, `psa 鑑定 香港 流程`, `psa 收費`)**:
-   - *User Need*: Local HK drop-off (138 Arena), clear HKD tiers, on-site preliminary condition assessment, and BAT reference tracking.
+2. **HK Local Submission & Trust (`POKU`, `香港psa鑑定`, `psa 鑑定 香港 流程`, `psa 收費`)**:
+   - *User Need*: Local HK drop-off (POKU), clear HKD tiers, on-site preliminary condition assessment, and BAT reference tracking.
    - *Target URL*: `/business/psa-grading/` & `/business/psa-grading/track/`.
 3. **Pre-Grading Evaluation (`卡牌鑑定工具`, `psa 10 standards`, `card centering tool`)**:
    - *User Need*: Self-evaluates raw/slab centering (55/45 front) before paying submission fees.
@@ -106,7 +106,7 @@ Site OG image (used across the site): `/images/og-image.png` — recommended siz
   - Brand tagline (`headlineLines`) in `<p>` — visual only
   - Section headings: `home.services.title`, `retailPartners.title`, `home.cta.title` as `<h2>`
 - **Crawlable product specs:** `<table>` under services bento (35PT, UV >95%, N52, 74g, dimensions, HK origin)
-- **Purchase channels:** `RetailPartners.tsx` — 138 Arena (Causeway Bay), 咭之島 partner, online (Etsy / Carousell / WhatsApp)
+- **Purchase channels:** `RetailPartners.tsx` — POKU (Causeway Bay), online (Etsy / Carousell / WhatsApp)
 - **Internal links:** Primary CTA → `/products/psa-protectors/`; secondary → `/business/card-trading/`, `/tools/card-centering/`
 - **hreflang:** `alternates.languages: { en: '/', 'zh-HK': '/zh/' }` on both homepage metadata exports
 
@@ -148,7 +148,7 @@ Canonical source: `SEO_KEYWORD_MAP` in `src/lib/product-names.ts`. Use these pai
 | HK TCG grading | 香港 TCG 鑑定 | PSA grading hub |
 | Hong Kong TCG card grading | 香港卡牌鑑定 | PSA grading hub |
 | TCG grading submission HK | TCG 提交鑑定 | PSA grading hub |
-| 138 Arena PSA grading submission | 138 Arena PSA評級代送鑑定 | Top GSC query (31.2% CTR); local drop-off venue |
+| POKU PSA grading submission | POKU PSA評級代送鑑定 | Top GSC query (31.2% CTR); local drop-off venue |
 | PSA grading submission process HK | 香港PSA評級代送鑑定流程 | GSC query; grading submission step-by-step guide |
 | PSA grading fees HK | PSA 鑑定費用 / PSA 收費 | GSC query; pricing & tier selection |
 | PSA grading standards | PSA 10 評級標準 | GSC query (2,000+ imp); guide `psa-grading-standards` |
@@ -165,7 +165,7 @@ Canonical source: `SEO_KEYWORD_MAP` in `src/lib/product-names.ts`. Use these pai
 
 **Terminology policy (ZH)**
 
-**138 Arena vs Appaw:** PSA grading submission is a cooperation at 138 Arena. 138 Arena handles venue operations and charging; Appaw Store handles the service and follow-up. Call 138 Arena a 合作場地, not Appaw's 主店. Do not create an Appaw Google Business Profile at that address.
+**POKU vs Appaw:** PSA grading submission is a cooperation at POKU. POKU handles venue operations and charging; Appaw Store handles the service and follow-up. Call POKU a 合作場地, not Appaw's 主店. Do not create an Appaw Google Business Profile at that address.
 
 
 
@@ -200,8 +200,8 @@ Open Graph / Twitter: handled by `psaProtectorsMetadata` (summary_large_image). 
 - Optional: sr-only Chinese block on `/business/`.
 - ~~Content marketing / blog pillar~~ **Partially done (2026-06-08):** `/guides/` evergreen articles cover 35PT fit, UV/humidity, PSA 10 centering, grade vs protect, fake PSA slabs. `hkGuide` on product page remains supplementary.
 - Backlinks from HK TCG creators and local card communities — outreach, not code.
-- Physical showroom (primary): 138 Arena, 1/F, 522 Jaffe Road, Causeway Bay (銅鑼灣謝斐道522號1/F) — listed first in `RetailPartners`.
-- Cooperative retail partners (e.g. 咭之島 Card The Land, Hung Hom) — retained alongside main location in `RetailPartners` + i18n.
+- Physical showroom (primary): POKU, 1/F, 522 Jaffe Road, Causeway Bay (銅鑼灣謝斐道522號1/F) — listed first in `RetailPartners`.
+- Main venue + online channels in `RetailPartners` + i18n (POKU; Etsy / Carousell / WhatsApp).
 
 **External SEO audit notes (2026-06-05, Gemini review) — response**
 
@@ -376,7 +376,7 @@ Purpose: Give LLM crawlers (GPTBot, Claude-Web, PerplexityBot, etc.) a concise, 
 Contents:
 - Brand one-liner + product definition (35PT PSA/CGC slab protector)
 - EN + ZH pillar URL table with hreflang note
-- Purchase channels (138 Arena, 咭之島, Etsy/Carousell/WhatsApp)
+- Purchase channels (POKU, Etsy/Carousell/WhatsApp)
 - Free centering tool pointer
 - JSON-LD types per route
 - Contact / social
@@ -479,10 +479,10 @@ Fallback without negotiation: `https://appaw.store/index.md` (`Content-Type: tex
 
 - **URLs:** `https://appaw.store/business/psa-grading/` (hub), `https://appaw.store/business/psa-grading/track/` (lookup); `/zh/...` mirrors
 - **Metadata:** `PSA_GRADING_SEO` in `src/lib/product-names.ts` → `psaGradingMetadata` / `zhPsaGradingMetadata` / track variants in `src/lib/seo/metadata.ts`
-- **EN title:** Hong Kong PSA Grading Submission | 138 Arena Drop-off | Appaw Store
-- **ZH title:** 香港PSA評級代送鑑定｜138 Arena 門市面交・線上進度查詢 | Appaw Store
+- **EN title:** Hong Kong PSA Grading Submission | POKU Drop-off | Appaw Store
+- **ZH title:** 香港PSA評級代送鑑定｜POKU 門市面交・線上進度查詢 | Appaw Store
 - **Track EN title:** Track PSA Grading Submission | Appaw Store
-- **Track description:** Look up PSA batch with phone + BAT on 138 Arena receipt (both required)
+- **Track description:** Look up PSA batch with phone + BAT on POKU receipt (both required)
 - **Indexing:** `robots: { index: true, follow: true }` on hub + track (EN + ZH)
 - **JSON-LD:** Hub — `Service`, `Offer`×N (from `psa-pricing.ts`), `HowTo`, `FAQPage`, `BreadcrumbList`, `WebPage` with `speakable` → `.psa-grading-aeo-answer`. Track — `WebApplication`, `BreadcrumbList`, `WebPage` with `speakable` → `.psa-grading-track-aeo-answer`
 - **AEO:** Hub `.psa-grading-aeo-answer` on hero definition + PAA; track subtitle + form helpers use `.psa-grading-track-aeo-answer`

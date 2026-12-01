@@ -126,7 +126,7 @@ const guide: GuideContent = {
       title: 'PSA Qualifier Codes',
       paragraphs: [
         'A card may meet a numeric grade overall but carry a Qualifier when one major flaw is present, shown as "PSA 8 OC" on the label. Many collectors prefer NQ (No Qualifier) grades for cleaner interpretation.',
-        'Surface dirt, wax residue, and light staining often map to ST (Staining) qualifiers. On arrival at 138 Arena, Appaw completes a preliminary inspection and may apply basic surface cleaning, while 138 Arena handles the venue and collects payment. That check is a reference only; PSA sets the final grade. Cleaning cannot remove factory print defects (PD) or off-center issues (OC).',
+        'Surface dirt, wax residue, and light staining often map to ST (Staining) qualifiers. On arrival at POKU, Appaw completes a preliminary inspection and may apply basic surface cleaning, while POKU handles the venue and collects payment. That check is a reference only; PSA sets the final grade. Cleaning cannot remove factory print defects (PD) or off-center issues (OC).',
       ],
       bulletGroups: [
         {
@@ -209,11 +209,11 @@ const guide: GuideContent = {
             },
             {
               label: 'Hong Kong submission',
-              text: 'Drop off at 138 Arena, Causeway Bay. On arrival, Appaw completes a preliminary inspection and may apply basic surface cleaning, while 138 Arena handles the venue and collects payment. That check is a reference only; PSA sets the final grade. See [PSA collectibles submission](/business/psa-grading/).',
+              text: 'Drop off at POKU, Causeway Bay. On arrival, Appaw completes a preliminary inspection and may apply basic surface cleaning, while POKU handles the venue and collects payment. That check is a reference only; PSA sets the final grade. See [PSA collectibles submission](/business/psa-grading/).',
             },
             {
               label: 'Centering screen',
-              text: 'Screen raw cards with the [free centering tool](/tools/card-centering/) before submitting. At 138 Arena, Appaw also evaluates condition and predicts potential grades on-site.',
+              text: 'Screen raw cards with the [free centering tool](/tools/card-centering/) before submitting. At POKU, Appaw also evaluates condition and predicts potential grades on-site.',
             },
           ],
         },
@@ -231,7 +231,7 @@ const guide: GuideContent = {
     },
     {
       q: 'How are PSA grading fees calculated?',
-      a: 'Hong Kong PSA grading submission publishes Value, Standard, Priority, Express, Super Express, Premier, and Reholder. Fees and declared-value limits follow the table at booking. Money is collected at 138 Arena; if an adjustment applies, Appaw Store confirms the final amount. PSA\'s own price list is at psacard.com/services.',
+      a: 'Hong Kong PSA grading submission publishes Value, Standard, Priority, Express, Super Express, Premier, and Reholder. Fees and declared-value limits follow the table at booking. Money is collected at POKU; if an adjustment applies, Appaw Store confirms the final amount. PSA\'s own price list is at psacard.com/services.',
     },
     {
       q: 'How do I verify my PSA slab after grading?',
@@ -251,7 +251,7 @@ const guide: GuideContent = {
   },
   cta: {
     title: 'Measure centering before you submit',
-    body: 'Upload raw or seller photos against the PSA 10 55/45 and 75/25 thresholds, then decide whether the fee is worth paying. Hong Kong collectors who want to submit for grading book online, then complete intake face to face at 138 Arena: 138 Arena handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. The preliminary inspection on arrival is a reference only; PSA sets the final grade.',
+    body: 'Upload raw or seller photos against the PSA 10 55/45 and 75/25 thresholds, then decide whether the fee is worth paying. Hong Kong collectors who want to submit for grading book online, then complete intake face to face at POKU: POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. The preliminary inspection on arrival is a reference only; PSA sets the final grade.',
     primary: { label: 'Free centering tool', href: '/tools/card-centering/' },
     secondary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
   },

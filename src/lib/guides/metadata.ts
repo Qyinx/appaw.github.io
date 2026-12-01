@@ -153,7 +153,7 @@ const GUIDE_KEYWORDS: Partial<Record<GuideSlug, string[]>> = {
     'Hong Kong TCG grading',
     'HK TCG grading submission',
     'PSA submission Hong Kong',
-    '138 Arena PSA drop-off',
+    'POKU PSA drop-off',
     'Pokémon TCG grading HK',
     'One Piece card grading HK',
     '香港 TCG 鑑定',

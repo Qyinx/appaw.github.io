@@ -6,10 +6,8 @@ import LocalLink from '@/components/LocalLink';
 import {
   Shield, ArrowRight, CheckCircle, XCircle,
   Eye, Lock,
-  Package, TrendingUp, Users, Search, CalendarDays,
+  Search, CalendarDays,
 } from 'lucide-react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import { useLanguage } from '@/context/LanguageContext';
 import { getImagePath } from '@/lib/utils';
 import ShopNowButton from '@/components/ui/ShopNowButton';
@@ -52,18 +50,7 @@ export default function BusinessClient() {
   const psaRef     = useRevealOnScroll<HTMLElement>({ threshold: 0.06 });
   const gradingRef = useRevealOnScroll<HTMLElement>({ threshold: 0.06 });
   const featRef    = useRevealOnScroll<HTMLElement>({ threshold: 0.06 });
-  const tradingRef = useRevealOnScroll<HTMLElement>({ threshold: 0.06 });
   const ctaRef     = useRevealOnScroll<HTMLElement>({ threshold: 0.06 });
-
-
-  /* ── Trading features ── */
-  const tradingFeatureIcons = [Package, TrendingUp, Users, Shield];
-
-  const CARD_IMAGES = [
-    '/images/describe/sell 1.png',
-    '/images/describe/sell 2.png',
-    '/images/describe/sell 3.png',
-  ];
 
   return (
     <div className="flex flex-col bg-surface-bg">
@@ -83,7 +70,7 @@ export default function BusinessClient() {
             <h1 className="motion-stagger-item font-display text-5xl sm:text-6xl md:text-7xl font-bold text-text-primary leading-[1.06] tracking-tight mb-6 max-w-3xl">
               {t.business.hero.line1}<br />
               <span className="text-accent-brand">{t.business.hero.line2Collect}</span>{' '}
-              <span className="text-accent-link">{t.business.hero.line2Trade}</span>
+              <span className="text-accent-link">{t.business.hero.line2Grade}</span>
             </h1>
 
             <p className="motion-stagger-item text-text-secondary text-base md:text-lg max-w-xl leading-relaxed mb-8">
@@ -96,9 +83,9 @@ export default function BusinessClient() {
                 <span className="text-accent-brand text-sm uppercase tracking-[0.15em]">{t.business.hero.psaProtectorPill}</span>
                 <ArrowRight className="w-3.5 h-3.5 text-accent-brand group-hover:translate-x-0.5 transition-transform duration-150" />
               </a>
-              <a href="#card-trading" className="btn btn-secondary group">
-                <TrendingUp className="w-4 h-4 text-accent-link" />
-                <span className="text-accent-link text-sm uppercase tracking-[0.15em]">{t.business.hero.cardTradingPill}</span>
+              <a href="#psa-grading" className="btn btn-secondary group">
+                <Search className="w-4 h-4 text-accent-link" />
+                <span className="text-accent-link text-sm uppercase tracking-[0.15em]">{t.business.hero.psaGradingPill}</span>
                 <ArrowRight className="w-3.5 h-3.5 text-accent-link group-hover:translate-x-0.5 transition-transform duration-150" />
               </a>
             </div>
@@ -321,127 +308,14 @@ export default function BusinessClient() {
             </div>
             <Reveal visible={gradingRef.visible} dir="right" delay={80}>
               <div className="panel p-6 md:p-8 space-y-4">
-                <p className="font-mono text-xs uppercase tracking-[0.3em] text-text-secondary">138 Arena · Causeway Bay</p>
+                <p className="font-mono text-xs uppercase tracking-[0.3em] text-text-secondary">POKU · Causeway Bay</p>
+                <p className="text-xs text-text-secondary">{t.psaGradingPage.renameNotice}</p>
                 <p className="text-text-secondary text-sm leading-relaxed">
                   {t.psaGradingPage.aeo.answer}
                 </p>
                 <p className="text-text-muted text-xs">{t.psaGradingPage.dropOff.hoursNote}</p>
               </div>
             </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════
-           ② TCG CARD TRADING & BROKERAGE
-      ══════════════════════════════════════════════════════ */}
-      <section
-        id="card-trading"
-        ref={tradingRef.ref}
-        className="scroll-mt-20 py-24 md:py-32 relative overflow-hidden border-t border-border-default"
-      >
-        <div className="container-custom relative">
-
-          <Reveal visible={tradingRef.visible} dir="up">
-            <SectionLabel text={t.business.cardTrading.badge} variant="link" />
-          </Reveal>
-
-          {/* Two-column: visual + copy */}
-          <div className="grid lg:grid-cols-2 gap-12 xl:gap-20 items-start">
-
-            {/* ── LEFT: card fan (stacked visually) ── */}
-            <div className="order-2 lg:order-1">
-              <Reveal visible={tradingRef.visible} dir="left" delay={80}>
-                <div className="relative h-56 md:h-72 mb-6">
-                  {[
-                    { src: CARD_IMAGES[0], r: -16, x: -80, y: 16, sc: 0.82, z: 1 },
-                    { src: CARD_IMAGES[1], r: 0,   x: 0,   y: 0,  sc: 1,    z: 3 },
-                    { src: CARD_IMAGES[2], r: 16,  x: 80,  y: 16, sc: 0.82, z: 2 },
-                  ].map((c, i) => (
-                    <div
-                      key={i}
-                      className="absolute top-1/2 left-1/2 w-32 md:w-40 h-44 md:h-56 -translate-x-1/2 -translate-y-1/2 overflow-hidden border border-border-default bg-surface-panel"
-                      style={{
-                        transform: `translate(calc(-50% + ${c.x}px), calc(-50% + ${c.y}px)) rotate(${c.r}deg) scale(${c.sc})`,
-                        zIndex: c.z,
-                        transition: 'transform 0.6s ease',
-                      }}
-                    >
-                      <Image src={getImagePath(c.src)} alt="Graded trading card" fill className="object-cover" sizes="160px" />
-                    </div>
-                  ))}
-
-                  <div className="absolute top-2 right-4 md:right-12 panel px-4 py-3 text-center">
-                    <div className="text-accent-link text-2xl font-bold font-display leading-none font-tabular">0%</div>
-                    <div className="text-text-secondary text-xs uppercase tracking-wider mt-1">Listing Fee</div>
-                  </div>
-                </div>
-              </Reveal>
-
-              {/* Feature grid */}
-              <div className="grid sm:grid-cols-2 gap-4">
-                {t.business.cardTrading.featureTitles.map((title, i) => {
-                  const Icon = tradingFeatureIcons[i] ?? Package;
-                  return (
-                  <Reveal
-                    key={title}
-                    visible={tradingRef.visible}
-                    dir="up"
-                    delay={200 + i * 40}
-                    className="panel p-5 hover:bg-surface-raised transition-[background-color,border-color] duration-300"
-                  >
-                    <div className="w-8 h-8 border border-accent-link/25 bg-accent-link/10 flex items-center justify-center mb-3">
-                      <Icon className="w-3.5 h-3.5 text-accent-link" />
-                    </div>
-                    <h4 className="text-text-primary font-semibold text-sm mb-1.5">{title}</h4>
-                    <p className="text-text-secondary text-sm leading-relaxed">{t.business.cardTrading.features[i]}</p>
-                  </Reveal>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* ── RIGHT: headline + CTAs ── */}
-            <div className="order-1 lg:order-2">
-              <Reveal visible={tradingRef.visible} dir="right">
-                <h2 className="font-display text-5xl md:text-6xl font-bold text-text-primary leading-[1.06] mb-6">
-                  {t.business.cardTrading.title}
-                </h2>
-                <p className="text-text-muted text-base md:text-lg leading-relaxed mb-8 max-w-md">
-                  {t.business.cardTrading.description}
-                </p>
-              </Reveal>
-
-              <Reveal visible={tradingRef.visible} dir="right" delay={100}>
-                <div className="flex flex-wrap gap-2 mb-10">
-                  {t.business.cardTrading.chips.map(c => (
-                    <Chip key={c} label={c} variant="link" />
-                  ))}
-                </div>
-              </Reveal>
-
-              <Reveal visible={tradingRef.visible} dir="right" delay={160}>
-                <div className="flex flex-wrap items-center gap-5">
-                  <LocalLink
-                    href="/business/card-trading"
-                    className="btn btn-secondary"
-                  >
-                    <TrendingUp className="w-3.5 h-3.5" />
-                    {t.business.cardTrading.cta}
-                  </LocalLink>
-                  <a
-                    href="https://wa.me/85292851189"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-ghost"
-                  >
-                    <FontAwesomeIcon icon={faWhatsapp} className="w-3.5 h-3.5" />
-                    {t.business.cta.whatsapp}
-                  </a>
-                </div>
-              </Reveal>
-            </div>
-
           </div>
         </div>
       </section>
@@ -466,19 +340,16 @@ export default function BusinessClient() {
           </Reveal>
 
           <Reveal visible={ctaRef.visible} dir="up" delay={40} className="p-12 md:p-16 lg:p-20 bg-surface-panel">
-            <span className="section-label mb-4 text-accent-link before:bg-accent-link">{t.business.finalCta.tradingLabel}</span>
-              <h3 className="font-display text-4xl font-bold text-text-primary leading-[1.1] mb-4">{t.business.finalCta.tradingHeading}</h3>
-              <p className="text-text-secondary text-base leading-relaxed mb-10 max-w-xs">{t.home.services.trading.subtitle}</p>
-              <a
-                href="https://wa.me/85292851189"
-                target="_blank"
-                rel="noopener noreferrer"
+            <span className="section-label mb-4 text-accent-link before:bg-accent-link">{t.business.finalCta.gradingLabel}</span>
+              <h3 className="font-display text-4xl font-bold text-text-primary leading-[1.1] mb-4">{t.business.finalCta.gradingHeading}</h3>
+              <p className="text-text-secondary text-base leading-relaxed mb-10 max-w-xs">{t.business.psaGrading.description}</p>
+              <LocalLink
+                href="/business/psa-grading"
                 className="btn btn-secondary group/btn"
               >
-                <FontAwesomeIcon icon={faWhatsapp} className="w-3.5 h-3.5" />
-                {t.business.cta.whatsapp}
+                {t.business.psaGrading.cta}
                 <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform duration-150" />
-              </a>
+              </LocalLink>
           </Reveal>
 
         </div>

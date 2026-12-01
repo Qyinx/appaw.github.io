@@ -150,6 +150,36 @@ const nextConfig = {
         destination: '/zh/products/psa-protectors/',
         permanent: true,
       },
+      {
+        source: '/business/card-trading',
+        destination: '/business/',
+        permanent: true,
+      },
+      {
+        source: '/business/card-trading/',
+        destination: '/business/',
+        permanent: true,
+      },
+      {
+        source: '/business/card-trading/:path*',
+        destination: '/business/',
+        permanent: true,
+      },
+      {
+        source: '/zh/business/card-trading',
+        destination: '/zh/business/',
+        permanent: true,
+      },
+      {
+        source: '/zh/business/card-trading/',
+        destination: '/zh/business/',
+        permanent: true,
+      },
+      {
+        source: '/zh/business/card-trading/:path*',
+        destination: '/zh/business/',
+        permanent: true,
+      },
     ];
   },
   // Proxy image requests through Next.js in dev to avoid CORS issues.
@@ -168,14 +198,6 @@ const nextConfig = {
         {
           source: '/zh/collection/p/:id((?!view|_)[^/]+)/',
           destination: '/zh/collection/p/view/',
-        },
-        {
-          source: '/business/card-trading/:id((?!view|sell|_)[^/]+)/',
-          destination: '/business/card-trading/view/',
-        },
-        {
-          source: '/zh/business/card-trading/:id((?!view|sell|_)[^/]+)/',
-          destination: '/zh/business/card-trading/view/',
         },
         {
           source: '/admin/psa-grading/orders/:orderId((?!view)[^/]+)/',

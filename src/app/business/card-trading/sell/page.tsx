@@ -1,8 +1,10 @@
-import { cardTradingSellMetadata } from '@/lib/seo/metadata';
-import SellClient from './SellClient';
+import { redirect } from 'next/navigation';
+import type { Metadata } from 'next';
 
-export const metadata = cardTradingSellMetadata;
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default function CardTradingSellPage() {
-  return <SellClient />;
+  redirect('/business/');
 }

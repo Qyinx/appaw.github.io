@@ -157,13 +157,13 @@ const guide: GuideContent = {
   midCta: {
     afterSectionId: 'value-reopen',
     title: 'Value 重開，考慮是否送鑑？',
-    body: '送件前先核實卡片評級後市值會否超出申報上限，並可使用免費置中工具自行篩選。確認方案後可預約 138 Arena 面交。',
+    body: '送件前先核實卡片評級後市值會否超出申報上限，並可使用免費置中工具自行篩選。確認方案後可預約 POKU 面交。',
     primary: { label: 'PSA評級代送鑑定價目', href: '/business/psa-grading/' },
     secondary: { label: '免費置中工具', href: '/tools/card-centering/' },
   },
   cta: {
     title: '以最新價目預約送件',
-    body: 'Appaw Store 價目表設新舊時段對照，與 PSA 官方調整同步。預約後到銅鑼灣 138 Arena 當面交卡，憑登記的電話號碼及參考編號可查閱每批進度。',
+    body: 'Appaw Store 價目表設新舊時段對照，與 PSA 官方調整同步。預約後到銅鑼灣 POKU 當面交卡，憑登記的電話號碼及參考編號可查閱每批進度。',
     primary: { label: 'PSA評級代送鑑定', href: '/business/psa-grading/' },
     secondary: { label: '查詢批次進度', href: '/business/psa-grading/track/' },
   },

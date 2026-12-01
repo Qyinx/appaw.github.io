@@ -38,7 +38,7 @@ export interface AdminCustomerOrder {
   customerName: string;
   phoneNumber: string;
   itemCount: number;
-  /** Customer collected cards at 138 Arena. */
+  /** Customer collected cards at POKU. */
   pickedUp?: boolean;
   /** ISO datetime when marked picked up; null when not. */
   pickedUpAt?: string | null;

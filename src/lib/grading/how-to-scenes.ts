@@ -3,7 +3,7 @@ export const PSA_HOW_TO_SCENES = [
   {
     id: 'intake',
     src: '/psa-grading/how-to/scene-0-intake.webp',
-    alt: 'Schematic illustration of 138 Arena intake counter with sealed card sleeves',
+    alt: 'Schematic illustration of POKU intake counter with sealed card sleeves',
   },
   {
     id: 'outbound',

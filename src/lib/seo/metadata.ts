@@ -269,7 +269,7 @@ export const zhSupportMetadata = zhRouteMetadata(supportMetadataBase, '/support/
 const termsMetadataBase: Metadata = {
   title: { absolute: 'Terms of Service | Appaw Store' },
   description:
-    'Terms of service for Appaw Store covering PSA grading submission, payment collected at 138 Arena, storage and pickup, protectors, and card consignment.',
+    'Terms of service for Appaw Store covering PSA grading submission, payment collected at POKU, storage and pickup, and protectors.',
   alternates: { canonical: '/terms/' },
   robots: { index: true, follow: true },
 };
@@ -278,30 +278,30 @@ export const termsMetadata = withLocaleAlternates(termsMetadataBase, '/terms/');
 export const zhTermsMetadata = zhRouteMetadata(termsMetadataBase, '/terms/', {
   title: '服務條款 | Appaw Store',
   description:
-    'Appaw Store 服務條款，說明 PSA評級代送鑑定、於 138 Arena 繳費、保管與取件、鑑定卡保護殼及卡牌寄賣安排。',
+    'Appaw Store 服務條款，說明 PSA評級代送鑑定、於 POKU 繳費、保管與取件，以及鑑定卡保護殼安排。',
 });
 
 const aboutMetadataBase: Metadata = {
-  title: 'About Appaw Store – Hong Kong PSA Card Protectors & Trading',
+  title: 'About Appaw Store – Hong Kong PSA Card Protectors & Grading',
   description:
-    'Appaw Store is a Hong Kong-based brand specialising in PSA UV glass protectors and TCG graded card trading. Tempered UV-blocking glass, N52 magnetic cases ship to 100+ countries. Learn our story.',
+    'Appaw Store is a Hong Kong-based brand specialising in PSA UV glass protectors and face-to-face PSA grading submission. Tempered UV-blocking glass, N52 magnetic cases ship to 100+ countries. Learn our story.',
   keywords: ['Appaw Store', 'about Appaw Store', 'Appaw Store Hong Kong'],
   alternates: { canonical: '/about/' },
   openGraph: {
-    title: 'About Appaw Store – Hong Kong PSA Card Protectors & Trading',
-    description: 'Hong Kong-based brand crafting premium PSA UV glass protectors & offering trusted TCG trading services. Tempered UV-blocking glass, N52 magnets, ships to 100+ countries.',
+    title: 'About Appaw Store – Hong Kong PSA Card Protectors & Grading',
+    description: 'Hong Kong-based brand crafting premium PSA UV glass protectors and PSA grading submission at POKU. Tempered UV-blocking glass, N52 magnets, ships to 100+ countries.',
     url: 'https://appaw.store/about/',
     type: 'website',
-    images: [{ url: '/images/og-image.png', width: 1200, height: 630, alt: 'About Appaw Store – Premium Card Protection & TCG Trading' }],
+    images: [{ url: '/images/og-image.png', width: 1200, height: 630, alt: 'About Appaw Store – Premium Card Protection & PSA Grading' }],
   },
-  twitter: { card: 'summary_large_image', title: 'About Appaw Store – Hong Kong PSA Card Protectors & Trading', description: 'Hong Kong-based brand crafting premium PSA UV glass protectors & offering trusted TCG graded card trading services.', images: ['/images/og-image.png'] },
+  twitter: { card: 'summary_large_image', title: 'About Appaw Store – Hong Kong PSA Card Protectors & Grading', description: 'Hong Kong-based brand crafting premium PSA UV glass protectors and face-to-face PSA grading submission.', images: ['/images/og-image.png'] },
 };
 
 export const aboutMetadata = withLocaleAlternates(aboutMetadataBase, '/about/');
 export const zhAboutMetadata = zhRouteMetadata(aboutMetadataBase, '/about/', {
-  title: '關於 Appaw Store – 香港鑑定卡保護殼及卡牌交易',
+  title: '關於 Appaw Store – 香港鑑定卡保護殼及 PSA評級代送鑑定',
   description:
-    'Appaw Store 是香港鑑定卡保護殼品牌，提供磁吸防UV Slab 保護殼及 TCG 鑑定卡交易服務。>95% 抗 UV 強化玻璃、N52 磁吸，全球付運。',
+    'Appaw Store 是香港鑑定卡保護殼品牌，提供磁吸防UV Slab 保護殼及 PSA評級代送鑑定。>95% 抗 UV 強化玻璃、N52 磁吸，全球付運。',
 });
 
 const collectionMetadataBase: Metadata = {
@@ -387,30 +387,30 @@ const collectionSettingsMetadataBase: Metadata = {
 export const collectionSettingsMetadata = withLocaleAlternates(collectionSettingsMetadataBase, '/collection/settings/');
 
 const businessMetadataBase: Metadata = {
-  title: 'Services – Graded Slab Protector, PSA Submission & TCG Trading',
+  title: 'Services – Graded Slab Protector & PSA Submission',
   description:
-    'Explore Appaw Store services: graded slab UV glass protectors, PSA submission at 138 Arena Causeway Bay, and trusted TCG trading for graded Pokémon, sports, and MTG cards.',
+    'Explore Appaw Store services: graded slab UV glass protectors and PSA grading submission at POKU, Causeway Bay.',
 };
 
 export const businessMetadata = withLocaleAlternates(businessMetadataBase, '/business/');
 export const zhBusinessMetadata = zhRouteMetadata(businessMetadataBase, '/business/', {
-  title: { absolute: '服務 – 鑑定卡保護殼及卡牌交易 | Appaw Store' },
+  title: { absolute: '服務 – 鑑定卡保護殼及 PSA評級代送鑑定 | Appaw Store' },
   description:
-    'Appaw Store 服務：磁吸防UV鑑定卡保護殼、銅鑼灣 138 Arena PSA 代送鑑定，以及 TCG 鑑定卡交易、寄售服務。',
+    'Appaw Store 服務：磁吸防UV鑑定卡保護殼，以及銅鑼灣 POKU PSA評級代送鑑定。',
 });
 
 const cardTradingMetadataBase: Metadata = {
-  title: 'PSA Pokémon Cards Hong Kong | Buy Rare Graded Cards – Appaw Store',
+  title: 'Card Trading Discontinued | Appaw Store',
   description:
-    'Hong Kong marketplace for investment-grade PSA 10 Pokémon cards. Consignment at 138 Arena with a flat 5% commission covering listing and payment fees. Face-to-face verified transactions.',
-  robots: { index: true, follow: true },
+    'Appaw Store no longer offers card trading or consignment. Browse graded slab protectors and PSA grading submission instead.',
+  robots: { index: false, follow: false },
 };
 
 export const cardTradingMetadata = withLocaleAlternates(cardTradingMetadataBase, '/business/card-trading/');
 export const zhCardTradingMetadata = zhRouteMetadata(cardTradingMetadataBase, '/business/card-trading/', {
-  title: '香港 PSA 寵物小精靈(寶可夢)鑑定卡 | 購買稀有鑑定卡 – Appaw Store',
+  title: '卡牌交易服務已停止 | Appaw Store',
   description:
-    '香港投資級 PSA 10 寵物小精靈(寶可夢)鑑定卡市集。於 138 Arena 寄賣，佣金一律成交價 5%，已包括上架費及支付手續費。面交驗證交易。',
+    'Appaw Store 已停止卡牌交易及寄賣服務。請改為瀏覽鑑定卡保護殼或 PSA評級代送鑑定。',
 });
 
 const cardTradingSellMetadataBase: Metadata = {
@@ -429,7 +429,7 @@ const psaGradingMetadataBase: Metadata = {
   keywords: [
     'PSA submission Hong Kong',
     'PSA grading service HK',
-    '138 Arena Causeway Bay',
+    'POKU Causeway Bay',
     'PSA card submission',
     'HK TCG grading',
     'Hong Kong TCG grading',
@@ -437,7 +437,7 @@ const psaGradingMetadataBase: Metadata = {
     'PSA代送鑑定',
     '香港PSA代送',
     '收藏卡送鑑',
-    '138 Arena',
+    'POKU',
     '銅鑼灣',
     ...HK_SEO_KEYWORDS,
   ],
@@ -452,7 +452,7 @@ const psaGradingMetadataBase: Metadata = {
         url: '/images/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'PSA collectibles submission at 138 Arena Causeway Bay — Appaw Store',
+        alt: 'PSA collectibles submission at POKU Causeway Bay — Appaw Store',
       },
     ],
   },
@@ -478,7 +478,7 @@ const psaGradingTrackMetadataBase: Metadata = {
     'PSA submission status',
     'PSA batch status',
     'reference code',
-    '138 Arena PSA track',
+    'POKU PSA track',
     'PSA代送進度',
     '查詢PSA批次',
     '參考編號',
@@ -519,7 +519,7 @@ const psaGradingAdvisorMetadataBase: Metadata = {
     'PSA grading advisor Hong Kong',
     'PSA submission condition advice',
     'high value card grading advice',
-    '138 Arena PSA',
+    'POKU PSA',
     'PSA鑑定顧問',
     '香港PSA代送卡況',
     '提交鑑定建議',

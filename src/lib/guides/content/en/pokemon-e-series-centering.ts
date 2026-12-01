@@ -98,7 +98,7 @@ const guide: GuideContent = {
       paragraphs: [
         'Centering is only one part of the grade. Corner integrity, edge wear, surface dents, print flaws, and cleanliness can still drop the score. An e-Series card with clean paired sides can still miss PSA 10 if the corners are soft or the surface is scratched.',
         'If you plan to submit, cross-check our [PSA 10 centering requirements](/guides/psa-10-centering-requirements/) for how single-border front and back thresholds differ, and read [grading standards](/guides/psa-grading-standards/) for how other defects usually weigh in. On the money side, compare the grading fee with the price gap between your realistic grades so you are not paying full freight on a card that only barely clears centering while other flaws stack up.',
-        'Hong Kong collectors can book through Appaw [PSA grading submission](/business/psa-grading/) and complete face-to-face intake at 138 Arena. A preliminary inspection on arrival is a reference only; PSA sets the final grade.',
+        'Hong Kong collectors can book through Appaw [PSA grading submission](/business/psa-grading/) and complete face-to-face intake at POKU. A preliminary inspection on arrival is a reference only; PSA sets the final grade.',
       ],
       bridge: 'Before you pay the fee, clear the mistakes collectors make most often on this layout.',
     },
@@ -148,13 +148,13 @@ const guide: GuideContent = {
   midCta: {
     afterSectionId: 'two-paired-sides',
     title: 'Check margins before you pay the fee',
-    body: 'Use a flat scan or caliper readings on both paired sides, then decide whether submission still makes sense. Hong Kong collectors can book PSA grading submission and complete face-to-face intake at 138 Arena.',
+    body: 'Use a flat scan or caliper readings on both paired sides, then decide whether submission still makes sense. Hong Kong collectors can book PSA grading submission and complete face-to-face intake at POKU.',
     primary: { label: 'Free Centering Calculator', href: '/tools/card-centering/' },
     secondary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
   },
   cta: {
     title: 'Margins look good? Arrange submission',
-    body: 'If both paired sides look inside 45/55 and the rest of the card looks strong, book online and complete face-to-face intake at 138 Arena: 138 Arena handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. The preliminary inspection on arrival is a reference only; PSA sets the final grade.',
+    body: 'If both paired sides look inside 45/55 and the rest of the card looks strong, book online and complete face-to-face intake at POKU: POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. The preliminary inspection on arrival is a reference only; PSA sets the final grade.',
     primary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
     secondary: { label: 'PSA 10 centering requirements', href: '/guides/psa-10-centering-requirements/' },
   },

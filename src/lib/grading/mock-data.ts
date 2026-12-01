@@ -110,7 +110,7 @@ function buildSteps(variant: GradingDemoVariant): GradingProgressStep[] {
 }
 
 const DEMO_NOTES =
-  '<p>Your batch is on schedule. We will WhatsApp you when cards are ready for pickup at 138 Arena.</p>';
+  '<p>Your batch is on schedule. We will WhatsApp you when cards are ready for pickup at POKU.</p>';
 
 function baseSubmission(
   id: string,

@@ -17,7 +17,7 @@ const org = organizationJsonLd({
   alternateName: 'APPAW',
   url: 'https://appaw.store',
   logo: brandLogoImageObject,
-  description: 'Hong Kong-based brand founded in 2024 by passionate collectors. We manufacture premium PSA UV glass protectors and operate a trusted TCG brokerage and consignment service for PSA and CGC graded Pokémon, sports, and MTG cards.',
+  description: 'Hong Kong-based brand founded in 2024 by passionate collectors. We manufacture premium PSA UV glass protectors and provide face-to-face PSA grading submission at POKU, Causeway Bay.',
   slogan: 'Protect What Matters. Display What You Love.',
   foundingDate: '2024',
   foundingLocation: { '@type': 'Place', name: 'Hong Kong' },
@@ -26,7 +26,7 @@ const org = organizationJsonLd({
     'PSA graded trading cards',
     'CGC graded trading cards',
     'Pokémon TCG card preservation',
-    'TCG card valuation and brokerage',
+    'PSA grading submission Hong Kong',
     'UV glass slab protector manufacturing',
     'UV protection for trading cards',
   ],
@@ -48,15 +48,15 @@ const org = organizationJsonLd({
 const aboutFaqJsonLd = faqJsonLd([
   {
     q: 'What is Appaw Store?',
-    a: 'Appaw Store is a Hong Kong-based brand founded in 2024 by passionate card collectors. We design and sell premium PSA UV glass protectors — tempered UV-blocking glass, metal frame, and N52 magnetic closure for PSA graded cards. We also operate a trusted TCG brokerage and consignment service for buying and selling PSA and CGC graded trading cards.',
+    a: 'Appaw Store is a Hong Kong-based brand founded in 2024 by passionate card collectors. We design and sell premium PSA UV glass protectors — tempered UV-blocking glass, metal frame, and N52 magnetic closure for PSA graded cards — and provide face-to-face PSA grading submission at POKU in Causeway Bay.',
   },
   {
     q: 'When was Appaw Store founded and where is it based?',
-    a: 'Appaw Store was founded in 2024 and is based in Hong Kong. Our PSA UV glass protectors ship worldwide to the US, UK, Hong Kong, Singapore, and Taiwan. Our card trading and brokerage service operates exclusively face-to-face within Hong Kong.',
+    a: 'Appaw Store was founded in 2024 and is based in Hong Kong. Our PSA UV glass protectors ship worldwide to the US, UK, Hong Kong, Singapore, and Taiwan. PSA grading submission is face-to-face at POKU in Causeway Bay.',
   },
   {
     q: 'Where can I verify Appaw Store reviews and ratings?',
-    a: 'You can verify independent customer reviews and ratings on our Etsy shop at appawstore.etsy.com and on Carousell Hong Kong at carousell.com.hk/u/appaw.store. Both platforms host verified buyer reviews for our PSA UV glass protectors and trading transactions.',
+    a: 'You can verify independent customer reviews and ratings on our Etsy shop at appawstore.etsy.com and on Carousell Hong Kong at carousell.com.hk/u/appaw.store. Both platforms host verified buyer reviews for our PSA UV glass protectors.',
   },
   {
     q: 'What languages does Appaw Store support?',
@@ -67,8 +67,8 @@ const aboutFaqJsonLd = faqJsonLd([
     a: 'Contact Appaw Store via WhatsApp at +852-9285-1189, email at support@appaw.store, or through Instagram @appaw.store, Etsy (appawstore.etsy.com), or Carousell (carousell.com.hk/u/appaw.store).',
   },
   {
-    q: 'What is your card consignment and trading policy?',
-    a: 'Card trading meetups are face-to-face in Hong Kong. Consignment is handled by 138 Arena at a flat 5% of the sale price, including listing and payment fees. We accept PSA, BGS, CGC, and TAG graded cards. A quarterly stocktake is conducted every 3 months. Full trading rules: appaw.store/business/card-trading.',
+    q: 'Do you still offer card trading or consignment?',
+    a: 'No. Appaw Store has discontinued card trading and consignment. Current services are graded slab UV glass protectors and PSA grading submission at POKU.',
   },
 ]);
 

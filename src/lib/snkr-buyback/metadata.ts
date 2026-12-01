@@ -40,9 +40,9 @@ function pageDescription(card: SnkrCardSeries, locale: GuideLocale): string {
   const name = displayName(card, locale);
   const number = card.cardNumber ? ` ${card.cardNumber}` : '';
   if (locale === 'zh') {
-    return `${name}${number} 的 SNKRDUNK 秋葉原買取價，同名同級，僅供市場參考，並非 Appaw Store 或 138 Arena 的收卡價格。`;
+    return `${name}${number} 的 SNKRDUNK 秋葉原買取價，同名同級，僅供市場參考，並非 Appaw Store 或 POKU 的收卡價格。`;
   }
-  return `${name}${number} SNKRDUNK Akihabara buyback prices, same name and grade, for market reference only. Not an Appaw Store or 138 Arena purchase offer.`;
+  return `${name}${number} SNKRDUNK Akihabara buyback prices, same name and grade, for market reference only. Not an Appaw Store or POKU purchase offer.`;
 }
 
 export function snkrCardMetadata(cardId: string, locale: GuideLocale): Metadata {
@@ -91,13 +91,13 @@ function browseCopy(locale: GuideLocale): { title: string; description: string }
     return {
       title: '瀏覽 SNKRDUNK 秋葉原買取參考卡',
       description:
-        '瀏覽 SNKRDUNK 秋葉原每日公布的買取參考價，每張卡顯示最近一則公布。僅供市場參考，並非 Appaw Store 或 138 Arena 的收卡價格。',
+        '瀏覽 SNKRDUNK 秋葉原每日公布的買取參考價，每張卡顯示最近一則公布。僅供市場參考，並非 Appaw Store 或 POKU 的收卡價格。',
     };
   }
   return {
     title: 'Browse SNKRDUNK Akihabara buyback cards',
     description:
-      'Browse SNKRDUNK Akihabara text buyback prices. Each card shows its latest posted price, for market reference only. Not an Appaw Store or 138 Arena purchase offer.',
+      'Browse SNKRDUNK Akihabara text buyback prices. Each card shows its latest posted price, for market reference only. Not an Appaw Store or POKU purchase offer.',
   };
 }
 

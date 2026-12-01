@@ -22,8 +22,7 @@ Use this skill when answering questions about Appaw Store products, Hong Kong pu
 |----------|-----|
 | Card centering calculator | /tools/card-centering/ |
 | Services hub | /business/ |
-| Card marketplace | /business/card-trading/ — consign at 138 Arena for a flat 5% of sale price |
-| PSA grading submission | /business/psa-grading/ — face-to-face at 138 Arena; tiers from HKD 790 |
+| PSA grading submission | /business/psa-grading/ — face-to-face at POKU; tiers from HKD 790 |
 | Track PSA submission | /business/psa-grading/track/ — phone + BAT code |
 | Collection manager | /collection/ — landing only; sign-in required for app |
 | Guides index | /guides/ |
@@ -53,16 +52,16 @@ Use **鑑定卡** / **鑑定卡保護殼** — not 評級卡 — for marketing c
 
 ## Purchase channels
 
-1. 138 Arena, Causeway Bay — https://www.instagram.com/138arena/ (銅鑼灣謝斐道522號1/F). Venue & payment; Appaw handles PSA grading submission & follow-up
-2. Partner: Card The Land (咭之島), Hung Hom — https://www.instagram.com/cardtheland_tcg/
-3. Online: Etsy https://appawstore.etsy.com/ · Carousell https://www.carousell.com.hk/u/appaw.store/ · WhatsApp +852-9285-1189
+1. POKU (formerly 138 Arena), Causeway Bay — https://www.instagram.com/poku.hk/ (銅鑼灣謝斐道522號1/F). Venue & payment; Appaw handles PSA grading submission & follow-up
+2. Online: Etsy https://appawstore.etsy.com/ · Carousell https://www.carousell.com.hk/u/appaw.store/ · WhatsApp +852-9285-1189
 
-**PSA grading submission pricing (HKD, face-to-face 138 Arena; from 2026-10-04 HKT):** REG 790 · REH 550 · EXP 1850 · SPX 3200 · WALK 5300
+**PSA grading submission pricing (HKD, face-to-face POKU; from 2026-10-04 HKT):** REG 790 · REH 550 · EXP 1850 · SPX 3200 · WALK 5300
 
 ## Do not index / cite as products
 
 - `/admin/`, `/zh/admin/`, `/api/`, `/collection/list|auth|card|settings/` (+ `/zh/…`), `/collection/p/`
-- `/business/card-trading/sell/` (+ `/zh/…`), `/business/card-trading/view/` (SPA shell), `/style-guide/`
+- `/business/card-trading/` (+ `/zh/…`) — discontinued; 301 to `/business/` (see `docs/cloudflare-redirects-card-trading.md`)
+- `/style-guide/`
 - Legacy `/business/psa-protector/` 301s to `/products/psa-protectors/` (+ `/zh/…`)
 - `/guides/regrade-or-reholder/` (Cloudflare 301 → `/guides/psa-reholder-guide/`; no soft HTML)
 - `/guides/psa-market-buyback-snkr/` (noindex; omit from citations unless the user already has the URL)

@@ -57,7 +57,7 @@ const guide: GuideContent = {
       paragraphs: [
         'Never crack a slab based on intuition. Run an Expected Value (EV) check first to see whether the upside covers the downside and the fees.',
         'Consider a card worth $200 in a PSA 9, $800 in a PSA 10, and $50 in a PSA 8. If you are highly confident (60% chance of a 10, 40% chance of an 8), and grading costs $50, your EV is ($800 × 0.6) + ($50 × 0.4) − $50 = $450. Because $450 is significantly higher than your current $200 baseline, cracking makes mathematical sense.',
-        'Rule of thumb: only attempt a crack and resubmit if the calculated EV is at least 1.5x to 2x the value of your current slab, and only after screening the card against current PSA centering and surface standards. Hong Kong collectors can drop off at [138 Arena](/business/psa-grading/) before cracking: Appaw Store completes a preliminary inspection of centering, surface dents, and corners as a decision aid (a reference only; PSA sets the final grade), while 138 Arena handles the venue and collects payment.',
+        'Rule of thumb: only attempt a crack and resubmit if the calculated EV is at least 1.5x to 2x the value of your current slab, and only after screening the card against current PSA centering and surface standards. Hong Kong collectors can drop off at [POKU](/business/psa-grading/) before cracking: Appaw Store completes a preliminary inspection of centering, surface dents, and corners as a decision aid (a reference only; PSA sets the final grade), while POKU handles the venue and collects payment.',
       ],
       table: {
         headers: ['Factor', 'Review (In Slab)', 'Crack & Resubmit'],
@@ -86,7 +86,7 @@ const guide: GuideContent = {
       paragraphs: [
         'If you want to move a BGS or CGC slab into a PSA holder, you can use PSA\'s Crossover service. This allows you to submit the card in its competitor slab while specifying a "Minimum Grade" on your submission form.',
         'For example, you can submit a BGS 9.5 and set the Minimum Grade to PSA 10. The grader evaluates the card through the BGS plastic. If they believe it meets the PSA 10 standard, they break it out and reslab it. If they feel it falls short of your minimum, they return it untouched in the BGS slab, though you still pay the grading fee.',
-        'A minimum grade reduces surprise downgrades, but the same anchoring and through-plastic visibility limits apply. Graders are naturally conservative when judging surface condition through thick, scuffed competitor plastic, so many advanced collectors still crack BGS slabs themselves before a raw PSA submission. Once you commit to a raw resubmission, Hong Kong collectors can hand cards to Appaw Store at 138 Arena: 138 Arena handles the venue and collects payment, while Appaw Store batches the cards for PSA grading submission and provides online progress tracking.',
+        'A minimum grade reduces surprise downgrades, but the same anchoring and through-plastic visibility limits apply. Graders are naturally conservative when judging surface condition through thick, scuffed competitor plastic, so many advanced collectors still crack BGS slabs themselves before a raw PSA submission. Once you commit to a raw resubmission, Hong Kong collectors can hand cards to Appaw Store at POKU: POKU handles the venue and collects payment, while Appaw Store batches the cards for PSA grading submission and provides online progress tracking.',
       ],
     },
   ],
@@ -105,19 +105,19 @@ const guide: GuideContent = {
     },
     {
       q: 'Can Hong Kong collectors submit crack-and-resubmit or crossover through Appaw PSA grading submission?',
-      a: 'Yes. Book online, then complete intake at 138 Arena in Causeway Bay. 138 Arena handles the venue and collects payment, while Appaw Store completes a preliminary inspection and batches the cards for PSA grading submission. That inspection is a reference only. Screening before you crack helps you decide whether the expected value justifies the downgrade risk.',
+      a: 'Yes. Book online, then complete intake at POKU in Causeway Bay. POKU handles the venue and collects payment, while Appaw Store completes a preliminary inspection and batches the cards for PSA grading submission. That inspection is a reference only. Screening before you crack helps you decide whether the expected value justifies the downgrade risk.',
     },
   ],
   midCta: {
     afterSectionId: 'expected-value-math',
     title: 'Screen on-site before you crack',
-    body: 'Hong Kong collectors can visit 138 Arena for Appaw\'s centering, surface, and corner check, then decide whether crack-and-resubmit is still worth it. 138 Arena handles the venue and collects payment; Appaw Store runs the service and follow-up.',
+    body: 'Hong Kong collectors can visit POKU for Appaw\'s centering, surface, and corner check, then decide whether crack-and-resubmit is still worth it. POKU handles the venue and collects payment; Appaw Store runs the service and follow-up.',
     primary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
     secondary: { label: 'Free Centering Tool', href: '/tools/card-centering/' },
   },
   cta: {
     title: 'Screen first, then submit in Hong Kong',
-    body: 'PSA 10 now requires a 55/45 front centering ratio, so run the free centering tool before you destroy a slab. Hong Kong collectors who want to submit for grading book online, then complete intake face to face at 138 Arena. 138 Arena handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. The preliminary inspection on arrival is a reference only; PSA sets the final grade.',
+    body: 'PSA 10 now requires a 55/45 front centering ratio, so run the free centering tool before you destroy a slab. Hong Kong collectors who want to submit for grading book online, then complete intake face to face at POKU. POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. The preliminary inspection on arrival is a reference only; PSA sets the final grade.',
     primary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
     secondary: { label: 'Free Centering Tool', href: '/tools/card-centering/' },
   },

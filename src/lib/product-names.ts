@@ -24,7 +24,7 @@ export const SEO_KEYWORD_MAP = {
   'HK TCG grading': '香港 TCG 鑑定',
   'Hong Kong TCG card grading': '香港卡牌鑑定',
   'TCG grading submission HK': 'TCG 提交鑑定',
-  '138 Arena PSA grading submission': '138 Arena PSA評級代送鑑定',
+  'POKU PSA grading submission': 'POKU PSA評級代送鑑定',
   'PSA grading submission process HK': '香港PSA評級代送鑑定流程',
   'PSA grading fees HK': 'PSA 鑑定費用',
   'PSA grading standards': 'PSA 10 評級標準',
@@ -42,7 +42,7 @@ export const PRODUCT_NAME = {
     seoH1: '35PT Graded Card Protector — UV Glass, Hong Kong',
     metaTitle: '35PT PSA Card Protector Hong Kong | UV Glass | Appaw',
     metaDescription:
-      '35PT PSA & CGC slab protector in Hong Kong. UV glass, metal frame, N52 magnets. HK$60 / HK$80. Collect at 138 Arena, Causeway Bay (partner venue).',
+      '35PT PSA & CGC slab protector in Hong Kong. UV glass, metal frame, N52 magnets. HK$60 / HK$80. Collect at POKU, Causeway Bay (partner venue).',
   },
   zh: {
     full: '磁吸防UV鑑定卡保護殼',
@@ -51,11 +51,11 @@ export const PRODUCT_NAME = {
     seoH1: '35PT 鑑定卡保護殼｜香港 PSA卡殼',
     metaTitle: '香港 PSA卡殼｜35PT 鑑定卡保護殼 | Appaw Store',
     metaDescription:
-      '香港 PSA卡殼／鑑定卡保護殼，夾標準 35PT PSA 與 CGC 鑑定卡。防UV玻璃、N52 磁吸。單色 HK$60，漸層 HK$80。銅鑼灣 138 Arena（合作場地）取貨。',
+      '香港 PSA卡殼／鑑定卡保護殼，夾標準 35PT PSA 與 CGC 鑑定卡。防UV玻璃、N52 磁吸。單色 HK$60，漸層 HK$80。銅鑼灣 POKU（合作場地）取貨。',
   },
   shop: {
-    en: '138 Arena, 1/F, 522 Jaffe Road, Causeway Bay, Hong Kong',
-    zh: '銅鑼灣謝斐道522號1/F（138 Arena）',
+    en: 'POKU, 1/F, 522 Jaffe Road, Causeway Bay, Hong Kong',
+    zh: '銅鑼灣謝斐道522號1/F（POKU）',
     mapsUrl: 'https://maps.app.goo.gl/Gybs958UrANZSM3Z7',
   },
 } as const;
@@ -75,7 +75,7 @@ export const HK_SEO_KEYWORDS = [
   '鑑定卡殼',
   'PSA卡保護殼',
   '銅鑼灣',
-  '138 Arena',
+  'POKU',
   'PSA重新評級',
   'PSA換殼',
   '重新評級降級',
@@ -98,12 +98,12 @@ export const HOME_SEO = {
   en: {
     title: 'Graded Card Protectors, Hong Kong – Appaw Store',
     description:
-      'Premium UV glass graded card protectors for 35PT PSA & CGC slabs, plus trusted graded card trading in Hong Kong. Tempered UV-blocking glass, N52 magnetic closure.',
+      'Premium UV glass graded card protectors for 35PT PSA & CGC slabs, plus face-to-face PSA grading submission in Hong Kong. Tempered UV-blocking glass, N52 magnetic closure.',
   },
   zh: {
     title: 'Appaw Store 香港｜PSA卡殼・鑑定卡殼・PSA卡保護殼',
     description:
-      '香港設計 PSA卡殼、鑑定卡殼及 PSA卡保護殼，以磁吸防UV鑑定卡保護殼守護 PSA 與 CGC 鑑定卡，採用抗UV強化玻璃與 N52 磁吸閉合。另提供鑑定卡交易與免費卡牌置中工具；香港藏家可於銅鑼灣 138 Arena（合作場地）交收。評級代送鑑定由 Appaw 負責服務及跟進，138 Arena 負責場務及收費。',
+      '香港設計 PSA卡殼、鑑定卡殼及 PSA卡保護殼，以磁吸防UV鑑定卡保護殼守護 PSA 與 CGC 鑑定卡，採用抗UV強化玻璃與 N52 磁吸閉合。另提供免費卡牌置中工具與 PSA評級代送鑑定；香港藏家可於銅鑼灣 POKU（合作場地）交收。評級代送鑑定由 Appaw 負責服務及跟進，POKU 負責場務及收費。',
   },
 } as const;
 
@@ -147,15 +147,15 @@ export const PSA_GRADING_SEO = {
   en: {
     title: 'PSA Grading in Hong Kong | HKTCG | Appaw Store',
     description:
-      'The price table on this page lists each PSA grading level in Hong Kong, with a time estimate. Hand cards in at 138 Arena in Causeway Bay, and Appaw Store follows the submission from there. 138 Arena handles the venue and payment. PSA decides the grade.',
+      'The price table on this page lists each PSA grading level in Hong Kong, with a time estimate. Hand cards in at POKU in Causeway Bay, and Appaw Store follows the submission from there. POKU handles the venue and payment. PSA decides the grade.',
     h1Keyword: 'PSA Grading in Hong Kong',
     webAppName: 'PSA Grading Submission Tracker',
     trackTitle: 'Track PSA Grading Submission | Appaw Store',
     trackDescription:
-      'Look up your batch with the registered phone number and reference number. Appaw follows up; 138 Arena handles venue and payment.',
+      'Look up your batch with the registered phone number and reference number. Appaw follows up; POKU handles venue and payment.',
     featureList: [
       'Status lookup by registered phone number and reference number',
-      'Timeline from 138 Arena intake through PSA grading',
+      'Timeline from POKU intake through PSA grading',
       'Other batches from the same drop-off visit',
     ],
     breadcrumb: 'PSA Grading Submission',
@@ -165,7 +165,7 @@ export const PSA_GRADING_SEO = {
   zh: {
     title: '香港PSA鑑定｜HKTCG | Appaw Store',
     description:
-      '本頁價目列出各檔收費與預計時間。可到銅鑼灣 138 Arena 當面交卡，其後進度由 Appaw Store 跟進。138 Arena 負責場務及收費，最終分數由 PSA 決定。',
+      '本頁價目列出各檔收費與預計時間。可到銅鑼灣 POKU 當面交卡，其後進度由 Appaw Store 跟進。POKU 負責場務及收費，最終分數由 PSA 決定。',
     h1Keyword: '香港PSA鑑定',
     webAppName: 'PSA評級代送鑑定進度查詢',
     trackTitle: '查詢 PSA評級代送鑑定進度｜線上追蹤 | Appaw Store',
@@ -173,7 +173,7 @@ export const PSA_GRADING_SEO = {
       '輸入登記的電話號碼及參考編號，查看批次狀態，以及由收件到 PSA 評級各階段的時間軸。',
     featureList: [
       '憑登記的電話號碼及參考編號查批次狀態',
-      '由 138 Arena 收件至 PSA 評級各階段時間軸',
+      '由 POKU 收件至 PSA 評級各階段時間軸',
       '同一次交卡的其他批次',
     ],
     breadcrumb: 'PSA評級代送鑑定',
@@ -187,7 +187,7 @@ export const PSA_GRADING_ADVISOR_SEO = {
   en: {
     title: 'Why Appaw Is a PSA Grading Advisor | Appaw Store',
     description:
-      'High-value PSA grading submission advice at 138 Arena: condition-first screening mindset, honest pause recommendations, tier guidance, transparent tracking, and post-grade trading options.',
+      'High-value PSA grading submission advice at POKU: condition-first screening mindset, honest pause recommendations, tier guidance, and transparent tracking.',
     h1Keyword: 'High-value grading advisor, not a logistics handoff',
     breadcrumb: 'Grading advisor',
     lastUpdated: '2026-08-05',
@@ -195,7 +195,7 @@ export const PSA_GRADING_ADVISOR_SEO = {
   zh: {
     title: '高價值鑑定顧問定位｜PSA評級代送鑑定 | Appaw Store',
     description:
-      '說明 Appaw 如何以卡況為先協助判斷是否值得提交鑑定：暫緩建議、服務等級討論、透明進度追蹤，以及鑑定卡返港後的交易與寄售選項。',
+      '說明 Appaw 如何以卡況為先協助判斷是否值得提交鑑定：暫緩建議、服務等級討論，以及透明進度追蹤。',
     h1Keyword: '高價值鑑定顧問，而非單純的物流中介',
     breadcrumb: '鑑定顧問',
     lastUpdated: '2026-08-05',

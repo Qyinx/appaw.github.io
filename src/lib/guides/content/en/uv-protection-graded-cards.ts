@@ -83,13 +83,13 @@ const guide: GuideContent = {
   midCta: {
     afterSectionId: 'why-uv-matters',
     title: 'Displaying by a window? Add >95% UV glass',
-    body: 'The outer case filters ultraviolet first, so the inner label and holo receive less radiation. Collectors who still hold raw cards can book online and complete intake at [138 Arena](/business/psa-grading/): 138 Arena handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up.',
+    body: 'The outer case filters ultraviolet first, so the inner label and holo receive less radiation. Collectors who still hold raw cards can book online and complete intake at [POKU](/business/psa-grading/): POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up.',
     primary: { label: 'Shop UV glass protector', href: '/products/psa-protectors/' },
     secondary: { label: 'Display graded cards', href: '/guides/display-graded-cards/' },
   },
   cta: {
     title: 'Display without sun damage',
-    body: 'The graded slab UV glass protector blocks more than 95% of ultraviolet below 400 nm and fits standard 35PT PSA and CGC holders. Once a slab is collected at 138 Arena after PSA returns it, fit the outer case before display. Collectors who still hold raw cards book online, then complete intake face to face at 138 Arena: 138 Arena handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. If any problem arises within fourteen days after you receive the protector, you may return it; return shipping is paid by the buyer.',
+    body: 'The graded slab UV glass protector blocks more than 95% of ultraviolet below 400 nm and fits standard 35PT PSA and CGC holders. Once a slab is collected at POKU after PSA returns it, fit the outer case before display. Collectors who still hold raw cards book online, then complete intake face to face at POKU: POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. If any problem arises within fourteen days after you receive the protector, you may return it; return shipping is paid by the buyer.',
     primary: { label: 'Shop UV glass protector', href: '/products/psa-protectors/' },
     secondary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
   },

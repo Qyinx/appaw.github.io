@@ -163,13 +163,13 @@ const guide: GuideContent = {
   midCta: {
     afterSectionId: 'value-reopen',
     title: 'Value is back. Deciding whether to submit?',
-    body: 'Check whether the card’s post-grade value stays under the declared-value cap, and pre-screen centering with the free tool. Once you have picked a tier, book a drop-off at 138 Arena.',
+    body: 'Check whether the card’s post-grade value stays under the declared-value cap, and pre-screen centering with the free tool. Once you have picked a tier, book a drop-off at POKU.',
     primary: { label: 'PSA grading pricing', href: '/business/psa-grading/' },
     secondary: { label: 'Free centering tool', href: '/tools/card-centering/' },
   },
   cta: {
     title: 'Book a drop-off with the latest pricing',
-    body: 'The Appaw Store pricing table shows current and previous schedules and stays in sync with official PSA changes. Book online, hand cards in at 138 Arena in Causeway Bay, and track every batch with your registered phone number and reference code.',
+    body: 'The Appaw Store pricing table shows current and previous schedules and stays in sync with official PSA changes. Book online, hand cards in at POKU in Causeway Bay, and track every batch with your registered phone number and reference code.',
     primary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
     secondary: { label: 'Track a batch', href: '/business/psa-grading/track/' },
   },

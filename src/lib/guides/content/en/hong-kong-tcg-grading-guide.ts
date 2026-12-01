@@ -2,12 +2,12 @@ import type { GuideContent } from '../../types';
 
 const guide: GuideContent = {
   slug: 'hong-kong-tcg-grading-guide',
-  title: 'Hong Kong TCG Grading (HKTCG): PSA at 138 Arena',
+  title: 'Hong Kong TCG Grading (HKTCG): PSA at POKU',
   badge: 'Hong Kong',
   lead:
-    'Hong Kong TCG collectors who want Pokémon, One Piece, Magic: The Gathering, or sports cards graded by PSA can book online, then complete intake face to face at 138 Arena in Causeway Bay. Value-tier service fees start at HKD 390, collected on site at 138 Arena; if an adjustment applies, Appaw Store confirms the final amount. Every batch carries a reference code so you can track its status on Appaw.',
+    'Hong Kong TCG collectors who want Pokémon, One Piece, Magic: The Gathering, or sports cards graded by PSA can book online, then complete intake face to face at POKU in Causeway Bay. Value-tier service fees start at HKD 390, collected on site at POKU; if an adjustment applies, Appaw Store confirms the final amount. Every batch carries a reference code so you can track its status on Appaw.',
   metaDescription:
-    'Hong Kong PSA grading submission at 138 Arena, Causeway Bay: fees from HKD 390, face-to-face intake, batch tracking by reference code, and 14-day pickup.',
+    'Hong Kong PSA grading submission at POKU, Causeway Bay: fees from HKD 390, face-to-face intake, batch tracking by reference code, and 14-day pickup.',
   published: '2026-07-13',
   updated: '2026-10-29',
   readTime: '9 min',
@@ -16,12 +16,12 @@ const guide: GuideContent = {
     {
       label: 'Drop-off',
       value:
-        '138 Arena, 1/F, 522 Jaffe Road, Causeway Bay. 138 Arena is the partner venue and handles venue operations; drop-off and pickup are in person only, with no mailed submissions',
+        'POKU (formerly 138 Arena), 1/F, 522 Jaffe Road, Causeway Bay. POKU is the partner venue and handles venue operations; drop-off and pickup are in person only, with no mailed submissions',
     },
     {
       label: 'Service from',
       value:
-        'HKD 390 on the Value tier, collected at 138 Arena; if an adjustment applies, Appaw Store confirms the final amount. Full pricing is on the PSA grading submission page',
+        'HKD 390 on the Value tier, collected at POKU; if an adjustment applies, Appaw Store confirms the final amount. Full pricing is on the PSA grading submission page',
     },
     {
       label: 'Tracking',
@@ -38,18 +38,18 @@ const guide: GuideContent = {
       id: 'who-this-is-for',
       title: 'Who uses Hong Kong TCG grading submission',
       paragraphs: [
-        'This workflow is for Hong Kong collectors who want PSA labels on Pokémon TCG, One Piece, Magic: The Gathering, or sports cards without mailing cards overseas or coordinating PSA batches themselves. You book a slot, then drop off face to face at 138 Arena. Appaw Store organises the batch and forwards it to PSA.',
-        'Raw or sleeved cards are accepted. Before you go to 138 Arena, you may use the free [card centering tool](/tools/card-centering/) as an optional self-check. On arrival, Appaw helps confirm the PSA service tier, declared value, sleeving, and a written list. After that, every batch can be tracked on the Appaw site rather than by verbal updates.',
+        'This workflow is for Hong Kong collectors who want PSA labels on Pokémon TCG, One Piece, Magic: The Gathering, or sports cards without mailing cards overseas or coordinating PSA batches themselves. You book a slot, then drop off face to face at POKU. Appaw Store organises the batch and forwards it to PSA.',
+        'Raw or sleeved cards are accepted. Before you go to POKU, you may use the free [card centering tool](/tools/card-centering/) as an optional self-check. On arrival, Appaw helps confirm the PSA service tier, declared value, sleeving, and a written list. After that, every batch can be tracked on the Appaw site rather than by verbal updates.',
       ],
       bridge:
-        'If this fits you, the next step is to separate what 138 Arena handles from what Appaw Store handles.',
+        'If this fits you, the next step is to separate what POKU handles from what Appaw Store handles.',
     },
     {
       id: 'service-roles',
-      title: 'What 138 Arena and Appaw each handle',
+      title: 'What POKU and Appaw each handle',
       paragraphs: [
         'Appaw Store Limited, trading as Appaw Store, provides PSA grading submission and follow-up with the customer. That work covers intake, a preliminary inspection, basic surface cleaning, list verification, reference-code assignment, batching by tier, forwarding to PSA, the online timeline, pickup notices, and upcharge contact. A preliminary inspection and any grade discussion at intake are references only. They are not a promise of a PSA 10 or of any other result. Final grades are set by PSA.',
-        '138 Arena is the partner venue, responsible for venue operations and for collecting payment. Drop-off and pickup take place at 138 Arena only; mailed submissions are not accepted. You book a slot, then go to the venue so Appaw can complete intake, and fees are collected at 138 Arena. Under the service arrangement between the parties, Appaw Store may adjust the final price; where an adjustment applies, Appaw Store confirms the amount and 138 Arena collects it. Returned PSA slabs are stored by Appaw Store, which arranges handover at 138 Arena after the pickup notice is issued.',
+        'POKU is the partner venue, responsible for venue operations and for collecting payment. Drop-off and pickup take place at POKU only; mailed submissions are not accepted. You book a slot, then go to the venue so Appaw can complete intake, and fees are collected at POKU. Under the service arrangement between the parties, Appaw Store may adjust the final price; where an adjustment applies, Appaw Store confirms the amount and POKU collects it. Returned PSA slabs are stored by Appaw Store, which arranges handover at POKU after the pickup notice is issued.',
       ],
       bridge: 'With roles clear, here is the face-to-face drop-off flow.',
     },
@@ -57,8 +57,8 @@ const guide: GuideContent = {
       id: 'drop-off-flow',
       title: 'Face-to-face drop-off flow',
       paragraphs: [
-        'First, book a face-to-face slot at 138 Arena, Causeway Bay, through the Appaw website. Bring the cards and a contact phone number. Sleeve or hard-case the cards for travel so they do not pick up scratches on the way. On arrival, Appaw completes intake and a preliminary inspection, checking centering, corners, and surface, and may apply basic surface cleaning. That inspection is a reference only. PSA still sets the grade.',
-        'After intake, Appaw helps confirm the PSA service tier and declared value, prepares sleeving and a written list, assigns a reference code per service level, and issues a receipt. Service tiers follow only the pricing table published on the PSA grading submission page: Value, Standard, Priority, Express, Super Express, Premier, and Reholder. Money is collected at 138 Arena. If an adjustment applies, Appaw Store confirms the final amount. Fees and declared-value limits are those shown on the table at the time of booking; see the [PSA grading submission page](/business/psa-grading/).',
+        'First, book a face-to-face slot at POKU, Causeway Bay, through the Appaw website. Bring the cards and a contact phone number. Sleeve or hard-case the cards for travel so they do not pick up scratches on the way. On arrival, Appaw completes intake and a preliminary inspection, checking centering, corners, and surface, and may apply basic surface cleaning. That inspection is a reference only. PSA still sets the grade.',
+        'After intake, Appaw helps confirm the PSA service tier and declared value, prepares sleeving and a written list, assigns a reference code per service level, and issues a receipt. Service tiers follow only the pricing table published on the PSA grading submission page: Value, Standard, Priority, Express, Super Express, Premier, and Reholder. Money is collected at POKU. If an adjustment applies, Appaw Store confirms the final amount. Fees and declared-value limits are those shown on the table at the time of booking; see the [PSA grading submission page](/business/psa-grading/).',
         'After intake, Appaw consolidates batches by PSA tier and forwards them for research, grading, encapsulation, and quality control. Timeline steps sync to the Appaw [PSA grading submission tracker](/business/psa-grading/track/). You need both the registered phone number and reference number to view batch status. Appaw does not expose submissions by phone number alone.',
       ],
       bridge: 'With drop-off clear, optional self-checks can help you decide whether the fee is worth paying.',
@@ -68,7 +68,7 @@ const guide: GuideContent = {
       title: 'Optional self-checks before submission',
       paragraphs: [
         'PSA grades centering, corners, edges, and surface. If you have time, use the free [card centering tool](/tools/card-centering/) against [PSA 10 centering requirements](/guides/psa-10-centering-requirements/): 55/45 or better on the front, 75/25 or better on the back. Since 2025, PSA has tightened Gem Mint front centering from 60/40 to 55/45. A quick centering check on narrow modern TCG borders helps you judge whether the card is worth the grading fee.',
-        'You can also inspect the surface for scratches, print lines, and corner wear under strong light. For whether grading fees make economic sense, see [grade or protect first](/guides/grade-or-protect-first/). When you arrive at 138 Arena, Appaw still completes intake and a preliminary inspection. That check does not guarantee the grade PSA will assign.',
+        'You can also inspect the surface for scratches, print lines, and corner wear under strong light. For whether grading fees make economic sense, see [grade or protect first](/guides/grade-or-protect-first/). When you arrive at POKU, Appaw still completes intake and a preliminary inspection. That check does not guarantee the grade PSA will assign.',
       ],
       specs: [
         { label: 'PSA 10 front (2025+)', value: '55/45 or better' },
@@ -80,10 +80,10 @@ const guide: GuideContent = {
       id: 'tracking-and-pickup',
       title: 'Track batch status and pick up in Hong Kong',
       paragraphs: [
-        'While PSA grades your cards, use the Appaw [PSA grading submission tracker](/business/psa-grading/track/) with your registered phone number and reference number. On the timeline, "Card Recorded at 138 Arena" means local intake is complete; "Submitted to PSA" means Appaw forwarded the batch; middle steps sync from PSA; "Ready for Pickup at 138 Arena" means the slabs have been returned.',
+        'While PSA grades your cards, use the Appaw [PSA grading submission tracker](/business/psa-grading/track/) with your registered phone number and reference number. On the timeline, "Card Recorded at POKU" means local intake is complete; "Submitted to PSA" means Appaw forwarded the batch; middle steps sync from PSA; "Ready for Pickup at POKU" means the slabs have been returned.',
         'Returned PSA slabs are stored by Appaw Store. The fourteen-day pickup window starts when Appaw Store begins notifying you by WhatsApp or email that the cards are ready, not from the PSA return date alone.',
-        'Handover takes place at 138 Arena within fourteen days of that notice. At pickup, Appaw verifies the reference code, card list, and grades against your receipt before handover. Cards not collected within those fourteen days are treated as abandoned: Appaw Store sends an abandonment notice, and fees already paid are not refunded.',
-        'If PSA issues an upcharge because a card grades above the declared-value limit of the chosen tier, two options are available. You may pay the difference between the original tier fee and the higher tier at pickup. That difference is paid to 138 Arena; if an adjustment is involved, Appaw Store confirms the final amount. Alternatively, within the pickup window you may waive the card. Full terms are on the [PSA grading submission page](/business/psa-grading/) and in the terms of service.',
+        'Handover takes place at POKU within fourteen days of that notice. At pickup, Appaw verifies the reference code, card list, and grades against your receipt before handover. Cards not collected within those fourteen days are treated as abandoned: Appaw Store sends an abandonment notice, and fees already paid are not refunded.',
+        'If PSA issues an upcharge because a card grades above the declared-value limit of the chosen tier, two options are available. You may pay the difference between the original tier fee and the higher tier at pickup. That difference is paid to POKU; if an adjustment is involved, Appaw Store confirms the final amount. Alternatively, within the pickup window you may waive the card. Full terms are on the [PSA grading submission page](/business/psa-grading/) and in the terms of service.',
       ],
       bridge:
         'After pickup, cert verification and an outer protector are the last steps that protect label value.',
@@ -100,12 +100,12 @@ const guide: GuideContent = {
   ],
   faq: [
     {
-      q: 'What do 138 Arena and Appaw each handle?',
-      a: 'Appaw Store provides PSA grading submission and follow-up: intake, a preliminary inspection, basic surface cleaning, list verification, reference codes, forwarding to PSA, online tracking, and pickup notices. 138 Arena is the partner venue, handling venue operations and payment collection. Drop-off and pickup are at 138 Arena only, and mailed submissions are not accepted.',
+      q: 'What do POKU and Appaw each handle?',
+      a: 'Appaw Store provides PSA grading submission and follow-up: intake, a preliminary inspection, basic surface cleaning, list verification, reference codes, forwarding to PSA, online tracking, and pickup notices. POKU is the partner venue, handling venue operations and payment collection. Drop-off and pickup are at POKU only, and mailed submissions are not accepted.',
     },
     {
       q: 'How much does PSA grading submission cost?',
-      a: 'Value-tier service fees start at HKD 390, collected at 138 Arena. If an adjustment applies, Appaw Store confirms the final amount. Published tiers are Value, Standard, Priority, Express, Super Express, Premier, and Reholder, with fees and maximum declared values differing by tier. The figures on the pricing table at the time of booking apply.',
+      a: 'Value-tier service fees start at HKD 390, collected at POKU. If an adjustment applies, Appaw Store confirms the final amount. Published tiers are Value, Standard, Priority, Express, Super Express, Premier, and Reholder, with fees and maximum declared values differing by tier. The figures on the pricing table at the time of booking apply.',
     },
     {
       q: 'How do I track my batch?',
@@ -129,7 +129,7 @@ const guide: GuideContent = {
   },
   cta: {
     title: 'Book PSA grading submission in Hong Kong',
-    body: 'Book online, then complete intake face to face at 138 Arena: 138 Arena handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. Track every batch on Appaw with the registered phone number and reference number. After PSA returns the slabs, Appaw Store stores them, and the fourteen-day pickup window starts when the WhatsApp or email notice is issued. Collect at 138 Arena.',
+    body: 'Book online, then complete intake face to face at POKU: POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. Track every batch on Appaw with the registered phone number and reference number. After PSA returns the slabs, Appaw Store stores them, and the fourteen-day pickup window starts when the WhatsApp or email notice is issued. Collect at POKU.',
     primary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
     secondary: { label: 'Free centering tool', href: '/tools/card-centering/' },
   },
@@ -151,10 +151,6 @@ const guide: GuideContent = {
     {
       label: 'Appaw PSA grading submission page',
       href: 'https://appaw.store/business/psa-grading/',
-    },
-    {
-      label: 'Appaw graded card marketplace',
-      href: 'https://appaw.store/business/card-trading/',
     },
   ],
 };

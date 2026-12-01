@@ -115,13 +115,13 @@ const guide: GuideContent = {
   midCta: {
     afterSectionId: 'basic-display',
     title: 'Spotlight cards in a magnetic case; bulk in binders',
-    body: 'High-value singles are better shown in a case with glass that blocks more than 95% of ultraviolet below 400 nm. Larger stacks can stay in binder sleeves. Hong Kong collectors who still hold raw cards can book online and complete intake at 138 Arena: 138 Arena handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up.',
+    body: 'High-value singles are better shown in a case with glass that blocks more than 95% of ultraviolet below 400 nm. Larger stacks can stay in binder sleeves. Hong Kong collectors who still hold raw cards can book online and complete intake at POKU: POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up.',
     primary: { label: 'Graded Card Protector', href: '/products/psa-protectors/' },
     secondary: { label: 'UV protection for slabs', href: '/guides/uv-protection-graded-cards/' },
   },
   cta: {
     title: 'Display-ready slab protection',
-    body: 'The magnetic case uses glass that blocks more than 95% of ultraviolet below 400 nm, and is sized for standard 35PT PSA and CGC holders on a desk or shelf. If the slab is already in hand, fit the outer case before display. Hong Kong collectors who still hold raw cards book online, then complete intake face to face at 138 Arena: 138 Arena handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up.',
+    body: 'The magnetic case uses glass that blocks more than 95% of ultraviolet below 400 nm, and is sized for standard 35PT PSA and CGC holders on a desk or shelf. If the slab is already in hand, fit the outer case before display. Hong Kong collectors who still hold raw cards book online, then complete intake face to face at POKU: POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up.',
     primary: { label: 'Graded Card Protector', href: '/products/psa-protectors/' },
     secondary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
   },
