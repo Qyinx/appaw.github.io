@@ -35,6 +35,7 @@ const guide: GuideContent = {
         'Submitting raw is an upside play, and not every card earns the fee. A bad submit wastes money or returns a label that hurts resale.',
         'Good candidates share three traits: the condition looks Gem Mint-capable, the raw market value is $25 or more, and the expected PSA 10 resale is at least two to four times the raw price. Hot rookie sports cards and scarce TCG cards such as Pokémon or MTG, where high grades sell quickly, fit this profile, and eBay Authenticity Guarantee or PSA promo windows can reduce the risk further.',
         'Skipping submission is correct when the raw value sits under $20 to $25 and fees would eat the upside, when visible corner wear or surface scratches will likely cap the grade at PSA 8 or below, when a PSA backlog or service pause makes timing poor, or when the card is a pure long-term personal hold with zero resale intent.',
+        'For a fuller, principles-based check of whether this card itself is worth submitting, using up-to-date sold comps and condition rather than a frozen threshold, see [which cards are worth submitting to PSA](/guides/which-cards-worth-psa-grading/). This page explains that grading and adding an outer protector are sequential steps, not either/or.',
         'Before you submit, screen the card yourself: measure centering with our free [Card Centering Tool](/tools/card-centering/) against the [PSA 10 centering requirements](/guides/psa-10-centering-requirements/), and sleeve the card for transport so it does not pick up scratches on the way. Tier selection, declared value, and paperwork are handled with Appaw on-site rather than being homework. Hong Kong collectors can book online and complete intake at partner venue [POKU](/business/psa-grading/) in Causeway Bay: POKU handles the venue and collects payment, while Appaw Store completes intake and a preliminary inspection before confirming the PSA tier. That inspection is a reference only; PSA sets the final grade.',
       ],
       specs: [
@@ -136,7 +137,13 @@ const guide: GuideContent = {
     primary: { label: 'Graded Slab Protector', href: '/products/psa-protectors/' },
     secondary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
   },
-  relatedSlugs: ['psa-10-centering-requirements', 'choose-35pt-slab-protector', 'uv-protection-graded-cards', 'psa-reholder-guide'],
+  relatedSlugs: [
+    'which-cards-worth-psa-grading',
+    'psa-10-centering-requirements',
+    'choose-35pt-slab-protector',
+    'uv-protection-graded-cards',
+    'psa-reholder-guide',
+  ],
   sources: [
     {
       label: 'PSA, Grading Standards (Gem Mint centering and condition)',

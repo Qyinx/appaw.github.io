@@ -807,6 +807,8 @@ export const en = {
     relatedReading: {
       title: 'Related reading',
       guides: [
+        { label: 'Which cards are worth submitting to PSA', href: '/guides/which-cards-worth-psa-grading/' },
+        { label: 'PSA Hong Kong Submission Center vs local proxy', href: '/guides/psa-hk-submission-center-vs-proxy/' },
         { label: 'Hong Kong TCG grading submission guide', href: '/guides/hong-kong-tcg-grading-guide/' },
         { label: 'PSA grading standards', href: '/guides/psa-grading-standards/' },
         { label: 'Grading then outer case workflow', href: '/guides/grade-or-protect-first/' },
@@ -2163,6 +2165,10 @@ export const en = {
         {
           label: 'PSA regrade strategy: review vs crack & resubmit',
           href: '/guides/psa-review-vs-crack/',
+        },
+        {
+          label: 'Which cards are worth submitting to PSA',
+          href: '/guides/which-cards-worth-psa-grading/',
         },
         {
           label: 'When to submit raw cards vs protect graded slabs',

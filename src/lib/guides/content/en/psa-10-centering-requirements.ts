@@ -140,7 +140,13 @@ const guide: GuideContent = {
     primary: { label: 'Free Centering Calculator', href: '/tools/card-centering/' },
     secondary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
   },
-  relatedSlugs: ['grade-or-protect-first', 'psa-review-vs-crack', 'choose-35pt-slab-protector', 'display-graded-cards'],
+  relatedSlugs: [
+    'which-cards-worth-psa-grading',
+    'grade-or-protect-first',
+    'psa-review-vs-crack',
+    'choose-35pt-slab-protector',
+    'display-graded-cards',
+  ],
   sources: [
     {
       label: 'PSA Grading Standards, Gem Mint 10 centering',

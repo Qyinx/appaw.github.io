@@ -140,7 +140,13 @@ const guide: GuideContent = {
     primary: { label: 'PSA評級代送鑑定', href: '/business/psa-grading/' },
     secondary: { label: '鑑定卡保護殼', href: '/products/psa-protectors/' },
   },
-  relatedSlugs: ['grade-or-protect-first', 'psa-review-vs-crack', 'choose-35pt-slab-protector', 'display-graded-cards'],
+  relatedSlugs: [
+    'which-cards-worth-psa-grading',
+    'grade-or-protect-first',
+    'psa-review-vs-crack',
+    'choose-35pt-slab-protector',
+    'display-graded-cards',
+  ],
   sources: [
     {
       label: 'PSA 鑑定標準, Gem Mint 10 置中',

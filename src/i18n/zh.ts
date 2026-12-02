@@ -808,6 +808,8 @@ export const zh: Translations = {
     relatedReading: {
       title: '實用延伸閱讀',
       guides: [
+        { label: '哪些卡值得提交 PSA 鑑定？先看市值、品相與流通性', href: '/guides/which-cards-worth-psa-grading/' },
+        { label: '香港 PSA 提交鑑定：官方收件中心還是本地代送？', href: '/guides/psa-hk-submission-center-vs-proxy/' },
         { label: '香港 TCG 玩家提交鑑定指南', href: '/guides/hong-kong-tcg-grading-guide/' },
         { label: 'PSA 官方評級標準說明', href: '/guides/psa-grading-standards/' },
         { label: '提交鑑定後加裝保護殼的考量', href: '/guides/grade-or-protect-first/' },
@@ -2156,6 +2158,10 @@ export const zh: Translations = {
         {
           label: 'PSA 升分策略：原殼重評 (Review) 還是破殼重送？',
           href: '/guides/psa-review-vs-crack/',
+        },
+        {
+          label: '哪些卡值得提交 PSA 鑑定',
+          href: '/guides/which-cards-worth-psa-grading/',
         },
         {
           label: '由裸卡到受保護鑑定卡：完整流程',

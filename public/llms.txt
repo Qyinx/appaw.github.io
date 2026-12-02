@@ -44,6 +44,8 @@ Chinese (zh-HK) mirror: prefix any public path with `/zh/` (e.g. https://appaw.s
 | psa-grading-standards | https://appaw.store/guides/psa-grading-standards/ | https://appaw.store/zh/guides/psa-grading-standards/ | PSA 1–10 grade scale, Qualifier codes (OC/ST/PD), and record sale premiums |
 | hong-kong-tcg-grading-guide | https://appaw.store/guides/hong-kong-tcg-grading-guide/ | https://appaw.store/zh/guides/hong-kong-tcg-grading-guide/ | Hong Kong TCG PSA proxy submission — POKU face-to-face intake, BAT batch status lookup, centering pre-check |
 | psa-2026-policy-timeline | https://appaw.store/guides/psa-2026-policy-timeline/ | https://appaw.store/zh/guides/psa-2026-policy-timeline/ | 2026 PSA policy timeline — HK Submission Center, Value pause/reopen, price & turnaround changes with official sources |
+| psa-hk-submission-center-vs-proxy | https://appaw.store/guides/psa-hk-submission-center-vs-proxy/ | https://appaw.store/zh/guides/psa-hk-submission-center-vs-proxy/ | PSA Hong Kong Submission Center vs local proxy drop-off at POKU — same US grading, account, packaging, hours, shipping fees, and Reholder limits |
+| which-cards-worth-psa-grading | https://appaw.store/guides/which-cards-worth-psa-grading/ | https://appaw.store/zh/guides/which-cards-worth-psa-grading/ | Which cards are worth PSA grading — sold comps vs fees and upcharge, condition pre-check, liquidity, and when not to submit; current fees on the service page |
 
 ## Purchase channels
 

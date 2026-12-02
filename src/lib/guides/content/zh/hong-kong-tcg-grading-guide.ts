@@ -40,6 +40,7 @@ const guide: GuideContent = {
       paragraphs: [
         '本流程專為欲將寵物小精靈(寶可夢) TCG、One Piece、Magic: The Gathering 或運動卡送交 PSA 鑑定的香港收藏家而設。顧客無須自行處理跨境郵寄，亦無須直接與 PSA 協調批次。預約後親臨 POKU 當面辦理，即由 Appaw Store 整理批次並轉送 PSA。',
         '服務接受裸卡或已套袋卡牌。前往 POKU 前，藏家可先運用免費 [卡牌置中工具](/tools/card-centering/) 核對邊距，作為自行篩選。到達後，Appaw 會協助確認 PSA 服務方案、申報價值、套袋整理與開立書面清單。其後每批進度均可於 Appaw 網站查看，無須依賴口頭查詢。',
+        '若尚未決定應自行前往尖沙咀 PSA 香港收件中心，或交由本地面交代送，可先參閱 [香港 PSA 提交鑑定：官方收件中心還是本地代送？](/guides/psa-hk-submission-center-vs-proxy/)。本頁則說明選擇面交後的具體步驟。',
       ],
       bridge:
         '確立提交鑑定的需要後，下一步是釐清合作場地 POKU 與 Appaw Store 的職責分工。',
@@ -70,7 +71,7 @@ const guide: GuideContent = {
       title: '提交鑑定前，可自行檢查以提高分數機會',
       paragraphs: [
         'PSA 鑑定的評分維度包括置中、邊角、邊緣及表面。前往 POKU 前，藏家可先利用免費 [卡牌置中工具](/tools/card-centering/)，對照 [PSA 10 置中要求](/guides/psa-10-centering-requirements/)：正面 55/45 或更佳、背面 75/25 或更佳。自 2025 年起，PSA 將 Gem Mint 正面置中標準由 60/40 收緊至 55/45；現代 TCG 邊框較窄，預先核對邊距，有助判斷該卡是否值得支付鑑定費用。',
-        '除置中外，藏家亦可於強光下檢查卡面有無壓痕、印刷線或邊角泛白。若想評估裸卡是否值得支付鑑定費用，可參閱 [裸卡到受保護鑑定卡](/guides/grade-or-protect-first/) 的成本效益分析。到達 POKU 後，Appaw 仍會完成點收與初步檢視；該檢視並不保證 PSA 給予的分數。',
+        '除置中外，藏家亦可於強光下檢查卡面有無壓痕、印刷線或邊角泛白。若想判斷這張卡本身是否值得提交鑑定，可參閱 [哪些卡值得提交 PSA 鑑定](/guides/which-cards-worth-psa-grading/) 的判斷原則；提交鑑定與加裝保護殼的先後步驟，則見 [裸卡到受保護鑑定卡](/guides/grade-or-protect-first/)。到達 POKU 後，Appaw 仍會完成點收與初步檢視；該檢視並不保證 PSA 給予的分數。',
       ],
       specs: [
         { label: 'PSA 10 正面（2025 年起）', value: '55/45 或更佳' },
@@ -137,6 +138,8 @@ const guide: GuideContent = {
     secondary: { label: '免費置中工具', href: '/tools/card-centering/' },
   },
   relatedSlugs: [
+    'which-cards-worth-psa-grading',
+    'psa-hk-submission-center-vs-proxy',
     'psa-grading-standards',
     'psa-10-centering-requirements',
     'grade-or-protect-first',

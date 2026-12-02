@@ -40,6 +40,7 @@ const guide: GuideContent = {
       paragraphs: [
         'This workflow is for Hong Kong collectors who want PSA labels on Pokémon TCG, One Piece, Magic: The Gathering, or sports cards without mailing cards overseas or coordinating PSA batches themselves. You book a slot, then drop off face to face at POKU. Appaw Store organises the batch and forwards it to PSA.',
         'Raw or sleeved cards are accepted. Before you go to POKU, you may use the free [card centering tool](/tools/card-centering/) as an optional self-check. On arrival, Appaw helps confirm the PSA service tier, declared value, sleeving, and a written list. After that, every batch can be tracked on the Appaw site rather than by verbal updates.',
+        'If you have not yet decided between submitting directly at the official PSA Hong Kong Submission Center in Tsim Sha Tsui and using a local drop-off, see [PSA Hong Kong Submission Center vs local proxy](/guides/psa-hk-submission-center-vs-proxy/). This page then explains the drop-off steps after you have chosen that route.',
       ],
       bridge:
         'If this fits you, the next step is to separate what POKU handles from what Appaw Store handles.',
@@ -68,7 +69,7 @@ const guide: GuideContent = {
       title: 'Optional self-checks before submission',
       paragraphs: [
         'PSA grades centering, corners, edges, and surface. If you have time, use the free [card centering tool](/tools/card-centering/) against [PSA 10 centering requirements](/guides/psa-10-centering-requirements/): 55/45 or better on the front, 75/25 or better on the back. Since 2025, PSA has tightened Gem Mint front centering from 60/40 to 55/45. A quick centering check on narrow modern TCG borders helps you judge whether the card is worth the grading fee.',
-        'You can also inspect the surface for scratches, print lines, and corner wear under strong light. For whether grading fees make economic sense, see [grade or protect first](/guides/grade-or-protect-first/). When you arrive at POKU, Appaw still completes intake and a preliminary inspection. That check does not guarantee the grade PSA will assign.',
+        'You can also inspect the surface for scratches, print lines, and corner wear under strong light. To decide whether this card itself is worth submitting, see [which cards are worth submitting to PSA](/guides/which-cards-worth-psa-grading/). For the sequential workflow of grading and then adding an outer protector, see [grade or protect first](/guides/grade-or-protect-first/). When you arrive at POKU, Appaw still completes intake and a preliminary inspection. That check does not guarantee the grade PSA will assign.',
       ],
       specs: [
         { label: 'PSA 10 front (2025+)', value: '55/45 or better' },
@@ -134,6 +135,8 @@ const guide: GuideContent = {
     secondary: { label: 'Free centering tool', href: '/tools/card-centering/' },
   },
   relatedSlugs: [
+    'which-cards-worth-psa-grading',
+    'psa-hk-submission-center-vs-proxy',
     'psa-grading-standards',
     'psa-10-centering-requirements',
     'grade-or-protect-first',

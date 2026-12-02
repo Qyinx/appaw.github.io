@@ -25,7 +25,7 @@ const guide: GuideContent = {
       paragraphs: [
         'The PSA Reholder service covers cosmetic maintenance of the slab itself. Graders remove your card from its old case and seal it in the latest acrylic holder with fresh label stock, while the grade, certification number, and population history are preserved.',
         'Reholder fits straightforward physical wear: superficial scuffs, clouded plastic, minor edge dulling, or a fading label on an otherwise sound card. If you are satisfied with the grade and simply want a cleaner presentation, or want to unify older slab styles across a collection, Reholder is the sensible option.',
-        'The $12.99 Standard fee excludes shipping and declared shipping insurance, so the real cost per card rises with logistics, especially for international collectors. Consolidating several scuffed slabs into one batch dilutes those fixed costs. Hong Kong collectors can instead drop off at [POKU](/business/psa-grading/) in Causeway Bay: POKU handles the venue and payment, while Appaw Store folds Reholder cards into shared PSA grading submission batches, removing the need to self-ship overseas.',
+        'The $12.99 Standard fee excludes shipping and declared shipping insurance, so the real cost per card rises with logistics, especially for international collectors. Consolidating several scuffed slabs into one batch dilutes those fixed costs. Hong Kong collectors can instead drop off at [POKU](/business/psa-grading/) in Causeway Bay: POKU handles the venue and payment, while Appaw Store folds Reholder cards into shared PSA grading submission batches, removing the need to self-ship overseas. The official PSA Hong Kong Submission Center does not currently accept Reholder submissions. To compare official intake with local drop-off, see [PSA Hong Kong Submission Center vs local proxy](/guides/psa-hk-submission-center-vs-proxy/).',
       ],
       bridge: 'Reholder sounds like a simple cosmetic fix, but the transfer step carries boundaries and risks worth knowing before you pay.',
     },
@@ -107,7 +107,7 @@ const guide: GuideContent = {
     primary: { label: 'Hand in the card', href: '/business/psa-grading/' },
     secondary: { label: 'Shop PSA Protectors', href: '/products/psa-protectors/' },
   },
-  relatedSlugs: ['psa-review-vs-crack', 'hong-kong-tcg-grading-guide', 'grade-or-protect-first'],
+  relatedSlugs: ['psa-hk-submission-center-vs-proxy', 'psa-review-vs-crack', 'hong-kong-tcg-grading-guide', 'grade-or-protect-first'],
   sources: [
     {
       label: 'PSA Trading Card Reholder',

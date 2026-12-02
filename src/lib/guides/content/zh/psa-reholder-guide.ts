@@ -25,7 +25,7 @@ const guide: GuideContent = {
       paragraphs: [
         'PSA 換殼（Reholder）是一項以外觀更新為核心的基礎維護服務。鑑定人員會將卡片從舊外殼取出，重新封裝於最新的原廠壓克力外殼與標籤耗材中，卡片的原有分數、認證編號及歷史紀錄均會完全保留。',
         '適合申請換殼的情境相當單純：外殼只有日常物理磨損，例如表面刮痕、起霧、邊角輕微擦傷，或舊版標籤略為退色，而您完全滿意目前的分數。若希望統一舊版鑑定卡的外殼樣式以提升展示一致性，換殼亦是較穩妥的做法。',
-        '請注意，$12.99 美元的 Standard 費用並不包含國際來回運費與寄運投保，對香港藏家而言，實際每張成本會隨物流費用上升。將多張需要換殼的卡牌集中於同一批次提交，能有效分攤固定運費。香港藏家亦可預約後前往銅鑼灣 [POKU](/business/psa-grading/) 當面辦理：POKU 負責場務及收費，Appaw Store 則將換殼卡牌併入 PSA評級代送鑑定批次轉送，顧客無須自行跨境寄件。',
+        '請注意，$12.99 美元的 Standard 費用並不包含國際來回運費與寄運投保，對香港藏家而言，實際每張成本會隨物流費用上升。將多張需要換殼的卡牌集中於同一批次提交，能有效分攤固定運費。香港藏家亦可預約後前往銅鑼灣 [POKU](/business/psa-grading/) 當面辦理：POKU 負責場務及收費，Appaw Store 則將換殼卡牌併入 PSA評級代送鑑定批次轉送，顧客無須自行跨境寄件。另請注意，PSA 香港收件中心現時暫不接受換殼（Reholder）；若要比較官方收件與本地面交，可參閱 [香港 PSA 提交鑑定：官方收件中心還是本地代送？](/guides/psa-hk-submission-center-vs-proxy/)。',
       ],
       bridge: '換殼看似單純的外觀修復，但轉移檢查這一關存在邊界條件與風險，付款前值得先了解。',
     },
@@ -107,7 +107,7 @@ const guide: GuideContent = {
     primary: { label: '面交評估卡況及提交', href: '/business/psa-grading/' },
     secondary: { label: '選購 PSA 鑑定卡保護殼', href: '/products/psa-protectors/' },
   },
-  relatedSlugs: ['psa-review-vs-crack', 'grade-or-protect-first'],
+  relatedSlugs: ['psa-hk-submission-center-vs-proxy', 'psa-review-vs-crack', 'grade-or-protect-first'],
   sources: [
     {
       label: 'PSA Trading Card Reholder',

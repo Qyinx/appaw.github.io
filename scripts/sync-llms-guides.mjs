@@ -17,6 +17,8 @@ const TOPICS = {
   'uv-protection-graded-cards': 'UV blocking and humidity storage for graded slabs',
   'psa-10-centering-requirements':
     'PSA 10 centering — 55/45 front, 75/25 back, grade table, free centering tool',
+  'pokemon-e-series-centering':
+    'How to measure Pokémon e-Series (e-Reader) dual-border centering — blue top↔right / red left↔bottom, 45/55',
   'grade-or-protect-first':
     'Raw card to protected slab — sequential grading then outer case, $25+ threshold, two-path workflow',
   'identify-fake-psa-slabs':
@@ -30,7 +32,13 @@ const TOPICS = {
   'psa-grading-standards':
     'PSA 1–10 grade scale, Qualifier codes (OC/ST/PD), and record sale premiums',
   'hong-kong-tcg-grading-guide':
-    'Hong Kong TCG PSA proxy submission — 138 Arena face-to-face intake, BAT batch status lookup, centering pre-check',
+    'Hong Kong TCG PSA proxy submission — POKU face-to-face intake, BAT batch status lookup, centering pre-check',
+  'psa-2026-policy-timeline':
+    '2026 PSA policy timeline — HK Submission Center, Value pause/reopen, price & turnaround changes with official sources',
+  'psa-hk-submission-center-vs-proxy':
+    'PSA Hong Kong Submission Center vs local proxy drop-off at POKU — same US grading, account, packaging, hours, shipping fees, and Reholder limits',
+  'which-cards-worth-psa-grading':
+    'Which cards are worth PSA grading — sold comps vs fees and upcharge, condition pre-check, liquidity, and when not to submit; current fees on the service page',
 };
 
 const registry = readFileSync(registryPath, 'utf8');

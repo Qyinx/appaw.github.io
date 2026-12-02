@@ -246,6 +246,7 @@ const guide: GuideContent = {
     secondary: { label: 'PSA評級代送鑑定', href: '/business/psa-grading/' },
   },
   relatedSlugs: [
+    'which-cards-worth-psa-grading',
     'psa-10-centering-requirements',
     'grade-or-protect-first',
     'identify-fake-psa-slabs',
