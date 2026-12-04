@@ -4,6 +4,7 @@ import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import BatchReferenceLink from './BatchReferenceLink';
 import CustomerOrderLink from './CustomerOrderLink';
+import OpsChip from './OpsChip';
 import ServicePlanBadge from './ServicePlanBadge';
 import { formatHkd } from '@/lib/grading/admin-format';
 import { getOpsToken, resolveOpsImageUrl } from '@/lib/grading/admin-api';
@@ -398,19 +399,15 @@ export default function AdminCardsTable({
   const renderMoneyCells = (item: AdminItem) => (
     <>
       <td className="py-2 px-2 text-center">
-        {editable && onUpdateItem ? (
-          <input
-            type="checkbox"
-            checked={item.isPaid}
-            onChange={(e) => onUpdateItem(item.id, { isPaid: e.target.checked })}
-            className="w-4 h-4"
-            aria-label={`Paid: ${item.cardName || 'card'}`}
-          />
-        ) : (
-          <span className={item.isPaid ? 'text-accent-success' : 'text-text-muted'}>
-            {item.isPaid ? 'Yes' : 'No'}
-          </span>
-        )}
+        <OpsChip
+          tone="paid"
+          mode="toggle"
+          size="sm"
+          pressed={item.isPaid}
+          disabled={!editable || !onUpdateItem}
+          label={`Paid: ${item.cardName || 'card'}`}
+          onToggle={(next) => onUpdateItem?.(item.id, { isPaid: next })}
+        />
       </td>
       <td className={`py-2 px-2 ${MONEY_CELL}`}>
         {editable && onUpdateItem ? (
@@ -445,19 +442,15 @@ export default function AdminCardsTable({
         )}
       </td>
       <td className="py-2 px-2 text-center">
-        {editable && onUpdateItem ? (
-          <input
-            type="checkbox"
-            checked={item.psaUpgraded}
-            onChange={(e) => onUpdateItem(item.id, { psaUpgraded: e.target.checked })}
-            className="w-4 h-4"
-            aria-label={`PSA upgraded: ${item.cardName || 'card'}`}
-          />
-        ) : (
-          <span className={item.psaUpgraded ? 'text-accent-warn' : 'text-text-muted'}>
-            {item.psaUpgraded ? 'Yes' : 'No'}
-          </span>
-        )}
+        <OpsChip
+          tone="upgrade"
+          mode="toggle"
+          size="sm"
+          pressed={item.psaUpgraded}
+          disabled={!editable || !onUpdateItem}
+          label={`PSA upgraded: ${item.cardName || 'card'}`}
+          onToggle={(next) => onUpdateItem?.(item.id, { psaUpgraded: next })}
+        />
       </td>
     </>
   );

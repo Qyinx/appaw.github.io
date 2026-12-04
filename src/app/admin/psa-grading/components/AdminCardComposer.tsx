@@ -2,6 +2,7 @@
 
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { parseCostInput } from '@/lib/grading/admin-utils';
+import OpsChip from './OpsChip';
 
 export type CardComposerValue = {
   cardName: string;
@@ -176,16 +177,18 @@ export default function AdminCardComposer({
             </>
           )}
 
-          <label className="flex items-center gap-2 text-sm whitespace-nowrap min-h-[44px] px-1">
-            <input
-              type="checkbox"
-              checked={draft.isPaid}
+          <div className="flex items-center gap-2 text-sm whitespace-nowrap min-h-[44px] px-1">
+            <OpsChip
+              tone="paid"
+              mode="toggle"
+              size="md"
+              pressed={draft.isPaid}
               disabled={disabled}
-              onChange={(e) => patch({ isPaid: e.target.checked })}
-              className="w-4 h-4"
+              label="Paid"
+              onToggle={(next) => patch({ isPaid: next })}
             />
-            Paid
-          </label>
+            <span className="text-text-secondary">Paid</span>
+          </div>
 
           <div>
             <label htmlFor={totalId} className="text-xs text-text-secondary uppercase tracking-wide block mb-1">
@@ -217,16 +220,18 @@ export default function AdminCardComposer({
             />
           </div>
 
-          <label className="flex items-center gap-2 text-sm whitespace-nowrap min-h-[44px] px-1">
-            <input
-              type="checkbox"
-              checked={draft.psaUpgraded}
+          <div className="flex items-center gap-2 text-sm whitespace-nowrap min-h-[44px] px-1">
+            <OpsChip
+              tone="upgrade"
+              mode="toggle"
+              size="md"
+              pressed={draft.psaUpgraded}
               disabled={disabled}
-              onChange={(e) => patch({ psaUpgraded: e.target.checked })}
-              className="w-4 h-4"
+              label="PSA upgraded"
+              onToggle={(next) => patch({ psaUpgraded: next })}
             />
-            PSA up
-          </label>
+            <span className="text-text-secondary">PSA up</span>
+          </div>
 
           <button
             type="button"

@@ -21,11 +21,6 @@ const TOOLS = [
     label: 'PSA grading',
     description: 'Intake, batches, customer orders, PSA sync.',
   },
-  {
-    href: '/admin/snkr-buyback-images/',
-    label: 'SNKR card images',
-    description: 'Map buyback card_id to image filenames.',
-  },
 ] as const;
 
 export default function AdminHubPage() {

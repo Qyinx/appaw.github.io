@@ -6,6 +6,7 @@ import { parseServicePlanLabel } from '@/lib/grading/admin-types';
 import { formatHkd } from '@/lib/grading/admin-format';
 import BatchReferenceLink from './BatchReferenceLink';
 import CustomerOrderLink from './CustomerOrderLink';
+import OpsChip from './OpsChip';
 import OrderPickedUpButton from './OrderPickedUpButton';
 import ServicePlanBadge from './ServicePlanBadge';
 
@@ -19,15 +20,30 @@ type Props = {
   showPickedUpColumn?: boolean;
   /** Persist via setOrderPickedUp — parent owns state update. */
   onTogglePickedUp?: (orderId: number, pickedUp: boolean) => Promise<void> | void;
+  /** One-click settle all cards on the order (unpaid queue). */
+  onMarkAllPaid?: (orderId: number) => Promise<void> | void;
 };
+
+function paymentForOrder(
+  paymentMap: Record<string, AdminPaymentSummary> | undefined,
+  orderId: number,
+): AdminPaymentSummary | undefined {
+  if (!paymentMap) return undefined;
+  return paymentMap[orderId] ?? paymentMap[String(orderId)];
+}
+
+function isFullyPaid(summary: AdminPaymentSummary | undefined): boolean {
+  if (!summary || summary.totalCount === 0) return false;
+  return summary.paidCount >= summary.totalCount;
+}
 
 function PaymentCell({ summary }: { summary: AdminPaymentSummary | undefined }) {
   if (!summary || summary.totalCount === 0) {
     return <span className="text-text-muted text-sm">—</span>;
   }
   return (
-    <div className="flex flex-col gap-0.5">
-      <span className="font-medium text-text-primary tabular-nums font-mono text-sm">
+    <div className="flex flex-col gap-0.5 min-w-0">
+      <span className="font-medium text-text-primary tabular-nums font-mono text-sm whitespace-nowrap">
         {formatHkd(summary.receivedCostSum)} / {formatHkd(summary.totalCostSum)}
       </span>
       <span className="text-text-secondary text-xs tabular-nums">
@@ -46,91 +62,121 @@ export default function AdminCustomerOrdersTable({
   showPaymentColumn = true,
   showPickedUpColumn = true,
   onTogglePickedUp,
+  onMarkAllPaid,
 }: Props) {
   const colCount =
     6 +
     (showBatchColumn ? 1 : 0) +
     (showPaymentColumn ? 1 : 0) +
     (showPickedUpColumn ? 1 : 0);
-  const minWidth = showBatchColumn
-    ? showPaymentColumn
-      ? '1180px'
-      : '1060px'
-    : showPaymentColumn
-      ? '980px'
-      : '860px';
 
   return (
     <div className="overflow-x-auto max-h-[70vh] overflow-y-auto min-w-0 max-w-full">
-      <table className="w-full table-fixed text-sm" style={{ minWidth }}>
+      <table className="w-full text-sm min-w-[960px]">
         <thead>
           <tr className="text-left border-b border-border-default">
-            <th className="sticky top-0 z-[1] py-2 pr-2 w-28 bg-surface-panel">Customer Order ID</th>
+            <th className="sticky top-0 z-[1] py-2 pr-3 bg-surface-panel whitespace-nowrap">
+              Customer Order ID
+            </th>
             {showBatchColumn && (
-              <th className="sticky top-0 z-[1] py-2 pr-2 w-44 bg-surface-panel">Batch ref</th>
+              <th className="sticky top-0 z-[1] py-2 pr-3 bg-surface-panel whitespace-nowrap">
+                Batch ref
+              </th>
             )}
-            <th className="sticky top-0 z-[1] py-2 pr-2 w-28 bg-surface-panel">Plan</th>
-            <th className="sticky top-0 z-[1] py-2 pr-2 min-w-0 bg-surface-panel">Customer</th>
-            <th className="sticky top-0 z-[1] py-2 pr-2 w-32 bg-surface-panel">Phone</th>
-            <th className="sticky top-0 z-[1] py-2 pr-2 w-16 bg-surface-panel">Cards</th>
+            <th className="sticky top-0 z-[1] py-2 pr-3 bg-surface-panel">Plan</th>
+            <th className="sticky top-0 z-[1] py-2 pr-3 bg-surface-panel min-w-[8rem]">Customer</th>
+            <th className="sticky top-0 z-[1] py-2 pr-3 bg-surface-panel whitespace-nowrap">Phone</th>
+            <th className="sticky top-0 z-[1] py-2 pr-3 bg-surface-panel">Cards</th>
             {showPaymentColumn && (
-              <th className="sticky top-0 z-[1] py-2 pr-2 w-36 bg-surface-panel">Payment</th>
+              <th className="sticky top-0 z-[1] py-2 pr-3 bg-surface-panel whitespace-nowrap">
+                Payment
+              </th>
             )}
             {showPickedUpColumn && (
-              <th className="sticky top-0 z-[1] py-2 pr-2 w-32 bg-surface-panel">Pickup</th>
+              <th className="sticky top-0 z-[1] py-2 pr-3 bg-surface-panel">Pickup</th>
             )}
-            <th className="sticky top-0 z-[1] py-2 pr-2 w-36 bg-surface-panel">Updated</th>
+            <th className="sticky top-0 z-[1] py-2 pr-2 bg-surface-panel whitespace-nowrap">
+              Updated
+            </th>
           </tr>
         </thead>
         <tbody>
-          {orders.map((order) => (
-            <tr key={order.id} className="border-b border-border-default/70">
-              <td className="py-2 pr-2 font-mono text-xs">
-                <CustomerOrderLink orderId={order.id} />
-              </td>
-              {showBatchColumn && (
-                <td className="py-2 pr-2">
-                  <BatchReferenceLink referenceCode={order.batchReferenceCode} />
+          {orders.map((order) => {
+            const summary = paymentForOrder(paymentMap, order.id);
+            const fullyPaid = isFullyPaid(summary);
+            return (
+              <tr key={order.id} className="border-b border-border-default/70 align-top">
+                <td className="py-2.5 pr-3 font-mono text-xs whitespace-nowrap">
+                  <CustomerOrderLink orderId={order.id} />
                 </td>
-              )}
-              <td className="py-2 pr-2">
-                <ServicePlanBadge plan={parseServicePlanLabel(order.batchReferenceCode)} />
-              </td>
-              <td className="py-2 pr-2 min-w-0 truncate" title={order.customerName}>
-                {order.customerName}
-              </td>
-              <td className="py-2 pr-2 font-mono text-xs">{order.phoneNumber}</td>
-              <td className="py-2 pr-2 tabular-nums">{order.itemCount}</td>
-              {showPaymentColumn && (
-                <td className="py-2 pr-2">
-                  <PaymentCell summary={paymentMap?.[order.id]} />
+                {showBatchColumn && (
+                  <td className="py-2.5 pr-3 whitespace-nowrap">
+                    <BatchReferenceLink referenceCode={order.batchReferenceCode} />
+                  </td>
+                )}
+                <td className="py-2.5 pr-3">
+                  <ServicePlanBadge plan={parseServicePlanLabel(order.batchReferenceCode)} />
                 </td>
-              )}
-              {showPickedUpColumn && (
-                <td className="py-2 pr-2">
-                  {onTogglePickedUp ? (
-                    <OrderPickedUpButton
-                      size="compact"
-                      pickedUp={Boolean(order.pickedUp)}
-                      pickedUpAt={order.pickedUpAt}
-                      onToggle={(next) => onTogglePickedUp(order.id, next)}
-                    />
-                  ) : (
-                    <span
-                      className={
-                        order.pickedUp ? 'text-accent-success text-sm' : 'text-text-muted text-sm'
-                      }
-                    >
-                      {order.pickedUp ? 'Picked up' : 'Awaiting'}
-                    </span>
-                  )}
+                <td className="py-2.5 pr-3 max-w-[12rem] truncate" title={order.customerName}>
+                  {order.customerName}
                 </td>
-              )}
-              <td className="py-2 pr-2 text-text-muted text-xs">
-                {new Date(order.updatedAt).toLocaleString()}
-              </td>
-            </tr>
-          ))}
+                <td className="py-2.5 pr-3 font-mono text-xs whitespace-nowrap">{order.phoneNumber}</td>
+                <td className="py-2.5 pr-3 tabular-nums">{order.itemCount}</td>
+                {showPaymentColumn && (
+                  <td className="py-2.5 pr-3">
+                    <div className="flex items-start gap-2 min-w-0">
+                      <PaymentCell summary={summary} />
+                      {onMarkAllPaid && !fullyPaid ? (
+                        <OpsChip
+                          tone="settle"
+                          mode="action"
+                          size="sm"
+                          label="Mark every card on this order as paid"
+                          onAction={() => onMarkAllPaid(order.id)}
+                        />
+                      ) : null}
+                      {onMarkAllPaid && fullyPaid ? (
+                        <OpsChip
+                          tone="paid"
+                          mode="toggle"
+                          size="sm"
+                          pressed
+                          disabled
+                          label="All cards paid"
+                          onToggle={() => undefined}
+                        />
+                      ) : null}
+                    </div>
+                  </td>
+                )}
+                {showPickedUpColumn && (
+                  <td className="py-2.5 pr-3">
+                    {onTogglePickedUp ? (
+                      <OrderPickedUpButton
+                        size="compact"
+                        pickedUp={Boolean(order.pickedUp)}
+                        pickedUpAt={order.pickedUpAt}
+                        onToggle={(next) => onTogglePickedUp(order.id, next)}
+                      />
+                    ) : (
+                      <OpsChip
+                        tone="pickup"
+                        mode="toggle"
+                        size="sm"
+                        pressed={Boolean(order.pickedUp)}
+                        disabled
+                        label={order.pickedUp ? 'Picked up' : 'Awaiting pickup'}
+                        onToggle={() => undefined}
+                      />
+                    )}
+                  </td>
+                )}
+                <td className="py-2.5 pr-2 text-text-muted text-xs whitespace-nowrap">
+                  {new Date(order.updatedAt).toLocaleString()}
+                </td>
+              </tr>
+            );
+          })}
           {!loading && orders.length === 0 && (
             <tr>
               <td colSpan={colCount} className="py-6 text-center text-text-muted">

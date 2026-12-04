@@ -11,6 +11,7 @@ type Props = {
 
 const NAV = [
   { href: '/admin/psa-grading', label: 'Dashboard', exact: true },
+  { href: '/admin/psa-grading/finance', label: 'Finance', exact: false },
   { href: '/admin/psa-grading/intake', label: 'New Intake', exact: false },
 ];
 

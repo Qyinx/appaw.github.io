@@ -9,7 +9,6 @@ import psaReholderGuideEn from './content/en/psa-reholder-guide';
 import psaReviewVsCrackEn from './content/en/psa-review-vs-crack';
 import psaGradingStandardsEn from './content/en/psa-grading-standards';
 import hongKongTcgGradingEn from './content/en/hong-kong-tcg-grading-guide';
-import snkrBuybackEn from './content/en/psa-market-buyback-snkr';
 import pokemonESeriesCenteringEn from './content/en/pokemon-e-series-centering';
 import psa2026PolicyTimelineEn from './content/en/psa-2026-policy-timeline';
 import psaHkSubmissionCenterVsProxyEn from './content/en/psa-hk-submission-center-vs-proxy';
@@ -24,7 +23,6 @@ import psaReholderGuideZh from './content/zh/psa-reholder-guide';
 import psaReviewVsCrackZh from './content/zh/psa-review-vs-crack';
 import psaGradingStandardsZh from './content/zh/psa-grading-standards';
 import hongKongTcgGradingZh from './content/zh/hong-kong-tcg-grading-guide';
-import snkrBuybackZh from './content/zh/psa-market-buyback-snkr';
 import pokemonESeriesCenteringZh from './content/zh/pokemon-e-series-centering';
 import psa2026PolicyTimelineZh from './content/zh/psa-2026-policy-timeline';
 import psaHkSubmissionCenterVsProxyZh from './content/zh/psa-hk-submission-center-vs-proxy';
@@ -45,23 +43,12 @@ export const GUIDE_SLUGS = [
   'psa-2026-policy-timeline',
   'psa-hk-submission-center-vs-proxy',
   'which-cards-worth-psa-grading',
-  'psa-market-buyback-snkr',
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
 
-/**
- * Routed and hreflang'd, but omitted from sitemap.xml, the guides index,
- * and llms.txt while the page stays noindex.
- */
-export const NOINDEX_GUIDE_SLUGS = ['psa-market-buyback-snkr'] as const satisfies readonly GuideSlug[];
-
-export function isNoindexGuideSlug(slug: string): boolean {
-  return (NOINDEX_GUIDE_SLUGS as readonly string[]).includes(slug);
-}
-
 export function getIndexableGuideSlugs(): GuideSlug[] {
-  return GUIDE_SLUGS.filter((slug) => !isNoindexGuideSlug(slug));
+  return [...GUIDE_SLUGS];
 }
 
 export const GUIDE_REGISTRY: GuideRegistryEntry[] = [
@@ -79,7 +66,6 @@ export const GUIDE_REGISTRY: GuideRegistryEntry[] = [
   { slug: 'psa-2026-policy-timeline', published: '2026-10-29', updated: '2026-10-29' },
   { slug: 'psa-hk-submission-center-vs-proxy', published: '2026-12-02', updated: '2026-12-02' },
   { slug: 'which-cards-worth-psa-grading', published: '2026-12-02', updated: '2026-12-02' },
-  { slug: 'psa-market-buyback-snkr', published: '2026-10-09', updated: '2026-10-10' },
 ];
 
 const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
@@ -98,7 +84,6 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'psa-2026-policy-timeline': psa2026PolicyTimelineEn,
     'psa-hk-submission-center-vs-proxy': psaHkSubmissionCenterVsProxyEn,
     'which-cards-worth-psa-grading': whichCardsWorthPsaGradingEn,
-    'psa-market-buyback-snkr': snkrBuybackEn,
   },
   zh: {
     'choose-35pt-slab-protector': choose35ptZh,
@@ -115,7 +100,6 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'psa-2026-policy-timeline': psa2026PolicyTimelineZh,
     'psa-hk-submission-center-vs-proxy': psaHkSubmissionCenterVsProxyZh,
     'which-cards-worth-psa-grading': whichCardsWorthPsaGradingZh,
-    'psa-market-buyback-snkr': snkrBuybackZh,
   },
 };
 

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { parseCostInput } from '@/lib/grading/admin-utils';
+import OpsChip from './OpsChip';
 
 export type PendingCardFields = {
   cardName: string;
@@ -120,16 +121,18 @@ export default function AdminPendingCards({
                   </div>
                 </>
               )}
-              <label className="flex items-center gap-2 text-sm min-h-[44px] min-w-0">
-                <input
-                  type="checkbox"
-                  checked={card.isPaid}
+              <div className="flex items-center gap-2 text-sm min-h-[44px] min-w-0">
+                <OpsChip
+                  tone="paid"
+                  mode="toggle"
+                  size="md"
+                  pressed={card.isPaid}
                   disabled={disabled}
-                  onChange={(e) => onUpdate(card.id, { isPaid: e.target.checked })}
-                  className="w-4 h-4 shrink-0"
+                  label="Paid"
+                  onToggle={(next) => onUpdate(card.id, { isPaid: next })}
                 />
-                Paid
-              </label>
+                <span className="text-text-secondary">Paid</span>
+              </div>
               <div>
                 <label className="text-xs text-text-secondary uppercase tracking-wide block mb-1">
                   Total
@@ -160,16 +163,18 @@ export default function AdminPendingCards({
                   className="w-[6.5rem] border border-border-strong bg-surface-raised px-2.5 py-2 text-sm font-mono font-tabular text-right min-h-[44px]"
                 />
               </div>
-              <label className="flex items-center gap-2 text-sm min-h-[44px] min-w-0">
-                <input
-                  type="checkbox"
-                  checked={card.psaUpgraded}
+              <div className="flex items-center gap-2 text-sm min-h-[44px] min-w-0">
+                <OpsChip
+                  tone="upgrade"
+                  mode="toggle"
+                  size="md"
+                  pressed={card.psaUpgraded}
                   disabled={disabled}
-                  onChange={(e) => onUpdate(card.id, { psaUpgraded: e.target.checked })}
-                  className="w-4 h-4 shrink-0"
+                  label="PSA upgraded"
+                  onToggle={(next) => onUpdate(card.id, { psaUpgraded: next })}
                 />
-                PSA up
-              </label>
+                <span className="text-text-secondary">PSA up</span>
+              </div>
               <button
                 type="button"
                 className="btn btn-secondary text-accent-danger min-h-[44px] text-sm"

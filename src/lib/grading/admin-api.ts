@@ -18,13 +18,20 @@ import type {
   AdminImportBatchImagesPayload,
   AdminImportBatchImagesResult,
   AdminIntakePayload,
+  AdminBatchCost,
+  AdminBatchCostImage,
+  AdminCreateBatchCostPayload,
+  AdminFyReport,
   AdminItem,
   AdminPartner,
+  AdminPaymentSummary,
   AdminPsaSyncRunResult,
   AdminPsaSyncStatus,
+  AdminUpdateBatchCostPayload,
   AdminUpdateBatchPayload,
   AdminUpdateItemPayload,
 } from './admin-types';
+import { isItemFullyPaid, summarizePayment } from './admin-types';
 
 const OPS_TOKEN_KEY = 'aaw-grading-ops-token';
 const OPS_EXPIRES_KEY = 'aaw-grading-ops-expires';
@@ -624,6 +631,40 @@ export async function updateItem(itemId: string, patch: AdminUpdateItemPayload):
   return item;
 }
 
+/**
+ * Mark every unsettled card on an order as paid.
+ * Sets isPaid; when totalCost is set and received is short, fills receivedCost to totalCost.
+ */
+export async function markCustomerOrderAllPaid(orderId: number): Promise<{
+  updatedCount: number;
+  paymentSummary: AdminPaymentSummary;
+}> {
+  const items = await listItemsForCustomerOrder(orderId);
+  if (items.length === 0) {
+    return { updatedCount: 0, paymentSummary: summarizePayment([]) };
+  }
+
+  let updatedCount = 0;
+  const nextItems: AdminItem[] = [];
+  for (const item of items) {
+    if (isItemFullyPaid(item)) {
+      nextItems.push(item);
+      continue;
+    }
+    const patch: AdminUpdateItemPayload = { isPaid: true };
+    if (item.totalCost != null && (item.receivedCost ?? 0) < item.totalCost) {
+      patch.receivedCost = item.totalCost;
+    }
+    const updated = await updateItem(item.id, patch);
+    nextItems.push(updated);
+    updatedCount += 1;
+  }
+
+  invalidateCustomerOrderDetailCache(orderId);
+  invalidateGradingListCache();
+  return { updatedCount, paymentSummary: summarizePayment(nextItems) };
+}
+
 export async function reorderCustomerOrderItems(
   orderId: number,
   itemIds: string[],
@@ -691,4 +732,128 @@ export async function runPsaSync(): Promise<AdminPsaSyncRunResult> {
       elapsedMs: Number(rawSummary.elapsedMs ?? rawSummary.elapsed_ms ?? 0),
     },
   };
+}
+
+/** GET /grading/finance/fy-report?fy= */
+export async function loadFyReport(fy: number, force = false): Promise<AdminFyReport> {
+  const cacheKey = `fy-report:${fy}`;
+  return cachedListGet(
+    cacheKey,
+    async () => {
+      const res = await gradingOpsFetch(`/grading/finance/fy-report?fy=${encodeURIComponent(String(fy))}`);
+      return (await parseJsonResponse(res)) as AdminFyReport;
+    },
+    force,
+  );
+}
+
+export async function listBatchCosts(
+  referenceCode: string,
+  force = false,
+): Promise<AdminBatchCost[]> {
+  const normalized = decodeURIComponent(referenceCode);
+  const cacheKey = `batch-costs:${normalized}`;
+  return cachedListGet(
+    cacheKey,
+    async () => {
+      const res = await gradingOpsFetch(
+        `/grading/batches/${encodeURIComponent(normalized)}/costs`,
+      );
+      const payload = (await parseJsonResponse(res)) as { costs?: AdminBatchCost[] };
+      return payload.costs ?? [];
+    },
+    force,
+  );
+}
+
+function invalidateBatchCostsCache(referenceCode: string): void {
+  const normalized = decodeURIComponent(referenceCode);
+  listGetCache.delete(`batch-costs:${normalized}`);
+  for (const key of listGetCache.keys()) {
+    if (key.startsWith('fy-report:')) listGetCache.delete(key);
+  }
+}
+
+export async function createBatchCost(
+  referenceCode: string,
+  payload: AdminCreateBatchCostPayload,
+): Promise<AdminBatchCost> {
+  const res = await gradingOpsFetch(
+    `/grading/batches/${encodeURIComponent(referenceCode)}/costs`,
+    { method: 'POST', body: JSON.stringify(payload) },
+  );
+  const parsed = (await parseJsonResponse(res)) as { cost?: AdminBatchCost };
+  if (!parsed.cost) throw new Error('Cost create failed');
+  invalidateBatchCostsCache(referenceCode);
+  return parsed.cost;
+}
+
+export async function updateBatchCost(
+  costId: string,
+  patch: AdminUpdateBatchCostPayload,
+  batchReferenceCode?: string,
+): Promise<AdminBatchCost> {
+  const res = await gradingOpsFetch(`/grading/batch-costs/${encodeURIComponent(costId)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(patch),
+  });
+  const parsed = (await parseJsonResponse(res)) as { cost?: AdminBatchCost };
+  if (!parsed.cost) throw new Error('Cost update failed');
+  if (batchReferenceCode) invalidateBatchCostsCache(batchReferenceCode);
+  else invalidateGradingListCache();
+  return parsed.cost;
+}
+
+export async function deleteBatchCost(
+  costId: string,
+  batchReferenceCode?: string,
+): Promise<void> {
+  const res = await gradingOpsFetch(`/grading/batch-costs/${encodeURIComponent(costId)}`, {
+    method: 'DELETE',
+  });
+  await parseJsonResponse(res);
+  if (batchReferenceCode) invalidateBatchCostsCache(batchReferenceCode);
+  else invalidateGradingListCache();
+}
+
+export async function uploadBatchCostImages(
+  costId: string,
+  images: Array<{ seq?: number; contentType: string; data: string }>,
+  batchReferenceCode?: string,
+): Promise<AdminBatchCostImage[]> {
+  const res = await gradingOpsFetch(
+    `/grading/batch-costs/${encodeURIComponent(costId)}/images`,
+    { method: 'POST', body: JSON.stringify({ images }) },
+  );
+  const parsed = (await parseJsonResponse(res)) as { images?: AdminBatchCostImage[] };
+  if (batchReferenceCode) invalidateBatchCostsCache(batchReferenceCode);
+  return parsed.images ?? [];
+}
+
+export async function deleteBatchCostImage(
+  costId: string,
+  seq: number,
+  batchReferenceCode?: string,
+): Promise<void> {
+  const res = await gradingOpsFetch(
+    `/grading/batch-costs/${encodeURIComponent(costId)}/images/${seq}`,
+    { method: 'DELETE' },
+  );
+  await parseJsonResponse(res);
+  if (batchReferenceCode) invalidateBatchCostsCache(batchReferenceCode);
+}
+
+/** Fetch an ops-protected image as a blob URL (caller must revoke). */
+export async function fetchOpsImageObjectUrl(url: string): Promise<string> {
+  const token = getOpsToken();
+  if (!token) throw new Error('Ops session required');
+  const resolved = resolveOpsImageUrl(url);
+  const res = await fetch(resolved, { headers: { 'X-Ops-Key': token } });
+  if (res.status === 401) {
+    clearOpsSession();
+    throw new Error('Session expired — log in again');
+  }
+  if (!res.ok) throw new Error(`Image fetch failed (${res.status})`);
+  const blob = await res.blob();
+  return URL.createObjectURL(blob);
 }

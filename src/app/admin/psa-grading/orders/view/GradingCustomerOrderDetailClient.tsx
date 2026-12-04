@@ -321,7 +321,7 @@ export default function GradingCustomerOrderDetailClient({ orderId }: Props) {
 
       <div
         className="sticky z-20 -mx-[var(--space-page-x)] px-[var(--space-page-x)] py-3 border-b border-border-default bg-surface-bg/95 backdrop-blur-sm space-y-2"
-        style={{ top: 'calc(var(--site-header-height) + var(--site-subheader-height, 0px))' }}
+        style={{ top: 'var(--site-sticky-below-header)' }}
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <p className="text-sm text-text-secondary">

@@ -267,6 +267,81 @@ export const EMPTY_PAYMENT_SUMMARY: AdminPaymentSummary = {
   receivedCostSum: 0,
 };
 
+/** Proof image on a batch cost line. */
+export interface AdminBatchCostImage {
+  seq: number;
+  contentType?: string | null;
+  url: string;
+}
+
+/** Manual cost line on a batch (FY finance). */
+export interface AdminBatchCost {
+  id: string;
+  submissionId: string;
+  batchReferenceCode?: string;
+  label: string;
+  amountHkd: number;
+  notes?: string | null;
+  imageCount?: number;
+  images?: AdminBatchCostImage[];
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface AdminCreateBatchCostPayload {
+  label: string;
+  amountHkd: number;
+  notes?: string | null;
+}
+
+export interface AdminUpdateBatchCostPayload {
+  label?: string;
+  amountHkd?: number;
+  notes?: string | null;
+}
+
+export interface AdminFyBatchRow {
+  id: string;
+  referenceCode: string;
+  completedStepIndex: number;
+  createdAt?: string;
+  updatedAt?: string;
+  partnerId?: string;
+  partner?: AdminPartner;
+  cardCount: number;
+  orderCount: number;
+  benefitHkd: number;
+  listedTotalHkd: number;
+  costHkd: number;
+  profitHkd: number;
+  costLineCount: number;
+  proofImageCount: number;
+  missingCosts: boolean;
+}
+
+export interface AdminFyMonthRow {
+  month: string;
+  benefitHkd: number;
+  costHkd: number;
+  profitHkd: number;
+}
+
+export interface AdminFyReportSummary {
+  batchCount: number;
+  totalBenefitHkd: number;
+  totalCostHkd: number;
+  totalProfitHkd: number;
+  batchesMissingCosts: number;
+}
+
+export interface AdminFyReport {
+  fy: number;
+  range: { from: string; to: string };
+  summary: AdminFyReportSummary;
+  monthly: AdminFyMonthRow[];
+  batches: AdminFyBatchRow[];
+}
+
 /** GET /grading/psa-sync/status — ops health for PSA poll job. */
 export type AdminPsaSyncHealth = 'never' | 'stale' | 'ok';
 

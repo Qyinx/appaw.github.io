@@ -20,6 +20,7 @@ import { getPsaDefaultTotalCost } from '@/lib/grading/psa-pricing';
 import { isReholderPlan } from '@/lib/grading/plan-accent';
 import { compressImage } from '@/lib/compress-image';
 import BatchReferencePicker from '../components/BatchReferencePicker';
+import OpsChip from '../components/OpsChip';
 
 const CUSTOMER_SEARCH_DEBOUNCE_MS = 350;
 const FLASH_MS = 650;
@@ -756,33 +757,36 @@ export default function GradingIntakeClient() {
         </div>
 
         <div className="flex flex-wrap gap-x-6 gap-y-1">
-          <label className="flex items-center gap-2 text-sm min-h-[44px]">
-            <input
-              type="checkbox"
-              checked={draft.isPaid}
+          <div className="flex items-center gap-2 text-sm min-h-[44px]">
+            <OpsChip
+              tone="paid"
+              mode="toggle"
+              size="md"
+              pressed={draft.isPaid}
               disabled={loading}
-              onChange={(e) =>
+              label="Paid"
+              onToggle={(next) =>
                 setDraft((prev) => ({
                   ...prev,
-                  isPaid: e.target.checked,
-                  receivedCost:
-                    e.target.checked && prev.totalCost != null ? prev.totalCost : prev.receivedCost,
+                  isPaid: next,
+                  receivedCost: next && prev.totalCost != null ? prev.totalCost : prev.receivedCost,
                 }))
               }
-              className="w-4 h-4"
             />
-            Paid
-          </label>
-          <label className="flex items-center gap-2 text-sm min-h-[44px]">
-            <input
-              type="checkbox"
-              checked={draft.psaUpgraded}
+            <span className="text-text-secondary">Paid</span>
+          </div>
+          <div className="flex items-center gap-2 text-sm min-h-[44px]">
+            <OpsChip
+              tone="upgrade"
+              mode="toggle"
+              size="md"
+              pressed={draft.psaUpgraded}
               disabled={loading}
-              onChange={(e) => setDraft((prev) => ({ ...prev, psaUpgraded: e.target.checked }))}
-              className="w-4 h-4"
+              label="PSA upgraded"
+              onToggle={(next) => setDraft((prev) => ({ ...prev, psaUpgraded: next }))}
             />
-            PSA upgraded
-          </label>
+            <span className="text-text-secondary">PSA upgraded</span>
+          </div>
         </div>
 
         <div className="flex justify-end">

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import CustomerOrderLink from './CustomerOrderLink';
+import OpsChip from './OpsChip';
 import { formatHkd } from '@/lib/grading/admin-format';
 import { uploadIntakeItemImages, getOpsToken, resolveOpsImageUrl } from '@/lib/grading/admin-api';
 import type { AdminItem, AdminItemImage } from '@/lib/grading/admin-types';
@@ -227,23 +228,25 @@ export default function BatchCardsPanel({ items, disabled = false, onUpdateItem,
                         />
                       </td>
                       <td className="px-2 py-1 text-center">
-                        <input
-                          type="checkbox"
-                          checked={item.isPaid}
+                        <OpsChip
+                          tone="paid"
+                          mode="toggle"
+                          size="sm"
+                          pressed={item.isPaid}
                           disabled={disabled}
-                          onChange={(e) => onUpdateItem(item.id, { isPaid: e.target.checked })}
-                          aria-label={`Paid ${name}`}
-                          className="h-4 w-4"
+                          label={`Paid: ${name}`}
+                          onToggle={(next) => onUpdateItem(item.id, { isPaid: next })}
                         />
                       </td>
                       <td className="px-2 py-1 text-center">
-                        <input
-                          type="checkbox"
-                          checked={item.psaUpgraded}
+                        <OpsChip
+                          tone="upgrade"
+                          mode="toggle"
+                          size="sm"
+                          pressed={item.psaUpgraded}
                           disabled={disabled}
-                          onChange={(e) => onUpdateItem(item.id, { psaUpgraded: e.target.checked })}
-                          aria-label={`PSA upgraded ${name}`}
-                          className="h-4 w-4"
+                          label={`PSA upgraded: ${name}`}
+                          onToggle={(next) => onUpdateItem(item.id, { psaUpgraded: next })}
                         />
                       </td>
                       <td className="px-2 py-1">

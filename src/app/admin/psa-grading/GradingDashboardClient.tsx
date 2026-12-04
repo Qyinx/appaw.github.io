@@ -6,6 +6,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   invalidateGradingListCache,
   loadGradingDashboard,
+  markCustomerOrderAllPaid,
 } from '@/lib/grading/admin-api';
 import { setOrderPickedUp } from '@/lib/grading/set-order-picked-up';
 import type { AdminBatch, AdminCustomerOrder, AdminPaymentSummary } from '@/lib/grading/admin-types';
@@ -317,6 +318,21 @@ export default function GradingDashboardClient() {
     },
     [],
   );
+
+  const handleMarkAllPaid = useCallback(async (orderId: number) => {
+    try {
+      setError('');
+      const { paymentSummary } = await markCustomerOrderAllPaid(orderId);
+      setPaymentMap((prev) => ({ ...prev, [orderId]: paymentSummary }));
+      setCustomerOrders((prev) =>
+        prev.map((order) =>
+          order.id === orderId ? { ...order, paymentSummary } : order,
+        ),
+      );
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    }
+  }, []);
 
   const filteredBatches = useMemo(
     () =>
@@ -651,6 +667,7 @@ export default function GradingDashboardClient() {
             loading={loading}
             emptyMessage="No unsettled orders after submit."
             onTogglePickedUp={handleTogglePickedUp}
+            onMarkAllPaid={handleMarkAllPaid}
           />
         </section>
       )}

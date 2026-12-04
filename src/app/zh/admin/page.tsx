@@ -21,11 +21,6 @@ const TOOLS = [
     label: 'PSA 評級代送',
     description: '點收、批次、顧客訂單、PSA sync。',
   },
-  {
-    href: '/zh/admin/snkr-buyback-images/',
-    label: 'SNKR 卡圖對照',
-    description: '對照買取 card_id 同卡面檔名。',
-  },
 ] as const;
 
 export default function AdminHubZhPage() {
