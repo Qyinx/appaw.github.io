@@ -3,8 +3,9 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import React, { useEffect, useMemo, useState } from 'react';
-import { createBatch, listBatches } from '@/lib/grading/admin-api';
+import { createBatch, listBatches, listPartners } from '@/lib/grading/admin-api';
 import { batchDetailHref } from '@/lib/grading/admin-routes';
+import type { AdminPartner } from '@/lib/grading/admin-types';
 import {
   formatBatchReferenceCode,
   isValidBatchReferenceCode,
@@ -22,6 +23,10 @@ import {
   type PublicBoardStatus,
 } from '@/lib/grading/public-board';
 import AdminCutoffPicker, { cutoffLocalToIso } from '../../components/AdminCutoffPicker';
+import AdminPartnerPicker from '../../components/AdminPartnerPicker';
+
+/** Default 138 Arena — matches backend DEFAULT_GRADING_PARTNER_ID. */
+const DEFAULT_PARTNER_ID = '00000000-0000-4000-8000-000000000138';
 
 function parseNumericInput(value: string): number | null {
   const trimmed = value.trim();
@@ -49,6 +54,9 @@ export default function GradingBatchNewClient() {
   const [completedStepIndex, setCompletedStepIndex] = useState(0);
   const [publicBoardStatus, setPublicBoardStatus] = useState<PublicBoardStatus>('hidden');
   const [intakeCutoffLocal, setIntakeCutoffLocal] = useState('');
+  const [partners, setPartners] = useState<AdminPartner[]>([]);
+  const [partnerId, setPartnerId] = useState(DEFAULT_PARTNER_ID);
+  const [partnersLoading, setPartnersLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
@@ -56,6 +64,29 @@ export default function GradingBatchNewClient() {
     void listBatches()
       .then((batches) => setExistingBatchRefs(batches.map((batch) => batch.referenceCode)))
       .catch(() => setExistingBatchRefs([]));
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    setPartnersLoading(true);
+    void listPartners()
+      .then((rows) => {
+        if (cancelled) return;
+        setPartners(rows);
+        setPartnerId((current) => {
+          if (rows.some((p) => p.id === current)) return current;
+          return rows[0]?.id ?? current;
+        });
+      })
+      .catch(() => {
+        if (!cancelled) setPartners([]);
+      })
+      .finally(() => {
+        if (!cancelled) setPartnersLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const parsedYear = parseInt(year, 10);
@@ -105,6 +136,7 @@ export default function GradingBatchNewClient() {
         completedStepIndex,
         publicBoardStatus,
         intakeCutoffAt: cutoffLocalToIso(intakeCutoffLocal),
+        partnerId: partnerId || undefined,
       });
       router.push(batchDetailHref(batch.referenceCode));
     } catch (e) {
@@ -253,6 +285,15 @@ export default function GradingBatchNewClient() {
           </select>
           <p className="text-xs text-text-muted mt-1">{completedStepLabel(completedStepIndex)}</p>
         </div>
+
+        <AdminPartnerPicker
+          id="new-batch-partner"
+          partners={partners}
+          value={partnerId}
+          onChange={setPartnerId}
+          loading={partnersLoading}
+          disabled={saving}
+        />
 
         <div className="grid gap-3 sm:grid-cols-2 border-t border-border-default pt-4">
           <div>

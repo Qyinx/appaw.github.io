@@ -19,6 +19,7 @@ import type {
   AdminImportBatchImagesResult,
   AdminIntakePayload,
   AdminItem,
+  AdminPartner,
   AdminPsaSyncRunResult,
   AdminPsaSyncStatus,
   AdminUpdateBatchPayload,
@@ -234,6 +235,7 @@ export type AdminListRange = {
 export type GradingDashboardData = {
   batches: AdminBatch[];
   customerOrders: AdminCustomerOrder[];
+  partners: AdminPartner[];
 };
 
 const LIST_CACHE_MS = 5000;
@@ -306,10 +308,27 @@ export async function loadGradingDashboard(opts?: {
   const promise = Promise.all([
     listBatches(opts?.range, force),
     listCustomerOrders(opts?.range, force),
-  ]).then(([batches, customerOrders]) => ({ batches, customerOrders }));
+    listPartners(force),
+  ]).then(([batches, customerOrders, partners]) => ({
+    batches,
+    customerOrders,
+    partners,
+  }));
 
   dashboardLoadCache = { key: cacheKey, at: Date.now(), promise };
   return promise;
+}
+
+export async function listPartners(force = false): Promise<AdminPartner[]> {
+  return cachedListGet(
+    'partners',
+    async () => {
+      const res = await gradingOpsFetch('/grading/partners');
+      const payload = (await parseJsonResponse(res)) as { partners?: AdminPartner[] };
+      return payload.partners ?? [];
+    },
+    force,
+  );
 }
 
 export async function listBatches(range?: AdminListRange, force = false): Promise<AdminBatch[]> {

@@ -2,6 +2,16 @@ import { parseBatchReferenceCode } from './batch-reference-code';
 import type { GradingServicePlan } from './reference-code';
 import type { PublicBoardStatus } from './public-board';
 
+/** Intake / pickup venue from grading_partners. */
+export interface AdminPartner {
+  id: string;
+  slug: string;
+  name: string;
+  addressLine?: string | null;
+  mapsUrl?: string | null;
+  instagramUrl?: string | null;
+}
+
 export interface AdminBatch {
   id: string;
   /** PSA batch reference, BAT-YYYY-MM-PLAN-R. */
@@ -26,6 +36,10 @@ export interface AdminBatch {
   publicBoardStatus?: PublicBoardStatus | null;
   /** Manual intake cutoff ISO datetime for the public board countdown. */
   intakeCutoffAt?: string | null;
+  /** Drop-off / pick-up venue (grading_partners id). */
+  partnerId?: string;
+  /** Nested partner when list/detail JOIN resolved. */
+  partner?: AdminPartner;
   createdAt?: string;
   updatedAt: string;
 }
@@ -38,7 +52,7 @@ export interface AdminCustomerOrder {
   customerName: string;
   phoneNumber: string;
   itemCount: number;
-  /** Customer collected cards at POKU. */
+  /** Customer collected cards at the batch partner venue. */
   pickedUp?: boolean;
   /** ISO datetime when marked picked up; null when not. */
   pickedUpAt?: string | null;
@@ -126,6 +140,7 @@ export interface AdminCreateBatchPayload {
   completedStepIndex?: number;
   publicBoardStatus?: PublicBoardStatus | null;
   intakeCutoffAt?: string | null;
+  partnerId?: string;
 }
 
 export interface AdminUpdateItemPayload {
@@ -196,6 +211,7 @@ export interface AdminUpdateBatchPayload {
   estShippingDate?: string | null;
   publicBoardStatus?: PublicBoardStatus | null;
   intakeCutoffAt?: string | null;
+  partnerId?: string;
 }
 
 export interface AdminReorderItemsPayload {

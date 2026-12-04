@@ -12,6 +12,7 @@ import AdminCutoffPicker, {
   cutoffLocalToIso,
   isoToDatetimeLocal,
 } from '../../components/AdminCutoffPicker';
+import AdminPartnerPicker from '../../components/AdminPartnerPicker';
 import { replaceBrowserSearchParams, useBrowserSearch } from '@/hooks/useBrowserSearch';
 import {
   deleteBatch,
@@ -19,6 +20,7 @@ import {
   invalidateBatchOrders,
   listCustomerOrders,
   listItemsForBatch,
+  listPartners,
   updateBatch,
   updateItem,
 } from '@/lib/grading/admin-api';
@@ -34,8 +36,11 @@ import type {
   AdminBatch,
   AdminCustomerOrder,
   AdminItem,
+  AdminPartner,
   AdminPaymentSummary,
 } from '@/lib/grading/admin-types';
+
+const DEFAULT_PARTNER_ID = '00000000-0000-4000-8000-000000000138';
 import {
   BATCH_CARD_EDIT_STEP,
   EMPTY_PAYMENT_SUMMARY,
@@ -71,6 +76,7 @@ function applyBatchFields(
     setDraftEstShippingDate: (v: string) => void;
     setPublicBoardStatus: (v: PublicBoardStatus) => void;
     setIntakeCutoffLocal: (v: string) => void;
+    setPartnerId: (v: string) => void;
   },
 ) {
   setters.setPsaSubmissionNumber(String(batch.psaSubmissionNumber ?? ''));
@@ -80,6 +86,7 @@ function applyBatchFields(
   setters.setDraftEstShippingDate(batch.estShippingDate ?? '');
   setters.setPublicBoardStatus(normalizePublicBoardStatus(batch.publicBoardStatus ?? 'hidden'));
   setters.setIntakeCutoffLocal(isoToDatetimeLocal(batch.intakeCutoffAt));
+  setters.setPartnerId(batch.partnerId || batch.partner?.id || DEFAULT_PARTNER_ID);
 }
 
 export default function GradingBatchDetailClient({ referenceCode }: Props) {
@@ -108,6 +115,9 @@ export default function GradingBatchDetailClient({ referenceCode }: Props) {
   const [draftEstShippingDate, setDraftEstShippingDate] = useState('');
   const [publicBoardStatus, setPublicBoardStatus] = useState<PublicBoardStatus>('hidden');
   const [intakeCutoffLocal, setIntakeCutoffLocal] = useState('');
+  const [partnerId, setPartnerId] = useState(DEFAULT_PARTNER_ID);
+  const [partners, setPartners] = useState<AdminPartner[]>([]);
+  const [partnersLoading, setPartnersLoading] = useState(true);
 
   const [loading, setLoading] = useState(true);
   const [ordersLoading, setOrdersLoading] = useState(false);
@@ -133,9 +143,18 @@ export default function GradingBatchDetailClient({ referenceCode }: Props) {
       setDraftEstShippingDate,
       setPublicBoardStatus,
       setIntakeCutoffLocal,
+      setPartnerId,
     }),
     [],
   );
+
+  useEffect(() => {
+    setPartnersLoading(true);
+    void listPartners()
+      .then(setPartners)
+      .catch(() => setPartners([]))
+      .finally(() => setPartnersLoading(false));
+  }, []);
 
   const loadSummary = useCallback(
     async (force = false) => {
@@ -280,6 +299,7 @@ export default function GradingBatchDetailClient({ referenceCode }: Props) {
     if (!batch) return false;
     const savedStatus = normalizePublicBoardStatus(batch.publicBoardStatus ?? 'hidden');
     const savedCutoff = isoToDatetimeLocal(batch.intakeCutoffAt);
+    const savedPartnerId = batch.partnerId || batch.partner?.id || DEFAULT_PARTNER_ID;
     return (
       parseNumericInput(psaSubmissionNumber) !== batch.psaSubmissionNumber ||
       parseNumericInput(psaOrderNumber) !== batch.psaOrderNumber ||
@@ -287,7 +307,8 @@ export default function GradingBatchDetailClient({ referenceCode }: Props) {
       normalizeBatchNotesHtml(draftNotes) !== normalizeBatchNotesHtml(batch.notes) ||
       (draftEstShippingDate.trim() || null) !== (batch.estShippingDate ?? null) ||
       publicBoardStatus !== savedStatus ||
-      intakeCutoffLocal !== savedCutoff
+      intakeCutoffLocal !== savedCutoff ||
+      partnerId !== savedPartnerId
     );
   }, [
     batch,
@@ -298,6 +319,7 @@ export default function GradingBatchDetailClient({ referenceCode }: Props) {
     draftEstShippingDate,
     publicBoardStatus,
     intakeCutoffLocal,
+    partnerId,
   ]);
 
   const itemsDirty = useMemo(
@@ -366,6 +388,7 @@ export default function GradingBatchDetailClient({ referenceCode }: Props) {
           estShippingDate: draftEstShippingDate.trim() || null,
           publicBoardStatus,
           intakeCutoffAt: cutoffLocalToIso(intakeCutoffLocal),
+          partnerId,
         });
         nextBatch = summary.batch;
         setBatch(nextBatch);
@@ -694,6 +717,16 @@ export default function GradingBatchDetailClient({ referenceCode }: Props) {
                 onChange={setIntakeCutoffLocal}
                 disabled={saving}
                 hint="Local time. Used for the hub board countdown."
+              />
+            </div>
+            <div>
+              <AdminPartnerPicker
+                id="batch-partner"
+                partners={partners}
+                value={partnerId}
+                onChange={setPartnerId}
+                loading={partnersLoading}
+                disabled={saving || deleting}
               />
             </div>
             <div className="sm:col-span-1 lg:col-span-2">

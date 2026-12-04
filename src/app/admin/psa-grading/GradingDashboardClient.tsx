@@ -10,33 +10,41 @@ import {
 import { setOrderPickedUp } from '@/lib/grading/set-order-picked-up';
 import type { AdminBatch, AdminCustomerOrder, AdminPaymentSummary } from '@/lib/grading/admin-types';
 import { EMPTY_PAYMENT_SUMMARY, parseServicePlanLabel } from '@/lib/grading/admin-types';
+import {
+  EXCEL_PENDING_FROM_STEP,
+  computeDashboardKpis,
+  filterUnpaidQueueOrders,
+  orderPaymentBucket,
+  partnerDisplayName,
+} from '@/lib/grading/admin-dashboard-stats';
 import { completedStepLabel, stepSelectOptions } from '@/lib/grading/admin-utils';
 import AdminCustomerOrdersTable from './components/AdminCustomerOrdersTable';
 import BatchReferenceLink from './components/BatchReferenceLink';
-import PlanProgressRails from './components/PlanProgressRails';
+import DashboardCharts from './components/DashboardCharts';
+import DashboardKpiStrip from './components/DashboardKpiStrip';
+import PipelineStatusBoard from './components/PipelineStatusBoard';
 import PsaSyncPanel from './components/PsaSyncPanel';
 import ServicePlanBadge from './components/ServicePlanBadge';
 
-/** Primary dashboard views — plan rails + stage queues + full filtered list. */
-type DashboardTab = 'plans' | 'recording' | 'pickup' | 'all';
+/** Primary dashboard views — overview board + stage queues + full filtered list. */
+type DashboardTab = 'overview' | 'unpaid' | 'recording' | 'pickup' | 'all';
 type AllView = 'batches' | 'orders';
 type PaymentFilter = 'all' | 'full' | 'partial' | 'unpaid';
 
-/** Show Excel-pending warn after Holder & Label Review — Completing (step 9) onward. */
-const EXCEL_PENDING_FROM_STEP = 9;
-
-function paymentStatus(summary: AdminPaymentSummary): PaymentFilter {
-  if (summary.totalCount === 0) return 'unpaid';
-  if (summary.paidCount === summary.totalCount) return 'full';
-  if (summary.paidCount === 0) return 'unpaid';
-  return 'partial';
-}
-
 function parseDashboardTab(raw: string | null): DashboardTab {
-  if (raw === 'pickup' || raw === 'recording' || raw === 'all' || raw === 'plans') return raw;
-  // Legacy Batches / Orders tabs → All
+  if (
+    raw === 'pickup' ||
+    raw === 'recording' ||
+    raw === 'all' ||
+    raw === 'unpaid' ||
+    raw === 'overview'
+  ) {
+    return raw;
+  }
+  // Legacy Plans / Batches / Orders → overview or all
+  if (raw === 'plans') return 'overview';
   if (raw === 'batches' || raw === 'orders') return 'all';
-  return 'plans';
+  return 'overview';
 }
 
 function parseAllView(tabRaw: string | null, viewRaw: string | null): AllView {
@@ -72,14 +80,15 @@ function BatchTable({
   emptyMessage: string;
 }) {
   return (
-    <section className="panel p-4">
-      <div className="overflow-x-auto max-h-[70vh] overflow-y-auto">
-        <table className="w-full table-fixed text-sm min-w-[1020px]">
+    <section className="panel p-4 min-w-0 max-w-full">
+      <div className="overflow-x-auto max-h-[70vh] overflow-y-auto min-w-0 max-w-full">
+        <table className="w-full table-fixed text-sm min-w-[960px]">
           <thead>
             <tr className="text-left border-b border-border-default">
               <th className="sticky top-0 z-[1] py-2 pr-2 w-44 bg-surface-panel">Reference ID</th>
               <th className="sticky top-0 z-[1] py-2 pr-2 w-36 bg-surface-panel">Created</th>
               <th className="sticky top-0 z-[1] py-2 pr-2 w-28 bg-surface-panel">Plan</th>
+              <th className="sticky top-0 z-[1] py-2 pr-2 w-32 bg-surface-panel">Store</th>
               <th className="sticky top-0 z-[1] py-2 pr-2 w-28 bg-surface-panel">PSA Submission</th>
               <th className="sticky top-0 z-[1] py-2 pr-2 w-28 bg-surface-panel">PSA Order</th>
               <th className="sticky top-0 z-[1] py-2 pr-2 w-48 bg-surface-panel">Progress</th>
@@ -105,6 +114,9 @@ function BatchTable({
                   </td>
                   <td className="py-2 pr-2">
                     <ServicePlanBadge plan={plan} />
+                  </td>
+                  <td className="py-2 pr-2 text-xs text-text-secondary truncate" title={partnerDisplayName(batch)}>
+                    {partnerDisplayName(batch)}
                   </td>
                   <td className="py-2 pr-2 font-mono text-xs">
                     {batch.psaSubmissionNumber ?? '—'}
@@ -133,7 +145,7 @@ function BatchTable({
             })}
             {!loading && batches.length === 0 && (
               <tr>
-                <td colSpan={9} className="py-6 text-center text-text-muted">
+                <td colSpan={10} className="py-6 text-center text-text-muted">
                   {emptyMessage}
                 </td>
               </tr>
@@ -168,7 +180,6 @@ export default function GradingDashboardClient() {
     (patch: Record<string, string | null>) => {
       const next = new URLSearchParams(searchParams.toString());
       for (const [key, value] of Object.entries(patch)) {
-        // `all` clears filter keys only — tab=all is a real view
         const clearAll =
           value === 'all' && (key === 'progress' || key === 'batch' || key === 'payment');
         if (value === null || value === '' || clearAll) {
@@ -177,8 +188,8 @@ export default function GradingDashboardClient() {
           next.set(key, value);
         }
       }
-        // Default tab is plans — keep URL clean
-      if (next.get('tab') === 'plans') next.delete('tab');
+      // Default tab is overview — keep URL clean
+      if (next.get('tab') === 'overview') next.delete('tab');
       const qs = next.toString();
       router.replace(qs ? `?${qs}` : '?', { scroll: false });
     },
@@ -187,16 +198,12 @@ export default function GradingDashboardClient() {
 
   const setTab = useCallback(
     (tab: DashboardTab) => {
-      if (tab === 'plans') {
+      if (tab === 'overview') {
         updateParams({ tab: null, view: null });
         return;
       }
-      if (tab === 'recording') {
-        updateParams({ tab: 'recording', view: null });
-        return;
-      }
-      if (tab === 'pickup') {
-        updateParams({ tab: 'pickup', view: null });
+      if (tab === 'unpaid' || tab === 'recording' || tab === 'pickup') {
+        updateParams({ tab, view: null });
         return;
       }
       updateParams({ tab: 'all' });
@@ -209,7 +216,9 @@ export default function GradingDashboardClient() {
     setLoading(true);
     try {
       if (force) invalidateGradingListCache();
-      const { batches: batchRows, customerOrders: orderRows } = await loadGradingDashboard({ force });
+      const { batches: batchRows, customerOrders: orderRows } = await loadGradingDashboard({
+        force,
+      });
       setBatches(batchRows);
       setCustomerOrders(orderRows);
 
@@ -231,6 +240,16 @@ export default function GradingDashboardClient() {
 
   const q = batchSearch.trim().toLowerCase();
   const orderQ = orderSearch.trim().toLowerCase();
+
+  const kpis = useMemo(
+    () => computeDashboardKpis(batches, customerOrders, paymentMap),
+    [batches, customerOrders, paymentMap],
+  );
+
+  const unpaidOrders = useMemo(
+    () => filterUnpaidQueueOrders(customerOrders, batches, paymentMap),
+    [customerOrders, batches, paymentMap],
+  );
 
   const excelPendingBatches = useMemo(
     () =>
@@ -269,7 +288,6 @@ export default function GradingDashboardClient() {
       customerOrders
         .filter((o) => pickupBatchRefs.has(o.batchReferenceCode))
         .sort((a, b) => {
-          // Group by batch create date (newest first), then pending pickup first.
           const aCreated = pickupBatchCreatedAt.get(a.batchReferenceCode);
           const bCreated = pickupBatchCreatedAt.get(b.batchReferenceCode);
           const aMs = aCreated ? Date.parse(aCreated) : NaN;
@@ -306,11 +324,13 @@ export default function GradingDashboardClient() {
         .filter((b) => {
           const createdIso = (b.createdAt ?? '').toLowerCase();
           const createdLocal = formatBatchWhen(b.createdAt).toLowerCase();
+          const store = partnerDisplayName(b).toLowerCase();
           const matchesSearch =
             !q ||
             b.referenceCode.toLowerCase().includes(q) ||
             String(b.psaSubmissionNumber ?? '').includes(q) ||
             String(b.psaOrderNumber ?? '').includes(q) ||
+            store.includes(q) ||
             createdIso.includes(q) ||
             createdLocal.includes(q);
           const matchesProgress =
@@ -337,7 +357,7 @@ export default function GradingDashboardClient() {
           const matchesPayment =
             paymentFilter === 'all' ||
             !summary ||
-            paymentStatus(summary) === paymentFilter;
+            orderPaymentBucket(summary) === paymentFilter;
           return matchesSearch && matchesBatch && matchesPayment;
         })
         .sort((a, b) => {
@@ -349,7 +369,7 @@ export default function GradingDashboardClient() {
   );
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 min-w-0 max-w-full">
       <PsaSyncPanel />
 
       {excelPendingBatches.length > 0 ? (
@@ -363,15 +383,15 @@ export default function GradingDashboardClient() {
           </span>
           <span className="text-text-secondary">
             {' '}
-            — step 9+, PSA CSV not applied yet. Check Plans chips or All → Batches.
+            — step 9+, PSA CSV not applied yet. Open batch → Cards to import.
           </span>
         </div>
       ) : null}
 
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3 min-w-0">
         <div className="flex flex-wrap items-center justify-between gap-3 min-w-0">
           <div
-            className="collection-filter-pills collection-filter-pills--scroll w-fit max-w-full overflow-x-auto"
+            className="collection-filter-pills collection-filter-pills--scroll w-full sm:w-fit max-w-full overflow-x-auto min-w-0"
             role="tablist"
             aria-label="Dashboard view"
           >
@@ -379,12 +399,23 @@ export default function GradingDashboardClient() {
               type="button"
               role="tab"
               className="collection-filter-pill"
-              aria-selected={activeTab === 'plans'}
-              aria-pressed={activeTab === 'plans'}
-              onClick={() => setTab('plans')}
+              aria-selected={activeTab === 'overview'}
+              aria-pressed={activeTab === 'overview'}
+              onClick={() => setTab('overview')}
             >
-              Plans
+              Overview
               <span className="ml-1.5 font-mono tabular-nums opacity-70">{batches.length}</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              className="collection-filter-pill"
+              aria-selected={activeTab === 'unpaid'}
+              aria-pressed={activeTab === 'unpaid'}
+              onClick={() => setTab('unpaid')}
+            >
+              Unpaid
+              <span className="ml-1.5 font-mono tabular-nums opacity-70">{unpaidOrders.length}</span>
             </button>
             <button
               type="button"
@@ -425,10 +456,17 @@ export default function GradingDashboardClient() {
           </button>
         </div>
 
-        {activeTab === 'plans' && (
+        {activeTab === 'overview' && (
           <p className="text-sm text-text-muted">
-            One rail per plan level (Premier → Value Bulk). Batch chips sit on their pipeline
-            step and list order IDs for quick open.
+            Ops home — KPIs, pipeline board, and charts. Queues for unpaid, recording, and pickup
+            are separate tabs.
+          </p>
+        )}
+
+        {activeTab === 'unpaid' && (
+          <p className="text-sm text-text-muted">
+            Submitted batches (step ≥ 1): unpaid only before pickup; unpaid + partial at steps
+            9–10. Oldest first.
           </p>
         )}
 
@@ -488,7 +526,7 @@ export default function GradingDashboardClient() {
                     id="batch-search"
                     value={batchSearch}
                     onChange={(e) => updateParams({ q: e.target.value, tab: 'all' })}
-                    placeholder="Reference, create date, PSA submission, PSA order…"
+                    placeholder="Reference, store, create date, PSA submission, PSA order…"
                     className="w-full border border-border-default bg-surface-bg px-3 py-2 min-h-[44px]"
                   />
                 </div>
@@ -584,8 +622,37 @@ export default function GradingDashboardClient() {
       {loading && <p className="text-text-muted text-sm">Loading…</p>}
       {error && <p className="text-accent-danger text-sm">{error}</p>}
 
-      {activeTab === 'plans' && (
-        <PlanProgressRails batches={batches} orders={customerOrders} loading={loading} />
+      {activeTab === 'overview' && (
+        <div className="space-y-4 min-w-0 max-w-full">
+          <DashboardKpiStrip
+            kpis={kpis}
+            onSelectTab={(tab) => setTab(tab)}
+          />
+          <PipelineStatusBoard
+            batches={batches}
+            orders={customerOrders}
+            paymentMap={paymentMap}
+            loading={loading}
+          />
+          <DashboardCharts
+            batches={batches}
+            orders={customerOrders}
+            paymentMap={paymentMap}
+          />
+        </div>
+      )}
+
+      {activeTab === 'unpaid' && (
+        <section className="panel p-4 space-y-3 min-w-0 max-w-full">
+          <h3 className="text-sm font-semibold text-text-primary">Unpaid after submit</h3>
+          <AdminCustomerOrdersTable
+            orders={unpaidOrders}
+            paymentMap={paymentMap}
+            loading={loading}
+            emptyMessage="No unsettled orders after submit."
+            onTogglePickedUp={handleTogglePickedUp}
+          />
+        </section>
       )}
 
       {activeTab === 'recording' && (
@@ -625,7 +692,7 @@ export default function GradingDashboardClient() {
       )}
 
       {activeTab === 'all' && allView === 'orders' && (
-        <section className="panel p-4">
+        <section className="panel p-4 min-w-0 max-w-full">
           <AdminCustomerOrdersTable
             orders={filteredOrders}
             paymentMap={paymentMap}

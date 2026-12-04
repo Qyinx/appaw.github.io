@@ -61,7 +61,7 @@ export default function AdminCustomerOrdersTable({
       : '860px';
 
   return (
-    <div className="overflow-x-auto max-h-[70vh] overflow-y-auto">
+    <div className="overflow-x-auto max-h-[70vh] overflow-y-auto min-w-0 max-w-full">
       <table className="w-full table-fixed text-sm" style={{ minWidth }}>
         <thead>
           <tr className="text-left border-b border-border-default">

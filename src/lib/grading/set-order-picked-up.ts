@@ -25,7 +25,7 @@ async function parseOpsJson(res: Response): Promise<unknown> {
   return payload;
 }
 
-/** Mark / clear whether the customer collected cards at POKU. */
+/** Mark / clear whether the customer collected cards at the batch partner venue. */
 export async function setOrderPickedUp(
   orderId: number,
   pickedUp: boolean,

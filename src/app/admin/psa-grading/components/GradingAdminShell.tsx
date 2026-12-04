@@ -29,7 +29,7 @@ export default function GradingAdminShell({ children }: Props) {
           <p className="text-accent-brand text-[10px] uppercase tracking-[0.2em] font-semibold">
             PSA Grading Ops
           </p>
-          <p className="text-sm font-semibold leading-tight text-text-primary">Admin Dashboard</p>
+          <p className="text-sm font-semibold leading-tight text-text-primary">Ops home</p>
         </div>
         <nav className="flex flex-wrap items-center gap-2" aria-label="PSA grading admin">
           {NAV.map((item) => {
@@ -61,8 +61,8 @@ export default function GradingAdminShell({ children }: Props) {
   });
 
   return (
-    <div className="min-h-dvh bg-surface-bg text-text-primary">
-      <div className="w-full max-w-none px-[var(--space-page-x)] py-6">{children}</div>
+    <div className="min-h-dvh bg-surface-bg text-text-primary overflow-x-hidden">
+      <div className="w-full max-w-none min-w-0 px-[var(--space-page-x)] py-6">{children}</div>
     </div>
   );
 }
