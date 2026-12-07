@@ -179,6 +179,22 @@ const nextConfig = {
         destination: '/zh/business/',
         permanent: true,
       },
+      // Doubled locale prefix (already-localized `/zh/...` hrefs passed through LocalLink).
+      {
+        source: '/zh/zh',
+        destination: '/zh/',
+        permanent: true,
+      },
+      {
+        source: '/zh/zh/',
+        destination: '/zh/',
+        permanent: true,
+      },
+      {
+        source: '/zh/zh/:path*',
+        destination: '/zh/:path*',
+        permanent: true,
+      },
     ];
   },
   // Proxy image requests through Next.js in dev to avoid CORS issues.

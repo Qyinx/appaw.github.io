@@ -184,7 +184,7 @@ const guide: GuideContent = {
       title: '2026-12-01: Bulk grading reopens for Collectors Club members',
       paragraphs: [
         'From 1 December 2026, PSA reopened the Bulk tier for active Collectors Club members. The official price is US$31.99 per card (US$24.99 before the pause), the submission minimum drops from 20 cards to 15, each member may submit up to 50 Bulk cards per month (the limit resets on the first of each month), the maximum insured value is USD 500 per card, and the estimated turnaround is 90–110 business days (PSA says that is 50 business days shorter than the pre-pause estimate). PSA also states that, with Bulk’s return, its full range of grading services is once again available.',
-        'PSA says Bulk is about 20% less than Value, or US$8 less per card—US$400 on a 50-card submission. From 1 December, eligible members who can use Bulk therefore have a lower per-card official price than Value. The monthly cap is a reopening measure; PSA says it is not a long-term goal and will be reviewed as capacity grows. Whether Appaw accepts Bulk submissions, and any corresponding service fee, follows the service page on the day you book; this page does not quote a separate price.',
+        'PSA says Bulk is about 20% less than Value, or US$8 less per card—US$400 on a 50-card submission. From 1 December, eligible members who can use Bulk therefore have a lower per-card official price than Value. The monthly cap is a reopening measure; PSA says it is not a long-term goal and will be reviewed as capacity grows. Appaw Store lists Value Bulk at HKD 320 on the [PSA grading submission](/business/psa-grading/) page (quota-limited); confirm availability when you book.',
       ],
       callout:
         'Estimated turnaround times are PSA estimates only and start when the order is entered into PSA’s system. Bulk is limited to active Collectors Club members and is subject to the per-order minimum and monthly cap.',
@@ -216,7 +216,7 @@ const guide: GuideContent = {
     },
     {
       q: 'Which cards suit the Value tier now that it has reopened?',
-      a: 'Cards with a declared value up to USD 500 that are not time-sensitive; the estimate is ~90–100 business days. If the graded value exceeds the cap, PSA may upgrade the service level and charge the difference, so check recent sold prices first.',
+      a: 'Cards with a declared value up to USD 500 that are not time-sensitive; PSA’s current Value estimate is ~75–85 business days (Value Bulk ~90–110). If the graded value exceeds the cap, PSA may upgrade the service level and charge the difference, so check recent sold prices first.',
     },
     {
       q: 'How often is this page updated?',
@@ -232,7 +232,7 @@ const guide: GuideContent = {
     },
     {
       q: 'What are the terms now that Bulk has reopened?',
-      a: 'From 1 December 2026, Bulk is limited to active Collectors Club members: US$31.99 per card, a 15-card minimum, a 50-card monthly cap, a USD 500 maximum insured value per card, and an estimated 90–110 business days. PSA says it is about 20% cheaper than Value. Whether Appaw accepts Bulk follows the service page on the day you book.',
+      a: 'From 1 December 2026, Bulk is limited to active Collectors Club members: US$31.99 per card, a 15-card minimum, a 50-card monthly cap, a USD 500 maximum insured value per card, and an estimated 90–110 business days. PSA says it is about 20% cheaper than Value. Appaw Store lists Value Bulk at HKD 320; availability and quota follow the service page on the day you book.',
     },
   ],
   midCta: {

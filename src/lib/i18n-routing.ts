@@ -10,11 +10,13 @@ export function isZhPath(pathname: string): boolean {
   return path === '/zh' || path.startsWith('/zh/');
 }
 
-/** Strip `/zh` prefix and return the English route path. */
+/** Strip one or more `/zh` prefixes and return the English route path. */
 export function stripZhPrefix(pathname: string): string {
-  const path = normalizePath(pathname);
-  if (path === '/zh') return '/';
-  if (path.startsWith('/zh/')) return path.slice(3) || '/';
+  let path = normalizePath(pathname);
+  // Repeat so a doubled `/zh/zh/...` path cannot be re-prefixed.
+  while (path === '/zh' || path.startsWith('/zh/')) {
+    path = path === '/zh' ? '/' : path.slice(3) || '/';
+  }
   return path;
 }
 
@@ -40,7 +42,8 @@ export function localizedHref(href: string, language: Language): string {
   if (href.startsWith('#')) return href;
 
   const { pathname, suffix } = splitHref(href);
-  const clean = normalizePath(pathname);
+  // Idempotent: content that already used `/zh/...` must not become `/zh/zh/...`.
+  const clean = stripZhPrefix(pathname);
   if (language === 'zh') {
     return clean === '/' ? `/zh/${suffix}` : `/zh${clean}/${suffix}`;
   }

@@ -20,7 +20,7 @@ Chinese (zh-HK) mirror: prefix any public path with `/zh/` (e.g. https://appaw.s
 | Product | https://appaw.store/products/psa-protectors/ | https://appaw.store/zh/products/psa-protectors/ | Full specs, FAQ, JSON-LD Product schema |
 | Centering tool | https://appaw.store/tools/card-centering/ | https://appaw.store/zh/tools/card-centering/ | Free PSA 10 centering calculator; raw + graded slab photos; regrade vs reholder screening |
 | Services | https://appaw.store/business/ | https://appaw.store/zh/business/ | Protector + PSA grading submission overview |
-| PSA grading submission | https://appaw.store/business/psa-grading/ | https://appaw.store/zh/business/psa-grading/ | Hong Kong TCG PSA grading submission via POKU; face-to-face card intake; BAT batch status lookup; tiers from HKD 790 |
+| PSA grading submission | https://appaw.store/business/psa-grading/ | https://appaw.store/zh/business/psa-grading/ | Hong Kong TCG PSA grading submission via POKU; face-to-face card intake; BAT batch status lookup; tiers from HKD 320 |
 | Track PSA grading submission | https://appaw.store/business/psa-grading/track/ | https://appaw.store/zh/business/psa-grading/track/ | Phone + BAT reference code from POKU receipt |
 | Collection manager | https://appaw.store/collection/ | https://appaw.store/zh/collection/ | Free graded card inventory dashboard (landing only; sign-in required for app) |
 | About | https://appaw.store/about/ | https://appaw.store/zh/about/ | Brand story, Hong Kong origin |
@@ -52,7 +52,7 @@ Chinese (zh-HK) mirror: prefix any public path with `/zh/` (e.g. https://appaw.s
 1. **Partner venue:** POKU (formerly 138 Arena), Causeway Bay — https://www.instagram.com/poku.hk/ (銅鑼灣謝斐道522號1/F). POKU: venue & payment. Appaw: PSA grading submission service & follow-up. Protector pickup also here.
 2. **Online:** Etsy https://appawstore.etsy.com/ · Carousell https://www.carousell.com.hk/u/appaw.store/ · WhatsApp +852-9285-1189
 
-**PSA grading submission pricing (HKD display service fees, face-to-face POKU only; from 2026-10-04 HKT):** REG 790 · REH 550 · EXP 1850 · SPX 3200 · WALK 5300
+**PSA grading submission pricing (HKD display service fees, face-to-face POKU only; from 2026-10-04 HKT, Value Bulk from 2026-12-01):** VBLK 320 · VAL 390 · STD 580 · REG 790 · RHLD from 550 · EXP 1850 · SPX 3200 · WALK 5300
 
 ## Free tools & utilities
 

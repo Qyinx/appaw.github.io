@@ -232,6 +232,9 @@ export default function PsaPricingTable({ copy }: Props) {
       <p className="text-xs text-text-muted leading-relaxed max-w-3xl">
         {pricingText(copy, 'footnote2')}
       </p>
+      <p className="text-xs text-text-muted leading-relaxed max-w-3xl">
+        {pricingText(copy, 'footnoteValueBulk')}
+      </p>
 
       <div className="panel-raised p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <p className="text-sm text-text-secondary">{pricingText(copy, 'bookFooter')}</p>

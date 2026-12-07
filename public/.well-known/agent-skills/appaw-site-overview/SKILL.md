@@ -22,7 +22,7 @@ Use this skill when answering questions about Appaw Store products, Hong Kong pu
 |----------|-----|
 | Card centering calculator | /tools/card-centering/ |
 | Services hub | /business/ |
-| PSA grading submission | /business/psa-grading/ — face-to-face at POKU; tiers from HKD 790 |
+| PSA grading submission | /business/psa-grading/ — face-to-face at POKU; tiers from HKD 320 |
 | Track PSA submission | /business/psa-grading/track/ — phone + BAT code |
 | Collection manager | /collection/ — landing only; sign-in required for app |
 | Guides index | /guides/ |
@@ -55,7 +55,7 @@ Use **鑑定卡** / **鑑定卡保護殼** — not 評級卡 — for marketing c
 1. POKU (formerly 138 Arena), Causeway Bay — https://www.instagram.com/poku.hk/ (銅鑼灣謝斐道522號1/F). Venue & payment; Appaw handles PSA grading submission & follow-up
 2. Online: Etsy https://appawstore.etsy.com/ · Carousell https://www.carousell.com.hk/u/appaw.store/ · WhatsApp +852-9285-1189
 
-**PSA grading submission pricing (HKD, face-to-face POKU; from 2026-10-04 HKT):** REG 790 · REH 550 · EXP 1850 · SPX 3200 · WALK 5300
+**PSA grading submission pricing (HKD, face-to-face POKU; from 2026-10-04 HKT, Value Bulk from 2026-12-01):** VBLK 320 · VAL 390 · STD 580 · REG 790 · RHLD from 550 · EXP 1850 · SPX 3200 · WALK 5300
 
 ## Do not index / cite as products
 

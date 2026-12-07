@@ -52,12 +52,14 @@ jobs:
         run: npm run build
 
       - name: Verify static export
-        run: test -f ./out/index.html && test -f ./out/.nojekyll && grep -q 'gh-pages-spa-fallback' ./out/404.html
+        run: test -f ./out/index.html && test -f ./out/.nojekyll && test -f ./out/.well-known/api-catalog && test -f ./out/.well-known/agent-skills/index.json && grep -q 'gh-pages-spa-fallback' ./out/404.html
 
+      # v5 drops dotpaths (.well-known, .nojekyll) unless include-hidden-files is true.
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./out
+          include-hidden-files: true
 
   deploy:
     environment:

@@ -5,9 +5,9 @@ const guide: GuideContent = {
   title: '香港 TCG 卡牌提交鑑定：POKU PSA評級代送鑑定流程',
   badge: '香港',
   lead:
-    '香港 TCG 收藏家如欲將寵物小精靈(寶可夢)、One Piece、Magic: The Gathering 或運動卡交 PSA 鑑定，可先於網站預約，再到銅鑼灣 POKU 當面辦理。Value 方案服務費由 HKD 390 起，於 POKU 現場支付；若有調整，由 Appaw Store 確認最終金額。憑登記的電話號碼及參考編號，可於網上查看批次現有進度。',
+    '香港 TCG 收藏家如欲將寵物小精靈(寶可夢)、One Piece、Magic: The Gathering 或運動卡交 PSA 鑑定，可先於網站預約，再到銅鑼灣 POKU 當面辦理。服務費由 HKD 320 起（Value Bulk），於 POKU 現場支付；若有調整，由 Appaw Store 確認最終金額。憑登記的電話號碼及參考編號，可於網上查看批次現有進度。',
   metaDescription:
-    '香港 TCG 提交 PSA 鑑定指南：銅鑼灣 POKU 當面辦理，Value 方案服務費 HKD 390 起，接受寵物小精靈(寶可夢)、One Piece、MTG 及運動卡裸卡或套袋卡。附面交流程、批次進度查詢、十四日取件期限與加價處理說明。不接受郵寄，須當面交收；各方案收費以預約當時價目表為準。',
+    '香港 TCG 提交 PSA 鑑定指南：銅鑼灣 POKU 當面辦理，服務費 HKD 320 起，接受寵物小精靈(寶可夢)、One Piece、MTG 及運動卡裸卡或套袋卡。附面交流程、批次進度查詢、十四日取件期限與加價處理說明。不接受郵寄，須當面交收；各方案收費以預約當時價目表為準。',
   published: '2026-07-13',
   updated: '2026-10-29',
   readTime: '9 分鐘',
@@ -21,7 +21,7 @@ const guide: GuideContent = {
     {
       label: '服務費',
       value:
-        'Value 方案由 HKD 390 起，由 POKU 現場收取；若有調整，由 Appaw Store 確認最終金額。完整價目見 PSA評級代送鑑定頁面',
+        '服務費由 HKD 320 起（Value Bulk），由 POKU 現場收取；若有調整，由 Appaw Store 確認最終金額。完整價目見 PSA評級代送鑑定頁面',
     },
     {
       label: '進度查詢',
@@ -109,7 +109,7 @@ const guide: GuideContent = {
     },
     {
       q: 'PSA評級代送鑑定服務費由多少起？',
-      a: 'Value 方案服務費由 HKD 390 起，由 POKU 現場收取；若有調整，由 Appaw Store 確認最終金額。公布方案為 Value、Standard、Priority、Express、Super Express、Premier 及 Reholder，各方案服務費與最高申報價值不同，收費以預約當時價目表為準。',
+      a: '服務費由 HKD 320 起（Value Bulk），由 POKU 現場收取；若有調整，由 Appaw Store 確認最終金額。公布方案為 Value Bulk、Value、Standard、Priority、Express、Super Express、Premier 及 Reholder，各方案服務費與最高申報價值不同，收費以預約當時價目表為準。',
     },
     {
       q: '如何查看批次現有進度？',

@@ -52,7 +52,7 @@ const guide: GuideContent = {
       id: 'how-to-measure',
       title: '如何量度每一邊',
       paragraphs: [
-        '建議使用數位游標卡尺，讀數可精確到 0.1 mm 或更細。若暫時沒有卡尺，可改用穩定放置的鋼尺配合高倍率放大，但重複量度同一邊時，誤差通常大於卡尺。數碼輔助方面，可拍攝正上方平視的微距照片，或使用掃描器取得平整圖，再以本站［[免費置中計算器](/zh/tools/card-centering/)］疊加導線輔助判讀；計算器預設邏輯多針對單框左右／上下，e-Series 仍須自行按兩組配對邊解讀讀數。',
+        '建議使用數位游標卡尺，讀數可精確到 0.1 mm 或更細。若暫時沒有卡尺，可改用穩定放置的鋼尺配合高倍率放大，但重複量度同一邊時，誤差通常大於卡尺。數碼輔助方面，可拍攝正上方平視的微距照片，或使用掃描器取得平整圖，再以本站［[免費置中計算器](/tools/card-centering/)］疊加導線輔助判讀；計算器預設邏輯多針對單框左右／上下，e-Series 仍須自行按兩組配對邊解讀讀數。',
         '每一邊只取一段平直邊框：卡外緣為起點，金邊內緣為終點。避開轉角、印刷溢墨與紙張變形位置。同一邊建議量兩至三次，取穩定重複出現的讀數，再記入筆記。',
         '拍攝或掃描時請由正上方平視卡面。傾斜角度會造成透視扭曲，可能令邊界判斷出現數個百分點誤差，尤其在幼框毫米極窄時更容易誤判。香港室內光線偏黃或反光強烈時，可改用散射柔光，避免金邊反光掩蓋真正的內緣位置。',
       ],
@@ -97,8 +97,8 @@ const guide: GuideContent = {
       title: '置中達標之後仍須檢查什麼',
       paragraphs: [
         '置中只是評級其中一項。邊角完整度、邊緣磨損、表面壓痕、印刷瑕疵與清潔狀態，同樣可拉低分數。e-Series 即便兩組配對邊漂亮，若四角發白或卡面有明顯刮痕，仍可能無法取得 PSA 10。',
-        '量度完成後若打算提交鑑定，建議再對照站內［[PSA 10 置中要求說明](/zh/guides/psa-10-centering-requirements/)］了解一般單框卡的正背面門檻差異，並參閱［[PSA 評級標準](/zh/guides/psa-grading-standards/)］理解各等級大致扣分邏輯。經濟面可同步估算鑑定費用與目標分數的市場價差，避免在置中僅勉強達標、其餘瑕疵偏多時仍支付完整費用。',
-        '香港藏家可於 Appaw 的［[PSA評級代送鑑定](/zh/business/psa-grading/)］流程預約，再到 POKU 面交評估卡況及提交。現場初步檢視僅供參考，最終分數由 PSA 決定。',
+        '量度完成後若打算提交鑑定，建議再對照站內［[PSA 10 置中要求說明](/guides/psa-10-centering-requirements/)］了解一般單框卡的正背面門檻差異，並參閱［[PSA 評級標準](/guides/psa-grading-standards/)］理解各等級大致扣分邏輯。經濟面可同步估算鑑定費用與目標分數的市場價差，避免在置中僅勉強達標、其餘瑕疵偏多時仍支付完整費用。',
+        '香港藏家可於 Appaw 的［[PSA評級代送鑑定](/business/psa-grading/)］流程預約，再到 POKU 面交評估卡況及提交。現場初步檢視僅供參考，最終分數由 PSA 決定。',
       ],
       bridge: '以下整理藏家在 e-Series 上最常犯的量度與判斷錯誤，方便提交鑑定前逐項排除。',
     },
@@ -149,14 +149,14 @@ const guide: GuideContent = {
     afterSectionId: 'two-paired-sides',
     title: '支付鑑定費用前先量對置中',
     body: '以平整掃描或卡尺讀數判斷兩組配對邊後，再決定是否值得支付鑑定費用。香港藏家可網上預約 PSA評級代送鑑定，再到 POKU 面交評估卡況及提交。',
-    primary: { label: '免費置中計算器', href: '/zh/tools/card-centering/' },
-    secondary: { label: 'PSA評級代送鑑定', href: '/zh/business/psa-grading/' },
+    primary: { label: '免費置中計算器', href: '/tools/card-centering/' },
+    secondary: { label: 'PSA評級代送鑑定', href: '/business/psa-grading/' },
   },
   cta: {
     title: '邊距達標後，安排提交鑑定',
     body: '若兩組配對邊落在 45／55 內，其餘狀況亦穩妥，可網上預約再到 POKU 面交評估卡況及提交。POKU 負責場務與收款；Appaw Store 負責 PSA評級代送鑑定與跟進。到店初步檢查僅作參考，最終分數由 PSA 決定。',
-    primary: { label: 'PSA評級代送鑑定', href: '/zh/business/psa-grading/' },
-    secondary: { label: 'PSA 10 置中要求說明', href: '/zh/guides/psa-10-centering-requirements/' },
+    primary: { label: 'PSA評級代送鑑定', href: '/business/psa-grading/' },
+    secondary: { label: 'PSA 10 置中要求說明', href: '/guides/psa-10-centering-requirements/' },
   },
   relatedSlugs: [
     'psa-10-centering-requirements',

@@ -152,7 +152,7 @@ export const zh: Translations = {
         badge: 'PSA評級代送鑑定',
         title: '香港PSA評級代送鑑定',
         description:
-          '於銅鑼灣 POKU 面交收件，由 Appaw Store 批次轉送 PSA。服務費 HKD 390 起，支援線上查看現有進度，交收時可即場討論卡況。',
+          '於銅鑼灣 POKU 面交收件，由 Appaw Store 批次轉送 PSA。服務費 HKD 320 起，支援線上查看現有進度，交收時可即場討論卡況。',
         cta: '了解 PSA評級代送鑑定',
       },
       guidesLink: '鑑定卡保護、防 UV、置中檢測與重新評級實用指南',
@@ -244,7 +244,7 @@ export const zh: Translations = {
       title: '香港PSA評級代送鑑定',
       description:
         '於銅鑼灣 POKU 面交收件，由 Appaw Store 穩妥批次轉送 PSA。批次進度可於網上查看，交收時 Appaw Store 亦會提供卡況評估，協助判斷評級效益。',
-      chips: ['POKU 面交', 'HKD 390 起', '拒絕郵寄風險', '線上進度查詢'],
+      chips: ['POKU 面交', 'HKD 320 起', '拒絕郵寄風險', '線上進度查詢'],
       cta: '了解 PSA評級代送鑑定',
       trackCta: '查詢批次進度',
       bookCta: '預約面交時段',
@@ -794,7 +794,7 @@ export const zh: Translations = {
     aeo: {
       title: '在香港如何將 TCG 卡牌提交 PSA 鑑定？',
       answer:
-        '香港的 TCG 玩家可以先線上預約銅鑼灣謝斐道 522 號 1/F（POKU）的面交時段，親自帶上寵物小精靈(寶可夢)、One Piece、運動卡或 MTG 卡牌（裸卡或含卡套皆可）。現場會確認適合的 PSA 服務等級，代為寄送，並提供專屬參考編號以便於網上查看現有進度。收件時亦可討論卡況，作為是否提交的參考。',
+        '香港的 TCG 玩家可以先線上預約銅鑼灣謝斐道 522 號 1/F（POKU）的面交時段，親自帶上寵物小精靈(寶可夢)、One Piece、運動卡或 MTG 卡牌（裸卡或含卡套皆可）。若尚未決定自行前往尖沙咀官方收件中心，或交由銅鑼灣面交代送，可先參閱 [香港 PSA 提交鑑定：官方收件中心還是本地代送？](/guides/psa-hk-submission-center-vs-proxy/)。現場會確認適合的 PSA 服務等級，代為寄送，並提供專屬參考編號以便於網上查看現有進度。收件時亦可討論卡況，作為是否提交的參考；判斷原則見 [哪些卡值得提交 PSA 鑑定](/guides/which-cards-worth-psa-grading/)。',
     },
     whoThisIsFor: {
       title: '這項服務適合誰？',
@@ -1081,7 +1081,7 @@ export const zh: Translations = {
             },
             {
               q: 'PTCG PSA評級代送鑑定價錢／PSA Value 香港收費是多少？',
-              a: '完整收費見本頁價目表。Value 方案為每張 HKD 390，最高申報價值 USD 500，預估工期約 90–100 日。費用由 POKU 現場收取；實際以預約當日價目表為準。',
+              a: '完整收費見本頁價目表。Value 方案為每張 HKD 390，最高申報價值 USD 500，預估工期約 75–85 日；Value Bulk 為每張 HKD 320，預估工期約 90–110 日。費用由 POKU 現場收取；實際以預約當日價目表為準。',
             },
             {
               q: 'PTCG PSA評級代送鑑定價錢／PSA Standard 香港收費是多少？',
@@ -1175,6 +1175,8 @@ export const zh: Translations = {
       includedItems: ['初步檢驗', '送鑑所需耗材', '來回運費（至 POKU）'],
       footnote1: '※ 價格可能會隨 PSA 官方政策變動而調整，恕不另行公告，請以現場報價為準。',
       footnote2: '※ 請注意：若卡片評估後市值飆升，超過了您選擇方案的上限，PSA 有權強制升級方案並向您收取差額 (Upcharge)。',
+      footnoteValueBulk:
+        '※ Value Bulk：因 PSA 配額限制，每月 50 個名額優先保留予回購客戶，以感謝長期支持。',
       turnaroundFootnote:
         '免責聲明：預估時間僅供參考，並非保證。計時起點為 PSA 總部將訂單正式登錄系統之日。實際等候時間受 PSA 當時收件量、假期與突發狀況影響，PSA 亦可能調整收費與工期。以上條款由 Appaw Store 保留最終解釋權。',
     },

@@ -16,7 +16,7 @@
 
 ## PSA grading submission (Hong Kong)
 
-[PSA Collectibles Submission](https://appaw.store/business/psa-grading/) — face-to-face drop-off and pickup at POKU, Causeway Bay. [Book a drop-off slot](https://calendar.app.google/zq1mn6H7d8GGtQpq9). Appaw submits to PSA on your behalf. Service tiers from **HKD 790** (REG) · 1550 (EXP) · 3200 (SPX) · 5200 (WALK). No mailed submissions.
+[PSA Collectibles Submission](https://appaw.store/business/psa-grading/) — face-to-face drop-off and pickup at POKU, Causeway Bay. [Book a drop-off slot](https://calendar.app.google/zq1mn6H7d8GGtQpq9). Appaw submits to PSA on your behalf. Service tiers from **HKD 320** (VBLK) · 390 (VAL) · 580 (STD) · 790 (REG) · from 550 (RHLD) · 1850 (EXP) · 3200 (SPX) · 5300 (WALK). No mailed submissions.
 
 [Track submission](https://appaw.store/business/psa-grading/track/) — phone number + BAT reference code from your POKU receipt.
 

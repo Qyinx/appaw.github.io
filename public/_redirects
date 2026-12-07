@@ -43,3 +43,9 @@
 /admin/trade-cards  /collection/list/  302
 /zh/admin/trade-cards/  /zh/collection/list/  302
 /zh/admin/trade-cards  /zh/collection/list/  302
+
+# Doubled Chinese locale prefix — content used /zh/... hrefs that LocalLink prefixed again.
+# GitHub Pages ignores this file — production 301s must be Cloudflare Redirect Rules.
+/zh/zh  /zh/  301
+/zh/zh/  /zh/  301
+/zh/zh/*  /zh/:splat  301

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import LocalLink from '@/components/LocalLink';
+import { renderGuideParagraph } from '@/lib/guides/parseParagraphLinks';
 import { ArrowRight, CalendarDays, Search } from 'lucide-react';
 import { PSA_HOW_TO_SCENES } from '@/lib/grading/how-to-scenes';
 import { PSA_SUBMISSION_APPOINTMENT_URL } from '@/lib/grading/psa-booking';
@@ -47,7 +48,7 @@ export default function PsaGradingHowToSection({ badge, hero, howTo, aeo }: Prop
             {aeo.title}
           </h2>
           <p className="text-sm md:text-base text-text-secondary leading-relaxed psa-grading-aeo-answer">
-            {aeo.answer}
+            {renderGuideParagraph(aeo.answer)}
           </p>
         </div>
       ) : null}

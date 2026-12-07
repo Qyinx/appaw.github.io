@@ -151,7 +151,7 @@ export const en = {
         badge: 'PSA Grading Submission',
         title: 'PSA grading submission (Hong Kong)',
         description:
-          'Hong Kong TCG face-to-face PSA intake at POKU, Causeway Bay. Condition advice before you ship, tiers from HKD 390. Track every batch online.',
+          'Hong Kong TCG face-to-face PSA intake at POKU, Causeway Bay. Condition advice before you ship, tiers from HKD 320. Track every batch online.',
         cta: 'View PSA grading submission',
       },
       guidesLink: 'Guides on slab fit, UV storage, centering, and regrade vs reholder',
@@ -243,7 +243,7 @@ export const en = {
       title: 'PSA grading submission in Hong Kong',
       description:
         'Face-to-face PSA grading submission from POKU, Causeway Bay. We help you decide whether a card should go to PSA, then track every batch online.',
-      chips: ['POKU', 'From HKD 390', 'Face-to-face only', 'Batch tracking'],
+      chips: ['POKU', 'From HKD 320', 'Face-to-face only', 'Batch tracking'],
       cta: 'View PSA grading submission',
       trackCta: 'Track a batch',
       bookCta: 'Book drop-off',
@@ -793,7 +793,7 @@ export const en = {
     aeo: {
       title: 'How do I submit cards for PSA grading submission in Hong Kong?',
       answer:
-        'Hong Kong TCG collectors book an in-person slot at POKU in Causeway Bay to drop off raw or sleeved cards. Appaw provides free preliminary card inspection, condition evaluation, and grade prediction, alongside basic cleaning & maintenance to reduce point deduction risks. We confirm your PSA service tier, handle proxy submission, and provide a reference code to track batch progress online.',
+        'Hong Kong TCG collectors book an in-person slot at POKU in Causeway Bay to drop off raw or sleeved cards. If you have not yet decided between going yourself to the official PSA Hong Kong Submission Center in Tsim Sha Tsui and using a local in-person drop-off in Causeway Bay, see [PSA Hong Kong Submission Center vs local proxy](/guides/psa-hk-submission-center-vs-proxy/). Appaw provides free preliminary card inspection, condition evaluation, and grade prediction, alongside basic cleaning & maintenance to reduce point deduction risks; for a principles-based check of whether a card is worth submitting, see [which cards are worth submitting to PSA](/guides/which-cards-worth-psa-grading/). We confirm your PSA service tier, handle proxy submission, and provide a reference code to track batch progress online.',
     },
     whoThisIsFor: {
       title: 'Who this service is for',
@@ -1080,7 +1080,7 @@ export const en = {
             },
             {
               q: 'What does PTCG / PSA Value grading submission cost in Hong Kong?',
-              a: 'Full fees are on the pricing table on this page. Value is HKD 390 per card, with a max declared value of USD 500 and ~90–100 day turnaround. Fees are collected at POKU. The table on the booking date applies.',
+              a: 'Full fees are on the pricing table on this page. Value is HKD 390 per card, with a max declared value of USD 500 and ~75–85 day turnaround. Value Bulk is HKD 320 with ~90–110 day turnaround. Fees are collected at POKU. The table on the booking date applies.',
             },
             {
               q: 'What does PTCG / PSA Standard grading submission cost in Hong Kong?',
@@ -1179,6 +1179,8 @@ export const en = {
       footnote1: 'Fees may change without notice.',
       footnote2:
         'If graded value exceeds the max declared value for your tier, PSA may upgrade the service level and charge the difference.',
+      footnoteValueBulk:
+        'Value Bulk: due to PSA quota limits, 50 monthly slots are reserved for returning clients.',
       turnaroundFootnote:
         'Estimated turnaround times are estimates only and are not guaranteed. The clock does not start until PSA enters the order into its grading system. Times depend on PSA submission volume, capacity, and other circumstances beyond our control, and may change without notice as conditions change. As demand for PSA services grows, PSA may adjust pricing, service offerings, and processing times. All terms and conditions are subject to change.',
     },

@@ -5,9 +5,9 @@ const guide: GuideContent = {
   title: 'Hong Kong TCG Grading (HKTCG): PSA at POKU',
   badge: 'Hong Kong',
   lead:
-    'Hong Kong TCG collectors who want Pokémon, One Piece, Magic: The Gathering, or sports cards graded by PSA can book online, then complete intake face to face at POKU in Causeway Bay. Value-tier service fees start at HKD 390, collected on site at POKU; if an adjustment applies, Appaw Store confirms the final amount. Every batch carries a reference code so you can track its status on Appaw.',
+    'Hong Kong TCG collectors who want Pokémon, One Piece, Magic: The Gathering, or sports cards graded by PSA can book online, then complete intake face to face at POKU in Causeway Bay. Service fees start at HKD 320 (Value Bulk), collected on site at POKU; if an adjustment applies, Appaw Store confirms the final amount. Every batch carries a reference code so you can track its status on Appaw.',
   metaDescription:
-    'Hong Kong PSA grading submission at POKU, Causeway Bay: fees from HKD 390, face-to-face intake, batch tracking by reference code, and 14-day pickup.',
+    'Hong Kong PSA grading submission at POKU, Causeway Bay: fees from HKD 320, face-to-face intake, batch tracking by reference code, and 14-day pickup.',
   published: '2026-07-13',
   updated: '2026-10-29',
   readTime: '9 min',
@@ -21,7 +21,7 @@ const guide: GuideContent = {
     {
       label: 'Service from',
       value:
-        'HKD 390 on the Value tier, collected at POKU; if an adjustment applies, Appaw Store confirms the final amount. Full pricing is on the PSA grading submission page',
+        'From HKD 320 (Value Bulk), collected at POKU; if an adjustment applies, Appaw Store confirms the final amount. Full pricing is on the PSA grading submission page',
     },
     {
       label: 'Tracking',
@@ -106,7 +106,7 @@ const guide: GuideContent = {
     },
     {
       q: 'How much does PSA grading submission cost?',
-      a: 'Value-tier service fees start at HKD 390, collected at POKU. If an adjustment applies, Appaw Store confirms the final amount. Published tiers are Value, Standard, Priority, Express, Super Express, Premier, and Reholder, with fees and maximum declared values differing by tier. The figures on the pricing table at the time of booking apply.',
+      a: 'Service fees start at HKD 320 for Value Bulk, collected at POKU. If an adjustment applies, Appaw Store confirms the final amount. Published tiers are Value Bulk, Value, Standard, Priority, Express, Super Express, Premier, and Reholder, with fees and maximum declared values differing by tier. The figures on the pricing table at the time of booking apply.',
     },
     {
       q: 'How do I track my batch?',

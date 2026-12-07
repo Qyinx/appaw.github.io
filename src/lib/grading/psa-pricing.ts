@@ -23,7 +23,16 @@ export type PsaPricingRow = {
 };
 
 /** Plans with published hub fees. Premium tiers TBD. */
-const PRICED_PLANS: GradingServicePlan[] = ['VAL', 'STD', 'REG', 'EXP', 'SPX', 'WALK', 'RHLD'];
+const PRICED_PLANS: GradingServicePlan[] = [
+  'VBLK',
+  'VAL',
+  'STD',
+  'REG',
+  'EXP',
+  'SPX',
+  'WALK',
+  'RHLD',
+];
 
 /** First calendar day (HKT) of the post–3 Oct 2026 fee schedule. */
 export const PSA_PRICING_CUTOVER_HKT = '2026-10-04';
@@ -39,12 +48,20 @@ const NULL_FEE: Omit<PsaPricingRow, 'plan'> = {
   turnaroundDays: '—',
 };
 
-/** PSA Value (reopened 29 Oct 2026): Appaw HKD 390, max insured USD 500, ~90-100 days. */
+/** PSA Value Bulk (reopened 1 Dec 2026): Appaw HKD 320, max insured USD 500, ~90-110 days. */
+const VALUE_BULK_FEE: Omit<PsaPricingRow, 'plan'> = {
+  feeHkd: 320,
+  discountedFeeHkd: null,
+  maxDeclaredValueUsd: 500,
+  turnaroundDays: '~90-110',
+};
+
+/** PSA Value (reopened 29 Oct 2026; ETA updated with Dec 2026 PSA list): Appaw HKD 390, max insured USD 500, ~75-85 days. */
 const VALUE_FEE: Omit<PsaPricingRow, 'plan'> = {
   feeHkd: 390,
   discountedFeeHkd: null,
   maxDeclaredValueUsd: 500,
-  turnaroundDays: '~90-100',
+  turnaroundDays: '~75-85',
 };
 
 /** Prices through 3 Oct 2026 (inclusive, HKT). */
@@ -101,10 +118,11 @@ const FEE_THROUGH_2026_10_03: FeeMap = {
 
 /**
  * Prices from 4 Oct 2026 (HKT).
- * From 29 Oct 2026: Value published; Standard/Priority ETA shortened (PSA).
+ * From 29 Oct 2026: Value published.
+ * From 1 Dec 2026: Value Bulk published; PSA ETA list refreshed (Value/Standard/Priority/SPX/Premier).
  */
 const FEE_FROM_2026_10_04: FeeMap = {
-  VBLK: NULL_FEE,
+  VBLK: VALUE_BULK_FEE,
   VPLS: NULL_FEE,
   VMAX: NULL_FEE,
   VAL: VALUE_FEE,
@@ -112,13 +130,13 @@ const FEE_FROM_2026_10_04: FeeMap = {
     feeHkd: 580,
     discountedFeeHkd: null,
     maxDeclaredValueUsd: 1000,
-    turnaroundDays: '~70-80',
+    turnaroundDays: '~60-70',
   },
   REG: {
     feeHkd: 790,
     discountedFeeHkd: null,
     maxDeclaredValueUsd: 1500,
-    turnaroundDays: '~50-60',
+    turnaroundDays: '~40-50',
   },
   EXP: {
     feeHkd: 1850,
@@ -130,13 +148,13 @@ const FEE_FROM_2026_10_04: FeeMap = {
     feeHkd: 3200,
     discountedFeeHkd: null,
     maxDeclaredValueUsd: 5000,
-    turnaroundDays: '~7-10',
+    turnaroundDays: '~10-15',
   },
   WALK: {
     feeHkd: 5300,
     discountedFeeHkd: null,
     maxDeclaredValueUsd: 10000,
-    turnaroundDays: '~7',
+    turnaroundDays: '~7-10',
   },
   RHLD: {
     feeHkd: 550,
