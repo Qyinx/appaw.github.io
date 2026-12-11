@@ -206,6 +206,17 @@ const nextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
+        // Static Bloomberg terminal HTML lives in public/ (not an App Router page).
+        // next dev does not directory-index public/**/index.html — map clean URL.
+        // Static export / GH Pages still serve the file as /poku/dashboard/index.html.
+        {
+          source: '/poku/dashboard',
+          destination: '/poku/dashboard/index.html',
+        },
+        {
+          source: '/poku/dashboard/',
+          destination: '/poku/dashboard/index.html',
+        },
         {
           source: '/collection/p/:id((?!view|_)[^/]+)/',
           destination: '/collection/p/view/',

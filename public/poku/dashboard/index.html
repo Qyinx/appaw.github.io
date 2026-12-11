@@ -1,0 +1,2439 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POKU CWB TERMINAL // 銅鑼灣實時動態</title>
+
+  <!-- Google Fonts: Barlow Condensed (TV Display), IBM Plex Mono (Tabular Data), Noto Sans TC (HK Traditional Chinese) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & SMART TV PERFORMANCE BASE
+       Zero backdrop-filter, zero animated box-shadows, GPU transform/opacity only
+       ========================================================================== */
+    :root {
+      /*
+        Bloomberg approach (black / amber / white) + brand accents:
+        #000000 canvas · #102040 raised · #33414A border
+        #F28705 amber object · #196273 data/info · #A62139 down/alert
+      */
+      --bg-canvas: #000000;
+      --bg-panel: #0A0F18;
+      --bg-panel-alt: #102040;
+      --border-hairline: #1E2A36;
+      --border-bright: #33414A;
+
+      /* Object / accent colors */
+      --amber: #F28705;
+      --amber-dim: rgba(242, 135, 5, 0.14);
+      --green: #3DDC97;
+      --green-dim: rgba(61, 220, 151, 0.14);
+      --cyan: #2A9BB0;
+      --cyan-dim: rgba(25, 98, 115, 0.35);
+      --cyan-deep: #196273;
+      --red: #E03A4E;
+      --red-deep: #A62139;
+      --red-dim: rgba(166, 33, 57, 0.28);
+
+      /* Text hierarchy: white data → gray labels → muted meta */
+      --text-primary: #FFFFFF;
+      --text-secondary: #B8C0C8;
+      --text-muted: #7A858F;
+      --text-on-amber: #000000;
+
+      --font-display: 'Barlow Condensed', 'Noto Sans TC', sans-serif;
+      --font-mono: 'IBM Plex Mono', 'Noto Sans TC', monospace;
+      --font-zh: 'Noto Sans TC', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      margin: 0;
+      background-color: #000000;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      display: grid;
+      place-items: center;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       2. MASTER 16:9 TV FRAME (Top 5% | Body 89% | Ticker 6%)
+       Letterboxed on non-16:9 monitors so composition stays TV-correct
+       ========================================================================== */
+    .tv-shell {
+      display: grid;
+      grid-template-rows: 5% 89% 6%;
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      background: var(--bg-canvas);
+      overflow: hidden;
+      container-type: size;
+      container-name: tv;
+    }
+
+    /* ==========================================================================
+       3. TOP HEADER BAR (slim TV chrome)
+       ========================================================================== */
+    .top-bar {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 1vw;
+      padding: 0 1vw;
+      min-height: 0;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 0.55vw;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .brand-logo {
+      display: block;
+      height: 86%;
+      width: auto;
+      max-height: 100%;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 0.85vw, 16px);
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .brand-sub span {
+      color: var(--amber);
+      margin: 0 0.25vw;
+    }
+
+    /* 6-Segment Slide Indicator */
+    .slide-nav {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.35vw;
+      height: 100%;
+      align-items: center;
+      align-self: stretch;
+      max-width: 46%;
+      width: 100%;
+      justify-self: center;
+      min-height: 0;
+    }
+
+    .nav-seg {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 72%;
+      padding: 0 0.3vw;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: clamp(8px, 0.72vw, 13px);
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      line-height: 1;
+      cursor: pointer;
+      transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .nav-seg.active {
+      color: var(--amber);
+      border-color: var(--amber);
+      background: var(--amber-dim);
+    }
+
+    .nav-seg .seg-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--amber);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    .status-cluster {
+      display: flex;
+      align-items: center;
+      gap: 0.75vw;
+      height: 100%;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35vw;
+      font-size: clamp(10px, 0.8vw, 14px);
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 0.06em;
+      line-height: 1;
+    }
+
+    .live-dot {
+      width: clamp(6px, 0.45vw, 9px);
+      height: clamp(6px, 0.45vw, 9px);
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulseOpacity 1.4s ease-in-out infinite;
+      will-change: opacity;
+    }
+
+    @keyframes pulseOpacity {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.28; }
+    }
+
+    .clock-readout {
+      font-family: var(--font-mono);
+      font-size: clamp(11px, 0.95vw, 18px);
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .ctrl-btn {
+      background: transparent;
+      border: 1px solid var(--border-bright);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: clamp(8px, 0.68vw, 12px);
+      font-weight: 600;
+      padding: 0.15em 0.45em;
+      cursor: pointer;
+      border-radius: 1px;
+      line-height: 1.2;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ctrl-btn:hover, .ctrl-btn.open {
+      color: var(--amber);
+      border-color: var(--amber);
+    }
+
+    /* ==========================================================================
+       4. MAIN BODY GRID (64% Zone A | 36% Zone B)
+       ========================================================================== */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 64fr 36fr;
+      gap: 1px;
+      background: var(--border-hairline);
+      overflow: hidden;
+    }
+
+    .zone-a {
+      position: relative;
+      background: var(--bg-canvas);
+      overflow: hidden;
+    }
+
+    /* GPU-composited Slide Transitions */
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 2.2vh 2.2vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translate3d(24px, 0, 0);
+      pointer-events: none;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      pointer-events: auto;
+    }
+
+    .slide.exit {
+      opacity: 0;
+      transform: translate3d(-24px, 0, 0);
+    }
+
+    /* Common Slide Header */
+    .slide-hdr {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 1.2vh;
+      margin-bottom: 1.8vh;
+    }
+
+    .slide-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 0.9vw;
+    }
+
+    .slide-num {
+      font-family: var(--font-mono);
+      font-size: clamp(13px, 1.2vw, 22px);
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .slide-title-en {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 2.8vw, 52px);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--amber);
+      line-height: 1;
+    }
+
+    .slide-title-zh {
+      font-family: var(--font-zh);
+      font-size: clamp(16px, 1.65vw, 30px);
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .slide-meta-pill {
+      font-family: var(--font-mono);
+      font-size: clamp(11px, 1vw, 18px);
+      font-weight: 700;
+      padding: 0.45vh 0.85vw;
+      border: 1px solid var(--amber);
+      color: var(--amber);
+      background: var(--amber-dim);
+      letter-spacing: 0.04em;
+    }
+
+    /* ==========================================================================
+       SLIDE 1: HOUSE ORIPA CHASE SHOWCASE
+       ========================================================================== */
+    .slab-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5vw;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .slab-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.5vh 1.1vw;
+      position: relative;
+    }
+
+    .slab-card.tier-s {
+      border-top: 3px solid var(--amber);
+    }
+
+    .slab-card.tier-hit {
+      border-top: 3px solid var(--red);
+      opacity: 0.65;
+    }
+
+    .slab-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1vh;
+    }
+
+    .slab-tier-tag {
+      font-family: var(--font-mono);
+      font-size: clamp(11px, 0.95vw, 17px);
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .status-badge {
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 0.85vw, 15px);
+      font-weight: 700;
+      padding: 0.25vh 0.55vw;
+      letter-spacing: 0.05em;
+    }
+
+    .status-live {
+      color: var(--green);
+      background: var(--green-dim);
+      border: 1px solid var(--green);
+    }
+
+    .status-hit {
+      color: var(--red);
+      background: var(--red-dim);
+      border: 1px solid var(--red);
+    }
+
+    .slab-svg-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8vh 0;
+      min-height: 0;
+    }
+
+    .slab-svg-wrap img,
+    .slab-svg-wrap svg {
+      width: 100%;
+      max-height: 36cqh;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .slab-info {
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 1vh;
+    }
+
+    .slab-name-en {
+      font-family: var(--font-display);
+      font-size: clamp(17px, 1.65vw, 30px);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+    }
+
+    .slab-name-zh {
+      font-family: var(--font-zh);
+      font-size: clamp(12px, 1.05vw, 19px);
+      color: var(--text-secondary);
+      margin-top: 0.3vh;
+    }
+
+    .slide-ftr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 1.1vh;
+      margin-top: 1.5vh;
+      font-size: clamp(11px, 0.95vw, 17px);
+      color: var(--text-secondary);
+    }
+
+    .slide-ftr strong {
+      color: var(--amber);
+    }
+
+    /* ==========================================================================
+       SLIDE 2: BUYBACK BLOOMBERG QUOTE BOARD
+       ========================================================================== */
+    .quote-table {
+      width: 100%;
+      border-collapse: collapse;
+      flex: 1;
+    }
+
+    .quote-table th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: clamp(11px, 0.95vw, 17px);
+      font-weight: 700;
+      color: var(--amber);
+      padding: 1.1vh 0.9vw;
+      border-bottom: 2px solid var(--amber);
+      letter-spacing: 0.05em;
+    }
+
+    .quote-table th.num, .quote-table td.num {
+      text-align: right;
+    }
+
+    .quote-table td {
+      padding: 1.6vh 0.9vw;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: middle;
+    }
+
+    .quote-table tbody tr:nth-child(odd) {
+      background: var(--bg-panel);
+    }
+
+    .q-card-en {
+      font-family: var(--font-display);
+      font-size: clamp(18px, 1.75vw, 32px);
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+    }
+
+    .q-card-zh {
+      font-family: var(--font-zh);
+      font-size: clamp(12px, 1vw, 18px);
+      color: var(--text-secondary);
+      margin-left: 0.5vw;
+    }
+
+    .q-grade {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: clamp(11px, 0.95vw, 17px);
+      font-weight: 700;
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      background: var(--cyan-dim);
+      padding: 0.2vh 0.5vw;
+    }
+
+    .q-cash {
+      font-family: var(--font-mono);
+      font-size: clamp(15px, 1.45vw, 27px);
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .q-sc {
+      font-family: var(--font-mono);
+      font-size: clamp(16px, 1.6vw, 30px);
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .q-bonus {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: clamp(12px, 1.05vw, 19px);
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-dim);
+      padding: 0.3vh 0.6vw;
+    }
+
+    /* ==========================================================================
+       SLIDE 3: PSA GRADING SUBMISSION
+       ========================================================================== */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2vw;
+      margin-bottom: 1.8vh;
+    }
+
+    .kpi-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--cyan);
+      padding: 1.2vh 1.1vw;
+    }
+
+    .kpi-box.amber {
+      border-left-color: var(--amber);
+    }
+
+    .kpi-box.green {
+      border-left-color: var(--green);
+    }
+
+    .kpi-lbl {
+      font-size: clamp(10px, 0.85vw, 15px);
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-val {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.3vw, 44px);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 0.3vh;
+      line-height: 1.05;
+    }
+
+    .kpi-val.cyan { color: var(--cyan); }
+    .kpi-val.amber { color: var(--amber); }
+    .kpi-val.green { color: var(--green); }
+
+    .flow-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2vw;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      padding: 1.2vh 1.2vw;
+      margin-top: 1.5vh;
+      font-family: var(--font-mono);
+      font-size: clamp(12px, 1.05vw, 19px);
+      font-weight: 700;
+    }
+
+    .flow-node {
+      color: var(--text-primary);
+    }
+
+    .flow-arrow {
+      color: var(--amber);
+    }
+
+    /* ==========================================================================
+       SLIDE 4: CONSIGNMENT EVENT-DRIVEN GRID (ZERO SALES FIGURES)
+       ========================================================================== */
+    .consign-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 1.4vw;
+      flex: 1;
+    }
+
+    .consign-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      padding: 2vh 1.6vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .consign-card.hit-accent {
+      border-left: 4px solid var(--amber);
+    }
+
+    .consign-card.restock-accent {
+      border-left: 4px solid var(--cyan);
+    }
+
+    .consign-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .shelf-id {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 2.3vw, 42px);
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: 0.03em;
+    }
+
+    .seller-tag {
+      font-family: var(--font-mono);
+      font-size: clamp(12px, 1.1vw, 20px);
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-left: 0.5vw;
+    }
+
+    .event-pill {
+      font-family: var(--font-mono);
+      font-size: clamp(11px, 0.95vw, 17px);
+      font-weight: 700;
+      padding: 0.35vh 0.7vw;
+    }
+
+    .event-restock {
+      color: var(--cyan);
+      background: var(--cyan-dim);
+      border: 1px solid var(--cyan);
+    }
+
+    .event-hit {
+      color: var(--amber);
+      background: var(--amber-dim);
+      border: 1px solid var(--amber);
+    }
+
+    .consign-main {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.05vw, 38px);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 1.2vh 0 0.4vh;
+    }
+
+    .consign-sub {
+      font-family: var(--font-zh);
+      font-size: clamp(13px, 1.15vw, 21px);
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       SLIDE 5: STREAMING SCHEDULE & O2O QR
+       ========================================================================== */
+    .stream-split {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.8vw;
+      flex: 1;
+    }
+
+    .stream-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5vh;
+    }
+
+    .tonight-banner {
+      background: var(--amber-dim);
+      border: 1px solid var(--amber);
+      padding: 1.8vh 1.4vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tonight-lbl {
+      font-family: var(--font-mono);
+      font-size: clamp(12px, 1.05vw, 19px);
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .tonight-time {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.1vw, 56px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .sched-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8vh;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .sched-row {
+      display: grid;
+      grid-template-columns: 7vw 1fr auto;
+      align-items: center;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      padding: 1.3vh 1.2vw;
+    }
+
+    .sched-day {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--cyan);
+      font-size: clamp(13px, 1.15vw, 21px);
+    }
+
+    .sched-show {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(17px, 1.6vw, 29px);
+      color: var(--text-primary);
+    }
+
+    .sched-time {
+      font-family: var(--font-mono);
+      font-size: clamp(12px, 1.05vw, 19px);
+      color: var(--text-secondary);
+    }
+
+    .qr-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2vh 1.5vw;
+      text-align: center;
+      gap: 1.5vh;
+    }
+
+    .qr-box {
+      background: #FFFFFF;
+      padding: 0.8cqh;
+      width: clamp(110px, 14cqw, 240px);
+      height: clamp(110px, 14cqw, 240px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-box img,
+    .qr-box svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .qr-title {
+      font-family: var(--font-display);
+      font-size: clamp(18px, 1.8vw, 34px);
+      font-weight: 800;
+      color: var(--amber);
+      letter-spacing: 0.04em;
+    }
+
+    .qr-sub {
+      font-family: var(--font-zh);
+      font-size: clamp(12px, 1.05vw, 19px);
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       SLIDE 6: NEW DROPS & ACCESSORIES
+       ========================================================================== */
+    .drops-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5vw;
+      flex: 1;
+    }
+
+    .drop-tile {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      border-top: 3px solid var(--cyan);
+      padding: 1.8vh 1.3vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .drop-badge {
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 0.85vw, 15px);
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 0.06em;
+    }
+
+    .drop-art {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5vh 0;
+    }
+
+    .drop-art img,
+    .drop-art svg {
+      width: 78%;
+      max-height: 24cqh;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .drop-price {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 2.6vw, 48px);
+      font-weight: 800;
+      color: var(--amber);
+      margin-top: 0.8vh;
+    }
+
+    .addon-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--green-dim);
+      border: 1px solid var(--green);
+      padding: 1.2vh 1.4vw;
+      margin-top: 1.6vh;
+      font-family: var(--font-mono);
+      font-size: clamp(12px, 1.1vw, 20px);
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    /* ==========================================================================
+       5. ZONE B (Right 36%: B1 Always-On 56% | B2 Pulse 44%)
+       ========================================================================== */
+    .zone-b {
+      display: grid;
+      grid-template-rows: 56fr 44fr;
+      gap: 1px;
+      background: var(--border-hairline);
+      overflow: hidden;
+    }
+
+    .panel-b {
+      background: var(--bg-panel);
+      padding: 1.8vh 1.5vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .panel-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 0.9vh;
+      margin-bottom: 1.2vh;
+    }
+
+    .panel-title {
+      font-family: var(--font-display);
+      font-size: clamp(18px, 1.65vw, 30px);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--amber);
+    }
+
+    .panel-title span {
+      font-family: var(--font-zh);
+      font-size: clamp(12px, 1vw, 18px);
+      color: var(--text-secondary);
+      font-weight: 700;
+      margin-left: 0.4vw;
+    }
+
+    .panel-legend {
+      font-family: var(--font-mono);
+      font-size: clamp(9px, 0.78vw, 14px);
+      color: var(--text-muted);
+      display: flex;
+      gap: 0.7vw;
+    }
+
+    .legend-live { color: var(--green); }
+    .legend-hit { color: var(--red); }
+
+    /* Zone B1: Oripa Pools */
+    .pools-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.4vh;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .pool-card {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      padding: 1.3vh 1.1vw;
+    }
+
+    .pool-card.gold { border-left: 3px solid var(--amber); }
+    .pool-card.silver { border-left: 3px solid var(--cyan); }
+
+    .pool-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .pool-name {
+      font-family: var(--font-display);
+      font-size: clamp(17px, 1.55vw, 28px);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .pool-card.gold .pool-name { color: var(--amber); }
+    .pool-card.silver .pool-name { color: var(--cyan); }
+
+    .pool-name span {
+      font-family: var(--font-zh);
+      font-size: clamp(11px, 0.95vw, 17px);
+      color: var(--text-secondary);
+      margin-left: 0.4vw;
+    }
+
+    .pool-price {
+      font-family: var(--font-mono);
+      font-size: clamp(12px, 1vw, 18px);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .pool-count-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 0.6vh 0 0.5vh;
+    }
+
+    .pool-big-num {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 2.8vw, 52px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .pool-big-num small {
+      font-family: var(--font-mono);
+      font-size: clamp(12px, 1.05vw, 19px);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .pool-rem-lbl {
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 0.82vw, 15px);
+      color: var(--text-muted);
+    }
+
+    .bar-track {
+      width: 100%;
+      height: clamp(6px, 0.75vh, 10px);
+      background: var(--bg-panel-alt);
+      overflow: hidden;
+      margin-bottom: 0.9vh;
+    }
+
+    .bar-fill {
+      width: 100%;
+      height: 100%;
+      transform-origin: left center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .pool-card.gold .bar-fill { background: var(--amber); }
+    .pool-card.silver .bar-fill { background: var(--cyan); }
+
+    .chase-strip {
+      display: flex;
+      gap: 0.45vw;
+      flex-wrap: wrap;
+    }
+
+    .chase-chip {
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 0.82vw, 15px);
+      font-weight: 700;
+      padding: 0.2vh 0.45vw;
+      border: 1px solid var(--border-bright);
+      background: var(--bg-panel);
+    }
+
+    .chase-chip.live {
+      border-color: var(--green);
+      color: var(--text-primary);
+    }
+
+    .chase-chip.live em {
+      font-style: normal;
+      color: var(--green);
+    }
+
+    .chase-chip.hit {
+      border-color: var(--border-hairline);
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .chase-chip.hit em {
+      font-style: normal;
+      color: var(--red);
+    }
+
+    /* Zone B2: Pulse Mini-Views */
+    .pulse-stage {
+      position: relative;
+      flex: 1;
+    }
+
+    .pulse-view {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      will-change: opacity, transform;
+    }
+
+    .pulse-view.active {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      pointer-events: auto;
+    }
+
+    .pulse-dots {
+      display: flex;
+      gap: 0.35vw;
+    }
+
+    .p-dot {
+      width: clamp(12px, 1.1vw, 20px);
+      height: 3px;
+      background: var(--border-bright);
+      transition: background-color 0.25s ease;
+    }
+
+    .p-dot.active {
+      background: var(--cyan);
+    }
+
+    .pulse-psa-big {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--cyan);
+      padding: 1.5vh 1.1vw;
+    }
+
+    .psa-date {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.2vw, 58px);
+      font-weight: 800;
+      color: var(--cyan);
+      line-height: 1;
+    }
+
+    .psa-cd {
+      font-family: var(--font-mono);
+      font-size: clamp(16px, 1.55vw, 28px);
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .pulse-sub-bar {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: clamp(11px, 0.92vw, 17px);
+      color: var(--text-secondary);
+      padding-top: 0.8vh;
+    }
+
+    .pulse-stream-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1vw;
+      flex: 1;
+    }
+
+    .mini-qr {
+      background: #FFFFFF;
+      padding: 0.6vh;
+      width: clamp(72px, 7.2vw, 130px);
+      height: clamp(72px, 7.2vw, 130px);
+      flex-shrink: 0;
+    }
+
+    .mini-qr svg { width: 100%; height: 100%; }
+
+    .mini-buy-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7vh;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .mini-buy-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      padding: 0.85vh 0.8vw;
+      font-family: var(--font-mono);
+      font-size: clamp(11px, 0.92vw, 17px);
+    }
+
+    .mini-buy-name {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .mini-buy-val {
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    .mini-buy-val small {
+      color: var(--text-muted);
+      margin-right: 0.5vw;
+    }
+
+    /* ==========================================================================
+       6. ZONE C: BOTTOM LIVE TICKER (GPU translate3d Infinite Marquee)
+       ========================================================================== */
+    .ticker-bar {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      background: var(--bg-canvas);
+      border-top: 1px solid var(--amber);
+      overflow: hidden;
+    }
+
+    .ticker-label {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      padding: 0 1vw;
+      background: var(--amber);
+      color: var(--text-on-amber);
+      font-family: var(--font-display);
+      font-size: clamp(18px, 1.9vw, 34px);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      line-height: 1;
+      z-index: 2;
+    }
+
+    .ticker-viewport {
+      overflow: hidden;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 38s linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes tickerScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    .ticker-group {
+      display: flex;
+      align-items: center;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55vw;
+      padding: 0 1.8vw;
+      font-family: var(--font-mono);
+      font-size: clamp(16px, 1.5vw, 28px);
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      line-height: 1;
+      border-right: 1px solid var(--border-hairline);
+    }
+
+    .t-tag {
+      font-weight: 700;
+      padding: 0.15vh 0.4vw;
+      font-size: clamp(13px, 1.2vw, 22px);
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+    }
+
+    .t-hit { background: var(--amber); color: var(--text-on-amber); }
+    .t-restock { background: var(--cyan); color: var(--text-primary); }
+    .t-psa { background: var(--green); color: var(--text-on-amber); }
+    .t-buy { background: var(--green-dim); color: var(--green); border: 1px solid var(--green); }
+    .t-oripa { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber); }
+
+    /* ==========================================================================
+       7. FULL-SCREEN INTERRUPT OVERLAY (15s BIG HIT ALERT)
+       ========================================================================== */
+    .hit-overlay {
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      will-change: opacity, transform;
+      cursor: pointer;
+    }
+
+    .hit-overlay.active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    .alert-stripe {
+      height: 3.2vh;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--amber),
+        var(--amber) 24px,
+        #000000 24px,
+        #000000 48px
+      );
+      animation: pulseOpacity 1s ease-in-out infinite;
+      will-change: opacity;
+    }
+
+    .alert-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 0.9fr 1.3fr;
+      align-items: center;
+      gap: 4vw;
+      padding: 4vh 7vw;
+    }
+
+    .alert-card-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .alert-card-wrap img,
+    .alert-card-wrap svg {
+      width: 100%;
+      max-width: 26vw;
+      max-height: 62vh;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .alert-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2vh;
+    }
+
+    .alert-kicker {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--amber);
+      color: var(--text-on-amber);
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.2vw, 42px);
+      font-weight: 800;
+      padding: 0.5vh 1.2vw;
+      letter-spacing: 0.08em;
+    }
+
+    .alert-title-en {
+      font-family: var(--font-display);
+      font-size: clamp(40px, 5.2vw, 96px);
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 0.98;
+      letter-spacing: 0.02em;
+    }
+
+    .alert-title-zh {
+      font-family: var(--font-zh);
+      font-size: clamp(24px, 2.8vw, 52px);
+      font-weight: 900;
+      color: var(--amber);
+    }
+
+    .alert-source {
+      font-family: var(--font-mono);
+      font-size: clamp(16px, 1.6vw, 30px);
+      font-weight: 700;
+      color: var(--cyan);
+      border-left: 4px solid var(--cyan);
+      padding-left: 1vw;
+    }
+
+    .alert-dismiss-hint {
+      font-family: var(--font-mono);
+      font-size: clamp(11px, 0.9vw, 16px);
+      color: var(--text-muted);
+      margin-top: 2vh;
+    }
+
+    .alert-progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-panel-alt);
+    }
+
+    .alert-progress-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--amber);
+      transform-origin: left center;
+      transform: scaleX(1);
+      will-change: transform;
+    }
+
+    /* ==========================================================================
+       8. STAFF DEMO CONTROLLER DRAWER (Hidden by default)
+       ========================================================================== */
+    .demo-drawer {
+      position: fixed;
+      top: 7vh;
+      right: 1.2vw;
+      width: clamp(270px, 22vw, 360px);
+      background: var(--bg-panel);
+      border: 1px solid var(--amber);
+      padding: 1.4vh 1.1vw;
+      z-index: 90;
+      opacity: 0;
+      transform: translate3d(0, -12px, 0);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      will-change: opacity, transform;
+    }
+
+    .demo-drawer.open {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      pointer-events: auto;
+    }
+
+    .drawer-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 0.8vh;
+      margin-bottom: 1vh;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .drawer-sec {
+      margin-bottom: 1.1vh;
+    }
+
+    .drawer-lbl {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-bottom: 0.45vh;
+      letter-spacing: 0.05em;
+    }
+
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    .drawer-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+    }
+
+    .d-btn {
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border-bright);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 6px;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .d-btn:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .d-btn.amber {
+      background: var(--amber-dim);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .d-btn.cyan {
+      background: var(--cyan-dim);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .d-btn.full {
+      width: 100%;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="tv-shell">
+    <!-- ====================================================================
+         TOP HEADER BAR
+         ==================================================================== -->
+    <header class="top-bar">
+      <div class="brand-cluster">
+        <img class="brand-logo" src="./poku-logo.png" alt="POKU" width="160" height="160" />
+        <div class="brand-sub">CWB TERMINAL <span>//</span> 銅鑼灣實時動態</div>
+      </div>
+
+      <nav class="slide-nav" id="slideNav" aria-label="Slide Indicator">
+        <div class="nav-seg active" data-index="0">01 ORIPA<span class="seg-bar"></span></div>
+        <div class="nav-seg" data-index="1">02 BUY<span class="seg-bar"></span></div>
+        <div class="nav-seg" data-index="2">03 PSA<span class="seg-bar"></span></div>
+        <div class="nav-seg" data-index="3">04 CONSIGN<span class="seg-bar"></span></div>
+        <div class="nav-seg" data-index="4">05 LIVE<span class="seg-bar"></span></div>
+        <div class="nav-seg" data-index="5">06 SHOP<span class="seg-bar"></span></div>
+      </nav>
+
+      <div class="status-cluster">
+        <div class="live-pill"><span class="live-dot"></span>LIVE</div>
+        <div class="clock-readout tabular" id="hktClock">--:--:-- HKT</div>
+        <button class="ctrl-btn" id="ctrlToggle" type="button">[CTRL]</button>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         MAIN BODY GRID (ZONE A + ZONE B)
+         ==================================================================== -->
+    <main class="main-grid">
+      <!-- ZONE A: MAIN STAGE (64%) -->
+      <section class="zone-a" id="zoneA">
+        <!-- SLIDE 1: HOUSE ORIPA -->
+        <article class="slide active" data-slide="0">
+          <div class="slide-hdr">
+            <div class="slide-title-group">
+              <span class="slide-num">01 //</span>
+              <h1 class="slide-title-en">HOUSE ORIPA</h1>
+              <span class="slide-title-zh">自營抽卡</span>
+            </div>
+            <div class="slide-meta-pill tabular">GOLD TIER · HK$880 / PACK</div>
+          </div>
+
+          <div class="slab-grid-3">
+            <!-- Card 1 -->
+            <div class="slab-card tier-s">
+              <div class="slab-top-row">
+                <span class="slab-tier-tag">★ S1 CHASE</span>
+                <span class="status-badge status-live">● LIVE</span>
+              </div>
+              <div class="slab-svg-wrap">
+                <img src="/images-optimized/describe/color/color-gold.webp" alt="PSA 10 Dragonite EX Full Art" width="440" height="620" loading="eager" decoding="async" />
+              </div>
+              <div class="slab-info">
+                <div class="slab-name-en">DRAGONITE EX FULL ART</div>
+                <div class="slab-name-zh">カイリューEX · ◆ PSA 10</div>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="slab-card tier-s">
+              <div class="slab-top-row">
+                <span class="slab-tier-tag">★ S2 CHASE</span>
+                <span class="status-badge status-live">● LIVE</span>
+              </div>
+              <div class="slab-svg-wrap">
+                <img src="/images-optimized/describe/color/color-rose-tinted-bule.webp" alt="PSA 10 Sylveon ex Special Art Rare" width="440" height="620" loading="eager" decoding="async" />
+              </div>
+              <div class="slab-info">
+                <div class="slab-name-en">SYLVEON ex SPECIAL ART</div>
+                <div class="slab-name-zh">ニンフィアex SAR · ◆ PSA 10</div>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="slab-card tier-hit">
+              <div class="slab-top-row">
+                <span class="slab-tier-tag">★ A1 PRIZE</span>
+                <span class="status-badge status-hit">✕ HIT</span>
+              </div>
+              <div class="slab-svg-wrap">
+                <img src="/images-optimized/describe/color/color-golden-ember-red.webp" alt="PSA 10 Charizard EX Full Art — claimed" width="440" height="620" loading="eager" decoding="async" />
+              </div>
+              <div class="slab-info">
+                <div class="slab-name-en">CHARIZARD EX FULL ART</div>
+                <div class="slab-name-zh">リザードンEX · 已抽出</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-ftr">
+            <span>● LIVE CHASE CARDS VERIFIED AT COUNTER 櫃檯驗證大獎在池</span>
+            <strong>ASK STAFF TO PULL · 請向店員抽卡</strong>
+          </div>
+        </article>
+
+        <!-- SLIDE 2: BUYBACK QUOTE BOARD -->
+        <article class="slide" data-slide="1">
+          <div class="slide-hdr">
+            <div class="slide-title-group">
+              <span class="slide-num">02 //</span>
+              <h1 class="slide-title-en">BUYBACK QUOTES</h1>
+              <span class="slide-title-zh">強化買取</span>
+            </div>
+            <div class="slide-meta-pill">▲ INSTANT SETTLEMENT 即時結算</div>
+          </div>
+
+          <table class="quote-table tabular">
+            <thead>
+              <tr>
+                <th>CARD 卡片</th>
+                <th>GRD 等級</th>
+                <th class="num">CASH 現金</th>
+                <th class="num">SC 積分</th>
+                <th class="num">BONUS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="q-card-en">UMBREON VMAX ALT</span><span class="q-card-zh">月亮伊布</span></td>
+                <td><span class="q-grade">◆ PSA 10</span></td>
+                <td class="num"><span class="q-cash">HK$8,200</span></td>
+                <td class="num"><span class="q-sc">HK$9,430</span></td>
+                <td class="num"><span class="q-bonus">▲ +15%</span></td>
+              </tr>
+              <tr>
+                <td><span class="q-card-en">PIKACHU VAN GOGH</span><span class="q-card-zh">梵高比卡超</span></td>
+                <td><span class="q-grade">◆ PSA 10</span></td>
+                <td class="num"><span class="q-cash">HK$2,150</span></td>
+                <td class="num"><span class="q-sc">HK$2,470</span></td>
+                <td class="num"><span class="q-bonus">▲ +15%</span></td>
+              </tr>
+              <tr>
+                <td><span class="q-card-en">GIRATINA V ALT ART</span><span class="q-card-zh">騎拉帝納</span></td>
+                <td><span class="q-grade">◆ PSA 10</span></td>
+                <td class="num"><span class="q-cash">HK$5,400</span></td>
+                <td class="num"><span class="q-sc">HK$6,210</span></td>
+                <td class="num"><span class="q-bonus">▲ +15%</span></td>
+              </tr>
+              <tr>
+                <td><span class="q-card-en">LUFFY MANGA OP05</span><span class="q-card-zh">路飛漫畫版</span></td>
+                <td><span class="q-grade">◆ PSA 10</span></td>
+                <td class="num"><span class="q-cash">HK$18,500</span></td>
+                <td class="num"><span class="q-sc">HK$21,275</span></td>
+                <td class="num"><span class="q-bonus">▲ +15%</span></td>
+              </tr>
+              <tr>
+                <td><span class="q-card-en">CHARIZARD EX 151 SAR</span><span class="q-card-zh">151 噴火龍</span></td>
+                <td><span class="q-grade">◆ PSA 10</span></td>
+                <td class="num"><span class="q-cash">HK$2,800</span></td>
+                <td class="num"><span class="q-sc">HK$3,220</span></td>
+                <td class="num"><span class="q-bonus">▲ +15%</span></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="slide-ftr">
+            <span><strong>SC = STORE CREDIT 店內積分</strong> · VALID FOR HOUSE ORIPA / SINGLES / PSA</span>
+            <strong>HK$ CASH OR SC ON THE SPOT</strong>
+          </div>
+        </article>
+
+        <!-- SLIDE 3: PSA GRADING -->
+        <article class="slide" data-slide="2">
+          <div class="slide-hdr">
+            <div class="slide-title-group">
+              <span class="slide-num">03 //</span>
+              <h1 class="slide-title-en">PSA GRADING</h1>
+              <span class="slide-title-zh">代鑑實績</span>
+            </div>
+            <div class="slide-meta-pill tabular">HK$165 / CARD (EST.)</div>
+          </div>
+
+          <div class="kpi-strip tabular">
+            <div class="kpi-box green">
+              <div class="kpi-lbl">STATUS 批次狀態</div>
+              <div class="kpi-val green">BATCH #26-12 ARRIVED</div>
+            </div>
+            <div class="kpi-box cyan">
+              <div class="kpi-lbl">RECENT RESULTS 實績</div>
+              <div class="kpi-val cyan">12x ◆ PSA 10</div>
+            </div>
+            <div class="kpi-box amber">
+              <div class="kpi-lbl">NEXT CUTOFF 下期截單</div>
+              <div class="kpi-val amber">20 DEC</div>
+            </div>
+          </div>
+
+          <div class="slab-grid-3">
+            <div class="slab-card tier-s">
+              <div class="slab-top-row">
+                <span class="slab-tier-tag">CERT #94821044</span>
+                <span class="status-badge status-live">◆ PSA 10</span>
+              </div>
+              <div class="slab-svg-wrap">
+                <img src="/images-optimized/describe/color/color-dark.webp" alt="PSA 10 Meowth" width="440" height="620" loading="lazy" decoding="async" />
+              </div>
+              <div class="slab-info">
+                <div class="slab-name-en">MEOWTH ILLUS. RARE</div>
+                <div class="slab-name-zh">ニャース · ◆ PSA 10</div>
+              </div>
+            </div>
+            <div class="slab-card tier-s">
+              <div class="slab-top-row">
+                <span class="slab-tier-tag">CERT #94821089</span>
+                <span class="status-badge status-live">◆ PSA 10</span>
+              </div>
+              <div class="slab-svg-wrap">
+                <img src="/images-optimized/describe/color/color-purple.webp" alt="PSA 10 Slowpoke e-Reader promo" width="440" height="620" loading="lazy" decoding="async" />
+              </div>
+              <div class="slab-info">
+                <div class="slab-name-en">SLOWPOKE e-READER</div>
+                <div class="slab-name-zh">ヤドン プロモ · ◆ PSA 10</div>
+              </div>
+            </div>
+            <div class="slab-card tier-s">
+              <div class="slab-top-row">
+                <span class="slab-tier-tag">CERT #94821102</span>
+                <span class="status-badge status-live">◆ PSA 10</span>
+              </div>
+              <div class="slab-svg-wrap">
+                <img src="/images-optimized/describe/color/color-blue-dark-grey.webp" alt="PSA 10 Mega Charizard X ex SAR" width="440" height="620" loading="lazy" decoding="async" />
+              </div>
+              <div class="slab-info">
+                <div class="slab-name-en">MEGA CHARIZARD X ex SAR</div>
+                <div class="slab-name-zh">メガリザードンX ex · ◆ PSA 10</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-strip">
+            <span class="flow-node">SUBMIT 送鑑</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-node" style="color:var(--cyan);">◆ PSA 10</span>
+            <span class="flow-arrow">→</span>
+            <span class="flow-node" style="color:var(--green);">02 BUYBACK 買取</span>
+            <span class="flow-arrow">/</span>
+            <span class="flow-node" style="color:var(--amber);">04 CONSIGN 寄賣</span>
+          </div>
+        </article>
+
+        <!-- SLIDE 4: CONSIGNMENT (EVENT-DRIVEN, ZERO SALES/REVENUE) -->
+        <article class="slide" data-slide="3">
+          <div class="slide-hdr">
+            <div class="slide-title-group">
+              <span class="slide-num">04 //</span>
+              <h1 class="slide-title-en">CONSIGNMENT</h1>
+              <span class="slide-title-zh">寄賣動態</span>
+            </div>
+            <div class="slide-meta-pill">⚡ FRESH ARRIVALS &amp; HITS</div>
+          </div>
+
+          <div class="consign-grid">
+            <div class="consign-card restock-accent">
+              <div class="consign-top">
+                <div><span class="shelf-id">SHELF #12</span><span class="seller-tag">[K.WONG]</span></div>
+                <span class="event-pill event-restock">⚡ RESTOCK</span>
+              </div>
+              <div>
+                <div class="consign-main">15 NEW PSA 10 SLABS ADDED</div>
+                <div class="consign-sub">剛補貨 15 張全新 PSA 10 鑑定卡</div>
+              </div>
+            </div>
+
+            <div class="consign-card hit-accent">
+              <div class="consign-top">
+                <div><span class="shelf-id">SHELF #04</span><span class="seller-tag">[M.CHAN]</span></div>
+                <span class="event-pill event-hit">★ A-PRIZE HIT</span>
+              </div>
+              <div>
+                <div class="consign-main">PSA 10 PIKACHU PULLED</div>
+                <div class="consign-sub">客人剛於 #04 櫃抽出 A 賞比卡超</div>
+              </div>
+            </div>
+
+            <div class="consign-card restock-accent">
+              <div class="consign-top">
+                <div><span class="shelf-id">SHELF #19</span><span class="seller-tag">[APEX]</span></div>
+                <span class="event-pill event-restock">⚡ NEW SLABS</span>
+              </div>
+              <div>
+                <div class="consign-main">ONE PIECE MANGA SINGLES</div>
+                <div class="consign-sub">海賊王漫畫版單卡現貨上架</div>
+              </div>
+            </div>
+
+            <div class="consign-card restock-accent">
+              <div class="consign-top">
+                <div><span class="shelf-id">SHELF #08</span><span class="seller-tag">[NEO]</span></div>
+                <span class="event-pill event-restock">⚡ ORIPA 50</span>
+              </div>
+              <div>
+                <div class="consign-main">NEW 50-PACK BUDGET ORIPA</div>
+                <div class="consign-sub">全新 50 抽平價寄賣池剛上架</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-ftr">
+            <span>ALL CONSIGNOR SHELVES VERIFIED IN-STORE</span>
+            <strong>INQUIRE AT COUNTER TO RENT A SHELF · 寄賣位招租</strong>
+          </div>
+        </article>
+
+        <!-- SLIDE 5: STREAMING -->
+        <article class="slide" data-slide="4">
+          <div class="slide-hdr">
+            <div class="slide-title-group">
+              <span class="slide-num">05 //</span>
+              <h1 class="slide-title-en">LIVE STREAMING</h1>
+              <span class="slide-title-zh">直播拆卡</span>
+            </div>
+            <div class="slide-meta-pill">▶ O2O BREAKS</div>
+          </div>
+
+          <div class="stream-split">
+            <div class="stream-left">
+              <div class="tonight-banner">
+                <div>
+                  <div class="tonight-lbl">▶ TONIGHT 今晚直播</div>
+                  <div class="tonight-time tabular">21:00 HKT</div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="slab-name-en">POKÉMON JP CASE BREAK</div>
+                  <div class="slab-name-zh">日版原箱拆卡 · 現場直寄 PSA</div>
+                </div>
+              </div>
+
+              <div class="sched-list tabular">
+                <div class="sched-row">
+                  <span class="sched-day">TUE 二</span>
+                  <span class="sched-show">POKÉMON 151 &amp; HIGH CLASS</span>
+                  <span class="sched-time">21:00 HKT</span>
+                </div>
+                <div class="sched-row">
+                  <span class="sched-day">THU 四</span>
+                  <span class="sched-show">ONE PIECE OP-09 / OP-10</span>
+                  <span class="sched-time">21:00 HKT</span>
+                </div>
+                <div class="sched-row">
+                  <span class="sched-day">SAT 六</span>
+                  <span class="sched-show">MIXED VIP BOX BREAKS</span>
+                  <span class="sched-time">20:30 HKT</span>
+                </div>
+              </div>
+
+              <div class="flow-strip" style="margin-top:0;">
+                <span class="flow-node">▶ LIVE PULL 拆卡</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-node" style="color:var(--cyan);">◆ PSA 代鑑</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-node" style="color:var(--amber);">CWB PICKUP 取卡</span>
+              </div>
+            </div>
+
+            <div class="qr-panel">
+              <div class="qr-box" aria-label="Stream QR Code">
+                <img src="./stream-qr.png" alt="Scan to follow @POKU.HK" width="512" height="512" loading="lazy" decoding="async" />
+              </div>
+              <div class="qr-title">SCAN TO FOLLOW</div>
+              <div class="qr-sub">追蹤 @POKU.HK</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 6: NEW DROPS & ACCESSORIES -->
+        <article class="slide" data-slide="5">
+          <div class="slide-hdr">
+            <div class="slide-title-group">
+              <span class="slide-num">06 //</span>
+              <h1 class="slide-title-en">NEW DROPS</h1>
+              <span class="slide-title-zh">新品周邊</span>
+            </div>
+            <div class="slide-meta-pill">● IN STOCK 現貨</div>
+          </div>
+
+          <div class="drops-grid">
+            <div class="drop-tile">
+              <div class="drop-badge">● SEALED BOX · JP</div>
+              <div class="drop-art">
+                <svg viewBox="0 0 180 120" aria-hidden="true">
+                  <rect x="14" y="14" width="152" height="92" fill="#000000" stroke="#2A9BB0" stroke-width="2"/>
+                  <rect x="14" y="14" width="152" height="20" fill="rgba(42,155,176,0.18)"/>
+                  <text x="90" y="28" text-anchor="middle" fill="#2A9BB0" font-family="IBM Plex Mono" font-size="10" font-weight="700">BOOSTER BOX</text>
+                  <text x="90" y="68" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed" font-size="24" font-weight="800">TERASTAL FEST</text>
+                  <text x="90" y="90" text-anchor="middle" fill="#B8C0C8" font-family="IBM Plex Mono" font-size="10">SV8a · 10 PACKS</text>
+                </svg>
+              </div>
+              <div>
+                <div class="slab-name-en">POKÉMON SV8a JP BOX</div>
+                <div class="slab-name-zh">日版太晶慶典 原盒</div>
+                <div class="drop-price tabular">HK$580</div>
+              </div>
+            </div>
+
+            <div class="drop-tile">
+              <div class="drop-badge">● SEALED BOX · JP</div>
+              <div class="drop-art">
+                <svg viewBox="0 0 180 120" aria-hidden="true">
+                  <rect x="14" y="14" width="152" height="92" fill="#000000" stroke="#F28705" stroke-width="2"/>
+                  <rect x="14" y="14" width="152" height="20" fill="rgba(242,135,5,0.14)"/>
+                  <text x="90" y="28" text-anchor="middle" fill="#F28705" font-family="IBM Plex Mono" font-size="10" font-weight="700">BOOSTER BOX</text>
+                  <text x="90" y="68" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed" font-size="24" font-weight="800">ONE PIECE OP-10</text>
+                  <text x="90" y="90" text-anchor="middle" fill="#B8C0C8" font-family="IBM Plex Mono" font-size="10">ROYAL BLOOD · 24 PACKS</text>
+                </svg>
+              </div>
+              <div>
+                <div class="slab-name-en">ONE PIECE OP-10 BOX</div>
+                <div class="slab-name-zh">海賊王 OP-10 原盒</div>
+                <div class="drop-price tabular">HK$420</div>
+              </div>
+            </div>
+
+            <div class="drop-tile">
+              <div class="drop-badge">● PROTECTION · PRO</div>
+              <div class="drop-art">
+                <img src="/images-optimized/describe/color/color-yellow.webp" alt="PSA UV bumper case in yellow" width="360" height="240" loading="lazy" decoding="async" />
+              </div>
+              <div>
+                <div class="slab-name-en">PSA UV BUMPER CASE</div>
+                <div class="slab-name-zh">PSA 鋁合金磁吸保護框</div>
+                <div class="drop-price tabular">HK$95</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="addon-bar">
+            <span>▲ ADD-ON PROMO 加購優惠 · WITH ANY ORIPA OR SLAB</span>
+            <span>+HK$30 MAGNETIC CASE 磁吸磚</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- ZONE B: RIGHT COLUMN (36%) -->
+      <aside class="zone-b">
+        <!-- ZONE B1: ALWAYS-ON HOUSE ORIPA -->
+        <section class="panel-b">
+          <div class="panel-hdr">
+            <div class="panel-title">HOUSE ORIPA <span>自營池實況</span></div>
+            <div class="panel-legend">
+              <span class="legend-live">● LIVE 在池</span>
+              <span class="legend-hit">✕ HIT 已出</span>
+            </div>
+          </div>
+
+          <div class="pools-stack">
+            <!-- Gold Tier -->
+            <div class="pool-card gold">
+              <div class="pool-top">
+                <div class="pool-name">GOLD TIER <span>金賞池</span></div>
+                <div class="pool-price tabular">HK$880</div>
+              </div>
+              <div class="pool-count-row">
+                <div class="pool-big-num tabular"><span id="goldCount">18</span> <small>/ 100</small></div>
+                <div class="pool-rem-lbl">PACKS LEFT 餘量</div>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" id="goldBar" style="transform: scaleX(0.18);"></div>
+              </div>
+              <div class="chase-strip">
+                <span class="chase-chip live">★ S1 <em>●</em></span>
+                <span class="chase-chip live">★ S2 <em>●</em></span>
+                <span class="chase-chip hit">★ A1 <em>✕</em></span>
+                <span class="chase-chip live">★ A2 <em>●</em></span>
+              </div>
+            </div>
+
+            <!-- Silver Tier -->
+            <div class="pool-card silver">
+              <div class="pool-top">
+                <div class="pool-name">SILVER TIER <span>銀賞池</span></div>
+                <div class="pool-price tabular">HK$320</div>
+              </div>
+              <div class="pool-count-row">
+                <div class="pool-big-num tabular"><span id="silverCount">42</span> <small>/ 80</small></div>
+                <div class="pool-rem-lbl">PACKS LEFT 餘量</div>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" id="silverBar" style="transform: scaleX(0.525);"></div>
+              </div>
+              <div class="chase-strip">
+                <span class="chase-chip live">★ S1 <em>●</em></span>
+                <span class="chase-chip live">★ A1 <em>●</em></span>
+                <span class="chase-chip hit">★ A2 <em>✕</em></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ZONE B2: ECOSYSTEM PULSE (Cycles every 12s) -->
+        <section class="panel-b">
+          <div class="panel-hdr">
+            <div class="panel-title">PULSE <span>熱點速報</span></div>
+            <div class="pulse-dots" id="pulseDots">
+              <span class="p-dot active"></span>
+              <span class="p-dot"></span>
+              <span class="p-dot"></span>
+            </div>
+          </div>
+
+          <div class="pulse-stage">
+            <!-- View 1: PSA Cutoff -->
+            <div class="pulse-view active" data-pulse="0">
+              <div style="font-size:clamp(11px,0.95vw,17px); color:var(--cyan); font-weight:700;">
+                ◆ PSA NEXT CUTOFF 下期截單
+              </div>
+              <div class="pulse-psa-big tabular">
+                <div class="psa-date">20 DEC</div>
+                <div class="psa-cd">09D 14H</div>
+              </div>
+              <div class="pulse-sub-bar tabular">
+                <span>EST. FEE: <strong style="color:var(--text-primary);">HK$165/CARD</strong></span>
+                <span style="color:var(--green);">● ACCEPTING 收件中</span>
+              </div>
+            </div>
+
+            <!-- View 2: Stream Preview -->
+            <div class="pulse-view" data-pulse="1">
+              <div style="font-size:clamp(11px,0.95vw,17px); color:var(--amber); font-weight:700;">
+                ▶ STREAM 直播預告
+              </div>
+              <div class="pulse-stream-row">
+                <div>
+                  <div class="psa-date" style="color:var(--text-primary);">21:00 HKT</div>
+                  <div style="font-size:clamp(12px,1vw,18px); color:var(--amber); font-weight:700; margin-top:0.5vh;">
+                    TONIGHT 今晚開播
+                  </div>
+                  <div style="font-size:clamp(11px,0.88vw,16px); color:var(--text-secondary); margin-top:0.3vh;">
+                    @POKU.CWB · JP CASE BREAK
+                  </div>
+                </div>
+                <div class="mini-qr" aria-hidden="true">
+                  <svg viewBox="0 0 25 25" shape-rendering="crispEdges">
+                    <rect width="25" height="25" fill="#FFFFFF"/>
+                    <path fill="#000000" d="M2,2h7v7h-7z M3,3v5h5v-5z M4,4h3v3h-3z M16,2h7v7h-7z M17,3v5h5v-5z M18,4h3v3h-3z M2,16h7v7h-7z M3,17v5h5v-5z M4,18h3v3h-3z M11,2h2v2h-2z M11,6h1v3h-1z M13,5h2v2h-2z M10,10h3v2h-3z M14,10h2v3h-2z M18,11h3v2h-3z M22,11h1v4h-1z M2,11h3v2h-3z M6,12h3v2h-3z M11,14h2v3h-2z M15,15h3v2h-3z M19,15h2v3h-2z M11,19h2v4h-2z M14,19h3v2h-3z M18,20h2v3h-2z M21,19h2v4h-2z"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- View 3: Instant Buyback Top 3 -->
+            <div class="pulse-view" data-pulse="2">
+              <div style="font-size:clamp(11px,0.95vw,17px); color:var(--green); font-weight:700;">
+                ▲ INSTANT BUYBACK 急收 (CASH / SC)
+              </div>
+              <div class="mini-buy-list tabular">
+                <div class="mini-buy-row">
+                  <span class="mini-buy-name">UMBREON VMAX 10</span>
+                  <span class="mini-buy-val"><small>8,200</small>SC 9,430</span>
+                </div>
+                <div class="mini-buy-row">
+                  <span class="mini-buy-name">LUFFY MANGA 10</span>
+                  <span class="mini-buy-val"><small>18,500</small>SC 21,275</span>
+                </div>
+                <div class="mini-buy-row">
+                  <span class="mini-buy-name">PIKACHU VAN GOGH 10</span>
+                  <span class="mini-buy-val"><small>2,150</small>SC 2,470</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- ====================================================================
+         ZONE C: BOTTOM LIVE TICKER
+         ==================================================================== -->
+    <footer class="ticker-bar">
+      <div class="ticker-label">LIVE FEED</div>
+      <div class="ticker-viewport">
+        <div class="ticker-track" id="tickerTrack">
+          <!-- Populated and duplicated by JS for seamless infinite marquee -->
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ======================================================================
+       FULL-SCREEN INTERRUPT OVERLAY (15s BIG HIT ALERT)
+       ====================================================================== -->
+  <div class="hit-overlay" id="hitOverlay" role="dialog" aria-modal="true" aria-label="Big Hit Alert">
+    <div class="alert-stripe"></div>
+    <div class="alert-body">
+      <div class="alert-card-wrap">
+        <img id="alertCardImg" src="/images-optimized/describe/color/color-gold.webp" alt="S-Tier hit slab" width="440" height="620" decoding="async" />
+      </div>
+      <div class="alert-text">
+        <div class="alert-kicker">★ S-TIER HIT // S級大獎抽出</div>
+        <div class="alert-title-en" id="alertCardEn">DRAGONITE EX FULL ART</div>
+        <div class="alert-title-zh" id="alertCardZh">カイリューEX · PSA 10</div>
+        <div class="alert-source" id="alertSource">HOUSE ORIPA GOLD TIER // 自營金賞池</div>
+        <div class="alert-dismiss-hint">AUTO-DISMISS IN 15S · CLICK OR PRESS [ESC] TO CLOSE</div>
+      </div>
+    </div>
+    <div>
+      <div class="alert-progress-track">
+        <div class="alert-progress-fill" id="alertProgress"></div>
+      </div>
+      <div class="alert-stripe"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       STAFF DEMO CONTROLLER DRAWER (For Alex & Leo Review)
+       ====================================================================== -->
+  <aside class="demo-drawer" id="demoDrawer" aria-label="Demo Controller">
+    <div class="drawer-hdr">
+      <span>STAFF DEMO CTRL // 模擬控制台</span>
+      <span style="color:var(--text-muted);">[C]</span>
+    </div>
+
+    <div class="drawer-sec">
+      <div class="drawer-lbl">ZONE A SLIDES (1–6) / PAUSE [SPACE]</div>
+      <div class="drawer-grid">
+        <button class="d-btn" data-jump="0">01 ORIPA</button>
+        <button class="d-btn" data-jump="1">02 BUY</button>
+        <button class="d-btn" data-jump="2">03 PSA</button>
+        <button class="d-btn" data-jump="3">04 CONSIGN</button>
+        <button class="d-btn" data-jump="4">05 LIVE</button>
+        <button class="d-btn" data-jump="5">06 SHOP</button>
+      </div>
+      <button class="d-btn full" id="btnPause">❚❚ PAUSE ROTATION</button>
+    </div>
+
+    <div class="drawer-sec">
+      <div class="drawer-lbl">LIVE POOL SIMULATION (ZONE B1)</div>
+      <div class="drawer-grid-2">
+        <button class="d-btn amber" id="btnGoldMinus">-1 GOLD PACK</button>
+        <button class="d-btn cyan" id="btnSilverMinus">-1 SILVER PACK</button>
+      </div>
+    </div>
+
+    <div class="drawer-sec" style="margin-bottom:0;">
+      <div class="drawer-lbl">BROADCAST EVENTS (OVERLAY / TICKER)</div>
+      <button class="d-btn amber full" id="btnHouseHit">★ TRIGGER HOUSE BIG HIT [H]</button>
+      <button class="d-btn amber full" id="btnConsignHit">★ TRIGGER CONSIGNOR BIG HIT</button>
+      <button class="d-btn cyan full" id="btnRestock">⚡ PUSH CONSIGNOR RESTOCK</button>
+    </div>
+  </aside>
+
+  <script>
+    /* ========================================================================
+       POKU CWB BLOOMBERG TERMINAL CONTROLLER
+       Lightweight Vanilla JS — Zero Frameworks, GPU-Safe DOM Updates
+       ======================================================================== */
+    (function () {
+      const SLIDE_DURATION_MS = 10000;
+      const PULSE_DURATION_MS = 12000;
+      const ALERT_DURATION_MS = 15000;
+
+      // State
+      const state = {
+        slideIdx: 0,
+        pulseIdx: 0,
+        paused: false,
+        goldLeft: 18,
+        goldTotal: 100,
+        silverLeft: 42,
+        silverTotal: 80,
+        alertTimer: null,
+        slideTimer: null,
+        restockCounter: 1
+      };
+
+      // Initial Ticker Items (No relative timestamps — anti-stale rule)
+      const tickerItems = [
+        { cls: 't-hit', tag: '★ HIT', text: 'PSA 10 Umbreon pulled @ [Consignor B] Oripa 月亮伊布大獎誕生' },
+        { cls: 't-restock', tag: '⚡ RESTOCK', text: 'Shelf #12 [K.Wong] 15 new slabs 寄賣櫃 #12 剛補貨' },
+        { cls: 't-psa', tag: '◆ PSA 10', text: 'Dec Batch Arrived: 12x PSA 10 本月批次抵港' },
+        { cls: 't-buy', tag: '▲ BUYBACK', text: 'Up to +15% Store Credit 換積分額外高達 +15%' },
+        { cls: 't-oripa', tag: '● ORIPA', text: 'Gold Tier 18/100 left — S-Tier LIVE 金賞池餘 18 包大獎仍在' }
+      ];
+
+      // DOM References
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const navSegs = Array.from(document.querySelectorAll('.nav-seg'));
+      const pulseViews = Array.from(document.querySelectorAll('.pulse-view'));
+      const pulseDots = Array.from(document.querySelectorAll('.p-dot'));
+      const clockEl = document.getElementById('hktClock');
+      const tickerTrack = document.getElementById('tickerTrack');
+      const goldCountEl = document.getElementById('goldCount');
+      const goldBarEl = document.getElementById('goldBar');
+      const silverCountEl = document.getElementById('silverCount');
+      const silverBarEl = document.getElementById('silverBar');
+
+      const hitOverlay = document.getElementById('hitOverlay');
+      const alertCardEn = document.getElementById('alertCardEn');
+      const alertCardZh = document.getElementById('alertCardZh');
+      const alertCardImg = document.getElementById('alertCardImg');
+      const alertSource = document.getElementById('alertSource');
+      const alertProgress = document.getElementById('alertProgress');
+
+      const ctrlToggle = document.getElementById('ctrlToggle');
+      const demoDrawer = document.getElementById('demoDrawer');
+      const btnPause = document.getElementById('btnPause');
+
+      /* --------------------------------------------------------------------
+         1. LIVE HKT CLOCK (Asia/Hong_Kong)
+         -------------------------------------------------------------------- */
+      function updateClock() {
+        try {
+          const now = new Date();
+          const hkt = now.toLocaleTimeString('en-GB', {
+            timeZone: 'Asia/Hong_Kong',
+            hour12: false,
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+          });
+          clockEl.textContent = hkt + ' HKT';
+        } catch (e) {
+          clockEl.textContent = 'LIVE HKT';
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      /* --------------------------------------------------------------------
+         2. ZONE A SLIDE ROTATION + GPU scaleX PROGRESS BAR
+         -------------------------------------------------------------------- */
+      function animateSegBar(idx) {
+        navSegs.forEach((seg, i) => {
+          const bar = seg.querySelector('.seg-bar');
+          bar.style.transition = 'none';
+          bar.style.transform = 'scaleX(0)';
+          if (i === idx && !state.paused) {
+            // Force reflow once for clean scaleX restart
+            void bar.offsetWidth;
+            bar.style.transition = 'transform ' + SLIDE_DURATION_MS + 'ms linear';
+            bar.style.transform = 'scaleX(1)';
+          }
+        });
+      }
+
+      function goToSlide(nextIdx) {
+        const prevIdx = state.slideIdx;
+        if (nextIdx !== prevIdx) {
+          slides[prevIdx].classList.remove('active');
+          slides[prevIdx].classList.add('exit');
+          setTimeout(() => slides[prevIdx].classList.remove('exit'), 460);
+        }
+        state.slideIdx = nextIdx;
+        slides.forEach((s, i) => {
+          if (i === nextIdx) s.classList.add('active');
+          else s.classList.remove('active');
+        });
+        navSegs.forEach((n, i) => n.classList.toggle('active', i === nextIdx));
+        animateSegBar(nextIdx);
+        scheduleNextSlide();
+      }
+
+      function scheduleNextSlide() {
+        clearTimeout(state.slideTimer);
+        if (state.paused) return;
+        state.slideTimer = setTimeout(() => {
+          goToSlide((state.slideIdx + 1) % slides.length);
+        }, SLIDE_DURATION_MS);
+      }
+
+      /* --------------------------------------------------------------------
+         3. ZONE B2 PULSE ROTATION
+         -------------------------------------------------------------------- */
+      function nextPulse() {
+        state.pulseIdx = (state.pulseIdx + 1) % pulseViews.length;
+        pulseViews.forEach((v, i) => v.classList.toggle('active', i === state.pulseIdx));
+        pulseDots.forEach((d, i) => d.classList.toggle('active', i === state.pulseIdx));
+      }
+      setInterval(nextPulse, PULSE_DURATION_MS);
+
+      /* --------------------------------------------------------------------
+         4. ZONE C INFINITE TICKER RENDERER
+         -------------------------------------------------------------------- */
+      function renderTicker() {
+        const groupHtml = tickerItems.map(item =>
+          '<div class="ticker-item">' +
+            '<span class="t-tag ' + item.cls + '">' + item.tag + '</span>' +
+            '<span>' + item.text + '</span>' +
+          '</div>'
+        ).join('');
+        // Duplicate track for seamless -50% translate3d loop
+        tickerTrack.innerHTML =
+          '<div class="ticker-group">' + groupHtml + '</div>' +
+          '<div class="ticker-group" aria-hidden="true">' + groupHtml + '</div>';
+      }
+
+      function pushTickerItem(cls, tag, text) {
+        tickerItems.unshift({ cls, tag, text });
+        if (tickerItems.length > 8) tickerItems.pop();
+        renderTicker();
+      }
+
+      /* --------------------------------------------------------------------
+         5. ZONE B1 POOL UPDATES
+         -------------------------------------------------------------------- */
+      function syncPools() {
+        goldCountEl.textContent = state.goldLeft;
+        goldBarEl.style.transform = 'scaleX(' + (state.goldLeft / state.goldTotal).toFixed(3) + ')';
+        silverCountEl.textContent = state.silverLeft;
+        silverBarEl.style.transform = 'scaleX(' + (state.silverLeft / state.silverTotal).toFixed(3) + ')';
+
+        // Update Oripa ticker item dynamically
+        const idx = tickerItems.findIndex(t => t.tag === '● ORIPA');
+        if (idx !== -1) {
+          tickerItems[idx].text =
+            'Gold Tier ' + state.goldLeft + '/' + state.goldTotal +
+            ' left — S-Tier LIVE 金賞池餘 ' + state.goldLeft + ' 包大獎仍在';
+          renderTicker();
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         6. FULL-SCREEN 15s BIG HIT OVERLAY
+         -------------------------------------------------------------------- */
+      function triggerBigHit(cardEn, cardZh, sourceText, tickerText, imgSrc) {
+        clearTimeout(state.alertTimer);
+        alertCardEn.textContent = cardEn;
+        alertCardZh.textContent = cardZh;
+        if (imgSrc && alertCardImg) {
+          alertCardImg.src = imgSrc;
+          alertCardImg.alt = cardEn;
+        }
+        alertSource.textContent = sourceText;
+
+        alertProgress.style.transition = 'none';
+        alertProgress.style.transform = 'scaleX(1)';
+        hitOverlay.classList.add('active');
+
+        void alertProgress.offsetWidth;
+        alertProgress.style.transition = 'transform ' + ALERT_DURATION_MS + 'ms linear';
+        alertProgress.style.transform = 'scaleX(0)';
+
+        pushTickerItem('t-hit', '★ HIT', tickerText);
+
+        state.alertTimer = setTimeout(dismissOverlay, ALERT_DURATION_MS);
+      }
+
+      function dismissOverlay() {
+        clearTimeout(state.alertTimer);
+        hitOverlay.classList.remove('active');
+      }
+
+      hitOverlay.addEventListener('click', dismissOverlay);
+
+      /* --------------------------------------------------------------------
+         7. DEMO CONTROLLER & KEYBOARD SHORTCUTS
+         -------------------------------------------------------------------- */
+      function toggleDrawer() {
+        const isOpen = demoDrawer.classList.toggle('open');
+        ctrlToggle.classList.toggle('open', isOpen);
+      }
+
+      function togglePause() {
+        state.paused = !state.paused;
+        btnPause.textContent = state.paused ? '▶ RESUME ROTATION' : '❚❚ PAUSE ROTATION';
+        if (state.paused) {
+          clearTimeout(state.slideTimer);
+          animateSegBar(-1);
+        } else {
+          animateSegBar(state.slideIdx);
+          scheduleNextSlide();
+        }
+      }
+
+      ctrlToggle.addEventListener('click', toggleDrawer);
+      btnPause.addEventListener('click', togglePause);
+
+      navSegs.forEach(seg => {
+        seg.addEventListener('click', () => goToSlide(Number(seg.dataset.index)));
+      });
+
+      document.querySelectorAll('[data-jump]').forEach(btn => {
+        btn.addEventListener('click', () => goToSlide(Number(btn.dataset.jump)));
+      });
+
+      document.getElementById('btnGoldMinus').addEventListener('click', () => {
+        if (state.goldLeft > 0) {
+          state.goldLeft -= 1;
+          syncPools();
+        }
+      });
+
+      document.getElementById('btnSilverMinus').addEventListener('click', () => {
+        if (state.silverLeft > 0) {
+          state.silverLeft -= 1;
+          syncPools();
+        }
+      });
+
+      document.getElementById('btnHouseHit').addEventListener('click', () => {
+        triggerBigHit(
+          'DRAGONITE EX FULL ART',
+          'カイリューEX · ◆ PSA 10',
+          'HOUSE ORIPA GOLD TIER // 自營金賞池',
+          'PSA 10 Dragonite EX pulled @ House Gold Tier 自營金賞池 S 級大獎誕生',
+          '/images-optimized/describe/color/color-gold.webp'
+        );
+      });
+
+      document.getElementById('btnConsignHit').addEventListener('click', () => {
+        triggerBigHit(
+          'SYLVEON ex SPECIAL ART',
+          'ニンフィアex SAR · ◆ PSA 10',
+          'CONSIGNOR SHELF #04 [M.CHAN] // 寄賣櫃 #04',
+          'PSA 10 Sylveon ex pulled @ Shelf #04 [M.Chan] 寄賣櫃 #04 大獎誕生',
+          '/images-optimized/describe/color/color-rose-tinted-bule.webp'
+        );
+      });
+
+      document.getElementById('btnRestock').addEventListener('click', () => {
+        const shelves = ['#07 [A.LAM]', '#15 [R.HO]', '#21 [ZEN]'];
+        const pick = shelves[state.restockCounter % shelves.length];
+        state.restockCounter += 1;
+        pushTickerItem('t-restock', '⚡ RESTOCK', 'Shelf ' + pick + ' just restocked new PSA 10 slabs 寄賣櫃剛補貨');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'c' || e.key === 'C') toggleDrawer();
+        else if (e.key === 'Escape') dismissOverlay();
+        else if (e.key === 'h' || e.key === 'H') {
+          document.getElementById('btnHouseHit').click();
+        } else if (e.code === 'Space') {
+          e.preventDefault();
+          togglePause();
+        }
+      });
+
+      // Boot
+      renderTicker();
+      goToSlide(0);
+    })();
+  </script>
+</body>
+</html>
