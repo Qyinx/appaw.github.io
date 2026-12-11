@@ -48,7 +48,48 @@
       --font-display: 'Barlow Condensed', 'Noto Sans TC', sans-serif;
       --font-mono: 'IBM Plex Mono', 'Noto Sans TC', monospace;
       --font-zh: 'Noto Sans TC', sans-serif;
+
+      /* Iconoir (local masks) — inherit currentColor */
+      --ico-star: url("/poku/dashboard/icons/star.svg");
+      --ico-flash: url("/poku/dashboard/icons/flash.svg");
+      --ico-play: url("/poku/dashboard/icons/play.svg");
+      --ico-pause: url("/poku/dashboard/icons/pause.svg");
+      --ico-sparks: url("/poku/dashboard/icons/sparks.svg");
+      --ico-arrow-right: url("/poku/dashboard/icons/arrow-right.svg");
+      --ico-arrow-up: url("/poku/dashboard/icons/arrow-up.svg");
+      --ico-xmark: url("/poku/dashboard/icons/xmark.svg");
+      --ico-rhombus: url("/poku/dashboard/icons/rhombus.svg");
+      --ico-circle: url("/poku/dashboard/icons/circle.svg");
+      --ico-activity: url("/poku/dashboard/icons/activity.svg");
+      --ico-antenna: url("/poku/dashboard/icons/antenna-signal.svg");
+      --ico-settings: url("/poku/dashboard/icons/settings.svg");
+      --ico-trophy: url("/poku/dashboard/icons/trophy.svg");
     }
+
+    .ico {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      flex-shrink: 0;
+      background-color: currentColor;
+      -webkit-mask: var(--ico) center / contain no-repeat;
+      mask: var(--ico) center / contain no-repeat;
+      vertical-align: -0.14em;
+    }
+    .ico-star { --ico: var(--ico-star); }
+    .ico-flash { --ico: var(--ico-flash); }
+    .ico-play { --ico: var(--ico-play); }
+    .ico-pause { --ico: var(--ico-pause); }
+    .ico-sparks { --ico: var(--ico-sparks); }
+    .ico-arrow-right { --ico: var(--ico-arrow-right); }
+    .ico-arrow-up { --ico: var(--ico-arrow-up); }
+    .ico-xmark { --ico: var(--ico-xmark); }
+    .ico-rhombus { --ico: var(--ico-rhombus); }
+    .ico-circle { --ico: var(--ico-circle); }
+    .ico-activity { --ico: var(--ico-activity); }
+    .ico-antenna { --ico: var(--ico-antenna); }
+    .ico-settings { --ico: var(--ico-settings); }
+    .ico-trophy { --ico: var(--ico-trophy); }
 
     *, *::before, *::after {
       box-sizing: border-box;
@@ -229,6 +270,9 @@
     }
 
     .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35em;
       background: transparent;
       border: 1px solid var(--border-bright);
       color: var(--text-muted);
@@ -331,6 +375,9 @@
     }
 
     .slide-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35em;
       font-family: var(--font-mono);
       font-size: clamp(11px, 1vw, 18px);
       font-weight: 700;
@@ -379,6 +426,9 @@
     }
 
     .slab-tier-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3em;
       font-family: var(--font-mono);
       font-size: clamp(11px, 0.95vw, 17px);
       font-weight: 700;
@@ -386,6 +436,9 @@
     }
 
     .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3em;
       font-family: var(--font-mono);
       font-size: clamp(10px, 0.85vw, 15px);
       font-weight: 700;
@@ -509,7 +562,9 @@
     }
 
     .q-grade {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25em;
       font-family: var(--font-mono);
       font-size: clamp(11px, 0.95vw, 17px);
       font-weight: 700;
@@ -534,7 +589,9 @@
     }
 
     .q-bonus {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25em;
       font-family: var(--font-mono);
       font-size: clamp(12px, 1.05vw, 19px);
       font-weight: 700;
@@ -603,11 +660,17 @@
     }
 
     .flow-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3em;
       color: var(--text-primary);
     }
 
     .flow-arrow {
+      display: inline-flex;
+      align-items: center;
       color: var(--amber);
+      font-size: 1.1em;
     }
 
     /* ==========================================================================
@@ -661,6 +724,9 @@
     }
 
     .event-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3em;
       font-family: var(--font-mono);
       font-size: clamp(11px, 0.95vw, 17px);
       font-weight: 700;
@@ -720,6 +786,9 @@
     }
 
     .tonight-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35em;
       font-family: var(--font-mono);
       font-size: clamp(12px, 1.05vw, 19px);
       font-weight: 700;
@@ -836,6 +905,9 @@
     }
 
     .drop-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3em;
       font-family: var(--font-mono);
       font-size: clamp(10px, 0.85vw, 15px);
       font-weight: 700;
@@ -935,6 +1007,12 @@
       gap: 0.7vw;
     }
 
+    .legend-live,
+    .legend-hit {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3em;
+    }
     .legend-live { color: var(--green); }
     .legend-hit { color: var(--red); }
 
@@ -1040,6 +1118,9 @@
     }
 
     .chase-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25em;
       font-family: var(--font-mono);
       font-size: clamp(10px, 0.82vw, 15px);
       font-weight: 700;
@@ -1053,8 +1134,7 @@
       color: var(--text-primary);
     }
 
-    .chase-chip.live em {
-      font-style: normal;
+    .chase-chip.live .ico-live {
       color: var(--green);
     }
 
@@ -1064,9 +1144,9 @@
       text-decoration: line-through;
     }
 
-    .chase-chip.hit em {
-      font-style: normal;
+    .chase-chip.hit .ico-xmark {
       color: var(--red);
+      text-decoration: none;
     }
 
     /* Zone B2: Pulse Mini-Views */
@@ -1264,6 +1344,9 @@
     }
 
     .t-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3em;
       font-weight: 700;
       padding: 0.15vh 0.4vw;
       font-size: clamp(13px, 1.2vw, 22px);
@@ -1467,6 +1550,10 @@
     }
 
     .d-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35em;
       background: var(--bg-panel-alt);
       border: 1px solid var(--border-bright);
       color: var(--text-primary);
@@ -1525,7 +1612,7 @@
       <div class="status-cluster">
         <div class="live-pill"><span class="live-dot"></span>LIVE</div>
         <div class="clock-readout tabular" id="hktClock">--:--:-- HKT</div>
-        <button class="ctrl-btn" id="ctrlToggle" type="button">[CTRL]</button>
+        <button class="ctrl-btn" id="ctrlToggle" type="button"><i class="ico ico-settings" aria-hidden="true"></i> CTRL</button>
       </div>
     </header>
 
@@ -1550,38 +1637,38 @@
             <!-- Card 1 -->
             <div class="slab-card tier-s">
               <div class="slab-top-row">
-                <span class="slab-tier-tag">★ S1 CHASE</span>
-                <span class="status-badge status-live">● LIVE</span>
+                <span class="slab-tier-tag"><i class="ico ico-star" aria-hidden="true"></i> S1 CHASE</span>
+                <span class="status-badge status-live"><i class="ico ico-antenna" aria-hidden="true"></i> LIVE</span>
               </div>
               <div class="slab-svg-wrap">
                 <img src="/images-optimized/describe/color/color-gold.webp" alt="PSA 10 Dragonite EX Full Art" width="440" height="620" loading="eager" decoding="async" />
               </div>
               <div class="slab-info">
                 <div class="slab-name-en">DRAGONITE EX FULL ART</div>
-                <div class="slab-name-zh">カイリューEX · ◆ PSA 10</div>
+                <div class="slab-name-zh">カイリューEX · <i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</div>
               </div>
             </div>
 
             <!-- Card 2 -->
             <div class="slab-card tier-s">
               <div class="slab-top-row">
-                <span class="slab-tier-tag">★ S2 CHASE</span>
-                <span class="status-badge status-live">● LIVE</span>
+                <span class="slab-tier-tag"><i class="ico ico-star" aria-hidden="true"></i> S2 CHASE</span>
+                <span class="status-badge status-live"><i class="ico ico-antenna" aria-hidden="true"></i> LIVE</span>
               </div>
               <div class="slab-svg-wrap">
                 <img src="/images-optimized/describe/color/color-rose-tinted-bule.webp" alt="PSA 10 Sylveon ex Special Art Rare" width="440" height="620" loading="eager" decoding="async" />
               </div>
               <div class="slab-info">
                 <div class="slab-name-en">SYLVEON ex SPECIAL ART</div>
-                <div class="slab-name-zh">ニンフィアex SAR · ◆ PSA 10</div>
+                <div class="slab-name-zh">ニンフィアex SAR · <i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</div>
               </div>
             </div>
 
             <!-- Card 3 -->
             <div class="slab-card tier-hit">
               <div class="slab-top-row">
-                <span class="slab-tier-tag">★ A1 PRIZE</span>
-                <span class="status-badge status-hit">✕ HIT</span>
+                <span class="slab-tier-tag"><i class="ico ico-trophy" aria-hidden="true"></i> A1 PRIZE</span>
+                <span class="status-badge status-hit"><i class="ico ico-xmark" aria-hidden="true"></i> HIT</span>
               </div>
               <div class="slab-svg-wrap">
                 <img src="/images-optimized/describe/color/color-golden-ember-red.webp" alt="PSA 10 Charizard EX Full Art — claimed" width="440" height="620" loading="eager" decoding="async" />
@@ -1594,7 +1681,6 @@
           </div>
 
           <div class="slide-ftr">
-            <span>● LIVE CHASE CARDS VERIFIED AT COUNTER 櫃檯驗證大獎在池</span>
             <strong>ASK STAFF TO PULL · 請向店員抽卡</strong>
           </div>
         </article>
@@ -1607,7 +1693,7 @@
               <h1 class="slide-title-en">BUYBACK QUOTES</h1>
               <span class="slide-title-zh">強化買取</span>
             </div>
-            <div class="slide-meta-pill">▲ INSTANT SETTLEMENT 即時結算</div>
+            <div class="slide-meta-pill"><i class="ico ico-arrow-up" aria-hidden="true"></i> INSTANT SETTLEMENT 即時結算</div>
           </div>
 
           <table class="quote-table tabular">
@@ -1623,38 +1709,38 @@
             <tbody>
               <tr>
                 <td><span class="q-card-en">UMBREON VMAX ALT</span><span class="q-card-zh">月亮伊布</span></td>
-                <td><span class="q-grade">◆ PSA 10</span></td>
+                <td><span class="q-grade"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span></td>
                 <td class="num"><span class="q-cash">HK$8,200</span></td>
                 <td class="num"><span class="q-sc">HK$9,430</span></td>
-                <td class="num"><span class="q-bonus">▲ +15%</span></td>
+                <td class="num"><span class="q-bonus"><i class="ico ico-arrow-up" aria-hidden="true"></i> +15%</span></td>
               </tr>
               <tr>
                 <td><span class="q-card-en">PIKACHU VAN GOGH</span><span class="q-card-zh">梵高比卡超</span></td>
-                <td><span class="q-grade">◆ PSA 10</span></td>
+                <td><span class="q-grade"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span></td>
                 <td class="num"><span class="q-cash">HK$2,150</span></td>
                 <td class="num"><span class="q-sc">HK$2,470</span></td>
-                <td class="num"><span class="q-bonus">▲ +15%</span></td>
+                <td class="num"><span class="q-bonus"><i class="ico ico-arrow-up" aria-hidden="true"></i> +15%</span></td>
               </tr>
               <tr>
                 <td><span class="q-card-en">GIRATINA V ALT ART</span><span class="q-card-zh">騎拉帝納</span></td>
-                <td><span class="q-grade">◆ PSA 10</span></td>
+                <td><span class="q-grade"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span></td>
                 <td class="num"><span class="q-cash">HK$5,400</span></td>
                 <td class="num"><span class="q-sc">HK$6,210</span></td>
-                <td class="num"><span class="q-bonus">▲ +15%</span></td>
+                <td class="num"><span class="q-bonus"><i class="ico ico-arrow-up" aria-hidden="true"></i> +15%</span></td>
               </tr>
               <tr>
                 <td><span class="q-card-en">LUFFY MANGA OP05</span><span class="q-card-zh">路飛漫畫版</span></td>
-                <td><span class="q-grade">◆ PSA 10</span></td>
+                <td><span class="q-grade"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span></td>
                 <td class="num"><span class="q-cash">HK$18,500</span></td>
                 <td class="num"><span class="q-sc">HK$21,275</span></td>
-                <td class="num"><span class="q-bonus">▲ +15%</span></td>
+                <td class="num"><span class="q-bonus"><i class="ico ico-arrow-up" aria-hidden="true"></i> +15%</span></td>
               </tr>
               <tr>
                 <td><span class="q-card-en">CHARIZARD EX 151 SAR</span><span class="q-card-zh">151 噴火龍</span></td>
-                <td><span class="q-grade">◆ PSA 10</span></td>
+                <td><span class="q-grade"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span></td>
                 <td class="num"><span class="q-cash">HK$2,800</span></td>
                 <td class="num"><span class="q-sc">HK$3,220</span></td>
-                <td class="num"><span class="q-bonus">▲ +15%</span></td>
+                <td class="num"><span class="q-bonus"><i class="ico ico-arrow-up" aria-hidden="true"></i> +15%</span></td>
               </tr>
             </tbody>
           </table>
@@ -1683,7 +1769,7 @@
             </div>
             <div class="kpi-box cyan">
               <div class="kpi-lbl">RECENT RESULTS 實績</div>
-              <div class="kpi-val cyan">12x ◆ PSA 10</div>
+              <div class="kpi-val cyan">12x <i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</div>
             </div>
             <div class="kpi-box amber">
               <div class="kpi-lbl">NEXT CUTOFF 下期截單</div>
@@ -1695,49 +1781,49 @@
             <div class="slab-card tier-s">
               <div class="slab-top-row">
                 <span class="slab-tier-tag">CERT #94821044</span>
-                <span class="status-badge status-live">◆ PSA 10</span>
+                <span class="status-badge status-live"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span>
               </div>
               <div class="slab-svg-wrap">
                 <img src="/images-optimized/describe/color/color-dark.webp" alt="PSA 10 Meowth" width="440" height="620" loading="lazy" decoding="async" />
               </div>
               <div class="slab-info">
                 <div class="slab-name-en">MEOWTH ILLUS. RARE</div>
-                <div class="slab-name-zh">ニャース · ◆ PSA 10</div>
+                <div class="slab-name-zh">ニャース · <i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</div>
               </div>
             </div>
             <div class="slab-card tier-s">
               <div class="slab-top-row">
                 <span class="slab-tier-tag">CERT #94821089</span>
-                <span class="status-badge status-live">◆ PSA 10</span>
+                <span class="status-badge status-live"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span>
               </div>
               <div class="slab-svg-wrap">
                 <img src="/images-optimized/describe/color/color-purple.webp" alt="PSA 10 Slowpoke e-Reader promo" width="440" height="620" loading="lazy" decoding="async" />
               </div>
               <div class="slab-info">
                 <div class="slab-name-en">SLOWPOKE e-READER</div>
-                <div class="slab-name-zh">ヤドン プロモ · ◆ PSA 10</div>
+                <div class="slab-name-zh">ヤドン プロモ · <i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</div>
               </div>
             </div>
             <div class="slab-card tier-s">
               <div class="slab-top-row">
                 <span class="slab-tier-tag">CERT #94821102</span>
-                <span class="status-badge status-live">◆ PSA 10</span>
+                <span class="status-badge status-live"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span>
               </div>
               <div class="slab-svg-wrap">
                 <img src="/images-optimized/describe/color/color-blue-dark-grey.webp" alt="PSA 10 Mega Charizard X ex SAR" width="440" height="620" loading="lazy" decoding="async" />
               </div>
               <div class="slab-info">
                 <div class="slab-name-en">MEGA CHARIZARD X ex SAR</div>
-                <div class="slab-name-zh">メガリザードンX ex · ◆ PSA 10</div>
+                <div class="slab-name-zh">メガリザードンX ex · <i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</div>
               </div>
             </div>
           </div>
 
           <div class="flow-strip">
             <span class="flow-node">SUBMIT 送鑑</span>
-            <span class="flow-arrow">→</span>
-            <span class="flow-node" style="color:var(--cyan);">◆ PSA 10</span>
-            <span class="flow-arrow">→</span>
+            <span class="flow-arrow"><i class="ico ico-arrow-right" aria-hidden="true"></i></span>
+            <span class="flow-node" style="color:var(--cyan);"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span>
+            <span class="flow-arrow"><i class="ico ico-arrow-right" aria-hidden="true"></i></span>
             <span class="flow-node" style="color:var(--green);">02 BUYBACK 買取</span>
             <span class="flow-arrow">/</span>
             <span class="flow-node" style="color:var(--amber);">04 CONSIGN 寄賣</span>
@@ -1752,14 +1838,14 @@
               <h1 class="slide-title-en">CONSIGNMENT</h1>
               <span class="slide-title-zh">寄賣動態</span>
             </div>
-            <div class="slide-meta-pill">⚡ FRESH ARRIVALS &amp; HITS</div>
+            <div class="slide-meta-pill"><i class="ico ico-flash" aria-hidden="true"></i> FRESH ARRIVALS &amp; HITS</div>
           </div>
 
           <div class="consign-grid">
             <div class="consign-card restock-accent">
               <div class="consign-top">
                 <div><span class="shelf-id">SHELF #12</span><span class="seller-tag">[K.WONG]</span></div>
-                <span class="event-pill event-restock">⚡ RESTOCK</span>
+                <span class="event-pill event-restock"><i class="ico ico-flash" aria-hidden="true"></i> RESTOCK</span>
               </div>
               <div>
                 <div class="consign-main">15 NEW PSA 10 SLABS ADDED</div>
@@ -1770,7 +1856,7 @@
             <div class="consign-card hit-accent">
               <div class="consign-top">
                 <div><span class="shelf-id">SHELF #04</span><span class="seller-tag">[M.CHAN]</span></div>
-                <span class="event-pill event-hit">★ A-PRIZE HIT</span>
+                <span class="event-pill event-hit"><i class="ico ico-star" aria-hidden="true"></i> A-PRIZE HIT</span>
               </div>
               <div>
                 <div class="consign-main">PSA 10 PIKACHU PULLED</div>
@@ -1781,7 +1867,7 @@
             <div class="consign-card restock-accent">
               <div class="consign-top">
                 <div><span class="shelf-id">SHELF #19</span><span class="seller-tag">[APEX]</span></div>
-                <span class="event-pill event-restock">⚡ NEW SLABS</span>
+                <span class="event-pill event-restock"><i class="ico ico-flash" aria-hidden="true"></i> NEW SLABS</span>
               </div>
               <div>
                 <div class="consign-main">ONE PIECE MANGA SINGLES</div>
@@ -1792,7 +1878,7 @@
             <div class="consign-card restock-accent">
               <div class="consign-top">
                 <div><span class="shelf-id">SHELF #08</span><span class="seller-tag">[NEO]</span></div>
-                <span class="event-pill event-restock">⚡ ORIPA 50</span>
+                <span class="event-pill event-restock"><i class="ico ico-flash" aria-hidden="true"></i> ORIPA 50</span>
               </div>
               <div>
                 <div class="consign-main">NEW 50-PACK BUDGET ORIPA</div>
@@ -1815,14 +1901,14 @@
               <h1 class="slide-title-en">LIVE STREAMING</h1>
               <span class="slide-title-zh">直播拆卡</span>
             </div>
-            <div class="slide-meta-pill">▶ O2O BREAKS</div>
+            <div class="slide-meta-pill"><i class="ico ico-play" aria-hidden="true"></i> O2O BREAKS</div>
           </div>
 
           <div class="stream-split">
             <div class="stream-left">
               <div class="tonight-banner">
                 <div>
-                  <div class="tonight-lbl">▶ TONIGHT 今晚直播</div>
+                  <div class="tonight-lbl"><i class="ico ico-play" aria-hidden="true"></i> TONIGHT 今晚直播</div>
                   <div class="tonight-time tabular">21:00 HKT</div>
                 </div>
                 <div style="text-align:right;">
@@ -1850,10 +1936,10 @@
               </div>
 
               <div class="flow-strip" style="margin-top:0;">
-                <span class="flow-node">▶ LIVE PULL 拆卡</span>
-                <span class="flow-arrow">→</span>
-                <span class="flow-node" style="color:var(--cyan);">◆ PSA 代鑑</span>
-                <span class="flow-arrow">→</span>
+                <span class="flow-node"><i class="ico ico-play" aria-hidden="true"></i> LIVE PULL 拆卡</span>
+                <span class="flow-arrow"><i class="ico ico-arrow-right" aria-hidden="true"></i></span>
+                <span class="flow-node" style="color:var(--cyan);"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 代鑑</span>
+                <span class="flow-arrow"><i class="ico ico-arrow-right" aria-hidden="true"></i></span>
                 <span class="flow-node" style="color:var(--amber);">CWB PICKUP 取卡</span>
               </div>
             </div>
@@ -1876,12 +1962,12 @@
               <h1 class="slide-title-en">NEW DROPS</h1>
               <span class="slide-title-zh">新品周邊</span>
             </div>
-            <div class="slide-meta-pill">● IN STOCK 現貨</div>
+            <div class="slide-meta-pill"><i class="ico ico-circle" aria-hidden="true"></i> IN STOCK 現貨</div>
           </div>
 
           <div class="drops-grid">
             <div class="drop-tile">
-              <div class="drop-badge">● SEALED BOX · JP</div>
+              <div class="drop-badge"><i class="ico ico-circle" aria-hidden="true"></i> SEALED BOX · JP</div>
               <div class="drop-art">
                 <svg viewBox="0 0 180 120" aria-hidden="true">
                   <rect x="14" y="14" width="152" height="92" fill="#000000" stroke="#2A9BB0" stroke-width="2"/>
@@ -1899,7 +1985,7 @@
             </div>
 
             <div class="drop-tile">
-              <div class="drop-badge">● SEALED BOX · JP</div>
+              <div class="drop-badge"><i class="ico ico-circle" aria-hidden="true"></i> SEALED BOX · JP</div>
               <div class="drop-art">
                 <svg viewBox="0 0 180 120" aria-hidden="true">
                   <rect x="14" y="14" width="152" height="92" fill="#000000" stroke="#F28705" stroke-width="2"/>
@@ -1917,7 +2003,7 @@
             </div>
 
             <div class="drop-tile">
-              <div class="drop-badge">● PROTECTION · PRO</div>
+              <div class="drop-badge"><i class="ico ico-circle" aria-hidden="true"></i> PROTECTION · PRO</div>
               <div class="drop-art">
                 <img src="/images-optimized/describe/color/color-yellow.webp" alt="PSA UV bumper case in yellow" width="360" height="240" loading="lazy" decoding="async" />
               </div>
@@ -1930,7 +2016,7 @@
           </div>
 
           <div class="addon-bar">
-            <span>▲ ADD-ON PROMO 加購優惠 · WITH ANY ORIPA OR SLAB</span>
+            <span><i class="ico ico-arrow-up" aria-hidden="true"></i> ADD-ON PROMO 加購優惠 · WITH ANY ORIPA OR SLAB</span>
             <span>+HK$30 MAGNETIC CASE 磁吸磚</span>
           </div>
         </article>
@@ -1943,8 +2029,8 @@
           <div class="panel-hdr">
             <div class="panel-title">HOUSE ORIPA <span>自營池實況</span></div>
             <div class="panel-legend">
-              <span class="legend-live">● LIVE 在池</span>
-              <span class="legend-hit">✕ HIT 已出</span>
+              <span class="legend-live"><i class="ico ico-antenna" aria-hidden="true"></i> LIVE 在池</span>
+              <span class="legend-hit"><i class="ico ico-xmark" aria-hidden="true"></i> HIT 已出</span>
             </div>
           </div>
 
@@ -1963,10 +2049,10 @@
                 <div class="bar-fill" id="goldBar" style="transform: scaleX(0.18);"></div>
               </div>
               <div class="chase-strip">
-                <span class="chase-chip live">★ S1 <em>●</em></span>
-                <span class="chase-chip live">★ S2 <em>●</em></span>
-                <span class="chase-chip hit">★ A1 <em>✕</em></span>
-                <span class="chase-chip live">★ A2 <em>●</em></span>
+                <span class="chase-chip live"><i class="ico ico-star" aria-hidden="true"></i> S1 <i class="ico ico-antenna ico-live" aria-hidden="true"></i></span>
+                <span class="chase-chip live"><i class="ico ico-star" aria-hidden="true"></i> S2 <i class="ico ico-antenna ico-live" aria-hidden="true"></i></span>
+                <span class="chase-chip hit"><i class="ico ico-star" aria-hidden="true"></i> A1 <i class="ico ico-xmark" aria-hidden="true"></i></span>
+                <span class="chase-chip live"><i class="ico ico-star" aria-hidden="true"></i> A2 <i class="ico ico-antenna ico-live" aria-hidden="true"></i></span>
               </div>
             </div>
 
@@ -1984,9 +2070,9 @@
                 <div class="bar-fill" id="silverBar" style="transform: scaleX(0.525);"></div>
               </div>
               <div class="chase-strip">
-                <span class="chase-chip live">★ S1 <em>●</em></span>
-                <span class="chase-chip live">★ A1 <em>●</em></span>
-                <span class="chase-chip hit">★ A2 <em>✕</em></span>
+                <span class="chase-chip live"><i class="ico ico-star" aria-hidden="true"></i> S1 <i class="ico ico-antenna ico-live" aria-hidden="true"></i></span>
+                <span class="chase-chip live"><i class="ico ico-star" aria-hidden="true"></i> A1 <i class="ico ico-antenna ico-live" aria-hidden="true"></i></span>
+                <span class="chase-chip hit"><i class="ico ico-star" aria-hidden="true"></i> A2 <i class="ico ico-xmark" aria-hidden="true"></i></span>
               </div>
             </div>
           </div>
@@ -2007,7 +2093,7 @@
             <!-- View 1: PSA Cutoff -->
             <div class="pulse-view active" data-pulse="0">
               <div style="font-size:clamp(11px,0.95vw,17px); color:var(--cyan); font-weight:700;">
-                ◆ PSA NEXT CUTOFF 下期截單
+                <i class="ico ico-rhombus" aria-hidden="true"></i> PSA NEXT CUTOFF 下期截單
               </div>
               <div class="pulse-psa-big tabular">
                 <div class="psa-date">20 DEC</div>
@@ -2015,14 +2101,14 @@
               </div>
               <div class="pulse-sub-bar tabular">
                 <span>EST. FEE: <strong style="color:var(--text-primary);">HK$165/CARD</strong></span>
-                <span style="color:var(--green);">● ACCEPTING 收件中</span>
+                <span style="color:var(--green);"><i class="ico ico-antenna" aria-hidden="true"></i> ACCEPTING 收件中</span>
               </div>
             </div>
 
             <!-- View 2: Stream Preview -->
             <div class="pulse-view" data-pulse="1">
               <div style="font-size:clamp(11px,0.95vw,17px); color:var(--amber); font-weight:700;">
-                ▶ STREAM 直播預告
+                <i class="ico ico-play" aria-hidden="true"></i> STREAM 直播預告
               </div>
               <div class="pulse-stream-row">
                 <div>
@@ -2046,7 +2132,7 @@
             <!-- View 3: Instant Buyback Top 3 -->
             <div class="pulse-view" data-pulse="2">
               <div style="font-size:clamp(11px,0.95vw,17px); color:var(--green); font-weight:700;">
-                ▲ INSTANT BUYBACK 急收 (CASH / SC)
+                <i class="ico ico-arrow-up" aria-hidden="true"></i> INSTANT BUYBACK 急收 (CASH / SC)
               </div>
               <div class="mini-buy-list tabular">
                 <div class="mini-buy-row">
@@ -2091,7 +2177,7 @@
         <img id="alertCardImg" src="/images-optimized/describe/color/color-gold.webp" alt="S-Tier hit slab" width="440" height="620" decoding="async" />
       </div>
       <div class="alert-text">
-        <div class="alert-kicker">★ S-TIER HIT // S級大獎抽出</div>
+        <div class="alert-kicker"><i class="ico ico-star" aria-hidden="true"></i> S-TIER HIT // S級大獎抽出</div>
         <div class="alert-title-en" id="alertCardEn">DRAGONITE EX FULL ART</div>
         <div class="alert-title-zh" id="alertCardZh">カイリューEX · PSA 10</div>
         <div class="alert-source" id="alertSource">HOUSE ORIPA GOLD TIER // 自營金賞池</div>
@@ -2125,7 +2211,7 @@
         <button class="d-btn" data-jump="4">05 LIVE</button>
         <button class="d-btn" data-jump="5">06 SHOP</button>
       </div>
-      <button class="d-btn full" id="btnPause">❚❚ PAUSE ROTATION</button>
+      <button class="d-btn full" id="btnPause"><i class="ico ico-pause" aria-hidden="true"></i> PAUSE ROTATION</button>
     </div>
 
     <div class="drawer-sec">
@@ -2138,9 +2224,9 @@
 
     <div class="drawer-sec" style="margin-bottom:0;">
       <div class="drawer-lbl">BROADCAST EVENTS (OVERLAY / TICKER)</div>
-      <button class="d-btn amber full" id="btnHouseHit">★ TRIGGER HOUSE BIG HIT [H]</button>
-      <button class="d-btn amber full" id="btnConsignHit">★ TRIGGER CONSIGNOR BIG HIT</button>
-      <button class="d-btn cyan full" id="btnRestock">⚡ PUSH CONSIGNOR RESTOCK</button>
+      <button class="d-btn amber full" id="btnHouseHit"><i class="ico ico-star" aria-hidden="true"></i> TRIGGER HOUSE BIG HIT [H]</button>
+      <button class="d-btn amber full" id="btnConsignHit"><i class="ico ico-star" aria-hidden="true"></i> TRIGGER CONSIGNOR BIG HIT</button>
+      <button class="d-btn cyan full" id="btnRestock"><i class="ico ico-flash" aria-hidden="true"></i> PUSH CONSIGNOR RESTOCK</button>
     </div>
   </aside>
 
@@ -2169,12 +2255,23 @@
       };
 
       // Initial Ticker Items (No relative timestamps — anti-stale rule)
+      const ICO = {
+        star: '<i class="ico ico-star" aria-hidden="true"></i>',
+        flash: '<i class="ico ico-flash" aria-hidden="true"></i>',
+        rhombus: '<i class="ico ico-rhombus" aria-hidden="true"></i>',
+        arrowUp: '<i class="ico ico-arrow-up" aria-hidden="true"></i>',
+        antenna: '<i class="ico ico-antenna" aria-hidden="true"></i>',
+        play: '<i class="ico ico-play" aria-hidden="true"></i>',
+        pause: '<i class="ico ico-pause" aria-hidden="true"></i>'
+      };
+
+      // Initial Ticker Items (No relative timestamps — anti-stale rule)
       const tickerItems = [
-        { cls: 't-hit', tag: '★ HIT', text: 'PSA 10 Umbreon pulled @ [Consignor B] Oripa 月亮伊布大獎誕生' },
-        { cls: 't-restock', tag: '⚡ RESTOCK', text: 'Shelf #12 [K.Wong] 15 new slabs 寄賣櫃 #12 剛補貨' },
-        { cls: 't-psa', tag: '◆ PSA 10', text: 'Dec Batch Arrived: 12x PSA 10 本月批次抵港' },
-        { cls: 't-buy', tag: '▲ BUYBACK', text: 'Up to +15% Store Credit 換積分額外高達 +15%' },
-        { cls: 't-oripa', tag: '● ORIPA', text: 'Gold Tier 18/100 left — S-Tier LIVE 金賞池餘 18 包大獎仍在' }
+        { id: 'hit', cls: 't-hit', tag: ICO.star + ' HIT', text: 'PSA 10 Umbreon pulled @ [Consignor B] Oripa 月亮伊布大獎誕生' },
+        { id: 'restock', cls: 't-restock', tag: ICO.flash + ' RESTOCK', text: 'Shelf #12 [K.Wong] 15 new slabs 寄賣櫃 #12 剛補貨' },
+        { id: 'psa', cls: 't-psa', tag: ICO.rhombus + ' PSA 10', text: 'Dec Batch Arrived: 12x PSA 10 本月批次抵港' },
+        { id: 'buy', cls: 't-buy', tag: ICO.arrowUp + ' BUYBACK', text: 'Up to +15% Store Credit 換積分額外高達 +15%' },
+        { id: 'oripa', cls: 't-oripa', tag: ICO.antenna + ' ORIPA', text: 'Gold Tier 18/100 left — S-Tier LIVE 金賞池餘 18 包大獎仍在' }
       ];
 
       // DOM References
@@ -2305,7 +2402,7 @@
         silverBarEl.style.transform = 'scaleX(' + (state.silverLeft / state.silverTotal).toFixed(3) + ')';
 
         // Update Oripa ticker item dynamically
-        const idx = tickerItems.findIndex(t => t.tag === '● ORIPA');
+        const idx = tickerItems.findIndex(t => t.id === 'oripa');
         if (idx !== -1) {
           tickerItems[idx].text =
             'Gold Tier ' + state.goldLeft + '/' + state.goldTotal +
@@ -2335,7 +2432,7 @@
         alertProgress.style.transition = 'transform ' + ALERT_DURATION_MS + 'ms linear';
         alertProgress.style.transform = 'scaleX(0)';
 
-        pushTickerItem('t-hit', '★ HIT', tickerText);
+        pushTickerItem('t-hit', ICO.star + ' HIT', tickerText);
 
         state.alertTimer = setTimeout(dismissOverlay, ALERT_DURATION_MS);
       }
@@ -2357,7 +2454,9 @@
 
       function togglePause() {
         state.paused = !state.paused;
-        btnPause.textContent = state.paused ? '▶ RESUME ROTATION' : '❚❚ PAUSE ROTATION';
+        btnPause.innerHTML = state.paused
+          ? ICO.play + ' RESUME ROTATION'
+          : ICO.pause + ' PAUSE ROTATION';
         if (state.paused) {
           clearTimeout(state.slideTimer);
           animateSegBar(-1);
@@ -2416,7 +2515,7 @@
         const shelves = ['#07 [A.LAM]', '#15 [R.HO]', '#21 [ZEN]'];
         const pick = shelves[state.restockCounter % shelves.length];
         state.restockCounter += 1;
-        pushTickerItem('t-restock', '⚡ RESTOCK', 'Shelf ' + pick + ' just restocked new PSA 10 slabs 寄賣櫃剛補貨');
+        pushTickerItem('t-restock', ICO.flash + ' RESTOCK', 'Shelf ' + pick + ' just restocked new PSA 10 slabs 寄賣櫃剛補貨');
       });
 
       document.addEventListener('keydown', (e) => {
