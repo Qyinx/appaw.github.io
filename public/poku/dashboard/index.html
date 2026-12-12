@@ -16,33 +16,39 @@
        Zero backdrop-filter, zero animated box-shadows, GPU transform/opacity only
        ========================================================================== */
     :root {
+      color-scheme: dark;
+
       /*
-        Bloomberg approach (black / amber / white) + brand accents:
-        #000000 canvas · #102040 raised · #33414A border
-        #F28705 amber object · #196273 data/info · #A62139 down/alert
+        Bloomberg Terminal Palette (black / amber / white) + semantic accents:
+        #000000 canvas · #0A0F18 panel · #102040 raised · #1E2A36 / #33414A hairlines
+        #F28705 Bloomberg amber · #2A9BB0 info cyan · #3DDC97 live green · #E03A4E alert red
       */
       --bg-canvas: #000000;
+      --bg-bay: #04070C;
       --bg-panel: #0A0F18;
       --bg-panel-alt: #102040;
+      --bg-row-alt: #06090F;
       --border-hairline: #1E2A36;
       --border-bright: #33414A;
 
       /* Object / accent colors */
       --amber: #F28705;
+      --amber-bright: #FFA126;
       --amber-dim: rgba(242, 135, 5, 0.14);
+      --amber-mid: rgba(242, 135, 5, 0.24);
       --green: #3DDC97;
       --green-dim: rgba(61, 220, 151, 0.14);
       --cyan: #2A9BB0;
-      --cyan-dim: rgba(25, 98, 115, 0.35);
+      --cyan-dim: rgba(25, 98, 115, 0.30);
       --cyan-deep: #196273;
       --red: #E03A4E;
       --red-deep: #A62139;
       --red-dim: rgba(166, 33, 57, 0.28);
 
-      /* Text hierarchy: white data → gray labels → muted meta */
+      /* Text hierarchy: crisp white data -> cool gray labels -> muted meta */
       --text-primary: #FFFFFF;
-      --text-secondary: #B8C0C8;
-      --text-muted: #7A858F;
+      --text-secondary: #C2CBD4;
+      --text-muted: #84919D;
       --text-on-amber: #000000;
 
       --font-display: 'Barlow Condensed', 'Noto Sans TC', sans-serif;
@@ -64,6 +70,16 @@
       --ico-antenna: url("/poku/dashboard/icons/antenna-signal.svg");
       --ico-settings: url("/poku/dashboard/icons/settings.svg");
       --ico-trophy: url("/poku/dashboard/icons/trophy.svg");
+    }
+
+    ::selection {
+      background: var(--amber);
+      color: var(--text-on-amber);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 2px;
     }
 
     .ico {
@@ -116,45 +132,47 @@
     }
 
     /* ==========================================================================
-       2. MASTER 16:9 TV FRAME (Top 5% | Body 89% | Ticker 6%)
-       Letterboxed on non-16:9 monitors so composition stays TV-correct
+       2. MASTER 16:9 TV FRAME (Top 5.5% | Body 88.5% | Ticker 6%)
+       Container-query units (cqw / cqh) keep typography locked to 16:9 frame
        ========================================================================== */
     .tv-shell {
+      position: relative;
       display: grid;
-      grid-template-rows: 5% 89% 6%;
+      grid-template-rows: 5.5% 88.5% 6%;
       width: min(100vw, calc(100vh * 16 / 9));
       height: min(100vh, calc(100vw * 9 / 16));
       background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
       overflow: hidden;
       container-type: size;
       container-name: tv;
     }
 
     /* ==========================================================================
-       3. TOP HEADER BAR (slim TV chrome)
+       3. TOP HEADER BAR (Bloomberg Function Strip)
        ========================================================================== */
     .top-bar {
       display: grid;
       grid-template-columns: auto 1fr auto;
       align-items: center;
-      gap: 1vw;
-      padding: 0 1vw;
+      gap: 1cqw;
+      padding: 0 1cqw;
       min-height: 0;
       background: var(--bg-panel);
-      border-bottom: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-bright);
     }
 
     .brand-cluster {
       display: flex;
       align-items: center;
-      gap: 0.55vw;
+      gap: 0.55cqw;
       height: 100%;
       min-height: 0;
     }
 
     .brand-logo {
       display: block;
-      height: 86%;
+      height: 82%;
       width: auto;
       max-height: 100%;
       object-fit: contain;
@@ -163,7 +181,7 @@
 
     .brand-sub {
       font-family: var(--font-mono);
-      font-size: clamp(10px, 0.85vw, 16px);
+      font-size: clamp(9px, 0.84cqw, 16px);
       font-weight: 600;
       color: var(--text-secondary);
       letter-spacing: 0.04em;
@@ -173,18 +191,30 @@
 
     .brand-sub span {
       color: var(--amber);
-      margin: 0 0.25vw;
+      margin: 0 0.25cqw;
     }
 
-    /* 6-Segment Slide Indicator */
+    .market-tag {
+      font-family: var(--font-mono);
+      font-size: clamp(8px, 0.65cqw, 12px);
+      font-weight: 700;
+      color: var(--cyan);
+      border: 1px solid var(--cyan-deep);
+      background: var(--cyan-dim);
+      padding: 0.18em 0.45em;
+      letter-spacing: 0.06em;
+      line-height: 1;
+    }
+
+    /* 6-Segment Function Key Slide Indicator */
     .slide-nav {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      gap: 0.35vw;
+      gap: 0.3cqw;
       height: 100%;
       align-items: center;
       align-self: stretch;
-      max-width: 46%;
+      max-width: 48cqw;
       width: 100%;
       justify-self: center;
       min-height: 0;
@@ -195,25 +225,40 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 72%;
-      padding: 0 0.3vw;
+      gap: 0.28cqw;
+      height: 70%;
+      padding: 0 0.35cqw;
       background: var(--bg-canvas);
       border: 1px solid var(--border-hairline);
       font-family: var(--font-mono);
-      font-size: clamp(8px, 0.72vw, 13px);
+      font-size: clamp(8px, 0.72cqw, 13px);
       font-weight: 600;
       color: var(--text-muted);
       letter-spacing: 0.03em;
       white-space: nowrap;
       line-height: 1;
       cursor: pointer;
-      transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-seg:hover {
+      color: var(--text-primary);
+      border-color: var(--border-bright);
+    }
+
+    .nav-seg .nav-k {
+      color: var(--text-muted);
+      font-size: 0.9em;
     }
 
     .nav-seg.active {
-      color: var(--amber);
+      color: var(--amber-bright);
       border-color: var(--amber);
       background: var(--amber-dim);
+    }
+
+    .nav-seg.active .nav-k {
+      color: var(--amber);
     }
 
     .nav-seg .seg-bar {
@@ -231,28 +276,50 @@
     .status-cluster {
       display: flex;
       align-items: center;
-      gap: 0.75vw;
+      gap: 0.7cqw;
       height: 100%;
+    }
+
+    .slide-counter {
+      font-family: var(--font-mono);
+      font-size: clamp(9px, 0.72cqw, 13px);
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
     }
 
     .live-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.35vw;
-      font-size: clamp(10px, 0.8vw, 14px);
+      gap: 0.35cqw;
+      font-size: clamp(9px, 0.78cqw, 14px);
       font-weight: 700;
       color: var(--green);
       letter-spacing: 0.06em;
       line-height: 1;
+      padding: 0.25em 0.5em;
+      border: 1px solid rgba(61, 220, 151, 0.35);
+      background: rgba(61, 220, 151, 0.08);
+    }
+
+    .live-pill.is-paused {
+      color: var(--amber);
+      border-color: var(--amber);
+      background: var(--amber-dim);
     }
 
     .live-dot {
-      width: clamp(6px, 0.45vw, 9px);
-      height: clamp(6px, 0.45vw, 9px);
+      width: clamp(5px, 0.42cqw, 8px);
+      height: clamp(5px, 0.42cqw, 8px);
       border-radius: 50%;
-      background: var(--green);
+      background: currentColor;
       animation: pulseOpacity 1.4s ease-in-out infinite;
       will-change: opacity;
+    }
+
+    .live-pill.is-paused .live-dot {
+      animation: none;
+      border-radius: 0;
     }
 
     @keyframes pulseOpacity {
@@ -262,7 +329,7 @@
 
     .clock-readout {
       font-family: var(--font-mono);
-      font-size: clamp(11px, 0.95vw, 18px);
+      font-size: clamp(10px, 0.92cqw, 18px);
       font-weight: 600;
       color: var(--text-primary);
       letter-spacing: 0.04em;
@@ -272,23 +339,24 @@
     .ctrl-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.35em;
-      background: transparent;
+      gap: 0.32em;
+      background: var(--bg-canvas);
       border: 1px solid var(--border-bright);
-      color: var(--text-muted);
+      color: var(--text-secondary);
       font-family: var(--font-mono);
-      font-size: clamp(8px, 0.68vw, 12px);
+      font-size: clamp(8px, 0.68cqw, 12px);
       font-weight: 600;
-      padding: 0.15em 0.45em;
+      padding: 0.22em 0.5em;
       cursor: pointer;
       border-radius: 1px;
       line-height: 1.2;
-      transition: color 0.2s ease, border-color 0.2s ease;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     }
 
     .ctrl-btn:hover, .ctrl-btn.open {
       color: var(--amber);
       border-color: var(--amber);
+      background: var(--amber-dim);
     }
 
     /* ==========================================================================
@@ -298,13 +366,16 @@
       display: grid;
       grid-template-columns: 64fr 36fr;
       gap: 1px;
-      background: var(--border-hairline);
+      background: var(--border-bright);
+      min-height: 0;
       overflow: hidden;
     }
 
     .zone-a {
       position: relative;
       background: var(--bg-canvas);
+      min-width: 0;
+      min-height: 0;
       overflow: hidden;
     }
 
@@ -312,15 +383,16 @@
     .slide {
       position: absolute;
       inset: 0;
-      padding: 2.2vh 2.2vw;
+      padding: 2cqh 2cqw;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 1.4cqh;
       opacity: 0;
-      transform: translate3d(24px, 0, 0);
+      transform: translate3d(20px, 0, 0);
       pointer-events: none;
-      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
     }
 
@@ -332,35 +404,39 @@
 
     .slide.exit {
       opacity: 0;
-      transform: translate3d(-24px, 0, 0);
+      transform: translate3d(-20px, 0, 0);
     }
 
     /* Common Slide Header */
     .slide-hdr {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--border-hairline);
-      padding-bottom: 1.2vh;
-      margin-bottom: 1.8vh;
+      border-bottom: 1px solid var(--border-bright);
+      padding-bottom: 1.1cqh;
+      flex-shrink: 0;
     }
 
     .slide-title-group {
       display: flex;
       align-items: baseline;
-      gap: 0.9vw;
+      gap: 0.8cqw;
     }
 
     .slide-num {
       font-family: var(--font-mono);
-      font-size: clamp(13px, 1.2vw, 22px);
+      font-size: clamp(11px, 1.05cqw, 20px);
       font-weight: 700;
-      color: var(--amber);
+      color: var(--bg-canvas);
+      background: var(--amber);
+      padding: 0.12em 0.42em;
+      letter-spacing: 0.04em;
+      align-self: center;
     }
 
     .slide-title-en {
       font-family: var(--font-display);
-      font-size: clamp(24px, 2.8vw, 52px);
+      font-size: clamp(22px, 2.75cqw, 52px);
       font-weight: 800;
       letter-spacing: 0.03em;
       color: var(--amber);
@@ -369,23 +445,72 @@
 
     .slide-title-zh {
       font-family: var(--font-zh);
-      font-size: clamp(16px, 1.65vw, 30px);
+      font-size: clamp(14px, 1.55cqw, 29px);
       font-weight: 700;
-      color: var(--amber);
+      color: var(--text-primary);
     }
 
     .slide-meta-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.35em;
+      gap: 0.4em;
       font-family: var(--font-mono);
-      font-size: clamp(11px, 1vw, 18px);
+      font-size: clamp(10px, 0.94cqw, 18px);
       font-weight: 700;
-      padding: 0.45vh 0.85vw;
+      padding: 0.48cqh 0.85cqw;
       border: 1px solid var(--amber);
-      color: var(--amber);
+      color: var(--amber-bright);
       background: var(--amber-dim);
       letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .slide-ftr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 1cqh;
+      font-size: clamp(10px, 0.9cqw, 17px);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .slide-ftr strong {
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    /* Terminal Recessed Image Bay with Corner Reticles */
+    .bay-frame {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        linear-gradient(to right, var(--border-bright) 1px, transparent 1px) 0 0 / 12px 12px no-repeat,
+        linear-gradient(to bottom, var(--border-bright) 1px, transparent 1px) 0 0 / 12px 12px no-repeat,
+        linear-gradient(to left, var(--border-bright) 1px, transparent 1px) 100% 0 / 12px 12px no-repeat,
+        linear-gradient(to bottom, var(--border-bright) 1px, transparent 1px) 100% 0 / 12px 12px no-repeat,
+        linear-gradient(to right, var(--border-bright) 1px, transparent 1px) 0 100% / 12px 12px no-repeat,
+        linear-gradient(to top, var(--border-bright) 1px, transparent 1px) 0 100% / 12px 12px no-repeat,
+        linear-gradient(to left, var(--border-bright) 1px, transparent 1px) 100% 100% / 12px 12px no-repeat,
+        linear-gradient(to top, var(--border-bright) 1px, transparent 1px) 100% 100% / 12px 12px no-repeat,
+        var(--bg-bay);
+      border: 1px solid var(--border-hairline);
+      padding: 1.1cqh 0.8cqw;
+      overflow: hidden;
+    }
+
+    .bay-frame img,
+    .bay-frame svg {
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     /* ==========================================================================
@@ -394,45 +519,62 @@
     .slab-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.5vw;
+      gap: 1.3cqw;
       flex: 1;
+      min-height: 0;
       align-items: stretch;
     }
 
     .slab-card {
       background: var(--bg-panel);
       border: 1px solid var(--border-hairline);
+      border-top: 2px solid var(--border-bright);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 1.5vh 1.1vw;
+      gap: 1cqh;
+      padding: 1.3cqh 1cqw;
+      min-height: 0;
+      overflow: hidden;
       position: relative;
     }
 
     .slab-card.tier-s {
-      border-top: 3px solid var(--amber);
+      border-top: 2px solid var(--amber);
+    }
+
+    .slab-card.tier-psa {
+      border-top: 2px solid var(--cyan);
     }
 
     .slab-card.tier-hit {
-      border-top: 3px solid var(--red);
-      opacity: 0.65;
+      border-top: 2px solid var(--red);
     }
 
     .slab-top-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1vh;
+      flex-shrink: 0;
     }
 
     .slab-tier-tag {
       display: inline-flex;
       align-items: center;
-      gap: 0.3em;
+      gap: 0.35em;
       font-family: var(--font-mono);
-      font-size: clamp(11px, 0.95vw, 17px);
+      font-size: clamp(10px, 0.88cqw, 16px);
       font-weight: 700;
       color: var(--amber);
+      letter-spacing: 0.03em;
+    }
+
+    .slab-card.tier-psa .slab-tier-tag {
+      color: var(--cyan);
+    }
+
+    .slab-card.tier-hit .slab-tier-tag {
+      color: var(--text-secondary);
     }
 
     .status-badge {
@@ -440,9 +582,9 @@
       align-items: center;
       gap: 0.3em;
       font-family: var(--font-mono);
-      font-size: clamp(10px, 0.85vw, 15px);
+      font-size: clamp(9px, 0.78cqw, 14px);
       font-weight: 700;
-      padding: 0.25vh 0.55vw;
+      padding: 0.22cqh 0.5cqw;
       letter-spacing: 0.05em;
     }
 
@@ -452,84 +594,111 @@
       border: 1px solid var(--green);
     }
 
+    .status-cyan {
+      color: var(--cyan);
+      background: var(--cyan-dim);
+      border: 1px solid var(--cyan);
+    }
+
     .status-hit {
       color: var(--red);
       background: var(--red-dim);
       border: 1px solid var(--red);
     }
 
-    .slab-svg-wrap {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.8vh 0;
-      min-height: 0;
+    .slab-card.tier-hit .bay-frame img {
+      opacity: 0.38;
+      filter: grayscale(0.65);
     }
 
-    .slab-svg-wrap img,
-    .slab-svg-wrap svg {
-      width: 100%;
-      max-height: 36cqh;
-      height: auto;
-      object-fit: contain;
-      display: block;
+    .claimed-stamp {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-8deg);
+      background: rgba(0, 0, 0, 0.9);
+      border: 2px solid var(--red);
+      color: var(--red);
+      font-family: var(--font-mono);
+      font-size: clamp(11px, 1.05cqw, 19px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.45cqh 0.9cqw;
+      white-space: nowrap;
+      pointer-events: none;
     }
 
     .slab-info {
       border-top: 1px solid var(--border-hairline);
-      padding-top: 1vh;
+      padding-top: 0.9cqh;
+      flex-shrink: 0;
     }
 
     .slab-name-en {
       font-family: var(--font-display);
-      font-size: clamp(17px, 1.65vw, 30px);
+      font-size: clamp(13px, 1.28cqw, 24px);
       font-weight: 700;
       color: var(--text-primary);
-      line-height: 1.1;
-      letter-spacing: 0.02em;
+      line-height: 1.12;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .slab-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5cqw;
+      margin-top: 0.35cqh;
     }
 
     .slab-name-zh {
       font-family: var(--font-zh);
-      font-size: clamp(12px, 1.05vw, 19px);
+      font-size: clamp(10px, 0.9cqw, 16px);
       color: var(--text-secondary);
-      margin-top: 0.3vh;
+      white-space: nowrap;
     }
 
-    .slide-ftr {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 1px solid var(--border-hairline);
-      padding-top: 1.1vh;
-      margin-top: 1.5vh;
-      font-size: clamp(11px, 0.95vw, 17px);
-      color: var(--text-secondary);
-    }
-
-    .slide-ftr strong {
-      color: var(--amber);
+    .slab-sub-code {
+      font-family: var(--font-mono);
+      font-size: clamp(9px, 0.78cqw, 14px);
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
     }
 
     /* ==========================================================================
        SLIDE 2: BUYBACK BLOOMBERG QUOTE BOARD
        ========================================================================== */
+    .quote-board-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+    }
+
     .quote-table {
       width: 100%;
+      height: 100%;
       border-collapse: collapse;
-      flex: 1;
     }
 
     .quote-table th {
       text-align: left;
       font-family: var(--font-mono);
-      font-size: clamp(11px, 0.95vw, 17px);
+      font-size: clamp(10px, 0.84cqw, 16px);
       font-weight: 700;
       color: var(--amber);
-      padding: 1.1vh 0.9vw;
+      background: var(--bg-bay);
+      padding: 1.1cqh 0.9cqw;
       border-bottom: 2px solid var(--amber);
       letter-spacing: 0.05em;
+      white-space: nowrap;
     }
 
     .quote-table th.num, .quote-table td.num {
@@ -537,55 +706,180 @@
     }
 
     .quote-table td {
-      padding: 1.6vh 0.9vw;
+      padding: 1.25cqh 0.9cqw;
       border-bottom: 1px solid var(--border-hairline);
       vertical-align: middle;
     }
 
-    .quote-table tbody tr:nth-child(odd) {
+    .quote-table tbody tr {
       background: var(--bg-panel);
+    }
+
+    .quote-table tbody tr:nth-child(even) {
+      background: var(--bg-row-alt);
+    }
+
+    .quote-table tbody tr.top-bid {
+      background: rgba(242, 135, 5, 0.07);
+    }
+
+    .q-card-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25cqh;
+    }
+
+    .q-card-line {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5cqw;
+    }
+
+    .q-ip-tag {
+      font-family: var(--font-mono);
+      font-size: clamp(8px, 0.64cqw, 12px);
+      font-weight: 700;
+      padding: 0.1em 0.35em;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--cyan-deep);
+      color: var(--cyan);
+      background: var(--cyan-dim);
+    }
+
+    .q-ip-tag.op {
+      border-color: rgba(242, 135, 5, 0.55);
+      color: var(--amber);
+      background: var(--amber-dim);
+    }
+
+    .q-ticker {
+      font-family: var(--font-mono);
+      font-size: clamp(9px, 0.72cqw, 13px);
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .q-hot-tag {
+      font-family: var(--font-mono);
+      font-size: clamp(8px, 0.65cqw, 12px);
+      font-weight: 700;
+      color: var(--bg-canvas);
+      background: var(--amber);
+      padding: 0.08em 0.35em;
+      letter-spacing: 0.04em;
     }
 
     .q-card-en {
       font-family: var(--font-display);
-      font-size: clamp(18px, 1.75vw, 32px);
+      font-size: clamp(16px, 1.65cqw, 30px);
       font-weight: 700;
       color: var(--text-primary);
       letter-spacing: 0.02em;
+      line-height: 1.05;
     }
 
     .q-card-zh {
       font-family: var(--font-zh);
-      font-size: clamp(12px, 1vw, 18px);
+      font-size: clamp(11px, 0.94cqw, 17px);
       color: var(--text-secondary);
-      margin-left: 0.5vw;
     }
 
     .q-grade {
       display: inline-flex;
       align-items: center;
-      gap: 0.25em;
+      gap: 0.28em;
       font-family: var(--font-mono);
-      font-size: clamp(11px, 0.95vw, 17px);
+      font-size: clamp(10px, 0.86cqw, 16px);
       font-weight: 700;
       color: var(--cyan);
-      border: 1px solid var(--cyan);
+      border: 1px solid var(--cyan-deep);
       background: var(--cyan-dim);
-      padding: 0.2vh 0.5vw;
+      padding: 0.25cqh 0.48cqw;
+      white-space: nowrap;
+    }
+
+    .q-ccy {
+      color: var(--text-muted);
+      font-size: 0.72em;
+      margin-right: 0.22em;
+      font-weight: 500;
     }
 
     .q-cash {
       font-family: var(--font-mono);
-      font-size: clamp(15px, 1.45vw, 27px);
+      font-size: clamp(13px, 1.3cqw, 24px);
       font-weight: 600;
       color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .q-sc-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.35cqh;
     }
 
     .q-sc {
       font-family: var(--font-mono);
-      font-size: clamp(16px, 1.6vw, 30px);
+      font-size: clamp(14px, 1.45cqw, 27px);
       font-weight: 700;
-      color: var(--amber);
+      color: var(--amber-bright);
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .q-ratio-bar {
+      width: clamp(56px, 6.2cqw, 110px);
+      height: 4px;
+      background: var(--border-bright);
+      display: flex;
+      overflow: hidden;
+    }
+
+    .q-ratio-cash {
+      width: 85%;
+      height: 100%;
+      background: var(--text-muted);
+    }
+
+    .q-ratio-bonus {
+      width: 15%;
+      height: 100%;
+      background: var(--green);
+    }
+
+    .bid-meter {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: clamp(12px, 1.35cqh, 20px);
+    }
+
+    .bid-meter i {
+      display: block;
+      width: clamp(3px, 0.28cqw, 5px);
+      background: var(--border-bright);
+    }
+
+    .bid-meter i:nth-child(1) { height: 32%; }
+    .bid-meter i:nth-child(2) { height: 48%; }
+    .bid-meter i:nth-child(3) { height: 65%; }
+    .bid-meter i:nth-child(4) { height: 82%; }
+    .bid-meter i:nth-child(5) { height: 100%; }
+
+    .bid-meter.lvl-5 i { background: var(--amber); }
+    .bid-meter.lvl-4 i:nth-child(-n+4) { background: var(--green); }
+    .bid-meter.lvl-3 i:nth-child(-n+3) { background: var(--cyan); }
+
+    .q-gain {
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 0.9cqw, 17px);
+      font-weight: 600;
+      color: var(--green);
+      white-space: nowrap;
     }
 
     .q-bonus {
@@ -593,11 +887,13 @@
       align-items: center;
       gap: 0.25em;
       font-family: var(--font-mono);
-      font-size: clamp(12px, 1.05vw, 19px);
+      font-size: clamp(10px, 0.92cqw, 17px);
       font-weight: 700;
       color: var(--green);
       background: var(--green-dim);
-      padding: 0.3vh 0.6vw;
+      border: 1px solid rgba(61, 220, 151, 0.4);
+      padding: 0.24cqh 0.5cqw;
+      white-space: nowrap;
     }
 
     /* ==========================================================================
@@ -606,38 +902,36 @@
     .kpi-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.2vw;
-      margin-bottom: 1.8vh;
+      gap: 1.1cqw;
+      flex-shrink: 0;
     }
 
     .kpi-box {
       background: var(--bg-panel);
       border: 1px solid var(--border-hairline);
-      border-left: 3px solid var(--cyan);
-      padding: 1.2vh 1.1vw;
+      border-top: 2px solid var(--cyan);
+      padding: 1cqh 1cqw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.55cqh;
     }
 
-    .kpi-box.amber {
-      border-left-color: var(--amber);
-    }
-
-    .kpi-box.green {
-      border-left-color: var(--green);
-    }
+    .kpi-box.amber { border-top-color: var(--amber); }
+    .kpi-box.green { border-top-color: var(--green); }
 
     .kpi-lbl {
-      font-size: clamp(10px, 0.85vw, 15px);
+      font-size: clamp(9px, 0.78cqw, 14px);
       color: var(--text-muted);
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-weight: 700;
+      letter-spacing: 0.05em;
     }
 
     .kpi-val {
       font-family: var(--font-display);
-      font-size: clamp(22px, 2.3vw, 44px);
+      font-size: clamp(19px, 2cqw, 36px);
       font-weight: 800;
       color: var(--text-primary);
-      margin-top: 0.3vh;
       line-height: 1.05;
     }
 
@@ -645,32 +939,109 @@
     .kpi-val.amber { color: var(--amber); }
     .kpi-val.green { color: var(--green); }
 
+    .kpi-viz-rail {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3px;
+      align-items: center;
+    }
+
+    .kpi-stage-pill {
+      font-family: var(--font-mono);
+      font-size: clamp(7px, 0.58cqw, 10px);
+      font-weight: 700;
+      text-align: center;
+      padding: 0.2cqh 0;
+      background: var(--green-dim);
+      color: var(--green);
+      border-top: 2px solid var(--green);
+    }
+
+    .kpi-grade-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5cqw;
+    }
+
+    .kpi-stacked {
+      flex: 1;
+      height: 6px;
+      display: flex;
+      background: var(--bg-panel-alt);
+      overflow: hidden;
+    }
+
+    .kpi-seg-10 { width: 80%; background: var(--cyan); }
+    .kpi-seg-9 { width: 20%; background: var(--border-bright); }
+
+    .kpi-viz-note {
+      font-family: var(--font-mono);
+      font-size: clamp(8px, 0.68cqw, 12px);
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .kpi-cutoff-bar {
+      flex: 1;
+      height: 6px;
+      background: var(--bg-panel-alt);
+      overflow: hidden;
+    }
+
+    .kpi-cutoff-fill {
+      width: 65%;
+      height: 100%;
+      background: var(--amber);
+    }
+
     .flow-strip {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 1.2vw;
+      justify-content: space-between;
+      gap: 0.8cqw;
       background: var(--bg-panel);
       border: 1px solid var(--border-hairline);
-      padding: 1.2vh 1.2vw;
-      margin-top: 1.5vh;
+      padding: 0.9cqh 1.1cqw;
       font-family: var(--font-mono);
-      font-size: clamp(12px, 1.05vw, 19px);
+      font-size: clamp(10px, 0.92cqw, 17px);
       font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .flow-steps {
+      display: flex;
+      align-items: center;
+      gap: 0.65cqw;
+      flex-wrap: wrap;
     }
 
     .flow-node {
       display: inline-flex;
       align-items: center;
-      gap: 0.3em;
+      gap: 0.35em;
       color: var(--text-primary);
+      background: var(--bg-bay);
+      border: 1px solid var(--border-hairline);
+      padding: 0.35cqh 0.65cqw;
+    }
+
+    .flow-step-idx {
+      font-size: 0.85em;
+      color: var(--text-muted);
     }
 
     .flow-arrow {
       display: inline-flex;
       align-items: center;
       color: var(--amber);
-      font-size: 1.1em;
+      font-size: 1em;
+    }
+
+    .flow-eta {
+      font-size: clamp(9px, 0.8cqw, 15px);
+      color: var(--text-secondary);
+      white-space: nowrap;
     }
 
     /* ==========================================================================
@@ -680,36 +1051,41 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       grid-template-rows: repeat(2, 1fr);
-      gap: 1.4vw;
+      gap: 1.25cqw;
       flex: 1;
+      min-height: 0;
     }
 
     .consign-card {
       background: var(--bg-panel);
       border: 1px solid var(--border-hairline);
-      padding: 2vh 1.6vw;
+      border-top: 2px solid var(--cyan);
+      padding: 1.5cqh 1.3cqw;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-height: 0;
     }
 
     .consign-card.hit-accent {
-      border-left: 4px solid var(--amber);
+      border-top-color: var(--amber);
+      background: linear-gradient(180deg, rgba(242, 135, 5, 0.08) 0%, var(--bg-panel) 55%);
     }
 
     .consign-card.restock-accent {
-      border-left: 4px solid var(--cyan);
+      border-top-color: var(--cyan);
     }
 
     .consign-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.5cqw;
     }
 
     .shelf-id {
       font-family: var(--font-display);
-      font-size: clamp(22px, 2.3vw, 42px);
+      font-size: clamp(19px, 2.05cqw, 38px);
       font-weight: 800;
       color: var(--text-primary);
       letter-spacing: 0.03em;
@@ -717,10 +1093,10 @@
 
     .seller-tag {
       font-family: var(--font-mono);
-      font-size: clamp(12px, 1.1vw, 20px);
+      font-size: clamp(10px, 0.95cqw, 18px);
       font-weight: 700;
       color: var(--text-secondary);
-      margin-left: 0.5vw;
+      margin-left: 0.45cqw;
     }
 
     .event-pill {
@@ -728,9 +1104,10 @@
       align-items: center;
       gap: 0.3em;
       font-family: var(--font-mono);
-      font-size: clamp(11px, 0.95vw, 17px);
+      font-size: clamp(10px, 0.86cqw, 16px);
       font-weight: 700;
-      padding: 0.35vh 0.7vw;
+      padding: 0.28cqh 0.6cqw;
+      white-space: nowrap;
     }
 
     .event-restock {
@@ -740,23 +1117,68 @@
     }
 
     .event-hit {
-      color: var(--amber);
+      color: var(--amber-bright);
       background: var(--amber-dim);
       border: 1px solid var(--amber);
     }
 
+    .consign-mid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 1cqw;
+      margin: 0.6cqh 0;
+      min-height: 0;
+    }
+
     .consign-main {
       font-family: var(--font-display);
-      font-size: clamp(20px, 2.05vw, 38px);
+      font-size: clamp(17px, 1.78cqw, 33px);
       font-weight: 700;
       color: var(--text-primary);
-      margin: 1.2vh 0 0.4vh;
+      line-height: 1.06;
     }
 
     .consign-sub {
       font-family: var(--font-zh);
-      font-size: clamp(13px, 1.15vw, 21px);
+      font-size: clamp(11px, 0.98cqw, 18px);
       color: var(--text-secondary);
+      margin-top: 0.45cqh;
+    }
+
+    .consign-viz {
+      width: clamp(92px, 8.6cqw, 162px);
+      height: clamp(66px, 9.6cqh, 112px);
+      background: var(--bg-bay);
+      border: 1px solid var(--border-hairline);
+      padding: 0.45cqh 0.45cqw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .consign-viz svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .consign-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 0.75cqh;
+      font-family: var(--font-mono);
+      font-size: clamp(9px, 0.78cqw, 14px);
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .consign-cat {
+      color: var(--text-secondary);
+      font-weight: 600;
     }
 
     /* ==========================================================================
@@ -764,25 +1186,35 @@
        ========================================================================== */
     .stream-split {
       display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 1.8vw;
+      grid-template-columns: 1.52fr 1fr;
+      gap: 1.5cqw;
       flex: 1;
+      min-height: 0;
     }
 
     .stream-left {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.5vh;
+      gap: 1.2cqh;
+      min-height: 0;
     }
 
     .tonight-banner {
       background: var(--amber-dim);
       border: 1px solid var(--amber);
-      padding: 1.8vh 1.4vw;
-      display: flex;
-      justify-content: space-between;
+      padding: 1.4cqh 1.3cqw;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
       align-items: center;
+      gap: 1.2cqw;
+    }
+
+    .stream-eq {
+      width: clamp(46px, 4.2cqw, 78px);
+      height: clamp(28px, 3.6cqh, 44px);
+      justify-self: center;
+      display: block;
     }
 
     .tonight-lbl {
@@ -790,80 +1222,137 @@
       align-items: center;
       gap: 0.35em;
       font-family: var(--font-mono);
-      font-size: clamp(12px, 1.05vw, 19px);
+      font-size: clamp(10px, 0.92cqw, 17px);
       font-weight: 700;
-      color: var(--amber);
+      color: var(--amber-bright);
     }
 
     .tonight-time {
       font-family: var(--font-display);
-      font-size: clamp(28px, 3.1vw, 56px);
+      font-size: clamp(24px, 2.7cqw, 48px);
       font-weight: 800;
       color: var(--text-primary);
       line-height: 1;
+      margin-top: 0.3cqh;
+      white-space: nowrap;
     }
 
     .sched-list {
       display: flex;
       flex-direction: column;
-      gap: 0.8vh;
+      gap: 0.75cqh;
       flex: 1;
       justify-content: center;
     }
 
     .sched-row {
       display: grid;
-      grid-template-columns: 7vw 1fr auto;
+      grid-template-columns: auto 6cqw 1fr auto;
       align-items: center;
+      gap: 0.7cqw;
       background: var(--bg-panel);
       border: 1px solid var(--border-hairline);
-      padding: 1.3vh 1.2vw;
+      padding: 1.15cqh 1.05cqw;
+    }
+
+    .sched-row.is-next {
+      border-color: var(--cyan);
+      background: linear-gradient(90deg, rgba(42, 155, 176, 0.12) 0%, var(--bg-panel) 60%);
+    }
+
+    .sched-node {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 2px solid var(--border-bright);
+      background: var(--bg-canvas);
+    }
+
+    .sched-row.is-next .sched-node {
+      border-color: var(--cyan);
+      background: var(--cyan);
     }
 
     .sched-day {
       font-family: var(--font-mono);
       font-weight: 700;
       color: var(--cyan);
-      font-size: clamp(13px, 1.15vw, 21px);
+      font-size: clamp(11px, 1cqw, 18px);
+    }
+
+    .sched-show-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.55cqw;
+      min-width: 0;
     }
 
     .sched-show {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: clamp(17px, 1.6vw, 29px);
+      font-size: clamp(13px, 1.32cqw, 24px);
       color: var(--text-primary);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
     }
 
     .sched-time {
       font-family: var(--font-mono);
-      font-size: clamp(12px, 1.05vw, 19px);
+      font-size: clamp(10px, 0.95cqw, 18px);
       color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5cqw;
+      white-space: nowrap;
+    }
+
+    .up-next-tag {
+      font-size: 0.82em;
+      font-weight: 700;
+      color: var(--bg-canvas);
+      background: var(--cyan);
+      padding: 0.12em 0.42em;
     }
 
     .qr-panel {
       background: var(--bg-panel);
       border: 1px solid var(--border-hairline);
+      border-top: 2px solid var(--amber);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 2vh 1.5vw;
+      padding: 2cqh 1.4cqw;
       text-align: center;
-      gap: 1.5vh;
+      gap: 1.3cqh;
+    }
+
+    .qr-reticle {
+      padding: 0.9cqh;
+      border: 1px solid var(--border-bright);
+      background:
+        linear-gradient(to right, var(--amber) 2px, transparent 2px) 0 0 / 14px 14px no-repeat,
+        linear-gradient(to bottom, var(--amber) 2px, transparent 2px) 0 0 / 14px 14px no-repeat,
+        linear-gradient(to left, var(--amber) 2px, transparent 2px) 100% 0 / 14px 14px no-repeat,
+        linear-gradient(to bottom, var(--amber) 2px, transparent 2px) 100% 0 / 14px 14px no-repeat,
+        linear-gradient(to right, var(--amber) 2px, transparent 2px) 0 100% / 14px 14px no-repeat,
+        linear-gradient(to top, var(--amber) 2px, transparent 2px) 0 100% / 14px 14px no-repeat,
+        linear-gradient(to left, var(--amber) 2px, transparent 2px) 100% 100% / 14px 14px no-repeat,
+        linear-gradient(to top, var(--amber) 2px, transparent 2px) 100% 100% / 14px 14px no-repeat,
+        var(--bg-bay);
     }
 
     .qr-box {
       background: #FFFFFF;
-      padding: 0.8cqh;
-      width: clamp(110px, 14cqw, 240px);
-      height: clamp(110px, 14cqw, 240px);
+      padding: 0.7cqh;
+      width: clamp(100px, 13.5cqw, 230px);
+      height: clamp(100px, 13.5cqw, 230px);
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .qr-box img,
-    .qr-box svg {
+    .qr-box img {
       width: 100%;
       height: 100%;
       object-fit: contain;
@@ -872,16 +1361,34 @@
 
     .qr-title {
       font-family: var(--font-display);
-      font-size: clamp(18px, 1.8vw, 34px);
+      font-size: clamp(17px, 1.75cqw, 33px);
       font-weight: 800;
       color: var(--amber);
       letter-spacing: 0.04em;
+      line-height: 1;
     }
 
     .qr-sub {
       font-family: var(--font-zh);
-      font-size: clamp(12px, 1.05vw, 19px);
+      font-size: clamp(11px, 1cqw, 18px);
       color: var(--text-secondary);
+    }
+
+    .qr-channels {
+      display: flex;
+      gap: 0.4cqw;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .channel-chip {
+      font-family: var(--font-mono);
+      font-size: clamp(8px, 0.72cqw, 13px);
+      font-weight: 700;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-bright);
+      background: var(--bg-canvas);
+      padding: 0.2em 0.5em;
     }
 
     /* ==========================================================================
@@ -890,18 +1397,29 @@
     .drops-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.5vw;
+      gap: 1.3cqw;
       flex: 1;
+      min-height: 0;
     }
 
     .drop-tile {
       background: var(--bg-panel);
       border: 1px solid var(--border-hairline);
-      border-top: 3px solid var(--cyan);
-      padding: 1.8vh 1.3vw;
+      border-top: 2px solid var(--cyan);
+      padding: 1.4cqh 1.1cqw;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 1cqh;
+      min-height: 0;
+    }
+
+    .drop-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4cqw;
+      flex-shrink: 0;
     }
 
     .drop-badge {
@@ -909,35 +1427,44 @@
       align-items: center;
       gap: 0.3em;
       font-family: var(--font-mono);
-      font-size: clamp(10px, 0.85vw, 15px);
+      font-size: clamp(9px, 0.8cqw, 14px);
       font-weight: 700;
       color: var(--cyan);
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
     }
 
-    .drop-art {
-      flex: 1;
+    .drop-stock {
+      font-family: var(--font-mono);
+      font-size: clamp(8px, 0.72cqw, 13px);
+      font-weight: 700;
+      color: var(--green);
+      border: 1px solid rgba(61, 220, 151, 0.4);
+      background: var(--green-dim);
+      padding: 0.15em 0.45em;
+    }
+
+    .drop-price-row {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5vh 0;
-    }
-
-    .drop-art img,
-    .drop-art svg {
-      width: 78%;
-      max-height: 24cqh;
-      height: auto;
-      object-fit: contain;
-      display: block;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 0.65cqh;
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 0.65cqh;
     }
 
     .drop-price {
       font-family: var(--font-display);
-      font-size: clamp(26px, 2.6vw, 48px);
+      font-size: clamp(22px, 2.45cqw, 46px);
       font-weight: 800;
       color: var(--amber);
-      margin-top: 0.8vh;
+      line-height: 1;
+    }
+
+    .drop-spec {
+      font-family: var(--font-mono);
+      font-size: clamp(9px, 0.76cqw, 14px);
+      color: var(--text-muted);
+      font-weight: 600;
     }
 
     .addon-bar {
@@ -946,31 +1473,34 @@
       justify-content: space-between;
       background: var(--green-dim);
       border: 1px solid var(--green);
-      padding: 1.2vh 1.4vw;
-      margin-top: 1.6vh;
+      padding: 1.05cqh 1.3cqw;
       font-family: var(--font-mono);
-      font-size: clamp(12px, 1.1vw, 20px);
+      font-size: clamp(11px, 1cqw, 19px);
       font-weight: 700;
       color: var(--green);
+      flex-shrink: 0;
     }
 
     /* ==========================================================================
-       5. ZONE B (Right 36%: B1 Always-On 56% | B2 Pulse 44%)
+       5. ZONE B (Right 36%: B1 Always-On 58% | B2 Pulse 42%)
        ========================================================================== */
     .zone-b {
       display: grid;
-      grid-template-rows: 56fr 44fr;
+      grid-template-rows: 58fr 42fr;
       gap: 1px;
-      background: var(--border-hairline);
+      background: var(--border-bright);
+      min-width: 0;
+      min-height: 0;
       overflow: hidden;
     }
 
     .panel-b {
       background: var(--bg-panel);
-      padding: 1.8vh 1.5vw;
+      padding: 1.6cqh 1.4cqw;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-height: 0;
       overflow: hidden;
     }
 
@@ -979,13 +1509,14 @@
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid var(--border-hairline);
-      padding-bottom: 0.9vh;
-      margin-bottom: 1.2vh;
+      padding-bottom: 0.85cqh;
+      margin-bottom: 1cqh;
+      flex-shrink: 0;
     }
 
     .panel-title {
       font-family: var(--font-display);
-      font-size: clamp(18px, 1.65vw, 30px);
+      font-size: clamp(16px, 1.55cqw, 29px);
       font-weight: 800;
       letter-spacing: 0.04em;
       color: var(--amber);
@@ -993,25 +1524,25 @@
 
     .panel-title span {
       font-family: var(--font-zh);
-      font-size: clamp(12px, 1vw, 18px);
+      font-size: clamp(11px, 0.94cqw, 17px);
       color: var(--text-secondary);
       font-weight: 700;
-      margin-left: 0.4vw;
+      margin-left: 0.35cqw;
     }
 
     .panel-legend {
       font-family: var(--font-mono);
-      font-size: clamp(9px, 0.78vw, 14px);
+      font-size: clamp(8px, 0.74cqw, 13px);
       color: var(--text-muted);
       display: flex;
-      gap: 0.7vw;
+      gap: 0.65cqw;
     }
 
     .legend-live,
     .legend-hit {
       display: inline-flex;
       align-items: center;
-      gap: 0.3em;
+      gap: 0.28em;
     }
     .legend-live { color: var(--green); }
     .legend-hit { color: var(--red); }
@@ -1020,19 +1551,22 @@
     .pools-stack {
       display: flex;
       flex-direction: column;
-      gap: 1.4vh;
+      gap: 1.2cqh;
       flex: 1;
+      min-height: 0;
       justify-content: center;
     }
 
     .pool-card {
       background: var(--bg-canvas);
       border: 1px solid var(--border-hairline);
-      padding: 1.3vh 1.1vw;
+      border-top: 2px solid var(--amber);
+      padding: 1.2cqh 1.05cqw;
     }
 
-    .pool-card.gold { border-left: 3px solid var(--amber); }
-    .pool-card.silver { border-left: 3px solid var(--cyan); }
+    .pool-card.silver { border-top-color: var(--cyan); }
+    .pool-card.low-stock { border-color: rgba(242, 135, 5, 0.55); }
+    .pool-card.sold-out { border-top-color: var(--red); opacity: 0.75; }
 
     .pool-top {
       display: flex;
@@ -1042,7 +1576,7 @@
 
     .pool-name {
       font-family: var(--font-display);
-      font-size: clamp(17px, 1.55vw, 28px);
+      font-size: clamp(15px, 1.48cqw, 27px);
       font-weight: 800;
       letter-spacing: 0.03em;
     }
@@ -1052,14 +1586,14 @@
 
     .pool-name span {
       font-family: var(--font-zh);
-      font-size: clamp(11px, 0.95vw, 17px);
+      font-size: clamp(10px, 0.9cqw, 16px);
       color: var(--text-secondary);
-      margin-left: 0.4vw;
+      margin-left: 0.35cqw;
     }
 
     .pool-price {
       font-family: var(--font-mono);
-      font-size: clamp(12px, 1vw, 18px);
+      font-size: clamp(11px, 0.95cqw, 17px);
       font-weight: 700;
       color: var(--text-primary);
     }
@@ -1068,12 +1602,12 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin: 0.6vh 0 0.5vh;
+      margin: 0.55cqh 0 0.5cqh;
     }
 
     .pool-big-num {
       font-family: var(--font-display);
-      font-size: clamp(28px, 2.8vw, 52px);
+      font-size: clamp(24px, 2.6cqw, 48px);
       font-weight: 800;
       color: var(--text-primary);
       line-height: 1;
@@ -1081,39 +1615,72 @@
 
     .pool-big-num small {
       font-family: var(--font-mono);
-      font-size: clamp(12px, 1.05vw, 19px);
+      font-size: clamp(11px, 0.96cqw, 18px);
       color: var(--text-muted);
       font-weight: 600;
     }
 
+    .pool-rem-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.15cqh;
+    }
+
+    .pool-pct {
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 0.88cqw, 16px);
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    .pool-card.silver .pool-pct { color: var(--cyan); }
+    .pool-card.sold-out .pool-pct { color: var(--red); }
+
     .pool-rem-lbl {
       font-family: var(--font-mono);
-      font-size: clamp(10px, 0.82vw, 15px);
+      font-size: clamp(9px, 0.74cqw, 13px);
       color: var(--text-muted);
     }
 
     .bar-track {
+      position: relative;
       width: 100%;
-      height: clamp(6px, 0.75vh, 10px);
+      height: clamp(7px, 0.85cqh, 12px);
       background: var(--bg-panel-alt);
       overflow: hidden;
-      margin-bottom: 0.9vh;
+      margin-bottom: 0.85cqh;
+    }
+
+    .bar-track::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        to right,
+        transparent 0,
+        transparent calc(10% - 1px),
+        rgba(0, 0, 0, 0.75) calc(10% - 1px),
+        rgba(0, 0, 0, 0.75) 10%
+      );
+      pointer-events: none;
     }
 
     .bar-fill {
       width: 100%;
       height: 100%;
       transform-origin: left center;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
 
     .pool-card.gold .bar-fill { background: var(--amber); }
     .pool-card.silver .bar-fill { background: var(--cyan); }
+    .pool-card.sold-out .bar-fill { background: var(--red); }
 
     .chase-strip {
       display: flex;
-      gap: 0.45vw;
+      gap: 0.4cqw;
       flex-wrap: wrap;
     }
 
@@ -1122,9 +1689,9 @@
       align-items: center;
       gap: 0.25em;
       font-family: var(--font-mono);
-      font-size: clamp(10px, 0.82vw, 15px);
+      font-size: clamp(9px, 0.78cqw, 14px);
       font-weight: 700;
-      padding: 0.2vh 0.45vw;
+      padding: 0.2cqh 0.45cqw;
       border: 1px solid var(--border-bright);
       background: var(--bg-panel);
     }
@@ -1153,6 +1720,7 @@
     .pulse-stage {
       position: relative;
       flex: 1;
+      min-height: 0;
     }
 
     .pulse-view {
@@ -1164,7 +1732,7 @@
       opacity: 0;
       transform: translate3d(0, 10px, 0);
       pointer-events: none;
-      transition: opacity 0.4s ease, transform 0.4s ease;
+      transition: opacity 0.36s ease, transform 0.36s ease;
       will-change: opacity, transform;
     }
 
@@ -1176,33 +1744,67 @@
 
     .pulse-dots {
       display: flex;
-      gap: 0.35vw;
+      gap: 0.35cqw;
     }
 
     .p-dot {
-      width: clamp(12px, 1.1vw, 20px);
-      height: 3px;
+      appearance: none;
+      border: 0;
+      padding: 0;
+      width: clamp(14px, 1.3cqw, 22px);
+      height: clamp(4px, 0.45cqh, 6px);
       background: var(--border-bright);
-      transition: background-color 0.25s ease;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .p-dot:hover {
+      background: var(--text-secondary);
     }
 
     .p-dot.active {
       background: var(--cyan);
     }
 
+    .pulse-kicker {
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 0.88cqw, 16px);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .pulse-psa-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-top: 2px solid var(--cyan);
+      padding: 1.2cqh 1.05cqw;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85cqh;
+    }
+
     .pulse-psa-big {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      background: var(--bg-canvas);
-      border: 1px solid var(--border-hairline);
-      border-left: 3px solid var(--cyan);
-      padding: 1.5vh 1.1vw;
+    }
+
+    .pulse-psa-track {
+      width: 100%;
+      height: 5px;
+      background: var(--bg-panel-alt);
+      overflow: hidden;
+    }
+
+    .pulse-psa-fill {
+      width: 65%;
+      height: 100%;
+      background: var(--cyan);
     }
 
     .psa-date {
       font-family: var(--font-display);
-      font-size: clamp(30px, 3.2vw, 58px);
+      font-size: clamp(26px, 2.95cqw, 54px);
       font-weight: 800;
       color: var(--cyan);
       line-height: 1;
@@ -1210,7 +1812,7 @@
 
     .psa-cd {
       font-family: var(--font-mono);
-      font-size: clamp(16px, 1.55vw, 28px);
+      font-size: clamp(14px, 1.45cqw, 26px);
       font-weight: 700;
       color: var(--amber);
     }
@@ -1219,47 +1821,71 @@
       display: flex;
       justify-content: space-between;
       font-family: var(--font-mono);
-      font-size: clamp(11px, 0.92vw, 17px);
+      font-size: clamp(10px, 0.88cqw, 16px);
       color: var(--text-secondary);
-      padding-top: 0.8vh;
+      padding-top: 0.6cqh;
     }
 
     .pulse-stream-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1vw;
+      gap: 1cqw;
       flex: 1;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      padding: 1cqh 1cqw;
     }
 
     .mini-qr {
       background: #FFFFFF;
-      padding: 0.6vh;
-      width: clamp(72px, 7.2vw, 130px);
-      height: clamp(72px, 7.2vw, 130px);
+      padding: 0.45cqh;
+      width: clamp(64px, 6.4cqw, 118px);
+      height: clamp(64px, 6.4cqw, 118px);
       flex-shrink: 0;
     }
 
-    .mini-qr svg { width: 100%; height: 100%; }
+    .mini-qr img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
 
     .mini-buy-list {
       display: flex;
       flex-direction: column;
-      gap: 0.7vh;
+      gap: 0.65cqh;
       flex: 1;
       justify-content: center;
     }
 
     .mini-buy-row {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
+      gap: 0.4cqh;
       background: var(--bg-canvas);
       border: 1px solid var(--border-hairline);
-      padding: 0.85vh 0.8vw;
+      padding: 0.62cqh 0.8cqw;
       font-family: var(--font-mono);
-      font-size: clamp(11px, 0.92vw, 17px);
+      font-size: clamp(10px, 0.85cqw, 15px);
     }
+
+    .mini-buy-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mini-buy-bar {
+      width: 100%;
+      height: 3px;
+      display: flex;
+      background: var(--border-hairline);
+    }
+
+    .mini-buy-bar span:first-child { width: 85%; background: var(--text-muted); }
+    .mini-buy-bar span:last-child { width: 15%; background: var(--green); }
 
     .mini-buy-name {
       color: var(--text-primary);
@@ -1267,13 +1893,14 @@
     }
 
     .mini-buy-val {
-      color: var(--amber);
+      color: var(--amber-bright);
       font-weight: 700;
     }
 
     .mini-buy-val small {
       color: var(--text-muted);
-      margin-right: 0.5vw;
+      margin-right: 0.45cqw;
+      font-weight: 500;
     }
 
     /* ==========================================================================
@@ -1292,11 +1919,12 @@
       height: 100%;
       display: flex;
       align-items: center;
-      padding: 0 1vw;
+      gap: 0.45cqw;
+      padding: 0 1cqw;
       background: var(--amber);
       color: var(--text-on-amber);
       font-family: var(--font-display);
-      font-size: clamp(18px, 1.9vw, 34px);
+      font-size: clamp(16px, 1.75cqw, 32px);
       font-weight: 800;
       letter-spacing: 0.06em;
       white-space: nowrap;
@@ -1310,12 +1938,14 @@
       height: 100%;
       display: flex;
       align-items: center;
+      -webkit-mask-image: linear-gradient(to right, transparent 0, #000 0.6cqw, #000 calc(100% - 2.2cqw), transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0, #000 0.6cqw, #000 calc(100% - 2.2cqw), transparent 100%);
     }
 
     .ticker-track {
       display: flex;
       width: max-content;
-      animation: tickerScroll 38s linear infinite;
+      animation: tickerScroll 40s linear infinite;
       will-change: transform;
     }
 
@@ -1332,10 +1962,10 @@
     .ticker-item {
       display: inline-flex;
       align-items: center;
-      gap: 0.55vw;
-      padding: 0 1.8vw;
+      gap: 0.5cqw;
+      padding: 0 1.6cqw;
       font-family: var(--font-mono);
-      font-size: clamp(16px, 1.5vw, 28px);
+      font-size: clamp(14px, 1.38cqw, 26px);
       font-weight: 600;
       color: var(--text-primary);
       white-space: nowrap;
@@ -1348,23 +1978,23 @@
       align-items: center;
       gap: 0.3em;
       font-weight: 700;
-      padding: 0.15vh 0.4vw;
-      font-size: clamp(13px, 1.2vw, 22px);
+      padding: 0.14cqh 0.38cqw;
+      font-size: clamp(11px, 1.1cqw, 20px);
       letter-spacing: 0.04em;
       line-height: 1.15;
     }
 
     .t-hit { background: var(--amber); color: var(--text-on-amber); }
-    .t-restock { background: var(--cyan); color: var(--text-primary); }
+    .t-restock { background: var(--cyan); color: var(--text-on-amber); }
     .t-psa { background: var(--green); color: var(--text-on-amber); }
     .t-buy { background: var(--green-dim); color: var(--green); border: 1px solid var(--green); }
     .t-oripa { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber); }
 
     /* ==========================================================================
-       7. FULL-SCREEN INTERRUPT OVERLAY (15s BIG HIT ALERT)
+       7. FULL-SCREEN INTERRUPT OVERLAY (15s BIG HIT ALERT — 16:9 SAFE)
        ========================================================================== */
     .hit-overlay {
-      position: fixed;
+      position: absolute;
       inset: 0;
       background: #000000;
       z-index: 100;
@@ -1374,7 +2004,7 @@
       opacity: 0;
       transform: scale(0.98);
       pointer-events: none;
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      transition: opacity 0.32s ease, transform 0.32s ease;
       will-change: opacity, transform;
       cursor: pointer;
     }
@@ -1386,7 +2016,7 @@
     }
 
     .alert-stripe {
-      height: 3.2vh;
+      height: 3.2cqh;
       background: repeating-linear-gradient(
         -45deg,
         var(--amber),
@@ -1400,24 +2030,37 @@
 
     .alert-body {
       flex: 1;
+      min-height: 0;
       display: grid;
-      grid-template-columns: 0.9fr 1.3fr;
+      grid-template-columns: 0.85fr 1.35fr;
       align-items: center;
-      gap: 4vw;
-      padding: 4vh 7vw;
+      gap: 4cqw;
+      padding: 4cqh 6.5cqw;
     }
 
     .alert-card-wrap {
+      height: 100%;
+      max-height: 64cqh;
       display: flex;
       justify-content: center;
       align-items: center;
+      background:
+        linear-gradient(to right, var(--amber) 2px, transparent 2px) 0 0 / 20px 20px no-repeat,
+        linear-gradient(to bottom, var(--amber) 2px, transparent 2px) 0 0 / 20px 20px no-repeat,
+        linear-gradient(to left, var(--amber) 2px, transparent 2px) 100% 0 / 20px 20px no-repeat,
+        linear-gradient(to bottom, var(--amber) 2px, transparent 2px) 100% 0 / 20px 20px no-repeat,
+        linear-gradient(to right, var(--amber) 2px, transparent 2px) 0 100% / 20px 20px no-repeat,
+        linear-gradient(to top, var(--amber) 2px, transparent 2px) 0 100% / 20px 20px no-repeat,
+        linear-gradient(to left, var(--amber) 2px, transparent 2px) 100% 100% / 20px 20px no-repeat,
+        linear-gradient(to top, var(--amber) 2px, transparent 2px) 100% 100% / 20px 20px no-repeat,
+        var(--bg-panel);
+      border: 1px solid var(--border-bright);
+      padding: 2.5cqh 2cqw;
     }
 
-    .alert-card-wrap img,
-    .alert-card-wrap svg {
+    .alert-card-wrap img {
       width: 100%;
-      max-width: 26vw;
-      max-height: 62vh;
+      max-height: 100%;
       height: auto;
       object-fit: contain;
       display: block;
@@ -1426,51 +2069,56 @@
     .alert-text {
       display: flex;
       flex-direction: column;
-      gap: 2vh;
+      gap: 1.8cqh;
     }
 
     .alert-kicker {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45em;
       align-self: flex-start;
       background: var(--amber);
       color: var(--text-on-amber);
       font-family: var(--font-display);
-      font-size: clamp(20px, 2.2vw, 42px);
+      font-size: clamp(18px, 2.1cqw, 40px);
       font-weight: 800;
-      padding: 0.5vh 1.2vw;
+      padding: 0.5cqh 1.1cqw;
       letter-spacing: 0.08em;
     }
 
     .alert-title-en {
       font-family: var(--font-display);
-      font-size: clamp(40px, 5.2vw, 96px);
+      font-size: clamp(36px, 5cqw, 92px);
       font-weight: 800;
       color: var(--text-primary);
-      line-height: 0.98;
+      line-height: 0.96;
       letter-spacing: 0.02em;
     }
 
     .alert-title-zh {
       font-family: var(--font-zh);
-      font-size: clamp(24px, 2.8vw, 52px);
+      font-size: clamp(22px, 2.6cqw, 48px);
       font-weight: 900;
       color: var(--amber);
     }
 
     .alert-source {
       font-family: var(--font-mono);
-      font-size: clamp(16px, 1.6vw, 30px);
+      font-size: clamp(14px, 1.5cqw, 28px);
       font-weight: 700;
       color: var(--cyan);
-      border-left: 4px solid var(--cyan);
-      padding-left: 1vw;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-bright);
+      border-top: 2px solid var(--cyan);
+      padding: 0.85cqh 1.1cqw;
+      align-self: flex-start;
     }
 
     .alert-dismiss-hint {
       font-family: var(--font-mono);
-      font-size: clamp(11px, 0.9vw, 16px);
+      font-size: clamp(10px, 0.88cqw, 16px);
       color: var(--text-muted);
-      margin-top: 2vh;
+      margin-top: 1.5cqh;
     }
 
     .alert-progress-track {
@@ -1492,18 +2140,18 @@
        8. STAFF DEMO CONTROLLER DRAWER (Hidden by default)
        ========================================================================== */
     .demo-drawer {
-      position: fixed;
-      top: 7vh;
-      right: 1.2vw;
-      width: clamp(270px, 22vw, 360px);
+      position: absolute;
+      top: 6.8cqh;
+      right: 1cqw;
+      width: clamp(265px, 21.5cqw, 360px);
       background: var(--bg-panel);
       border: 1px solid var(--amber);
-      padding: 1.4vh 1.1vw;
+      padding: 1.3cqh 1cqw;
       z-index: 90;
       opacity: 0;
-      transform: translate3d(0, -12px, 0);
+      transform: translate3d(0, -10px, 0);
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: opacity 0.18s ease, transform 0.18s ease;
       will-change: opacity, transform;
     }
 
@@ -1518,22 +2166,37 @@
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid var(--border-hairline);
-      padding-bottom: 0.8vh;
-      margin-bottom: 1vh;
+      padding-bottom: 0.75cqh;
+      margin-bottom: 1cqh;
       font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 700;
       color: var(--amber);
     }
 
+    .drawer-close {
+      background: transparent;
+      border: 1px solid var(--border-bright);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 6px;
+      cursor: pointer;
+    }
+
+    .drawer-close:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
     .drawer-sec {
-      margin-bottom: 1.1vh;
+      margin-bottom: 1.05cqh;
     }
 
     .drawer-lbl {
       font-size: 10px;
       color: var(--text-muted);
-      margin-bottom: 0.45vh;
+      margin-bottom: 0.45cqh;
       letter-spacing: 0.05em;
     }
 
@@ -1560,15 +2223,21 @@
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 600;
-      padding: 6px 6px;
+      padding: 6px;
       cursor: pointer;
       text-align: center;
-      transition: border-color 0.15s ease, color 0.15s ease;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
     }
 
     .d-btn:hover {
       border-color: var(--amber);
       color: var(--amber);
+    }
+
+    .d-btn.active {
+      border-color: var(--amber);
+      background: var(--amber);
+      color: var(--text-on-amber);
     }
 
     .d-btn.amber {
@@ -1587,6 +2256,15 @@
       width: 100%;
       margin-top: 4px;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide, .pulse-view, .hit-overlay, .demo-drawer, .bar-fill {
+        transition: none !important;
+      }
+      .live-dot, .alert-stripe {
+        animation: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1598,21 +2276,23 @@
       <div class="brand-cluster">
         <img class="brand-logo" src="./poku-logo.png" alt="POKU" width="160" height="160" />
         <div class="brand-sub">CWB TERMINAL <span>//</span> 銅鑼灣實時動態</div>
+        <span class="market-tag">HKG</span>
       </div>
 
-      <nav class="slide-nav" id="slideNav" aria-label="Slide Indicator">
-        <div class="nav-seg active" data-index="0">01 ORIPA<span class="seg-bar"></span></div>
-        <div class="nav-seg" data-index="1">02 BUY<span class="seg-bar"></span></div>
-        <div class="nav-seg" data-index="2">03 PSA<span class="seg-bar"></span></div>
-        <div class="nav-seg" data-index="3">04 CONSIGN<span class="seg-bar"></span></div>
-        <div class="nav-seg" data-index="4">05 LIVE<span class="seg-bar"></span></div>
-        <div class="nav-seg" data-index="5">06 SHOP<span class="seg-bar"></span></div>
+      <nav class="slide-nav" id="slideNav" aria-label="Terminal Functions">
+        <button class="nav-seg active" type="button" data-index="0" aria-current="page"><span class="nav-k">01</span>ORIPA<span class="seg-bar"></span></button>
+        <button class="nav-seg" type="button" data-index="1"><span class="nav-k">02</span>BUY<span class="seg-bar"></span></button>
+        <button class="nav-seg" type="button" data-index="2"><span class="nav-k">03</span>PSA<span class="seg-bar"></span></button>
+        <button class="nav-seg" type="button" data-index="3"><span class="nav-k">04</span>CONSIGN<span class="seg-bar"></span></button>
+        <button class="nav-seg" type="button" data-index="4"><span class="nav-k">05</span>LIVE<span class="seg-bar"></span></button>
+        <button class="nav-seg" type="button" data-index="5"><span class="nav-k">06</span>SHOP<span class="seg-bar"></span></button>
       </nav>
 
       <div class="status-cluster">
-        <div class="live-pill"><span class="live-dot"></span>LIVE</div>
+        <span class="slide-counter tabular" id="slideCounter">1/6</span>
+        <div class="live-pill" id="livePill"><span class="live-dot"></span><span id="livePillText">LIVE</span></div>
         <div class="clock-readout tabular" id="hktClock">--:--:-- HKT</div>
-        <button class="ctrl-btn" id="ctrlToggle" type="button"><i class="ico ico-settings" aria-hidden="true"></i> CTRL</button>
+        <button class="ctrl-btn" id="ctrlToggle" type="button" aria-expanded="false" aria-controls="demoDrawer"><i class="ico ico-settings" aria-hidden="true"></i> CTRL</button>
       </div>
     </header>
 
@@ -1626,11 +2306,11 @@
         <article class="slide active" data-slide="0">
           <div class="slide-hdr">
             <div class="slide-title-group">
-              <span class="slide-num">01 //</span>
+              <span class="slide-num">01</span>
               <h1 class="slide-title-en">HOUSE ORIPA</h1>
               <span class="slide-title-zh">自營抽卡</span>
             </div>
-            <div class="slide-meta-pill tabular">GOLD TIER · HK$880 / PACK</div>
+            <div class="slide-meta-pill tabular" id="slide1MetaPill">GOLD TIER · HK$880 / PACK · 18/100 LEFT</div>
           </div>
 
           <div class="slab-grid-3">
@@ -1640,12 +2320,15 @@
                 <span class="slab-tier-tag"><i class="ico ico-star" aria-hidden="true"></i> S1 CHASE</span>
                 <span class="status-badge status-live"><i class="ico ico-antenna" aria-hidden="true"></i> LIVE</span>
               </div>
-              <div class="slab-svg-wrap">
+              <div class="bay-frame">
                 <img src="/images-optimized/describe/color/color-gold.webp" alt="PSA 10 Dragonite EX Full Art" width="440" height="620" loading="eager" decoding="async" />
               </div>
               <div class="slab-info">
                 <div class="slab-name-en">DRAGONITE EX FULL ART</div>
-                <div class="slab-name-zh">カイリューEX · <i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</div>
+                <div class="slab-meta-row">
+                  <span class="slab-name-zh">カイリューEX · PSA 10</span>
+                  <span class="slab-sub-code">IN POOL 在池</span>
+                </div>
               </div>
             </div>
 
@@ -1655,12 +2338,15 @@
                 <span class="slab-tier-tag"><i class="ico ico-star" aria-hidden="true"></i> S2 CHASE</span>
                 <span class="status-badge status-live"><i class="ico ico-antenna" aria-hidden="true"></i> LIVE</span>
               </div>
-              <div class="slab-svg-wrap">
+              <div class="bay-frame">
                 <img src="/images-optimized/describe/color/color-rose-tinted-bule.webp" alt="PSA 10 Sylveon ex Special Art Rare" width="440" height="620" loading="eager" decoding="async" />
               </div>
               <div class="slab-info">
-                <div class="slab-name-en">SYLVEON ex SPECIAL ART</div>
-                <div class="slab-name-zh">ニンフィアex SAR · <i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</div>
+                <div class="slab-name-en">SYLVEON ex SAR</div>
+                <div class="slab-meta-row">
+                  <span class="slab-name-zh">ニンフィアex · PSA 10</span>
+                  <span class="slab-sub-code">IN POOL 在池</span>
+                </div>
               </div>
             </div>
 
@@ -1670,17 +2356,22 @@
                 <span class="slab-tier-tag"><i class="ico ico-trophy" aria-hidden="true"></i> A1 PRIZE</span>
                 <span class="status-badge status-hit"><i class="ico ico-xmark" aria-hidden="true"></i> HIT</span>
               </div>
-              <div class="slab-svg-wrap">
+              <div class="bay-frame">
                 <img src="/images-optimized/describe/color/color-golden-ember-red.webp" alt="PSA 10 Charizard EX Full Art — claimed" width="440" height="620" loading="eager" decoding="async" />
+                <div class="claimed-stamp">HIT // 已抽出</div>
               </div>
               <div class="slab-info">
                 <div class="slab-name-en">CHARIZARD EX FULL ART</div>
-                <div class="slab-name-zh">リザードンEX · 已抽出</div>
+                <div class="slab-meta-row">
+                  <span class="slab-name-zh">リザードンEX · PSA 10</span>
+                  <span class="slab-sub-code" style="color:var(--red);">CLAIMED</span>
+                </div>
               </div>
             </div>
           </div>
 
           <div class="slide-ftr">
+            <span>ALL SLABS SEALED &amp; VERIFIED IN-STORE · 現場密封驗証</span>
             <strong>ASK STAFF TO PULL · 請向店員抽卡</strong>
           </div>
         </article>
@@ -1689,61 +2380,125 @@
         <article class="slide" data-slide="1">
           <div class="slide-hdr">
             <div class="slide-title-group">
-              <span class="slide-num">02 //</span>
+              <span class="slide-num">02</span>
               <h1 class="slide-title-en">BUYBACK QUOTES</h1>
               <span class="slide-title-zh">強化買取</span>
             </div>
             <div class="slide-meta-pill"><i class="ico ico-arrow-up" aria-hidden="true"></i> INSTANT SETTLEMENT 即時結算</div>
           </div>
 
-          <table class="quote-table tabular">
-            <thead>
-              <tr>
-                <th>CARD 卡片</th>
-                <th>GRD 等級</th>
-                <th class="num">CASH 現金</th>
-                <th class="num">SC 積分</th>
-                <th class="num">BONUS</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><span class="q-card-en">UMBREON VMAX ALT</span><span class="q-card-zh">月亮伊布</span></td>
-                <td><span class="q-grade"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span></td>
-                <td class="num"><span class="q-cash">HK$8,200</span></td>
-                <td class="num"><span class="q-sc">HK$9,430</span></td>
-                <td class="num"><span class="q-bonus"><i class="ico ico-arrow-up" aria-hidden="true"></i> +15%</span></td>
-              </tr>
-              <tr>
-                <td><span class="q-card-en">PIKACHU VAN GOGH</span><span class="q-card-zh">梵高比卡超</span></td>
-                <td><span class="q-grade"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span></td>
-                <td class="num"><span class="q-cash">HK$2,150</span></td>
-                <td class="num"><span class="q-sc">HK$2,470</span></td>
-                <td class="num"><span class="q-bonus"><i class="ico ico-arrow-up" aria-hidden="true"></i> +15%</span></td>
-              </tr>
-              <tr>
-                <td><span class="q-card-en">GIRATINA V ALT ART</span><span class="q-card-zh">騎拉帝納</span></td>
-                <td><span class="q-grade"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span></td>
-                <td class="num"><span class="q-cash">HK$5,400</span></td>
-                <td class="num"><span class="q-sc">HK$6,210</span></td>
-                <td class="num"><span class="q-bonus"><i class="ico ico-arrow-up" aria-hidden="true"></i> +15%</span></td>
-              </tr>
-              <tr>
-                <td><span class="q-card-en">LUFFY MANGA OP05</span><span class="q-card-zh">路飛漫畫版</span></td>
-                <td><span class="q-grade"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span></td>
-                <td class="num"><span class="q-cash">HK$18,500</span></td>
-                <td class="num"><span class="q-sc">HK$21,275</span></td>
-                <td class="num"><span class="q-bonus"><i class="ico ico-arrow-up" aria-hidden="true"></i> +15%</span></td>
-              </tr>
-              <tr>
-                <td><span class="q-card-en">CHARIZARD EX 151 SAR</span><span class="q-card-zh">151 噴火龍</span></td>
-                <td><span class="q-grade"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span></td>
-                <td class="num"><span class="q-cash">HK$2,800</span></td>
-                <td class="num"><span class="q-sc">HK$3,220</span></td>
-                <td class="num"><span class="q-bonus"><i class="ico ico-arrow-up" aria-hidden="true"></i> +15%</span></td>
-              </tr>
-            </tbody>
-          </table>
+          <div class="quote-board-wrap">
+            <table class="quote-table tabular">
+              <thead>
+                <tr>
+                  <th>CARD 卡片 / CODE</th>
+                  <th>GRD 等級</th>
+                  <th>BID 強度</th>
+                  <th class="num">CASH 現金</th>
+                  <th class="num">SC 積分 (+15%)</th>
+                  <th class="num">NET +SC</th>
+                  <th class="num">BONUS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="q-card-cell">
+                      <div class="q-card-line"><span class="q-ip-tag">PKM</span><span class="q-ticker">EVS-215</span><span class="q-card-zh">月亮伊布</span></div>
+                      <div class="q-card-en">UMBREON VMAX ALT</div>
+                    </div>
+                  </td>
+                  <td><span class="q-grade"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span></td>
+                  <td><span class="bid-meter lvl-5" aria-label="Demand 5 of 5"><i></i><i></i><i></i><i></i><i></i></span></td>
+                  <td class="num"><span class="q-cash"><span class="q-ccy">HK$</span>8,200</span></td>
+                  <td class="num">
+                    <div class="q-sc-wrap">
+                      <span class="q-sc"><span class="q-ccy">HK$</span>9,430</span>
+                      <span class="q-ratio-bar" aria-hidden="true"><span class="q-ratio-cash"></span><span class="q-ratio-bonus"></span></span>
+                    </div>
+                  </td>
+                  <td class="num"><span class="q-gain">+1,230</span></td>
+                  <td class="num"><span class="q-bonus"><i class="ico ico-arrow-up" aria-hidden="true"></i> +15%</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="q-card-cell">
+                      <div class="q-card-line"><span class="q-ip-tag">PKM</span><span class="q-ticker">SVP-085</span><span class="q-card-zh">梵高比卡超</span></div>
+                      <div class="q-card-en">PIKACHU VAN GOGH</div>
+                    </div>
+                  </td>
+                  <td><span class="q-grade"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span></td>
+                  <td><span class="bid-meter lvl-4" aria-label="Demand 4 of 5"><i></i><i></i><i></i><i></i><i></i></span></td>
+                  <td class="num"><span class="q-cash"><span class="q-ccy">HK$</span>2,150</span></td>
+                  <td class="num">
+                    <div class="q-sc-wrap">
+                      <span class="q-sc"><span class="q-ccy">HK$</span>2,470</span>
+                      <span class="q-ratio-bar" aria-hidden="true"><span class="q-ratio-cash"></span><span class="q-ratio-bonus"></span></span>
+                    </div>
+                  </td>
+                  <td class="num"><span class="q-gain">+320</span></td>
+                  <td class="num"><span class="q-bonus"><i class="ico ico-arrow-up" aria-hidden="true"></i> +15%</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="q-card-cell">
+                      <div class="q-card-line"><span class="q-ip-tag">PKM</span><span class="q-ticker">LOR-186</span><span class="q-card-zh">騎拉帝納</span></div>
+                      <div class="q-card-en">GIRATINA V ALT ART</div>
+                    </div>
+                  </td>
+                  <td><span class="q-grade"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span></td>
+                  <td><span class="bid-meter lvl-4" aria-label="Demand 4 of 5"><i></i><i></i><i></i><i></i><i></i></span></td>
+                  <td class="num"><span class="q-cash"><span class="q-ccy">HK$</span>5,400</span></td>
+                  <td class="num">
+                    <div class="q-sc-wrap">
+                      <span class="q-sc"><span class="q-ccy">HK$</span>6,210</span>
+                      <span class="q-ratio-bar" aria-hidden="true"><span class="q-ratio-cash"></span><span class="q-ratio-bonus"></span></span>
+                    </div>
+                  </td>
+                  <td class="num"><span class="q-gain">+810</span></td>
+                  <td class="num"><span class="q-bonus"><i class="ico ico-arrow-up" aria-hidden="true"></i> +15%</span></td>
+                </tr>
+                <tr class="top-bid">
+                  <td>
+                    <div class="q-card-cell">
+                      <div class="q-card-line"><span class="q-ip-tag op">OP</span><span class="q-ticker">OP05-119</span><span class="q-hot-tag">TOP BID</span><span class="q-card-zh">路飛漫畫版</span></div>
+                      <div class="q-card-en">LUFFY MANGA OP05</div>
+                    </div>
+                  </td>
+                  <td><span class="q-grade"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span></td>
+                  <td><span class="bid-meter lvl-5" aria-label="Demand 5 of 5"><i></i><i></i><i></i><i></i><i></i></span></td>
+                  <td class="num"><span class="q-cash"><span class="q-ccy">HK$</span>18,500</span></td>
+                  <td class="num">
+                    <div class="q-sc-wrap">
+                      <span class="q-sc"><span class="q-ccy">HK$</span>21,275</span>
+                      <span class="q-ratio-bar" aria-hidden="true"><span class="q-ratio-cash"></span><span class="q-ratio-bonus"></span></span>
+                    </div>
+                  </td>
+                  <td class="num"><span class="q-gain">+2,775</span></td>
+                  <td class="num"><span class="q-bonus"><i class="ico ico-arrow-up" aria-hidden="true"></i> +15%</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="q-card-cell">
+                      <div class="q-card-line"><span class="q-ip-tag">PKM</span><span class="q-ticker">SV2A-201</span><span class="q-card-zh">151 噴火龍</span></div>
+                      <div class="q-card-en">CHARIZARD EX 151 SAR</div>
+                    </div>
+                  </td>
+                  <td><span class="q-grade"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span></td>
+                  <td><span class="bid-meter lvl-3" aria-label="Demand 3 of 5"><i></i><i></i><i></i><i></i><i></i></span></td>
+                  <td class="num"><span class="q-cash"><span class="q-ccy">HK$</span>2,800</span></td>
+                  <td class="num">
+                    <div class="q-sc-wrap">
+                      <span class="q-sc"><span class="q-ccy">HK$</span>3,220</span>
+                      <span class="q-ratio-bar" aria-hidden="true"><span class="q-ratio-cash"></span><span class="q-ratio-bonus"></span></span>
+                    </div>
+                  </td>
+                  <td class="num"><span class="q-gain">+420</span></td>
+                  <td class="num"><span class="q-bonus"><i class="ico ico-arrow-up" aria-hidden="true"></i> +15%</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
           <div class="slide-ftr">
             <span><strong>SC = STORE CREDIT 店內積分</strong> · VALID FOR HOUSE ORIPA / SINGLES / PSA</span>
@@ -1755,7 +2510,7 @@
         <article class="slide" data-slide="2">
           <div class="slide-hdr">
             <div class="slide-title-group">
-              <span class="slide-num">03 //</span>
+              <span class="slide-num">03</span>
               <h1 class="slide-title-en">PSA GRADING</h1>
               <span class="slide-title-zh">代鑑實績</span>
             </div>
@@ -1766,67 +2521,95 @@
             <div class="kpi-box green">
               <div class="kpi-lbl">STATUS 批次狀態</div>
               <div class="kpi-val green">BATCH #26-12 ARRIVED</div>
+              <div class="kpi-viz-rail" aria-hidden="true">
+                <span class="kpi-stage-pill">SENT</span>
+                <span class="kpi-stage-pill">GRADED</span>
+                <span class="kpi-stage-pill">SHIP</span>
+                <span class="kpi-stage-pill">IN CWB</span>
+              </div>
             </div>
             <div class="kpi-box cyan">
               <div class="kpi-lbl">RECENT RESULTS 實績</div>
               <div class="kpi-val cyan">12x <i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</div>
+              <div class="kpi-grade-bar">
+                <div class="kpi-stacked" aria-hidden="true"><span class="kpi-seg-10"></span><span class="kpi-seg-9"></span></div>
+                <span class="kpi-viz-note" style="color:var(--cyan);">80% GEM 10</span>
+              </div>
             </div>
             <div class="kpi-box amber">
               <div class="kpi-lbl">NEXT CUTOFF 下期截單</div>
               <div class="kpi-val amber">20 DEC</div>
+              <div class="kpi-grade-bar">
+                <div class="kpi-cutoff-bar" aria-hidden="true"><div class="kpi-cutoff-fill"></div></div>
+                <span class="kpi-viz-note" style="color:var(--amber);">ACCEPTING</span>
+              </div>
             </div>
           </div>
 
           <div class="slab-grid-3">
-            <div class="slab-card tier-s">
+            <div class="slab-card tier-psa">
               <div class="slab-top-row">
                 <span class="slab-tier-tag">CERT #94821044</span>
-                <span class="status-badge status-live"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span>
+                <span class="status-badge status-cyan"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span>
               </div>
-              <div class="slab-svg-wrap">
+              <div class="bay-frame">
                 <img src="/images-optimized/describe/color/color-dark.webp" alt="PSA 10 Meowth" width="440" height="620" loading="lazy" decoding="async" />
               </div>
               <div class="slab-info">
                 <div class="slab-name-en">MEOWTH ILLUS. RARE</div>
-                <div class="slab-name-zh">ニャース · <i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</div>
+                <div class="slab-meta-row">
+                  <span class="slab-name-zh">ニャース · GEM MT 10</span>
+                  <span class="slab-sub-code">RETURNED</span>
+                </div>
               </div>
             </div>
-            <div class="slab-card tier-s">
+
+            <div class="slab-card tier-psa">
               <div class="slab-top-row">
                 <span class="slab-tier-tag">CERT #94821089</span>
-                <span class="status-badge status-live"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span>
+                <span class="status-badge status-cyan"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span>
               </div>
-              <div class="slab-svg-wrap">
+              <div class="bay-frame">
                 <img src="/images-optimized/describe/color/color-purple.webp" alt="PSA 10 Slowpoke e-Reader promo" width="440" height="620" loading="lazy" decoding="async" />
               </div>
               <div class="slab-info">
                 <div class="slab-name-en">SLOWPOKE e-READER</div>
-                <div class="slab-name-zh">ヤドン プロモ · <i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</div>
+                <div class="slab-meta-row">
+                  <span class="slab-name-zh">ヤドン プロモ · GEM MT 10</span>
+                  <span class="slab-sub-code">RETURNED</span>
+                </div>
               </div>
             </div>
-            <div class="slab-card tier-s">
+
+            <div class="slab-card tier-psa">
               <div class="slab-top-row">
                 <span class="slab-tier-tag">CERT #94821102</span>
-                <span class="status-badge status-live"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span>
+                <span class="status-badge status-cyan"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span>
               </div>
-              <div class="slab-svg-wrap">
+              <div class="bay-frame">
                 <img src="/images-optimized/describe/color/color-blue-dark-grey.webp" alt="PSA 10 Mega Charizard X ex SAR" width="440" height="620" loading="lazy" decoding="async" />
               </div>
               <div class="slab-info">
-                <div class="slab-name-en">MEGA CHARIZARD X ex SAR</div>
-                <div class="slab-name-zh">メガリザードンX ex · <i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</div>
+                <div class="slab-name-en">MEGA CHARIZARD X ex</div>
+                <div class="slab-meta-row">
+                  <span class="slab-name-zh">メガリザードンX · GEM MT 10</span>
+                  <span class="slab-sub-code">RETURNED</span>
+                </div>
               </div>
             </div>
           </div>
 
           <div class="flow-strip">
-            <span class="flow-node">SUBMIT 送鑑</span>
-            <span class="flow-arrow"><i class="ico ico-arrow-right" aria-hidden="true"></i></span>
-            <span class="flow-node" style="color:var(--cyan);"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span>
-            <span class="flow-arrow"><i class="ico ico-arrow-right" aria-hidden="true"></i></span>
-            <span class="flow-node" style="color:var(--green);">02 BUYBACK 買取</span>
-            <span class="flow-arrow">/</span>
-            <span class="flow-node" style="color:var(--amber);">04 CONSIGN 寄賣</span>
+            <div class="flow-steps">
+              <span class="flow-node"><span class="flow-step-idx">[1]</span> SUBMIT 送鑑</span>
+              <span class="flow-arrow"><i class="ico ico-arrow-right" aria-hidden="true"></i></span>
+              <span class="flow-node" style="color:var(--cyan);"><span class="flow-step-idx">[2]</span> <i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span>
+              <span class="flow-arrow"><i class="ico ico-arrow-right" aria-hidden="true"></i></span>
+              <span class="flow-node" style="color:var(--green);"><span class="flow-step-idx">[3]</span> 02 BUYBACK 買取</span>
+              <span class="flow-arrow">/</span>
+              <span class="flow-node" style="color:var(--amber);">04 CONSIGN 寄賣</span>
+            </div>
+            <span class="flow-eta tabular">TURNAROUND ~45 DAYS</span>
           </div>
         </article>
 
@@ -1834,7 +2617,7 @@
         <article class="slide" data-slide="3">
           <div class="slide-hdr">
             <div class="slide-title-group">
-              <span class="slide-num">04 //</span>
+              <span class="slide-num">04</span>
               <h1 class="slide-title-en">CONSIGNMENT</h1>
               <span class="slide-title-zh">寄賣動態</span>
             </div>
@@ -1847,9 +2630,32 @@
                 <div><span class="shelf-id">SHELF #12</span><span class="seller-tag">[K.WONG]</span></div>
                 <span class="event-pill event-restock"><i class="ico ico-flash" aria-hidden="true"></i> RESTOCK</span>
               </div>
-              <div>
-                <div class="consign-main">15 NEW PSA 10 SLABS ADDED</div>
-                <div class="consign-sub">剛補貨 15 張全新 PSA 10 鑑定卡</div>
+              <div class="consign-mid">
+                <div>
+                  <div class="consign-main">15 NEW PSA 10 SLABS ADDED</div>
+                  <div class="consign-sub">剛補貨 15 張全新 PSA 10 鑑定卡</div>
+                </div>
+                <div class="consign-viz" aria-hidden="true">
+                  <svg viewBox="0 0 116 80">
+                    <!-- 6x4 Store Rack Map: #12 highlighted -->
+                    <rect x="4" y="6" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="19" y="6" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="34" y="6" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="49" y="6" width="12" height="14" fill="#102040" stroke="#1E2A36"/>
+                    <rect x="4" y="24" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="19" y="24" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="34" y="24" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="49" y="24" width="12" height="14" fill="#2A9BB0" stroke="#FFFFFF" stroke-width="1.2"/>
+                    <rect x="4" y="42" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="19" y="42" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="34" y="42" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="49" y="42" width="12" height="14" fill="#102040" stroke="#1E2A36"/>
+                    <text x="55" y="34" text-anchor="middle" fill="#000000" font-family="IBM Plex Mono, monospace" font-size="7" font-weight="700">12</text>
+                    <!-- Stacked PSA Slabs graphic -->
+                    <rect x="74" y="16" width="30" height="44" fill="#0A0F18" stroke="#33414A" stroke-width="1.2"/>
+                    <rect x="78" y="12" width="30" height="44" fill="#0A0F18" stroke="#2A9BB0" stroke-width="1.2"/>
+                    <rect x="82" y="8" width="30" height="44" fill="#000000" stroke="#2A9BB0" stroke-width="1.5"/>
+                    <rect x="85" y="11" width="24" height="8" fill="rgba(42,155,176,0.3)"/>
+                    <text x="97" y="39" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed, sans-serif" font-size="14" font-weight="800">+15</text>
+                    <text x="32" y="72" text-anchor="middle" fill="#84919D" font-family="IBM Plex Mono, monospace" font-size="7">RACK A</text>
+                    <text x="97" y="72" text-anchor="middle" fill="#2A9BB0" font-family="IBM Plex Mono, monospace" font-size="7" font-weight="700">SLABS</text>
+                  </svg>
+                </div>
+              </div>
+              <div class="consign-foot">
+                <span class="consign-cat">POKÉMON · PSA 10 SLABS</span>
+                <span>ZONE A · EYE LEVEL</span>
               </div>
             </div>
 
@@ -1858,9 +2664,32 @@
                 <div><span class="shelf-id">SHELF #04</span><span class="seller-tag">[M.CHAN]</span></div>
                 <span class="event-pill event-hit"><i class="ico ico-star" aria-hidden="true"></i> A-PRIZE HIT</span>
               </div>
-              <div>
-                <div class="consign-main">PSA 10 PIKACHU PULLED</div>
-                <div class="consign-sub">客人剛於 #04 櫃抽出 A 賞比卡超</div>
+              <div class="consign-mid">
+                <div>
+                  <div class="consign-main">PSA 10 PIKACHU PULLED</div>
+                  <div class="consign-sub">客人剛於 #04 櫃抽出 A 賞比卡超</div>
+                </div>
+                <div class="consign-viz" aria-hidden="true">
+                  <svg viewBox="0 0 116 80">
+                    <!-- Store Rack Map: #04 highlighted in amber -->
+                    <rect x="4" y="6" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="19" y="6" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="34" y="6" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="49" y="6" width="12" height="14" fill="#F28705" stroke="#FFFFFF" stroke-width="1.2"/>
+                    <rect x="4" y="24" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="19" y="24" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="34" y="24" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="49" y="24" width="12" height="14" fill="#102040" stroke="#1E2A36"/>
+                    <rect x="4" y="42" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="19" y="42" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="34" y="42" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="49" y="42" width="12" height="14" fill="#102040" stroke="#1E2A36"/>
+                    <text x="55" y="16" text-anchor="middle" fill="#000000" font-family="IBM Plex Mono, monospace" font-size="7" font-weight="700">04</text>
+                    <!-- Hit Slab Target Diamond -->
+                    <rect x="75" y="8" width="34" height="48" fill="#000000" stroke="#F28705" stroke-width="1.5"/>
+                    <rect x="78" y="11" width="28" height="8" fill="#F28705"/>
+                    <text x="92" y="17.5" text-anchor="middle" fill="#000000" font-family="IBM Plex Mono, monospace" font-size="6" font-weight="700">PSA 10</text>
+                    <polygon points="92,25 101,37 92,49 83,37" fill="rgba(242,135,5,0.22)" stroke="#F28705" stroke-width="1.2"/>
+                    <text x="92" y="40" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed, sans-serif" font-size="11" font-weight="800">A</text>
+                    <text x="32" y="72" text-anchor="middle" fill="#84919D" font-family="IBM Plex Mono, monospace" font-size="7">RACK A</text>
+                    <text x="92" y="72" text-anchor="middle" fill="#F28705" font-family="IBM Plex Mono, monospace" font-size="7" font-weight="700">HIT</text>
+                  </svg>
+                </div>
+              </div>
+              <div class="consign-foot">
+                <span class="consign-cat">CONSIGNOR ORIPA · CLAIMED</span>
+                <span style="color:var(--amber);">VERIFIED HIT</span>
               </div>
             </div>
 
@@ -1869,9 +2698,33 @@
                 <div><span class="shelf-id">SHELF #19</span><span class="seller-tag">[APEX]</span></div>
                 <span class="event-pill event-restock"><i class="ico ico-flash" aria-hidden="true"></i> NEW SLABS</span>
               </div>
-              <div>
-                <div class="consign-main">ONE PIECE MANGA SINGLES</div>
-                <div class="consign-sub">海賊王漫畫版單卡現貨上架</div>
+              <div class="consign-mid">
+                <div>
+                  <div class="consign-main">ONE PIECE MANGA SINGLES</div>
+                  <div class="consign-sub">海賊王漫畫版單卡現貨上架</div>
+                </div>
+                <div class="consign-viz" aria-hidden="true">
+                  <svg viewBox="0 0 116 80">
+                    <!-- Rack B Map: #19 highlighted -->
+                    <rect x="4" y="6" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="19" y="6" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="34" y="6" width="12" height="14" fill="#2A9BB0" stroke="#FFFFFF" stroke-width="1.2"/><rect x="49" y="6" width="12" height="14" fill="#102040" stroke="#1E2A36"/>
+                    <rect x="4" y="24" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="19" y="24" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="34" y="24" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="49" y="24" width="12" height="14" fill="#102040" stroke="#1E2A36"/>
+                    <rect x="4" y="42" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="19" y="42" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="34" y="42" width="12" height="14" fill="#102040" stroke="#1E2A36"/><rect x="49" y="42" width="12" height="14" fill="#102040" stroke="#1E2A36"/>
+                    <text x="40" y="16" text-anchor="middle" fill="#000000" font-family="IBM Plex Mono, monospace" font-size="7" font-weight="700">19</text>
+                    <!-- Twin Manga Slab Panels -->
+                    <rect x="72" y="12" width="22" height="36" fill="#000000" stroke="#33414A" stroke-width="1.2"/>
+                    <line x1="75" y1="20" x2="91" y2="20" stroke="#33414A"/><line x1="75" y1="26" x2="91" y2="26" stroke="#33414A"/>
+                    <rect x="86" y="18" width="24" height="38" fill="#000000" stroke="#2A9BB0" stroke-width="1.5"/>
+                    <rect x="89" y="21" width="18" height="12" fill="rgba(42,155,176,0.22)" stroke="#2A9BB0" stroke-width="0.8"/>
+                    <rect x="89" y="36" width="8" height="14" fill="rgba(242,135,5,0.25)"/>
+                    <rect x="99" y="36" width="8" height="14" fill="rgba(42,155,176,0.25)"/>
+                    <text x="32" y="72" text-anchor="middle" fill="#84919D" font-family="IBM Plex Mono, monospace" font-size="7">RACK B</text>
+                    <text x="92" y="72" text-anchor="middle" fill="#2A9BB0" font-family="IBM Plex Mono, monospace" font-size="7" font-weight="700">MANGA</text>
+                  </svg>
+                </div>
+              </div>
+              <div class="consign-foot">
+                <span class="consign-cat">ONE PIECE · MANGA ALT</span>
+                <span>ZONE B · UPPER ROW</span>
               </div>
             </div>
 
@@ -1880,9 +2733,28 @@
                 <div><span class="shelf-id">SHELF #08</span><span class="seller-tag">[NEO]</span></div>
                 <span class="event-pill event-restock"><i class="ico ico-flash" aria-hidden="true"></i> ORIPA 50</span>
               </div>
-              <div>
-                <div class="consign-main">NEW 50-PACK BUDGET ORIPA</div>
-                <div class="consign-sub">全新 50 抽平價寄賣池剛上架</div>
+              <div class="consign-mid">
+                <div>
+                  <div class="consign-main">NEW 50-PACK BUDGET ORIPA</div>
+                  <div class="consign-sub">全新 50 抽平價寄賣池剛上架</div>
+                </div>
+                <div class="consign-viz" aria-hidden="true">
+                  <!-- 10x5 = 50 Pack Matrix -->
+                  <svg viewBox="0 0 116 80">
+                    <g fill="#2A9BB0">
+                      <rect x="8" y="10" width="8" height="8"/><rect x="18" y="10" width="8" height="8"/><rect x="28" y="10" width="8" height="8"/><rect x="38" y="10" width="8" height="8"/><rect x="48" y="10" width="8" height="8"/><rect x="58" y="10" width="8" height="8"/><rect x="68" y="10" width="8" height="8"/><rect x="78" y="10" width="8" height="8"/><rect x="88" y="10" width="8" height="8"/><rect x="98" y="10" width="8" height="8"/>
+                      <rect x="8" y="20" width="8" height="8"/><rect x="18" y="20" width="8" height="8"/><rect x="28" y="20" width="8" height="8"/><rect x="38" y="20" width="8" height="8"/><rect x="48" y="20" width="8" height="8"/><rect x="58" y="20" width="8" height="8"/><rect x="68" y="20" width="8" height="8"/><rect x="78" y="20" width="8" height="8"/><rect x="88" y="20" width="8" height="8"/><rect x="98" y="20" width="8" height="8"/>
+                      <rect x="8" y="30" width="8" height="8"/><rect x="18" y="30" width="8" height="8"/><rect x="28" y="30" width="8" height="8"/><rect x="38" y="30" width="8" height="8"/><rect x="48" y="30" width="8" height="8" fill="#F28705"/><rect x="58" y="30" width="8" height="8"/><rect x="68" y="30" width="8" height="8"/><rect x="78" y="30" width="8" height="8"/><rect x="88" y="30" width="8" height="8"/><rect x="98" y="30" width="8" height="8"/>
+                      <rect x="8" y="40" width="8" height="8"/><rect x="18" y="40" width="8" height="8"/><rect x="28" y="40" width="8" height="8"/><rect x="38" y="40" width="8" height="8"/><rect x="48" y="40" width="8" height="8"/><rect x="58" y="40" width="8" height="8"/><rect x="68" y="40" width="8" height="8"/><rect x="78" y="40" width="8" height="8"/><rect x="88" y="40" width="8" height="8"/><rect x="98" y="40" width="8" height="8"/>
+                      <rect x="8" y="50" width="8" height="8"/><rect x="18" y="50" width="8" height="8"/><rect x="28" y="50" width="8" height="8"/><rect x="38" y="50" width="8" height="8"/><rect x="48" y="50" width="8" height="8"/><rect x="58" y="50" width="8" height="8"/><rect x="68" y="50" width="8" height="8"/><rect x="78" y="50" width="8" height="8"/><rect x="88" y="50" width="8" height="8"/><rect x="98" y="50" width="8" height="8" fill="#F28705"/>
+                    </g>
+                    <text x="58" y="72" text-anchor="middle" fill="#2A9BB0" font-family="IBM Plex Mono, monospace" font-size="7.5" font-weight="700">50 / 50 LIVE POOL</text>
+                  </svg>
+                </div>
+              </div>
+              <div class="consign-foot">
+                <span class="consign-cat">BUDGET ORIPA · 50 PACKS</span>
+                <span>ZONE A · LOWER ROW</span>
               </div>
             </div>
           </div>
@@ -1897,7 +2769,7 @@
         <article class="slide" data-slide="4">
           <div class="slide-hdr">
             <div class="slide-title-group">
-              <span class="slide-num">05 //</span>
+              <span class="slide-num">05</span>
               <h1 class="slide-title-en">LIVE STREAMING</h1>
               <span class="slide-title-zh">直播拆卡</span>
             </div>
@@ -1911,6 +2783,17 @@
                   <div class="tonight-lbl"><i class="ico ico-play" aria-hidden="true"></i> TONIGHT 今晚直播</div>
                   <div class="tonight-time tabular">21:00 HKT</div>
                 </div>
+                <svg class="stream-eq" viewBox="0 0 64 36" aria-hidden="true">
+                  <rect x="2" y="20" width="4" height="14" fill="#F28705"/>
+                  <rect x="9" y="10" width="4" height="24" fill="#F28705"/>
+                  <rect x="16" y="4" width="4" height="30" fill="#3DDC97"/>
+                  <rect x="23" y="14" width="4" height="20" fill="#F28705"/>
+                  <rect x="30" y="6" width="4" height="28" fill="#3DDC97"/>
+                  <rect x="37" y="16" width="4" height="18" fill="#F28705"/>
+                  <rect x="44" y="8" width="4" height="26" fill="#F28705"/>
+                  <rect x="51" y="18" width="4" height="16" fill="#2A9BB0"/>
+                  <rect x="58" y="22" width="4" height="12" fill="#2A9BB0"/>
+                </svg>
                 <div style="text-align:right;">
                   <div class="slab-name-en">POKÉMON JP CASE BREAK</div>
                   <div class="slab-name-zh">日版原箱拆卡 · 現場直寄 PSA</div>
@@ -1919,37 +2802,49 @@
 
               <div class="sched-list tabular">
                 <div class="sched-row">
+                  <span class="sched-node" aria-hidden="true"></span>
                   <span class="sched-day">TUE 二</span>
-                  <span class="sched-show">POKÉMON 151 &amp; HIGH CLASS</span>
+                  <div class="sched-show-wrap"><span class="q-ip-tag">PKM</span><span class="sched-show">POKÉMON 151 &amp; HIGH CLASS</span></div>
                   <span class="sched-time">21:00 HKT</span>
                 </div>
                 <div class="sched-row">
+                  <span class="sched-node" aria-hidden="true"></span>
                   <span class="sched-day">THU 四</span>
-                  <span class="sched-show">ONE PIECE OP-09 / OP-10</span>
+                  <div class="sched-show-wrap"><span class="q-ip-tag op">OP</span><span class="sched-show">ONE PIECE OP-09 / OP-10</span></div>
                   <span class="sched-time">21:00 HKT</span>
                 </div>
-                <div class="sched-row">
+                <div class="sched-row is-next">
+                  <span class="sched-node" aria-hidden="true"></span>
                   <span class="sched-day">SAT 六</span>
-                  <span class="sched-show">MIXED VIP BOX BREAKS</span>
-                  <span class="sched-time">20:30 HKT</span>
+                  <div class="sched-show-wrap"><span class="q-ip-tag">VIP</span><span class="sched-show">MIXED VIP BOX BREAKS</span></div>
+                  <span class="sched-time"><span class="up-next-tag">NEXT</span> 20:30 HKT</span>
                 </div>
               </div>
 
-              <div class="flow-strip" style="margin-top:0;">
-                <span class="flow-node"><i class="ico ico-play" aria-hidden="true"></i> LIVE PULL 拆卡</span>
-                <span class="flow-arrow"><i class="ico ico-arrow-right" aria-hidden="true"></i></span>
-                <span class="flow-node" style="color:var(--cyan);"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 代鑑</span>
-                <span class="flow-arrow"><i class="ico ico-arrow-right" aria-hidden="true"></i></span>
-                <span class="flow-node" style="color:var(--amber);">CWB PICKUP 取卡</span>
+              <div class="flow-strip">
+                <div class="flow-steps">
+                  <span class="flow-node"><i class="ico ico-play" aria-hidden="true"></i> LIVE PULL 拆卡</span>
+                  <span class="flow-arrow"><i class="ico ico-arrow-right" aria-hidden="true"></i></span>
+                  <span class="flow-node" style="color:var(--cyan);"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 代鑑</span>
+                  <span class="flow-arrow"><i class="ico ico-arrow-right" aria-hidden="true"></i></span>
+                  <span class="flow-node" style="color:var(--amber);">CWB PICKUP 取卡</span>
+                </div>
               </div>
             </div>
 
             <div class="qr-panel">
-              <div class="qr-box" aria-label="Stream QR Code">
-                <img src="./stream-qr.png" alt="Scan to follow @POKU.HK" width="512" height="512" loading="lazy" decoding="async" />
+              <div class="qr-reticle">
+                <div class="qr-box" aria-label="Stream QR Code">
+                  <img src="./stream-qr.png" alt="Scan to follow @POKU.HK" width="512" height="512" loading="lazy" decoding="async" />
+                </div>
               </div>
               <div class="qr-title">SCAN TO FOLLOW</div>
               <div class="qr-sub">追蹤 @POKU.HK</div>
+              <div class="qr-channels">
+                <span class="channel-chip">IG LIVE</span>
+                <span class="channel-chip">YOUTUBE</span>
+                <span class="channel-chip">O2O PICKUP</span>
+              </div>
             </div>
           </div>
         </article>
@@ -1958,7 +2853,7 @@
         <article class="slide" data-slide="5">
           <div class="slide-hdr">
             <div class="slide-title-group">
-              <span class="slide-num">06 //</span>
+              <span class="slide-num">06</span>
               <h1 class="slide-title-en">NEW DROPS</h1>
               <span class="slide-title-zh">新品周邊</span>
             </div>
@@ -1967,50 +2862,99 @@
 
           <div class="drops-grid">
             <div class="drop-tile">
-              <div class="drop-badge"><i class="ico ico-circle" aria-hidden="true"></i> SEALED BOX · JP</div>
-              <div class="drop-art">
-                <svg viewBox="0 0 180 120" aria-hidden="true">
-                  <rect x="14" y="14" width="152" height="92" fill="#000000" stroke="#2A9BB0" stroke-width="2"/>
-                  <rect x="14" y="14" width="152" height="20" fill="rgba(42,155,176,0.18)"/>
-                  <text x="90" y="28" text-anchor="middle" fill="#2A9BB0" font-family="IBM Plex Mono" font-size="10" font-weight="700">BOOSTER BOX</text>
-                  <text x="90" y="68" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed" font-size="24" font-weight="800">TERASTAL FEST</text>
-                  <text x="90" y="90" text-anchor="middle" fill="#B8C0C8" font-family="IBM Plex Mono" font-size="10">SV8a · 10 PACKS</text>
+              <div class="drop-top-row">
+                <span class="drop-badge"><i class="ico ico-circle" aria-hidden="true"></i> SEALED BOX · JP</span>
+                <span class="drop-stock">IN STOCK</span>
+              </div>
+              <div class="bay-frame">
+                <!-- Isometric Sealed Booster Box Schematic: SV8a -->
+                <svg viewBox="0 0 240 170" aria-hidden="true">
+                  <!-- Top isometric face -->
+                  <polygon points="34,42 144,14 214,42 104,70" fill="#102040" stroke="#2A9BB0" stroke-width="1.8"/>
+                  <line x1="68" y1="33" x2="178" y2="51" stroke="rgba(42,155,176,0.35)" stroke-width="1"/>
+                  <!-- Left front face -->
+                  <polygon points="34,42 104,70 104,150 34,122" fill="#060B12" stroke="#2A9BB0" stroke-width="1.8"/>
+                  <!-- Right side face -->
+                  <polygon points="104,70 214,42 214,122 104,150" fill="#000000" stroke="#2A9BB0" stroke-width="1.8"/>
+                  <polygon points="104,70 214,42 214,66 104,94" fill="rgba(42,155,176,0.22)"/>
+                  <line x1="114" y1="133" x2="204" y2="110" stroke="#1E2A36" stroke-width="1.2"/>
+                  <line x1="114" y1="140" x2="204" y2="117" stroke="#1E2A36" stroke-width="1.2"/>
+                  <!-- Right-face aligned typography -->
+                  <g transform="translate(159, 96) skewY(-14.3)">
+                    <text x="0" y="-23" text-anchor="middle" fill="#2A9BB0" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700">SV8a // JP</text>
+                    <text x="0" y="3" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed, sans-serif" font-size="14.5" font-weight="800">TERASTAL FEST</text>
+                    <text x="0" y="19" text-anchor="middle" fill="#C2CBD4" font-family="IBM Plex Mono, monospace" font-size="7.5" font-weight="600">HIGH CLASS</text>
+                  </g>
+                  <!-- Left-face badge -->
+                  <g transform="translate(69, 96) skewY(21.8)">
+                    <rect x="-18" y="-20" width="36" height="16" fill="rgba(42,155,176,0.2)" stroke="#2A9BB0" stroke-width="1"/>
+                    <text x="0" y="-9" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="700">SEALED</text>
+                    <text x="0" y="12" text-anchor="middle" fill="#2A9BB0" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700">10 PK</text>
+                  </g>
                 </svg>
               </div>
               <div>
                 <div class="slab-name-en">POKÉMON SV8a JP BOX</div>
                 <div class="slab-name-zh">日版太晶慶典 原盒</div>
-                <div class="drop-price tabular">HK$580</div>
+                <div class="drop-price-row">
+                  <span class="drop-price tabular">HK$580</span>
+                  <span class="drop-spec">10 PACKS / BOX</span>
+                </div>
               </div>
             </div>
 
             <div class="drop-tile">
-              <div class="drop-badge"><i class="ico ico-circle" aria-hidden="true"></i> SEALED BOX · JP</div>
-              <div class="drop-art">
-                <svg viewBox="0 0 180 120" aria-hidden="true">
-                  <rect x="14" y="14" width="152" height="92" fill="#000000" stroke="#F28705" stroke-width="2"/>
-                  <rect x="14" y="14" width="152" height="20" fill="rgba(242,135,5,0.14)"/>
-                  <text x="90" y="28" text-anchor="middle" fill="#F28705" font-family="IBM Plex Mono" font-size="10" font-weight="700">BOOSTER BOX</text>
-                  <text x="90" y="68" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed" font-size="24" font-weight="800">ONE PIECE OP-10</text>
-                  <text x="90" y="90" text-anchor="middle" fill="#B8C0C8" font-family="IBM Plex Mono" font-size="10">ROYAL BLOOD · 24 PACKS</text>
+              <div class="drop-top-row">
+                <span class="drop-badge"><i class="ico ico-circle" aria-hidden="true"></i> SEALED BOX · JP</span>
+                <span class="drop-stock">IN STOCK</span>
+              </div>
+              <div class="bay-frame">
+                <!-- Isometric Sealed Booster Box Schematic: OP-10 -->
+                <svg viewBox="0 0 240 170" aria-hidden="true">
+                  <polygon points="34,42 144,14 214,42 104,70" fill="#1D1204" stroke="#F28705" stroke-width="1.8"/>
+                  <line x1="68" y1="33" x2="178" y2="51" stroke="rgba(242,135,5,0.35)" stroke-width="1"/>
+                  <polygon points="34,42 104,70 104,150 34,122" fill="#0B0906" stroke="#F28705" stroke-width="1.8"/>
+                  <polygon points="104,70 214,42 214,122 104,150" fill="#000000" stroke="#F28705" stroke-width="1.8"/>
+                  <polygon points="104,70 214,42 214,66 104,94" fill="rgba(242,135,5,0.22)"/>
+                  <line x1="114" y1="133" x2="204" y2="110" stroke="#1E2A36" stroke-width="1.2"/>
+                  <line x1="114" y1="140" x2="204" y2="117" stroke="#1E2A36" stroke-width="1.2"/>
+                  <g transform="translate(159, 96) skewY(-14.3)">
+                    <text x="0" y="-23" text-anchor="middle" fill="#F28705" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700">OP-10 // JP</text>
+                    <text x="0" y="3" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed, sans-serif" font-size="14.5" font-weight="800">ROYAL BLOOD</text>
+                    <text x="0" y="19" text-anchor="middle" fill="#C2CBD4" font-family="IBM Plex Mono, monospace" font-size="7.5" font-weight="600">ONE PIECE</text>
+                  </g>
+                  <g transform="translate(69, 96) skewY(21.8)">
+                    <rect x="-18" y="-20" width="36" height="16" fill="rgba(242,135,5,0.2)" stroke="#F28705" stroke-width="1"/>
+                    <text x="0" y="-9" text-anchor="middle" fill="#FFFFFF" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="700">SEALED</text>
+                    <text x="0" y="12" text-anchor="middle" fill="#F28705" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700">24 PK</text>
+                  </g>
                 </svg>
               </div>
               <div>
                 <div class="slab-name-en">ONE PIECE OP-10 BOX</div>
                 <div class="slab-name-zh">海賊王 OP-10 原盒</div>
-                <div class="drop-price tabular">HK$420</div>
+                <div class="drop-price-row">
+                  <span class="drop-price tabular">HK$420</span>
+                  <span class="drop-spec">24 PACKS / BOX</span>
+                </div>
               </div>
             </div>
 
             <div class="drop-tile">
-              <div class="drop-badge"><i class="ico ico-circle" aria-hidden="true"></i> PROTECTION · PRO</div>
-              <div class="drop-art">
+              <div class="drop-top-row">
+                <span class="drop-badge"><i class="ico ico-circle" aria-hidden="true"></i> PROTECTION · PRO</span>
+                <span class="drop-stock">IN STOCK</span>
+              </div>
+              <div class="bay-frame">
                 <img src="/images-optimized/describe/color/color-yellow.webp" alt="PSA UV bumper case in yellow" width="360" height="240" loading="lazy" decoding="async" />
               </div>
               <div>
                 <div class="slab-name-en">PSA UV BUMPER CASE</div>
                 <div class="slab-name-zh">PSA 鋁合金磁吸保護框</div>
-                <div class="drop-price tabular">HK$95</div>
+                <div class="drop-price-row">
+                  <span class="drop-price tabular">HK$95</span>
+                  <span class="drop-spec">CNC ALLOY · UV</span>
+                </div>
               </div>
             </div>
           </div>
@@ -2036,14 +2980,17 @@
 
           <div class="pools-stack">
             <!-- Gold Tier -->
-            <div class="pool-card gold">
+            <div class="pool-card gold low-stock" id="goldCard">
               <div class="pool-top">
                 <div class="pool-name">GOLD TIER <span>金賞池</span></div>
                 <div class="pool-price tabular">HK$880</div>
               </div>
               <div class="pool-count-row">
                 <div class="pool-big-num tabular"><span id="goldCount">18</span> <small>/ 100</small></div>
-                <div class="pool-rem-lbl">PACKS LEFT 餘量</div>
+                <div class="pool-rem-meta">
+                  <span class="pool-pct tabular" id="goldPct">18% LEFT</span>
+                  <span class="pool-rem-lbl">PACKS LEFT 餘量</span>
+                </div>
               </div>
               <div class="bar-track">
                 <div class="bar-fill" id="goldBar" style="transform: scaleX(0.18);"></div>
@@ -2057,14 +3004,17 @@
             </div>
 
             <!-- Silver Tier -->
-            <div class="pool-card silver">
+            <div class="pool-card silver" id="silverCard">
               <div class="pool-top">
                 <div class="pool-name">SILVER TIER <span>銀賞池</span></div>
                 <div class="pool-price tabular">HK$320</div>
               </div>
               <div class="pool-count-row">
                 <div class="pool-big-num tabular"><span id="silverCount">42</span> <small>/ 80</small></div>
-                <div class="pool-rem-lbl">PACKS LEFT 餘量</div>
+                <div class="pool-rem-meta">
+                  <span class="pool-pct tabular" id="silverPct">53% LEFT</span>
+                  <span class="pool-rem-lbl">PACKS LEFT 餘量</span>
+                </div>
               </div>
               <div class="bar-track">
                 <div class="bar-fill" id="silverBar" style="transform: scaleX(0.525);"></div>
@@ -2082,22 +3032,27 @@
         <section class="panel-b">
           <div class="panel-hdr">
             <div class="panel-title">PULSE <span>熱點速報</span></div>
-            <div class="pulse-dots" id="pulseDots">
-              <span class="p-dot active"></span>
-              <span class="p-dot"></span>
-              <span class="p-dot"></span>
+            <div class="pulse-dots" id="pulseDots" role="tablist" aria-label="Pulse Views">
+              <button class="p-dot active" type="button" data-pulse-idx="0" aria-label="PSA Next Cutoff"></button>
+              <button class="p-dot" type="button" data-pulse-idx="1" aria-label="Live Stream Preview"></button>
+              <button class="p-dot" type="button" data-pulse-idx="2" aria-label="Instant Buyback Top 3"></button>
             </div>
           </div>
 
           <div class="pulse-stage">
             <!-- View 1: PSA Cutoff -->
             <div class="pulse-view active" data-pulse="0">
-              <div style="font-size:clamp(11px,0.95vw,17px); color:var(--cyan); font-weight:700;">
+              <div class="pulse-kicker" style="color:var(--cyan);">
                 <i class="ico ico-rhombus" aria-hidden="true"></i> PSA NEXT CUTOFF 下期截單
               </div>
-              <div class="pulse-psa-big tabular">
-                <div class="psa-date">20 DEC</div>
-                <div class="psa-cd">09D 14H</div>
+              <div class="pulse-psa-box tabular">
+                <div class="pulse-psa-big">
+                  <div class="psa-date">20 DEC</div>
+                  <div class="psa-cd" id="psaCountdown">08D 11H</div>
+                </div>
+                <div class="pulse-psa-track" aria-hidden="true">
+                  <div class="pulse-psa-fill"></div>
+                </div>
               </div>
               <div class="pulse-sub-bar tabular">
                 <span>EST. FEE: <strong style="color:var(--text-primary);">HK$165/CARD</strong></span>
@@ -2107,45 +3062,51 @@
 
             <!-- View 2: Stream Preview -->
             <div class="pulse-view" data-pulse="1">
-              <div style="font-size:clamp(11px,0.95vw,17px); color:var(--amber); font-weight:700;">
+              <div class="pulse-kicker" style="color:var(--amber);">
                 <i class="ico ico-play" aria-hidden="true"></i> STREAM 直播預告
               </div>
               <div class="pulse-stream-row">
                 <div>
                   <div class="psa-date" style="color:var(--text-primary);">21:00 HKT</div>
-                  <div style="font-size:clamp(12px,1vw,18px); color:var(--amber); font-weight:700; margin-top:0.5vh;">
+                  <div style="font-size:clamp(11px,0.95cqw,18px); color:var(--amber); font-weight:700; margin-top:0.45cqh;">
                     TONIGHT 今晚開播
                   </div>
-                  <div style="font-size:clamp(11px,0.88vw,16px); color:var(--text-secondary); margin-top:0.3vh;">
-                    @POKU.CWB · JP CASE BREAK
+                  <div style="font-size:clamp(10px,0.82cqw,15px); color:var(--text-secondary); margin-top:0.25cqh;">
+                    @POKU.HK · JP CASE BREAK
                   </div>
                 </div>
-                <div class="mini-qr" aria-hidden="true">
-                  <svg viewBox="0 0 25 25" shape-rendering="crispEdges">
-                    <rect width="25" height="25" fill="#FFFFFF"/>
-                    <path fill="#000000" d="M2,2h7v7h-7z M3,3v5h5v-5z M4,4h3v3h-3z M16,2h7v7h-7z M17,3v5h5v-5z M18,4h3v3h-3z M2,16h7v7h-7z M3,17v5h5v-5z M4,18h3v3h-3z M11,2h2v2h-2z M11,6h1v3h-1z M13,5h2v2h-2z M10,10h3v2h-3z M14,10h2v3h-2z M18,11h3v2h-3z M22,11h1v4h-1z M2,11h3v2h-3z M6,12h3v2h-3z M11,14h2v3h-2z M15,15h3v2h-3z M19,15h2v3h-2z M11,19h2v4h-2z M14,19h3v2h-3z M18,20h2v3h-2z M21,19h2v4h-2z"/>
-                  </svg>
+                <div class="mini-qr">
+                  <img src="./stream-qr.png" alt="@POKU.HK Stream QR" width="256" height="256" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
 
             <!-- View 3: Instant Buyback Top 3 -->
             <div class="pulse-view" data-pulse="2">
-              <div style="font-size:clamp(11px,0.95vw,17px); color:var(--green); font-weight:700;">
+              <div class="pulse-kicker" style="color:var(--green);">
                 <i class="ico ico-arrow-up" aria-hidden="true"></i> INSTANT BUYBACK 急收 (CASH / SC)
               </div>
               <div class="mini-buy-list tabular">
                 <div class="mini-buy-row">
-                  <span class="mini-buy-name">UMBREON VMAX 10</span>
-                  <span class="mini-buy-val"><small>8,200</small>SC 9,430</span>
+                  <div class="mini-buy-top">
+                    <span class="mini-buy-name">UMBREON VMAX 10</span>
+                    <span class="mini-buy-val"><small>8,200</small>SC 9,430</span>
+                  </div>
+                  <div class="mini-buy-bar" aria-hidden="true"><span></span><span></span></div>
                 </div>
                 <div class="mini-buy-row">
-                  <span class="mini-buy-name">LUFFY MANGA 10</span>
-                  <span class="mini-buy-val"><small>18,500</small>SC 21,275</span>
+                  <div class="mini-buy-top">
+                    <span class="mini-buy-name">LUFFY MANGA 10</span>
+                    <span class="mini-buy-val"><small>18,500</small>SC 21,275</span>
+                  </div>
+                  <div class="mini-buy-bar" aria-hidden="true"><span></span><span></span></div>
                 </div>
                 <div class="mini-buy-row">
-                  <span class="mini-buy-name">PIKACHU VAN GOGH 10</span>
-                  <span class="mini-buy-val"><small>2,150</small>SC 2,470</span>
+                  <div class="mini-buy-top">
+                    <span class="mini-buy-name">PIKACHU VAN GOGH 10</span>
+                    <span class="mini-buy-val"><small>2,150</small>SC 2,470</span>
+                  </div>
+                  <div class="mini-buy-bar" aria-hidden="true"><span></span><span></span></div>
                 </div>
               </div>
             </div>
@@ -2158,77 +3119,78 @@
          ZONE C: BOTTOM LIVE TICKER
          ==================================================================== -->
     <footer class="ticker-bar">
-      <div class="ticker-label">LIVE FEED</div>
+      <div class="ticker-label"><i class="ico ico-activity" aria-hidden="true"></i> LIVE FEED</div>
       <div class="ticker-viewport">
         <div class="ticker-track" id="tickerTrack">
           <!-- Populated and duplicated by JS for seamless infinite marquee -->
         </div>
       </div>
     </footer>
-  </div>
 
-  <!-- ======================================================================
-       FULL-SCREEN INTERRUPT OVERLAY (15s BIG HIT ALERT)
-       ====================================================================== -->
-  <div class="hit-overlay" id="hitOverlay" role="dialog" aria-modal="true" aria-label="Big Hit Alert">
-    <div class="alert-stripe"></div>
-    <div class="alert-body">
-      <div class="alert-card-wrap">
-        <img id="alertCardImg" src="/images-optimized/describe/color/color-gold.webp" alt="S-Tier hit slab" width="440" height="620" decoding="async" />
-      </div>
-      <div class="alert-text">
-        <div class="alert-kicker"><i class="ico ico-star" aria-hidden="true"></i> S-TIER HIT // S級大獎抽出</div>
-        <div class="alert-title-en" id="alertCardEn">DRAGONITE EX FULL ART</div>
-        <div class="alert-title-zh" id="alertCardZh">カイリューEX · PSA 10</div>
-        <div class="alert-source" id="alertSource">HOUSE ORIPA GOLD TIER // 自營金賞池</div>
-        <div class="alert-dismiss-hint">AUTO-DISMISS IN 15S · CLICK OR PRESS [ESC] TO CLOSE</div>
-      </div>
-    </div>
-    <div>
-      <div class="alert-progress-track">
-        <div class="alert-progress-fill" id="alertProgress"></div>
-      </div>
+    <!-- ====================================================================
+         FULL-SCREEN INTERRUPT OVERLAY (15s BIG HIT ALERT — Inside 16:9 Shell)
+         ==================================================================== -->
+    <div class="hit-overlay" id="hitOverlay" role="dialog" aria-modal="true" aria-label="Big Hit Alert">
       <div class="alert-stripe"></div>
+      <div class="alert-body">
+        <div class="alert-card-wrap">
+          <img id="alertCardImg" src="/images-optimized/describe/color/color-gold.webp" alt="S-Tier hit slab" width="440" height="620" decoding="async" />
+        </div>
+        <div class="alert-text">
+          <div class="alert-kicker"><i class="ico ico-star" aria-hidden="true"></i> S-TIER HIT // S級大獎抽出</div>
+          <div class="alert-title-en" id="alertCardEn">DRAGONITE EX FULL ART</div>
+          <div class="alert-title-zh" id="alertCardZh">カイリューEX · PSA 10</div>
+          <div class="alert-source" id="alertSource">HOUSE ORIPA GOLD TIER // 自營金賞池</div>
+          <div class="alert-dismiss-hint">AUTO-DISMISS IN 15S · CLICK OR PRESS [ESC] TO CLOSE</div>
+        </div>
+      </div>
+      <div>
+        <div class="alert-progress-track">
+          <div class="alert-progress-fill" id="alertProgress"></div>
+        </div>
+        <div class="alert-stripe"></div>
+      </div>
     </div>
+
+    <!-- ====================================================================
+         STAFF DEMO CONTROLLER DRAWER (For Alex & Leo Review)
+         ==================================================================== -->
+    <aside class="demo-drawer" id="demoDrawer" aria-label="Demo Controller">
+      <div class="drawer-hdr">
+        <span>STAFF DEMO CTRL // 模擬控制台</span>
+        <button class="drawer-close" id="drawerClose" type="button" aria-label="Close controller">[C] ×</button>
+      </div>
+
+      <div class="drawer-sec">
+        <div class="drawer-lbl">ZONE A SLIDES (1–6) / PAUSE [SPACE]</div>
+        <div class="drawer-grid">
+          <button class="d-btn active" type="button" data-jump="0">01 ORIPA</button>
+          <button class="d-btn" type="button" data-jump="1">02 BUY</button>
+          <button class="d-btn" type="button" data-jump="2">03 PSA</button>
+          <button class="d-btn" type="button" data-jump="3">04 CONSIGN</button>
+          <button class="d-btn" type="button" data-jump="4">05 LIVE</button>
+          <button class="d-btn" type="button" data-jump="5">06 SHOP</button>
+        </div>
+        <button class="d-btn full" type="button" id="btnPause"><i class="ico ico-pause" aria-hidden="true"></i> PAUSE ROTATION</button>
+      </div>
+
+      <div class="drawer-sec">
+        <div class="drawer-lbl">LIVE POOL SIMULATION (ZONE B1)</div>
+        <div class="drawer-grid-2">
+          <button class="d-btn amber" type="button" id="btnGoldMinus">-1 GOLD PACK</button>
+          <button class="d-btn cyan" type="button" id="btnSilverMinus">-1 SILVER PACK</button>
+        </div>
+        <button class="d-btn full" type="button" id="btnResetPools">RESET POOLS (18 / 42)</button>
+      </div>
+
+      <div class="drawer-sec" style="margin-bottom:0;">
+        <div class="drawer-lbl">BROADCAST EVENTS (OVERLAY / TICKER)</div>
+        <button class="d-btn amber full" type="button" id="btnHouseHit"><i class="ico ico-star" aria-hidden="true"></i> TRIGGER HOUSE BIG HIT [H]</button>
+        <button class="d-btn amber full" type="button" id="btnConsignHit"><i class="ico ico-star" aria-hidden="true"></i> TRIGGER CONSIGNOR BIG HIT</button>
+        <button class="d-btn cyan full" type="button" id="btnRestock"><i class="ico ico-flash" aria-hidden="true"></i> PUSH CONSIGNOR RESTOCK</button>
+      </div>
+    </aside>
   </div>
-
-  <!-- ======================================================================
-       STAFF DEMO CONTROLLER DRAWER (For Alex & Leo Review)
-       ====================================================================== -->
-  <aside class="demo-drawer" id="demoDrawer" aria-label="Demo Controller">
-    <div class="drawer-hdr">
-      <span>STAFF DEMO CTRL // 模擬控制台</span>
-      <span style="color:var(--text-muted);">[C]</span>
-    </div>
-
-    <div class="drawer-sec">
-      <div class="drawer-lbl">ZONE A SLIDES (1–6) / PAUSE [SPACE]</div>
-      <div class="drawer-grid">
-        <button class="d-btn" data-jump="0">01 ORIPA</button>
-        <button class="d-btn" data-jump="1">02 BUY</button>
-        <button class="d-btn" data-jump="2">03 PSA</button>
-        <button class="d-btn" data-jump="3">04 CONSIGN</button>
-        <button class="d-btn" data-jump="4">05 LIVE</button>
-        <button class="d-btn" data-jump="5">06 SHOP</button>
-      </div>
-      <button class="d-btn full" id="btnPause"><i class="ico ico-pause" aria-hidden="true"></i> PAUSE ROTATION</button>
-    </div>
-
-    <div class="drawer-sec">
-      <div class="drawer-lbl">LIVE POOL SIMULATION (ZONE B1)</div>
-      <div class="drawer-grid-2">
-        <button class="d-btn amber" id="btnGoldMinus">-1 GOLD PACK</button>
-        <button class="d-btn cyan" id="btnSilverMinus">-1 SILVER PACK</button>
-      </div>
-    </div>
-
-    <div class="drawer-sec" style="margin-bottom:0;">
-      <div class="drawer-lbl">BROADCAST EVENTS (OVERLAY / TICKER)</div>
-      <button class="d-btn amber full" id="btnHouseHit"><i class="ico ico-star" aria-hidden="true"></i> TRIGGER HOUSE BIG HIT [H]</button>
-      <button class="d-btn amber full" id="btnConsignHit"><i class="ico ico-star" aria-hidden="true"></i> TRIGGER CONSIGNOR BIG HIT</button>
-      <button class="d-btn cyan full" id="btnRestock"><i class="ico ico-flash" aria-hidden="true"></i> PUSH CONSIGNOR RESTOCK</button>
-    </div>
-  </aside>
 
   <script>
     /* ========================================================================
@@ -2251,10 +3213,10 @@
         silverTotal: 80,
         alertTimer: null,
         slideTimer: null,
+        pulseTimer: null,
         restockCounter: 1
       };
 
-      // Initial Ticker Items (No relative timestamps — anti-stale rule)
       const ICO = {
         star: '<i class="ico ico-star" aria-hidden="true"></i>',
         flash: '<i class="ico ico-flash" aria-hidden="true"></i>',
@@ -2277,14 +3239,28 @@
       // DOM References
       const slides = Array.from(document.querySelectorAll('.slide'));
       const navSegs = Array.from(document.querySelectorAll('.nav-seg'));
+      const jumpBtns = Array.from(document.querySelectorAll('[data-jump]'));
       const pulseViews = Array.from(document.querySelectorAll('.pulse-view'));
       const pulseDots = Array.from(document.querySelectorAll('.p-dot'));
+
       const clockEl = document.getElementById('hktClock');
+      const psaCountdownEl = document.getElementById('psaCountdown');
+      const slideCounterEl = document.getElementById('slideCounter');
+      const livePill = document.getElementById('livePill');
+      const livePillText = document.getElementById('livePillText');
       const tickerTrack = document.getElementById('tickerTrack');
+
+      const goldCardEl = document.getElementById('goldCard');
       const goldCountEl = document.getElementById('goldCount');
+      const goldPctEl = document.getElementById('goldPct');
       const goldBarEl = document.getElementById('goldBar');
+
+      const silverCardEl = document.getElementById('silverCard');
       const silverCountEl = document.getElementById('silverCount');
+      const silverPctEl = document.getElementById('silverPct');
       const silverBarEl = document.getElementById('silverBar');
+
+      const slide1MetaPill = document.getElementById('slide1MetaPill');
 
       const hitOverlay = document.getElementById('hitOverlay');
       const alertCardEn = document.getElementById('alertCardEn');
@@ -2295,10 +3271,11 @@
 
       const ctrlToggle = document.getElementById('ctrlToggle');
       const demoDrawer = document.getElementById('demoDrawer');
+      const drawerClose = document.getElementById('drawerClose');
       const btnPause = document.getElementById('btnPause');
 
       /* --------------------------------------------------------------------
-         1. LIVE HKT CLOCK (Asia/Hong_Kong)
+         1. LIVE HKT CLOCK + DYNAMIC PSA CUTOFF COUNTDOWN
          -------------------------------------------------------------------- */
       function updateClock() {
         try {
@@ -2311,6 +3288,20 @@
             second: '2-digit'
           });
           clockEl.textContent = hkt + ' HKT';
+
+          if (psaCountdownEl) {
+            const target = new Date('2026-12-20T23:59:59+08:00');
+            const diffMs = target.getTime() - now.getTime();
+            if (diffMs > 0) {
+              const totalHours = Math.floor(diffMs / 3600000);
+              const days = Math.floor(totalHours / 24);
+              const hours = totalHours % 24;
+              psaCountdownEl.textContent =
+                String(days).padStart(2, '0') + 'D ' + String(hours).padStart(2, '0') + 'H';
+            } else {
+              psaCountdownEl.textContent = 'CUTOFF DAY';
+            }
+          }
         } catch (e) {
           clockEl.textContent = 'LIVE HKT';
         }
@@ -2327,7 +3318,6 @@
           bar.style.transition = 'none';
           bar.style.transform = 'scaleX(0)';
           if (i === idx && !state.paused) {
-            // Force reflow once for clean scaleX restart
             void bar.offsetWidth;
             bar.style.transition = 'transform ' + SLIDE_DURATION_MS + 'ms linear';
             bar.style.transform = 'scaleX(1)';
@@ -2336,19 +3326,28 @@
       }
 
       function goToSlide(nextIdx) {
+        const normalizedIdx = ((nextIdx % slides.length) + slides.length) % slides.length;
         const prevIdx = state.slideIdx;
-        if (nextIdx !== prevIdx) {
+        if (normalizedIdx !== prevIdx) {
           slides[prevIdx].classList.remove('active');
           slides[prevIdx].classList.add('exit');
-          setTimeout(() => slides[prevIdx].classList.remove('exit'), 460);
+          setTimeout(() => slides[prevIdx].classList.remove('exit'), 440);
         }
-        state.slideIdx = nextIdx;
-        slides.forEach((s, i) => {
-          if (i === nextIdx) s.classList.add('active');
-          else s.classList.remove('active');
+        state.slideIdx = normalizedIdx;
+        slides.forEach((s, i) => s.classList.toggle('active', i === normalizedIdx));
+        navSegs.forEach((n, i) => {
+          const isCurrent = i === normalizedIdx;
+          n.classList.toggle('active', isCurrent);
+          if (isCurrent) n.setAttribute('aria-current', 'page');
+          else n.removeAttribute('aria-current');
         });
-        navSegs.forEach((n, i) => n.classList.toggle('active', i === nextIdx));
-        animateSegBar(nextIdx);
+        jumpBtns.forEach(btn => {
+          btn.classList.toggle('active', Number(btn.dataset.jump) === normalizedIdx);
+        });
+        if (slideCounterEl) {
+          slideCounterEl.textContent = (normalizedIdx + 1) + '/' + slides.length;
+        }
+        animateSegBar(normalizedIdx);
         scheduleNextSlide();
       }
 
@@ -2356,19 +3355,32 @@
         clearTimeout(state.slideTimer);
         if (state.paused) return;
         state.slideTimer = setTimeout(() => {
-          goToSlide((state.slideIdx + 1) % slides.length);
+          goToSlide(state.slideIdx + 1);
         }, SLIDE_DURATION_MS);
       }
 
       /* --------------------------------------------------------------------
-         3. ZONE B2 PULSE ROTATION
+         3. ZONE B2 PULSE ROTATION (Auto + Manual Click)
          -------------------------------------------------------------------- */
-      function nextPulse() {
-        state.pulseIdx = (state.pulseIdx + 1) % pulseViews.length;
+      function goToPulse(nextIdx) {
+        state.pulseIdx = ((nextIdx % pulseViews.length) + pulseViews.length) % pulseViews.length;
         pulseViews.forEach((v, i) => v.classList.toggle('active', i === state.pulseIdx));
         pulseDots.forEach((d, i) => d.classList.toggle('active', i === state.pulseIdx));
+        scheduleNextPulse();
       }
-      setInterval(nextPulse, PULSE_DURATION_MS);
+
+      function scheduleNextPulse() {
+        clearTimeout(state.pulseTimer);
+        state.pulseTimer = setTimeout(() => {
+          goToPulse(state.pulseIdx + 1);
+        }, PULSE_DURATION_MS);
+      }
+
+      pulseDots.forEach(dot => {
+        dot.addEventListener('click', () => {
+          goToPulse(Number(dot.dataset.pulseIdx));
+        });
+      });
 
       /* --------------------------------------------------------------------
          4. ZONE C INFINITE TICKER RENDERER
@@ -2380,7 +3392,6 @@
             '<span>' + item.text + '</span>' +
           '</div>'
         ).join('');
-        // Duplicate track for seamless -50% translate3d loop
         tickerTrack.innerHTML =
           '<div class="ticker-group">' + groupHtml + '</div>' +
           '<div class="ticker-group" aria-hidden="true">' + groupHtml + '</div>';
@@ -2393,20 +3404,36 @@
       }
 
       /* --------------------------------------------------------------------
-         5. ZONE B1 POOL UPDATES
+         5. ZONE B1 POOL UPDATES + SLIDE 1 SYNC
          -------------------------------------------------------------------- */
       function syncPools() {
+        const goldPct = Math.round((state.goldLeft / state.goldTotal) * 100);
+        const silverPct = Math.round((state.silverLeft / state.silverTotal) * 100);
+
         goldCountEl.textContent = state.goldLeft;
         goldBarEl.style.transform = 'scaleX(' + (state.goldLeft / state.goldTotal).toFixed(3) + ')';
+        goldPctEl.textContent = state.goldLeft === 0 ? 'SOLD OUT' : goldPct + '% LEFT';
+        goldCardEl.classList.toggle('low-stock', state.goldLeft > 0 && goldPct <= 20);
+        goldCardEl.classList.toggle('sold-out', state.goldLeft === 0);
+
         silverCountEl.textContent = state.silverLeft;
         silverBarEl.style.transform = 'scaleX(' + (state.silverLeft / state.silverTotal).toFixed(3) + ')';
+        silverPctEl.textContent = state.silverLeft === 0 ? 'SOLD OUT' : silverPct + '% LEFT';
+        silverCardEl.classList.toggle('low-stock', state.silverLeft > 0 && silverPct <= 20);
+        silverCardEl.classList.toggle('sold-out', state.silverLeft === 0);
 
-        // Update Oripa ticker item dynamically
+        if (slide1MetaPill) {
+          slide1MetaPill.textContent = state.goldLeft === 0
+            ? 'GOLD TIER · HK$880 / PACK · SOLD OUT'
+            : 'GOLD TIER · HK$880 / PACK · ' + state.goldLeft + '/' + state.goldTotal + ' LEFT';
+        }
+
         const idx = tickerItems.findIndex(t => t.id === 'oripa');
         if (idx !== -1) {
-          tickerItems[idx].text =
-            'Gold Tier ' + state.goldLeft + '/' + state.goldTotal +
-            ' left — S-Tier LIVE 金賞池餘 ' + state.goldLeft + ' 包大獎仍在';
+          tickerItems[idx].text = state.goldLeft === 0
+            ? 'Gold Tier SOLD OUT — Ask staff for next pool 金賞池已售罄'
+            : 'Gold Tier ' + state.goldLeft + '/' + state.goldTotal +
+              ' left — S-Tier LIVE 金賞池餘 ' + state.goldLeft + ' 包大獎仍在';
           renderTicker();
         }
       }
@@ -2447,9 +3474,14 @@
       /* --------------------------------------------------------------------
          7. DEMO CONTROLLER & KEYBOARD SHORTCUTS
          -------------------------------------------------------------------- */
+      function setDrawerOpen(open) {
+        demoDrawer.classList.toggle('open', open);
+        ctrlToggle.classList.toggle('open', open);
+        ctrlToggle.setAttribute('aria-expanded', String(open));
+      }
+
       function toggleDrawer() {
-        const isOpen = demoDrawer.classList.toggle('open');
-        ctrlToggle.classList.toggle('open', isOpen);
+        setDrawerOpen(!demoDrawer.classList.contains('open'));
       }
 
       function togglePause() {
@@ -2457,6 +3489,9 @@
         btnPause.innerHTML = state.paused
           ? ICO.play + ' RESUME ROTATION'
           : ICO.pause + ' PAUSE ROTATION';
+        livePill.classList.toggle('is-paused', state.paused);
+        livePillText.textContent = state.paused ? 'PAUSED' : 'LIVE';
+
         if (state.paused) {
           clearTimeout(state.slideTimer);
           animateSegBar(-1);
@@ -2467,13 +3502,14 @@
       }
 
       ctrlToggle.addEventListener('click', toggleDrawer);
+      drawerClose.addEventListener('click', () => setDrawerOpen(false));
       btnPause.addEventListener('click', togglePause);
 
       navSegs.forEach(seg => {
         seg.addEventListener('click', () => goToSlide(Number(seg.dataset.index)));
       });
 
-      document.querySelectorAll('[data-jump]').forEach(btn => {
+      jumpBtns.forEach(btn => {
         btn.addEventListener('click', () => goToSlide(Number(btn.dataset.jump)));
       });
 
@@ -2491,10 +3527,16 @@
         }
       });
 
+      document.getElementById('btnResetPools').addEventListener('click', () => {
+        state.goldLeft = 18;
+        state.silverLeft = 42;
+        syncPools();
+      });
+
       document.getElementById('btnHouseHit').addEventListener('click', () => {
         triggerBigHit(
           'DRAGONITE EX FULL ART',
-          'カイリューEX · ◆ PSA 10',
+          'カイリューEX · PSA 10',
           'HOUSE ORIPA GOLD TIER // 自營金賞池',
           'PSA 10 Dragonite EX pulled @ House Gold Tier 自營金賞池 S 級大獎誕生',
           '/images-optimized/describe/color/color-gold.webp'
@@ -2504,7 +3546,7 @@
       document.getElementById('btnConsignHit').addEventListener('click', () => {
         triggerBigHit(
           'SYLVEON ex SPECIAL ART',
-          'ニンフィアex SAR · ◆ PSA 10',
+          'ニンフィアex SAR · PSA 10',
           'CONSIGNOR SHELF #04 [M.CHAN] // 寄賣櫃 #04',
           'PSA 10 Sylveon ex pulled @ Shelf #04 [M.Chan] 寄賣櫃 #04 大獎誕生',
           '/images-optimized/describe/color/color-rose-tinted-bule.webp'
@@ -2520,18 +3562,28 @@
 
       document.addEventListener('keydown', (e) => {
         if (e.key === 'c' || e.key === 'C') toggleDrawer();
-        else if (e.key === 'Escape') dismissOverlay();
-        else if (e.key === 'h' || e.key === 'H') {
+        else if (e.key === 'Escape') {
+          if (hitOverlay.classList.contains('active')) dismissOverlay();
+          else if (demoDrawer.classList.contains('open')) setDrawerOpen(false);
+        } else if (e.key === 'h' || e.key === 'H') {
           document.getElementById('btnHouseHit').click();
         } else if (e.code === 'Space') {
           e.preventDefault();
           togglePause();
+        } else if (e.key >= '1' && e.key <= '6') {
+          goToSlide(Number(e.key) - 1);
+        } else if (e.key === 'ArrowRight') {
+          goToSlide(state.slideIdx + 1);
+        } else if (e.key === 'ArrowLeft') {
+          goToSlide(state.slideIdx - 1);
         }
       });
 
       // Boot
       renderTicker();
+      syncPools();
       goToSlide(0);
+      scheduleNextPulse();
     })();
   </script>
 </body>
