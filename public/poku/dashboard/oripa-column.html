@@ -1,0 +1,3699 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POKU CWB // ORIPA COLUMN · 機柱獎池戰術板</title>
+
+  <!-- Crisp Tabular Fonts + Traditional Chinese Fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. BLOOMBERG HIGH-CONTRAST TOKENS & TV VIEWING TYPOGRAPHY ENGINE
+       ========================================================================== */
+    :root {
+      color-scheme: dark;
+      --font-boost: 1;
+      --row-scale: 1;
+
+      /* style.md Bloomberg tokens */
+      --bg-canvas: #000000;
+      --bg-bay: #04070C;
+      --bg-panel: #0A0F18;
+      --bg-panel-alt: #102040;
+      --bg-row-alt: #06090F;
+      --border-hairline: #1E2A36;
+      --border-bright: #33414A;
+
+      --amber: #F28705;
+      --amber-bright: #FFA126;
+      --amber-dim: rgba(242, 135, 5, 0.14);
+      --green: #3DDC97;
+      --green-dim: rgba(61, 220, 151, 0.14);
+      --cyan: #2A9BB0;
+      --cyan-dim: rgba(25, 98, 115, 0.30);
+      --cyan-deep: #196273;
+      --red: #E03A4E;
+      --red-deep: #A62139;
+      --red-dim: rgba(166, 33, 57, 0.28);
+
+      --text-primary: #FFFFFF;
+      --text-secondary: #C2CBD4;
+      --text-muted: #84919D;
+      --text-on-amber: #000000;
+
+      --font-display: 'Barlow Condensed', 'Noto Sans TC', sans-serif;
+      --font-mono: 'IBM Plex Mono', 'Noto Sans TC', monospace;
+      --font-zh: 'Noto Sans TC', sans-serif;
+
+      /* Compat aliases for this page's original selectors */
+      --bg-void: var(--bg-canvas);
+      --bg-panel-2: var(--bg-panel-alt);
+      --bg-elevated: var(--bg-panel-alt);
+      --bg-focus: var(--amber-dim);
+      --border-hair: var(--border-hairline);
+      --border-mid: var(--border-bright);
+      --text-white: var(--text-primary);
+      --text-dim: var(--text-muted);
+      --amber-bg: var(--amber-dim);
+      --green-bg: var(--green-dim);
+      --red-bg: var(--red-dim);
+      --red-hot: var(--amber);
+      --font-sans: var(--font-zh);
+    }
+
+    /* Spacious Auto-Scaling when row count <= 8 */
+    [data-density="spacious"] {
+      --row-scale: 1.22;
+    }
+    [data-density="medium"] {
+      --row-scale: 1.1;
+    }
+    [data-density="compact"] {
+      --row-scale: 1;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      margin: 0;
+      background: #000000;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      /* TV panels: grayscale AA > subpixel; avoid fractional paint thrash */
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: geometricPrecision;
+      font-kerning: normal;
+      font-synthesis: none;
+      user-select: none;
+      display: grid;
+      place-items: center;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    /* ==========================================================================
+       2. GPU-FRIENDLY KEYFRAMES (60FPS ON SMART TV BROWSERS)
+       ========================================================================== */
+    @keyframes energyWave {
+      0% { transform: translate3d(-110%, 0, 0); }
+      100% { transform: translate3d(220%, 0, 0); }
+    }
+
+    @keyframes beaconPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.42; }
+    }
+
+    @keyframes snipeAlertPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
+    @keyframes tickerMarquee {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    @keyframes posterFoilSweep {
+      /* no skew — TV panel AA kills skewed translucent sweeps */
+      0% { transform: translate3d(-145%, 0, 0); opacity: 0; }
+      18% { opacity: 0.35; }
+      42% { transform: translate3d(250%, 0, 0); opacity: 0; }
+      100% { transform: translate3d(250%, 0, 0); opacity: 0; }
+    }
+
+    @keyframes radarSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* ==========================================================================
+       3. EDGE-TO-EDGE 100% VIEWPORT STAGE (ZERO WASTED SPACE)
+       ========================================================================== */
+    /* style.md: locked 16:9 TV frame (letterboxed on non-16:9 monitors) */
+    .stage-host {
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      display: flex;
+      align-items: stretch;
+      justify-content: stretch;
+      background: var(--bg-canvas);
+      overflow: hidden;
+      container-type: size;
+      container-name: tv;
+    }
+
+    .tv-frame {
+      width: 100%;
+      height: 100%;
+      padding: 2px;
+      gap: 1px;
+      display: grid;
+      grid-template-rows: 6.2% minmax(0, 1fr) 5.5%;
+      background: var(--border-bright);
+      overflow: hidden;
+    }
+
+    .stage-host.framed .tv-frame {
+      border: 2px solid var(--border-bright);
+    }
+
+    /* ==========================================================================
+       4. ULTRA-SLIM TOP BLOOMBERG COMMAND BAR (4.3vh)
+       ========================================================================== */
+    .top-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.9fr) minmax(0, 1.2fr);
+      align-items: center;
+      gap: 8px;
+      padding: 0 10px;
+      background: var(--bg-panel);
+      border: none;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .tb-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .tb-group:last-child {
+      justify-content: flex-end;
+    }
+
+    .brand-cluster {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35em;
+      height: 72%;
+      max-height: 100%;
+      min-width: 0;
+      flex-shrink: 1;
+      overflow: hidden;
+    }
+
+    .brand-logo {
+      display: block;
+      height: 100%;
+      max-height: 2.6cqh;
+      width: auto;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .brand-pill {
+      background: var(--amber);
+      color: var(--text-on-amber);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: calc(clamp(11px, 1.35cqh, 17px) * var(--font-boost));
+      letter-spacing: 0.04em;
+      padding: 1px 7px;
+      line-height: 1.1;
+      white-space: nowrap;
+      flex-shrink: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .col-btn {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-mid);
+      color: var(--text-secondary);
+      font-size: calc(clamp(10px, 1.25cqh, 15px) * var(--font-boost));
+      font-weight: 800;
+      padding: 2px 7px;
+      height: 72%;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .col-btn.active {
+      background: var(--amber-bg);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .kpi-ribbon {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 10px;
+      height: 72%;
+      max-width: 100%;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      font-size: calc(clamp(11px, 1.45cqh, 18px) * var(--font-boost));
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .kpi-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      margin-right: 4px;
+      animation: beaconPulse 1.3s infinite;
+    }
+
+    .c-amber { color: var(--amber); }
+    .c-green { color: var(--green); }
+    .c-red { color: var(--red); }
+    .c-cyan { color: var(--cyan); }
+
+    .top-ctrl-btn {
+      background: var(--bg-panel-2);
+      border: 1px solid var(--border-mid);
+      color: var(--text-primary);
+      font-size: calc(clamp(9px, 1.1cqh, 13px) * var(--font-boost));
+      font-weight: 700;
+      padding: 0 6px;
+      height: 72%;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 11cqw;
+    }
+
+    .top-ctrl-btn:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .top-ctrl-btn.accent-amber {
+      background: var(--amber-bg);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .top-ctrl-btn.accent-amber.open,
+    .top-ctrl-btn.accent-amber:hover {
+      background: var(--amber);
+      color: #000000;
+    }
+
+    .top-ctrl-btn.accent-red {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: #FF9E9E;
+    }
+
+    .clock-box {
+      font-size: calc(clamp(12px, 1.55cqh, 20px) * var(--font-boost));
+      font-weight: 800;
+      color: var(--text-primary);
+      padding: 0 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       5. MAIN WORKSPACE (LEFT 34% | RIGHT 66%) — minmax(0) prevents poster blowout
+       ========================================================================== */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 34fr) minmax(0, 66fr);
+      gap: 1px;
+      min-height: 0;
+      min-width: 0;
+      height: 100%;
+      overflow: hidden;
+      background: var(--border-bright);
+    }
+
+    /* ==========================================================================
+       6. LEFT PANEL: 56% FULL-BLEED POSTER + 44% OVERSIZED PRICING & FLOOR HUD
+       ========================================================================== */
+    .left-column {
+      display: grid;
+      grid-template-rows: minmax(0, 56fr) minmax(0, 44fr);
+      gap: 1px;
+      min-height: 0;
+      min-width: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .poster-box {
+      position: relative;
+      background: var(--bg-bay);
+      border: none;
+      min-height: 0;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .poster-art {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .poster-art svg,
+    .poster-art img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .poster-art.fit-cover img { object-fit: cover; }
+    .poster-art.fit-contain img {
+      object-fit: contain;
+      background: var(--bg-bay);
+    }
+
+    /* SVG uses preserveAspectRatio meet — do not also object-fit (double-scale crush) */
+    .poster-art svg {
+      background: var(--bg-bay);
+    }
+
+    .poster-foil {
+      position: absolute;
+      top: -10%;
+      left: 0;
+      width: 40%;
+      height: 120%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.13) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      pointer-events: none;
+      animation: posterFoilSweep 5.8s ease-in-out infinite;
+      will-change: transform, opacity;
+      z-index: 3;
+    }
+
+    /* Sleek Corner Translucent HUD Badges (Zero bulky header bar) */
+    .poster-hud-tl {
+      position: absolute;
+      top: 0.55cqh;
+      left: 0.55cqw;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      z-index: 8;
+      max-width: calc(58% - 0.5cqw);
+      pointer-events: none;
+    }
+
+    .hud-r-badge {
+      background: var(--amber);
+      color: var(--text-on-amber);
+      font-weight: 900;
+      font-size: calc(clamp(11px, 1.55cqh, 18px) * var(--font-boost));
+      padding: 2px 7px;
+      line-height: 1.1;
+      letter-spacing: 0.03em;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55);
+      flex-shrink: 0;
+    }
+
+    .hud-st-badge {
+      background: rgba(0, 0, 0, 0.88);
+      border: 1px solid var(--green);
+      color: var(--green);
+      font-weight: 800;
+      font-size: calc(clamp(10px, 1.35cqh, 15px) * var(--font-boost));
+      padding: 2px 7px;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .poster-hud-tr {
+      position: absolute;
+      top: 0.55cqh;
+      right: 0.55cqw;
+      display: flex;
+      gap: 5px;
+      z-index: 8;
+      max-width: 38%;
+    }
+
+    .hud-pin-btn {
+      background: rgba(0, 0, 0, 0.88);
+      border: 1px solid var(--border-bright);
+      color: var(--text-primary);
+      font-size: calc(clamp(9px, 1.15cqh, 13px) * var(--font-boost));
+      font-weight: 800;
+      padding: 2px 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .hud-pin-btn.locked {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #000000;
+    }
+
+    .poster-rot-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.14);
+      z-index: 6;
+    }
+
+    .poster-rot-fill {
+      width: 100%;
+      height: 100%;
+      background: var(--amber);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    /* Bottom 44% of Left Panel: High-Density Pricing & Guarantee Matrix */
+    .focus-hud-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-mid);
+      padding: 5px 8px;
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr) auto;
+      gap: 4px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .fh-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-hair);
+      padding-bottom: 3px;
+      min-width: 0;
+    }
+
+    .fh-title {
+      font-family: var(--font-zh);
+      font-size: calc(clamp(13px, 1.85cqh, 22px) * var(--font-boost));
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .fh-hits-group {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .fh-hit-pill {
+      font-size: calc(clamp(11px, 1.4cqh, 16px) * var(--font-boost));
+      font-weight: 800;
+      padding: 1px 6px;
+      border: 1px solid var(--amber);
+      background: var(--amber-bg);
+      color: var(--amber-bright);
+      white-space: nowrap;
+    }
+
+    .fh-hit-pill.a-tier {
+      border-color: var(--cyan);
+      background: rgba(42, 155, 176, 0.14);
+      color: var(--cyan);
+    }
+
+    /* Master Gauge Row inside Left HUD */
+    .fh-gauge-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .fh-rem-num {
+      font-size: calc(clamp(14px, 2.2cqh, 28px) * var(--font-boost));
+      font-weight: 900;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .fh-rem-num small {
+      font-size: 0.68em;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .fh-pct-num {
+      font-size: calc(clamp(12px, 1.8cqh, 22px) * var(--font-boost));
+      font-weight: 800;
+      color: var(--amber);
+      white-space: nowrap;
+    }
+
+    /* 2x2 Tight Bloomberg Pricing Grid */
+    .price-matrix-2x2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 5px;
+      min-height: 0;
+    }
+
+    .pm-cell {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      border-top: 2px solid var(--border-bright);
+      padding: 3px 7px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .pm-cell.pm-base { border-top-color: var(--amber); }
+    .pm-cell.pm-early { border-top-color: var(--cyan); background: rgba(42, 155, 176, 0.08); }
+    .pm-cell.pm-bundle { border-top-color: var(--green); background: rgba(61, 220, 151, 0.08); }
+    .pm-cell.pm-sweep { border-top-color: var(--red); background: rgba(224, 58, 78, 0.11); }
+    .pm-cell.pm-inactive {
+      opacity: 0.42;
+      border-top-color: var(--border-hairline);
+      background: var(--bg-canvas);
+    }
+
+    .pm-top {
+      font-size: calc(clamp(10px, 1.2cqh, 13px) * var(--font-boost));
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pm-sub-note {
+      color: var(--amber-bright);
+      font-weight: 800;
+      font-size: calc(clamp(9px, 1.05cqh, 12px) * var(--font-boost));
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      line-height: 1.1;
+    }
+
+    .pm-val {
+      font-size: calc(clamp(12px, 1.75cqh, 22px) * var(--font-boost));
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .pm-cell.pm-base .pm-val { color: var(--amber); }
+    .pm-cell.pm-early .pm-val { color: var(--cyan); }
+    .pm-cell.pm-bundle .pm-val { color: var(--green); }
+    .pm-cell.pm-sweep .pm-val { color: var(--red); }
+
+    .pm-val small {
+      font-size: 0.56em;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    /* Full-Width Bottom Guarantee & Last-One Strip */
+    .fh-guarantee-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #101622;
+      border: 1px solid var(--border-mid);
+      padding: 3px 7px;
+      font-size: calc(clamp(11px, 1.35cqh, 16px) * var(--font-boost));
+      font-weight: 800;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .fg-left {
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .fg-right {
+      color: var(--amber-bright);
+      flex-shrink: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 46%;
+    }
+
+    /* ==========================================================================
+       7. REACTOR PLASMA GAUGE — no skew (TV aliasing), soft segment ticks
+       ========================================================================== */
+    .plasma-gauge {
+      position: relative;
+      width: 100%;
+      height: calc(clamp(18px, 2.4cqh, 28px) * var(--row-scale));
+      background: var(--bg-bay);
+      border: 1px solid var(--border-bright);
+      border-radius: 2px;
+      overflow: hidden;
+      /* promote layer; avoid skewX which jaggeds on low-PPI TV panels */
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+
+    .plasma-gauge.master-size {
+      height: calc(clamp(22px, 2.8cqh, 34px));
+    }
+
+    /* Ghost Depletion Receding Trail (White/Coral flash when packs drop) */
+    .plasma-ghost {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.28), #FF8A80, rgba(255, 255, 255, 0.55));
+      transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1;
+    }
+
+    /* Active Plasma Spectrum Fill */
+    .plasma-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 50%;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    /* Tier 1: Healthy (>60%) -> Electric Emerald-Cyan */
+    .plasma-fill.tier-healthy {
+      background: linear-gradient(90deg, #1FA86A 0%, #3DDC97 58%, #2A9BB0 100%);
+    }
+
+    /* Tier 2: Mid (29%-60%) -> Bloomberg Amber-Gold */
+    .plasma-fill.tier-mid {
+      background: linear-gradient(90deg, #E65100 0%, #FF9100 55%, #FFD600 100%);
+    }
+
+    /* Tier 3: Critical / Snipe (<=28%) -> Crimson-Gold Overdrive */
+    .plasma-fill.tier-crit {
+      background: linear-gradient(90deg, #A62139 0%, #E03A4E 52%, #F28705 100%);
+    }
+
+    /* Soft shimmer — lower contrast so TV doesn't moiré */
+    .plasma-wave {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 42%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.28) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      animation: energyWave 2.8s linear infinite;
+      will-change: transform;
+      transform: translateZ(0);
+    }
+
+    .plasma-fill.tier-crit .plasma-wave {
+      animation-duration: 1.4s;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 240, 150, 0.42) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+    }
+
+    /* Leading-edge beacon — 2px solid, no subpixel flicker */
+    .plasma-beacon {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: 2px;
+      background: #FFFFFF;
+      animation: beaconPulse 1.1s ease-in-out infinite;
+    }
+
+    /* 10 soft ticks (was 20 hard 2px bars → moiré on TV) */
+    .plasma-segments {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent 0,
+        transparent calc(10% - 1px),
+        rgba(4, 6, 10, 0.45) calc(10% - 1px),
+        rgba(4, 6, 10, 0.45) 10%
+      );
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       8. RIGHT PANEL: OVERSIZED 12-ROW BLOOMBERG QUOTE BOARD (66% WIDTH)
+       ========================================================================== */
+    .right-board {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      background: var(--bg-panel);
+      border: none;
+      min-height: 0;
+      min-width: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* 7 columns — name col wider for ZH/EN stack */
+    .q-grid {
+      display: grid;
+      grid-template-columns:
+        0.4fr
+        0.7fr
+        2.35fr
+        0.85fr
+        1.8fr
+        0.7fr
+        1.25fr;
+      align-items: center;
+      column-gap: 0.5cqw;
+      padding: 0 0.65cqw;
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .board-head {
+      background: var(--bg-bay);
+      border-bottom: 2px solid var(--amber);
+      font-size: calc(clamp(11px, 1.45cqh, 17px) * var(--font-boost));
+      font-weight: 800;
+      color: var(--amber);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      min-height: 2.8cqh;
+      overflow: hidden;
+    }
+
+    .ta-r { text-align: right; justify-self: end; }
+    .ta-c { text-align: center; justify-self: center; }
+
+    .board-rows {
+      display: grid;
+      min-height: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .q-row {
+      position: relative;
+      border-bottom: 1px solid var(--border-hairline);
+      min-height: 0;
+      min-width: 0;
+      height: 100%;
+      cursor: pointer;
+      transition: background-color 0.12s ease;
+      overflow: hidden;
+    }
+
+    .q-row > * {
+      min-width: 0;
+    }
+
+    .q-row:nth-child(even) {
+      background: rgba(16, 22, 32, 0.52);
+    }
+
+    .q-row:hover {
+      background: #161F2E;
+    }
+
+    .q-row.is-focused {
+      background: var(--bg-focus);
+    }
+
+    .q-row.is-focused::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: var(--amber);
+    }
+
+    .q-row.is-snipe {
+      background: linear-gradient(90deg, rgba(224, 58, 78, 0.14) 0%, rgba(242, 135, 5, 0.05) 55%, transparent 100%);
+    }
+
+    .q-row.is-dimmed {
+      opacity: 0.42;
+    }
+
+    /* Col 1: Row Code (R01..R12) */
+    .c-row-code {
+      font-family: var(--font-display);
+      font-size: calc(clamp(12px, 1.7cqh, 20px) * var(--font-boost) * var(--row-scale));
+      font-weight: 800;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .q-row.is-focused .c-row-code {
+      color: var(--amber);
+    }
+
+    /* Col 2: Status Badge */
+    .c-status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 100%;
+      padding: 2px 5px;
+      font-size: calc(clamp(11px, 1.45cqh, 16px) * var(--font-boost) * var(--row-scale));
+      font-weight: 900;
+      border: 1px solid transparent;
+      border-radius: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-sizing: border-box;
+    }
+
+    .st-live {
+      color: var(--green);
+      background: var(--green-bg);
+      border-color: rgba(61, 220, 151, 0.45);
+    }
+
+    .st-snipe {
+      color: #FFFFFF;
+      background: var(--red);
+      border-color: var(--red);
+      animation: snipeAlertPulse 1.05s ease-in-out infinite;
+    }
+
+    .st-pause {
+      color: var(--text-secondary);
+      background: rgba(132, 146, 166, 0.18);
+      border-color: var(--border-mid);
+    }
+
+    .st-next {
+      color: var(--amber);
+      background: var(--amber-bg);
+      border-color: rgba(242, 135, 5, 0.45);
+    }
+
+    .st-sold {
+      color: var(--text-dim);
+      border-color: var(--border-hair);
+    }
+
+    /* Col 3: Bilingual Pool Name — ZH over EN (TV scan distance) */
+    .c-pool-name {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 1px;
+      min-width: 0;
+      overflow: hidden;
+      line-height: 1.15;
+    }
+
+    .p-name-zh {
+      font-family: var(--font-zh);
+      font-size: calc(clamp(13px, 1.85cqh, 24px) * var(--font-boost) * var(--row-scale));
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    .p-name-en {
+      font-family: var(--font-mono);
+      font-size: calc(clamp(10px, 1.2cqh, 15px) * var(--font-boost) * var(--row-scale));
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      max-width: 100%;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Col 4: S/A Chase Status — stack so chips never collide */
+    .c-chase {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 1px;
+      font-size: calc(clamp(9px, 1.2cqh, 14px) * var(--font-boost) * var(--row-scale));
+      font-weight: 800;
+      line-height: 1.15;
+      white-space: nowrap;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .s-chip {
+      color: var(--amber-bright);
+    }
+    .s-chip.zero { color: var(--text-dim); }
+
+    .a-chip {
+      color: var(--cyan);
+    }
+    .a-chip.zero { color: var(--text-dim); }
+
+    /* Col 5: Reactor Plasma Gauge + Big Remaining Count */
+    .c-rem-cell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .c-rem-cell .plasma-gauge {
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .c-rem-digits {
+      font-size: calc(clamp(13px, 1.85cqh, 24px) * var(--font-boost) * var(--row-scale));
+      font-weight: 900;
+      color: var(--text-primary);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      text-align: right;
+      min-width: 0;
+      overflow: hidden;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .c-rem-digits.crit {
+      color: #FF6E6E;
+    }
+
+    .c-rem-digits small {
+      font-size: 0.72em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* Col 6: Unit Price */
+    .c-unit-price {
+      font-size: calc(clamp(13px, 1.9cqh, 24px) * var(--font-boost) * var(--row-scale));
+      font-weight: 900;
+      color: var(--amber);
+      letter-spacing: 0.02em;
+      text-align: right;
+      white-space: nowrap;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Col 7: Single Highest-Priority Promo Tag */
+    .c-promo-wrap {
+      min-width: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .promo-pill {
+      display: inline-block;
+      max-width: 100%;
+      padding: 1px 6px;
+      font-size: calc(clamp(10px, 1.35cqh, 16px) * var(--font-boost) * var(--row-scale));
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-left: 3px solid var(--border-bright);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+    }
+
+    .promo-pill.pr-sweep {
+      border-left-color: var(--red);
+      background: var(--red-bg);
+      color: #FF9E9E;
+    }
+
+    .promo-pill.pr-early {
+      border-left-color: var(--cyan);
+      background: rgba(42, 155, 176, 0.14);
+      color: var(--cyan);
+    }
+
+    .promo-pill.pr-bundle {
+      border-left-color: var(--green);
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    .promo-pill.pr-floor {
+      border-left-color: var(--amber);
+      background: rgba(242, 135, 5, 0.09);
+      color: var(--amber-bright);
+    }
+
+    /* ==========================================================================
+       9. BOTTOM LIVE TICKER (4.2vh WITH OVERSIZED 2.0vh BILINGUAL ALERTS)
+       ========================================================================== */
+    .bottom-ticker {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      background: var(--bg-canvas);
+      border: none;
+      border-top: 1px solid var(--amber);
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .tk-badge {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      background: var(--amber);
+      color: var(--text-on-amber);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: calc(clamp(15px, 1.9vh, 24px) * var(--font-boost));
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .tk-viewport {
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .tk-track {
+      display: flex;
+      width: max-content;
+      animation: tickerMarquee 44s linear infinite;
+      will-change: transform;
+    }
+
+    .tk-group {
+      display: flex;
+      align-items: center;
+    }
+
+    .tk-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 22px;
+      border-right: 1px solid var(--border-mid);
+      font-size: calc(clamp(15px, 2.0vh, 26px) * var(--font-boost));
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .tk-end {
+      height: 100%;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.9em;
+      padding: 0 14px;
+      border-left: 1px solid var(--border-hairline);
+      white-space: nowrap;
+      background: var(--bg-panel);
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .tk-appaw {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35em;
+      font-family: var(--font-mono);
+      font-size: calc(clamp(11px, 1.4cqh, 16px) * var(--font-boost));
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .tk-appaw strong {
+      color: var(--amber);
+      font-weight: 800;
+      font-family: var(--font-display);
+      letter-spacing: 0.04em;
+    }
+
+    .tk-appaw:hover {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       10. SLIDE-OVER 60-SECOND MODULAR ADMIN BACKEND DRAWER
+       ========================================================================== */
+    .adm-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .adm-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .adm-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(580px, 96vw);
+      background: #0A0E15;
+      border-left: 2px solid var(--amber);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      transform: translate3d(102%, 0, 0);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .adm-drawer.open {
+      transform: translate3d(0, 0, 0);
+    }
+
+    .adm-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: #06080C;
+      border-bottom: 1px solid var(--border-mid);
+    }
+
+    .adm-top-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--amber);
+    }
+
+    .adm-close-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-bright);
+      color: var(--text-white);
+      font-size: 14px;
+      font-weight: 800;
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+
+    .adm-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #06080C;
+      border-bottom: 1px solid var(--border-mid);
+    }
+
+    .adm-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--text-muted);
+      font-size: 15px;
+      font-weight: 800;
+      padding: 12px 10px;
+      cursor: pointer;
+    }
+
+    .adm-tab.active {
+      color: var(--amber);
+      border-bottom-color: var(--amber);
+      background: var(--amber-bg);
+    }
+
+    .adm-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 28px;
+    }
+
+    .adm-pane { display: none; }
+    .adm-pane.active { display: block; }
+
+    .adm-box {
+      background: #06090E;
+      border: 1px solid var(--border-mid);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .adm-lbl {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      margin-bottom: 9px;
+    }
+
+    .slot-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+
+    .slot-btn {
+      background: var(--bg-panel-2);
+      border: 1px solid var(--border-mid);
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 800;
+      padding: 8px 4px;
+      cursor: pointer;
+    }
+
+    .slot-btn.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #000000;
+    }
+
+    .g-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .g-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .g-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+
+    .op-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-mid);
+      color: var(--text-white);
+      font-size: 14px;
+      font-weight: 800;
+      padding: 10px 8px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .op-btn:hover { border-color: var(--amber); }
+    .op-btn.on-green { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+    .op-btn.on-amber { border-color: var(--amber); background: var(--amber-bg); color: var(--amber); }
+    .op-btn.on-red { border-color: var(--red); background: var(--red-bg); color: #FF9E9E; }
+    .op-btn.on-cyan { border-color: var(--cyan); background: rgba(42, 155, 176, 0.14); color: var(--cyan); }
+
+    .f-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .f-grid-3 { display: grid; grid-template-columns: 86px 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+
+    .f-grp {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .f-grp label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .f-in {
+      background: #111722;
+      border: 1px solid var(--border-mid);
+      color: var(--text-white);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 9px;
+      width: 100%;
+      outline: none;
+    }
+
+    .f-in:focus { border-color: var(--amber); }
+
+    .mod-card {
+      border: 1px solid var(--border-hair);
+      background: #070A10;
+      margin-bottom: 9px;
+    }
+
+    .mod-card.on { border-color: var(--border-bright); }
+
+    .mod-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: #0E141F;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .mod-switch {
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .mod-switch input { display: none; }
+
+    .sw-rail {
+      width: 42px;
+      height: 22px;
+      background: #232D3F;
+      border: 1px solid var(--border-mid);
+      position: relative;
+    }
+
+    .sw-knob {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      background: var(--text-muted);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .mod-switch input:checked + .sw-rail {
+      background: var(--amber-bg);
+      border-color: var(--amber);
+    }
+
+    .mod-switch input:checked + .sw-rail .sw-knob {
+      transform: translateX(20px);
+      background: var(--amber);
+    }
+
+    .mod-body {
+      display: none;
+      padding: 10px 12px;
+      border-top: 1px solid var(--border-hair);
+    }
+
+    .mod-card.on .mod-body { display: block; }
+
+    .calc-preview {
+      margin-top: 6px;
+      padding: 6px 8px;
+      background: rgba(242, 135, 5, 0.10);
+      border-left: 3px solid var(--amber);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--amber-bright);
+    }
+
+    .chip-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .chip-btn {
+      background: #131B28;
+      border: 1px solid var(--border-mid);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 9px;
+      cursor: pointer;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    /* ==========================================================================
+       11. 10-SECOND FULL-SCREEN BIG HIT ALERT OVERLAY
+       ========================================================================== */
+    .big-hit-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 3, 6, 0.96);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      cursor: pointer;
+    }
+
+    .big-hit-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .hazard-bar {
+      height: 18px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--amber),
+        var(--amber) 24px,
+        #000000 24px,
+        #000000 48px
+      );
+    }
+
+    .bh-stage {
+      position: relative;
+      flex: 1;
+      display: grid;
+      grid-template-columns: min(34vw, 430px) 1fr;
+      align-items: center;
+      gap: 48px;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 36px;
+      overflow: hidden;
+    }
+
+    .bh-radar-ring {
+      position: absolute;
+      left: 4%;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      border: 2px dashed rgba(242, 135, 5, 0.35);
+      animation: radarSpin 14s linear infinite;
+      pointer-events: none;
+    }
+
+    .bh-poster-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border: 3px solid var(--amber);
+      background: #070A10;
+      overflow: hidden;
+    }
+
+    .bh-poster-card svg,
+    .bh-poster-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bh-info {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bh-tag {
+      align-self: flex-start;
+      background: var(--amber);
+      color: #000000;
+      font-size: clamp(20px, 2.5vh, 32px);
+      font-weight: 900;
+      padding: 5px 16px;
+      letter-spacing: 0.06em;
+    }
+
+    .bh-loc {
+      font-size: clamp(24px, 3.1vh, 42px);
+      font-weight: 900;
+      color: var(--green);
+    }
+
+    .bh-title {
+      font-family: var(--font-sans);
+      font-size: clamp(36px, 5.4vh, 72px);
+      font-weight: 900;
+      color: var(--text-white);
+      line-height: 1.08;
+    }
+
+    .bh-chase {
+      font-size: clamp(24px, 3.2vh, 44px);
+      font-weight: 900;
+      color: var(--amber-bright);
+    }
+
+    .bh-status-line {
+      font-size: clamp(20px, 2.5vh, 34px);
+      font-weight: 800;
+      color: var(--text-secondary);
+      padding-top: 10px;
+      border-top: 2px solid var(--border-mid);
+    }
+
+    .bh-timer-rail {
+      width: 100%;
+      height: 7px;
+      background: #1A2230;
+    }
+
+    .bh-timer-bar {
+      width: 100%;
+      height: 100%;
+      background: var(--amber);
+      transform-origin: left center;
+    }
+    /* ==========================================================================
+       TV VIEWING PASS — distance contrast, calm motion, less moiré
+       ========================================================================== */
+    @media (min-width: 1280px) {
+      .tv-frame {
+        grid-template-rows: 5.8% minmax(0, 1fr) 5.8%;
+      }
+
+      .tk-item {
+        font-size: calc(clamp(16px, 2.15cqh, 28px) * var(--font-boost));
+        letter-spacing: 0.02em;
+      }
+
+      .tk-badge {
+        font-size: calc(clamp(16px, 2.0cqh, 26px) * var(--font-boost));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .plasma-wave,
+      .plasma-beacon,
+      .poster-foil,
+      .kpi-dot,
+      .tk-track {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-host" id="stageHost">
+    <div class="tv-frame" id="tvFrame" data-density="compact">
+
+      <!-- ==================================================================
+           1. ULTRA-SLIM TOP HEADER (4.3vh)
+           ================================================================== -->
+      <header class="top-bar">
+        <div class="tb-group">
+          <div class="brand-cluster">
+            <img class="brand-logo" src="./poku-logo.png" alt="POKU" width="160" height="160" />
+            <div class="brand-pill" id="brandTitle">機柱獎池</div>
+          </div>
+          <button type="button" class="col-btn active" data-col="A" id="tabColA">COL-A · 12</button>
+          <button type="button" class="col-btn" data-col="B" id="tabColB">COL-B · 6</button>
+        </div>
+
+        <div class="tb-group">
+          <div class="kpi-ribbon">
+            <span><i class="kpi-dot"></i>在售 <strong class="c-green" id="kpiLive">0</strong></span>
+            <span>⚡狙擊 <strong class="c-red" id="kpiSnipe">0</strong></span>
+            <span>★S賞在池 <strong class="c-amber" id="kpiSHits">0</strong></span>
+            <span>總餘口 <strong id="kpiPacks">0</strong></span>
+          </div>
+        </div>
+
+        <div class="tb-group">
+          <button type="button" class="top-ctrl-btn" id="btnFontBoost" title="遠距離電視字體放大">[A+ 標準]</button>
+          <button type="button" class="top-ctrl-btn" id="btnRatioCycle" title="切換滿屏或固定比例">[16:9]</button>
+          <button type="button" class="top-ctrl-btn" id="btnFitCycle" title="海報裁切比例">[海報 CONTAIN]</button>
+          <button type="button" class="top-ctrl-btn accent-red" id="btnQuickHit" title="快捷鍵 H">[★ HIT]</button>
+          <button type="button" class="top-ctrl-btn accent-amber" id="btnOpenAdmin" title="快捷鍵 A">[⚙ ADMIN]</button>
+          <span class="clock-box" id="clockBox">--:--:--</span>
+        </div>
+      </header>
+
+      <!-- ==================================================================
+           2. EDGE-TO-EDGE MAIN WORKSPACE (91.5vh)
+           ================================================================== -->
+      <main class="workspace">
+        <!-- LEFT 34%: FULL-BLEED POSTER (56%) + HIGH-DENSITY PRICING HUD (44%) -->
+        <aside class="left-column">
+          <div class="poster-box">
+            <div class="poster-hud-tl">
+              <span class="hud-r-badge" id="spBadgeRow">R01</span>
+              <span class="hud-st-badge" id="spBadgeStatus">● 發售 LIVE</span>
+            </div>
+
+            <div class="poster-hud-tr">
+              <button type="button" class="hud-pin-btn" id="btnCycleLock">▶ 自動輪播 6S</button>
+            </div>
+
+            <div class="poster-art fit-contain" id="posterArt"></div>
+            <div class="poster-foil"></div>
+
+            <div class="poster-rot-track">
+              <div class="poster-rot-fill" id="posterRotFill"></div>
+            </div>
+          </div>
+
+          <div class="focus-hud-card">
+            <div class="fh-header">
+              <div class="fh-title" id="fhTitle">--</div>
+              <div class="fh-hits-group">
+                <span class="fh-hit-pill" id="fhSPill">S:0/0</span>
+                <span class="fh-hit-pill a-tier" id="fhAPill">A:0/0</span>
+              </div>
+            </div>
+
+            <!-- Master Plasma Gauge -->
+            <div class="fh-gauge-row">
+              <div class="fh-rem-num" id="fhRemText">0<small>/0口</small></div>
+              <div class="plasma-gauge master-size">
+                <div class="plasma-ghost" id="fhGhostBar"></div>
+                <div class="plasma-fill tier-healthy" id="fhFillBar">
+                  <div class="plasma-wave"></div>
+                  <div class="plasma-beacon"></div>
+                </div>
+                <div class="plasma-segments"></div>
+              </div>
+              <div class="fh-pct-num" id="fhPctText">0%</div>
+            </div>
+
+            <!-- 2x2 Oversized Bloomberg Pricing Grid -->
+            <div class="price-matrix-2x2" id="fhPriceMatrix"></div>
+
+            <!-- Full-Width Bottom Guarantee & Last-One Strip -->
+            <div class="fh-guarantee-strip" id="fhGuaranteeStrip"></div>
+          </div>
+        </aside>
+
+        <!-- RIGHT 66%: OVERSIZED 12-ROW BLOOMBERG QUOTE BOARD -->
+        <section class="right-board" aria-label="12-Row Oripa Quote Board">
+          <div class="board-head q-grid">
+            <span>層號</span>
+            <span class="ta-c">狀態</span>
+            <span>獎池名稱 POOL</span>
+            <span class="ta-c">大獎 S / A</span>
+            <span>剩餘口數能量槽 REMAINING</span>
+            <span class="ta-r">單抽</span>
+            <span>核心優惠 PROMO</span>
+          </div>
+          <div class="board-rows" id="boardRows"></div>
+        </section>
+      </main>
+
+      <!-- ==================================================================
+           3. ULTRA-SLIM BOTTOM LIVE TICKER (4.2vh)
+           ================================================================== -->
+      <footer class="bottom-ticker">
+        <div class="tk-badge">LIVE FEED</div>
+        <div class="tk-viewport">
+          <div class="tk-track" id="tickerTrack"></div>
+        </div>
+        <div class="tk-end">
+          <a class="tk-appaw" href="https://appaw.store/" target="_blank" rel="noopener noreferrer">Supported by <strong>Appaw Store</strong></a>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       4. 60-SECOND MODULAR ADMIN BACKEND DRAWER
+       ====================================================================== -->
+  <div class="adm-backdrop" id="admBackdrop"></div>
+  <aside class="adm-drawer" id="admDrawer" aria-label="POKU Admin Console">
+    <div class="adm-top">
+      <span class="adm-top-title">⚙ POKU ORIPA 戰術後台 // STAFF CONSOLE</span>
+      <button type="button" class="adm-close-btn" id="btnCloseAdmin">[✕ 關閉 ESC]</button>
+    </div>
+
+    <div class="adm-tabs">
+      <button type="button" class="adm-tab active" data-tab="ops">⚡ 現場快速控台 (LIVE OPS)</button>
+      <button type="button" class="adm-tab" data-tab="builder">＋ 新增 / 編輯獎池 (BUILDER)</button>
+    </div>
+
+    <div class="adm-body">
+      <!-- TAB 1: LIVE OPS -->
+      <div class="adm-pane active" id="paneOps">
+        <div class="adm-box">
+          <div class="adm-lbl">
+            <span>1. 選擇操作層號 (R01–R12)</span>
+            <span class="c-amber" id="opsCurRowLabel">R01</span>
+          </div>
+          <div class="slot-selector-grid" id="opsSlotGrid"></div>
+        </div>
+
+        <div class="adm-box">
+          <div class="adm-lbl">
+            <span>2. 一鍵切換狀態 (STATUS)</span>
+            <label style="color:var(--red); cursor:pointer;">
+              <input type="checkbox" id="opsForceSnipe" style="vertical-align:middle;" /> 強制亮起 ⚡SNIPE
+            </label>
+          </div>
+          <div class="g-4" id="opsStatusBtns">
+            <button type="button" class="op-btn" data-st="LIVE">● 發售中</button>
+            <button type="button" class="op-btn" data-st="PAUSE">⏸ 點算暫停</button>
+            <button type="button" class="op-btn" data-st="NEXT">⏳ 預備中</button>
+            <button type="button" class="op-btn" data-st="SOLD">✕ 已完售</button>
+          </div>
+        </div>
+
+        <div class="adm-box">
+          <div class="adm-lbl">
+            <span>3. 免打字扣減口數 (即時觸發能量槽殘影動畫)</span>
+            <span class="c-green" id="opsRemInfo">剩餘 -- / -- 口</span>
+          </div>
+          <div class="g-3" style="margin-bottom:6px;">
+            <button type="button" class="op-btn on-green" data-deduct="1">-1 單抽</button>
+            <button type="button" class="op-btn on-cyan" data-deduct="5">-5 連抽</button>
+            <button type="button" class="op-btn on-amber" data-deduct="10">-10 連抽</button>
+          </div>
+          <div class="g-3">
+            <button type="button" class="op-btn on-red" id="btnOpsClearAll">🔥 一鍵全包清台</button>
+            <button type="button" class="op-btn" id="btnOpsPlus1">+1 復原口數</button>
+            <button type="button" class="op-btn" id="btnOpsRefill">↺ 重置滿池</button>
+          </div>
+        </div>
+
+        <div class="adm-box">
+          <div class="adm-lbl">
+            <span>4. S賞 / A賞 大獎殘存與全屏播報</span>
+            <span class="c-amber" id="opsHitsInfo">S: 0/0 | A: 0/0</span>
+          </div>
+          <div class="g-4" style="margin-bottom:8px;">
+            <button type="button" class="op-btn" id="btnSMinus">S賞 -1</button>
+            <button type="button" class="op-btn" id="btnSPlus">S賞 +1</button>
+            <button type="button" class="op-btn" id="btnAMinus">A賞 -1</button>
+            <button type="button" class="op-btn" id="btnAPlus">A賞 +1</button>
+          </div>
+          <button type="button" class="op-btn on-amber" id="btnOpsBigHit" style="width:100%; padding:12px;">
+            ★ 抽出 S 賞並觸發 10 秒全屏大獎播報 [快捷鍵 H]
+          </button>
+        </div>
+
+        <div class="adm-box" style="margin-bottom:0;">
+          <div class="adm-lbl"><span>預設資料與儲存</span><span>LOCALSTORAGE 自動保存</span></div>
+          <div class="g-2">
+            <button type="button" class="op-btn" id="btnGoEditTab">✎ 編輯此池計價 / 海報</button>
+            <button type="button" class="op-btn" id="btnResetFactory">↺ 還原出廠示範數據</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: 60-SECOND POOL BUILDER -->
+      <div class="adm-pane" id="paneBuilder">
+        <div class="adm-box">
+          <div class="adm-lbl"><span>快速範本 &amp; 行數管理 (支援 1–12 行無捲軸自適應)</span></div>
+          <div class="g-2" style="margin-bottom:8px;">
+            <button type="button" class="op-btn on-amber" id="btnModeEdit">✎ 編輯當前層 (<span id="bEditCode">R01</span>)</button>
+            <button type="button" class="op-btn" id="btnModeAdd">＋ 新增一行獎池 (上限12行)</button>
+          </div>
+          <div class="chip-bar">
+            <button type="button" class="chip-btn" data-tpl="std">標準 100口池 ($150)</button>
+            <button type="button" class="chip-btn" data-tpl="vip">高額 30口VIP池 ($1,200)</button>
+            <button type="button" class="chip-btn" data-tpl="flash">快閃 200口平價池 ($50)</button>
+            <button type="button" class="chip-btn" data-tpl="copy">複製當前行設定</button>
+          </div>
+        </div>
+
+        <div class="adm-box">
+          <div class="adm-lbl"><span>A. 獎池基本資料 &amp; 專屬海報 (POSTER)</span></div>
+          <div class="f-grid-3">
+            <div class="f-grp">
+              <label>層號</label>
+              <input type="text" class="f-in" id="fRowCode" readonly />
+            </div>
+            <div class="f-grp">
+              <label>中文主池名</label>
+              <input type="text" class="f-in" id="fNameZh" placeholder="噴火龍ex 黑閃池" />
+            </div>
+            <div class="f-grp">
+              <label>英文簡標</label>
+              <input type="text" class="f-in" id="fNameEn" placeholder="CHARIZARD" />
+            </div>
+          </div>
+
+          <div class="f-grid-2">
+            <div class="f-grp">
+              <label>總口數 (TOTAL)</label>
+              <input type="number" class="f-in" id="fTotal" min="1" max="9999" />
+            </div>
+            <div class="f-grp">
+              <label>目前剩餘口數 (LEFT)</label>
+              <input type="number" class="f-in" id="fLeft" min="0" max="9999" />
+            </div>
+          </div>
+
+          <div class="f-grid-2">
+            <div class="f-grp">
+              <label>S賞 (殘存 / 總數)</label>
+              <div class="g-2">
+                <input type="number" class="f-in" id="fSLeft" min="0" max="99" placeholder="殘存" />
+                <input type="number" class="f-in" id="fSTotal" min="0" max="99" placeholder="總數" />
+              </div>
+            </div>
+            <div class="f-grp">
+              <label>A賞 (殘存 / 總數)</label>
+              <div class="g-2">
+                <input type="number" class="f-in" id="fALeft" min="0" max="99" placeholder="殘存" />
+                <input type="number" class="f-in" id="fATotal" min="0" max="99" placeholder="總數" />
+              </div>
+            </div>
+          </div>
+
+          <div class="f-grid-2">
+            <div class="f-grp">
+              <label>系統海報美術主題</label>
+              <select class="f-in" id="fTheme">
+                <option value="charizard">Charizard Obsidian (黑閃噴火龍)</option>
+                <option value="moonbreon">Moonbreon Gold (蒼空月亮伊布)</option>
+                <option value="luffy">Gear 5 Luffy (尼卡路飛漫畫)</option>
+                <option value="pikachu">Pikachu Volt SAR (超電比卡超)</option>
+                <option value="rayquaza">Rayquaza Emerald (烈空坐翠綠)</option>
+                <option value="waifu">Trainer Waifu SAR (女訓練家幻彩)</option>
+                <option value="vipslab">VIP PSA10 Vault (黑金鑑定金庫)</option>
+              </select>
+            </div>
+            <div class="f-grp">
+              <label>海報頭獎主卡字樣</label>
+              <input type="text" class="f-in" id="fHeroCard" placeholder="PSA10 噴火龍ex SAR" />
+            </div>
+          </div>
+
+          <div class="f-grp">
+            <label>上傳自訂真實海報 (JPG / PNG / WebP — 即時顯示於左側主屏)</label>
+            <div style="display:flex; gap:6px;">
+              <input type="file" class="f-in" id="fPosterFile" accept="image/*" style="padding:5px;" />
+              <button type="button" class="op-btn" id="btnClearImg" style="white-space:nowrap;">清除圖片</button>
+            </div>
+            <span id="fImgStatus" style="font-size:12px; color:var(--text-muted);">目前使用：內建高精細金屬卡磚海報</span>
+          </div>
+        </div>
+
+        <div class="adm-box">
+          <div class="adm-lbl"><span>B. 4 組模組化彈性計價開關 (自動計算折實價與看板標籤)</span></div>
+          <div class="f-grid-2" style="margin-bottom:10px;">
+            <div class="f-grp">
+              <label>單抽基準價 ($ HKD / 口)</label>
+              <input type="number" class="f-in" id="fPrice" min="1" />
+            </div>
+            <div class="f-grp">
+              <label>獎池狀態</label>
+              <select class="f-in" id="fStatus">
+                <option value="LIVE">● 發售中 (LIVE)</option>
+                <option value="PAUSE">⏸ 點算暫停 (PAUSE)</option>
+                <option value="NEXT">⏳ 預備中 (NEXT)</option>
+                <option value="SOLD">✕ 已完售 (SOLD)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Toggle 1: Early Bird -->
+          <div class="mod-card" id="mcEarly">
+            <div class="mod-head" data-sw="swEarly">
+              <span>⚡ 1. 首抽早鳥價 (EARLY BIRD)</span>
+              <label class="mod-switch" onclick="event.stopPropagation()">
+                <input type="checkbox" id="swEarly" />
+                <span class="sw-rail"><span class="sw-knob"></span></span>
+              </label>
+            </div>
+            <div class="mod-body">
+              <div class="f-grid-2">
+                <div class="f-grp">
+                  <label>首抽模式</label>
+                  <select class="f-in" id="fEbMode">
+                    <option value="pool">全池首 N 口 (自動倒數名額)</option>
+                    <option value="person">每人限首 N 口 (新客破冰)</option>
+                  </select>
+                </div>
+                <div class="f-grp">
+                  <label>首 N 口名額</label>
+                  <input type="number" class="f-in" id="fEbQuota" min="1" value="20" />
+                </div>
+              </div>
+              <div class="f-grp">
+                <label>早鳥特價 ($ / 口)</label>
+                <input type="number" class="f-in" id="fEbPrice" min="1" value="128" />
+              </div>
+              <div class="calc-preview" id="prevEarly">--</div>
+            </div>
+          </div>
+
+          <!-- Toggle 2: Multi-Bundle -->
+          <div class="mod-card" id="mcBundle">
+            <div class="mod-head" data-sw="swBundle">
+              <span>📦 2. 多連抽階梯價 (MULTI-PULL BUNDLES)</span>
+              <label class="mod-switch" onclick="event.stopPropagation()">
+                <input type="checkbox" id="swBundle" />
+                <span class="sw-rail"><span class="sw-knob"></span></span>
+              </label>
+            </div>
+            <div class="mod-body">
+              <div class="f-grid-2">
+                <div class="f-grp">
+                  <label>階梯 1：X 連抽</label>
+                  <input type="number" class="f-in" id="fB1Qty" min="2" value="5" />
+                </div>
+                <div class="f-grp">
+                  <label>階梯 1 總價 ($)</label>
+                  <input type="number" class="f-in" id="fB1Price" min="1" value="700" />
+                </div>
+              </div>
+              <div class="f-grid-2">
+                <div class="f-grp">
+                  <label>階梯 2：X2 連抽 (0=不啟用)</label>
+                  <input type="number" class="f-in" id="fB2Qty" min="0" value="10" />
+                </div>
+                <div class="f-grp">
+                  <label>階梯 2 總價 ($)</label>
+                  <input type="number" class="f-in" id="fB2Price" min="0" value="1350" />
+                </div>
+              </div>
+              <div class="calc-preview" id="prevBundle">--</div>
+            </div>
+          </div>
+
+          <!-- Toggle 3: Tail Full Clear -->
+          <div class="mod-card" id="mcSweep">
+            <div class="mod-head" data-sw="swSweep">
+              <span>🔥 3. 尾段全包清台價 (AUTO FULL-CLEAR)</span>
+              <label class="mod-switch" onclick="event.stopPropagation()">
+                <input type="checkbox" id="swSweep" />
+                <span class="sw-rail"><span class="sw-knob"></span></span>
+              </label>
+            </div>
+            <div class="mod-body">
+              <div class="f-grid-2">
+                <div class="f-grp">
+                  <label>觸發門檻 (剩餘 ≤ N 口顯示)</label>
+                  <input type="number" class="f-in" id="fSwThresh" min="1" value="18" />
+                </div>
+                <div class="f-grp">
+                  <label>全包計算公式</label>
+                  <select class="f-in" id="fSwMode">
+                    <option value="pct">按剩餘口數 × 折數 % (如 90=九折)</option>
+                    <option value="flat">原總價固定直減 $ 金額</option>
+                  </select>
+                </div>
+              </div>
+              <div class="f-grp">
+                <label>折數 % 或 固定直減 $</label>
+                <input type="number" class="f-in" id="fSwVal" min="1" value="90" />
+              </div>
+              <div class="calc-preview" id="prevSweep">--</div>
+            </div>
+          </div>
+
+          <!-- Toggle 4: Floor Guarantee & Last-One -->
+          <div class="mod-card" id="mcFloor">
+            <div class="mod-head" data-sw="swFloor">
+              <span>🛡 4. 保底與尾賞 (GUARANTEE &amp; LAST ONE)</span>
+              <label class="mod-switch" onclick="event.stopPropagation()">
+                <input type="checkbox" id="swFloor" />
+                <span class="sw-rail"><span class="sw-knob"></span></span>
+              </label>
+            </div>
+            <div class="mod-body">
+              <div class="chip-bar">
+                <button type="button" class="chip-btn" data-fchip="保底$50回購|10連必中SAR|送151原盒">標準保底組</button>
+                <button type="button" class="chip-btn" data-fchip="100% PSA10|5連必中人氣角|送PSA鋁框箱">PSA金庫組</button>
+                <button type="button" class="chip-btn" data-fchip="保底AR/SR|10連必中SR+|送擴充包原盒">快閃平價組</button>
+              </div>
+              <div class="f-grid-2">
+                <div class="f-grp">
+                  <label>🛡 單抽保底 (FLOOR)</label>
+                  <input type="text" class="f-in" id="fFloorSingle" placeholder="保底$80回購" />
+                </div>
+                <div class="f-grp">
+                  <label>🔒 連抽必中 (MULTI PITY)</label>
+                  <input type="text" class="f-in" id="fFloorMulti" placeholder="10連必中SAR/PSA10" />
+                </div>
+              </div>
+              <div class="f-grp">
+                <label>🎁 尾賞 (LAST ONE PRIZE)</label>
+                <input type="text" class="f-in" id="fLastOne" placeholder="送 151 日版原盒" />
+              </div>
+            </div>
+          </div>
+
+          <div class="g-2" style="margin-top:12px;">
+            <button type="button" class="op-btn on-green" id="btnSaveBuilder" style="padding:12px;">💾 儲存並更新看板</button>
+            <button type="button" class="op-btn on-red" id="btnDeleteRow" style="padding:12px;">🗑 刪除此行獎池</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======================================================================
+       5. 10-SECOND FULL-SCREEN BIG HIT ALERT OVERLAY
+       ====================================================================== -->
+  <div class="big-hit-modal" id="bigHitModal" role="dialog" aria-modal="true">
+    <div class="hazard-bar"></div>
+    <div class="bh-stage">
+      <div class="bh-radar-ring"></div>
+      <div class="bh-poster-card" id="bhPosterCard"></div>
+      <div class="bh-info">
+        <span class="bh-tag">★ BIG HIT ALERT // 大獎開出</span>
+        <div class="bh-loc" id="bhLoc">COL-A // R01</div>
+        <div class="bh-title" id="bhTitle">--</div>
+        <div class="bh-chase" id="bhChase">--</div>
+        <div class="bh-status-line" id="bhStatus">--</div>
+      </div>
+    </div>
+    <div>
+      <div class="bh-timer-rail"><div class="bh-timer-bar" id="bhTimerBar"></div></div>
+      <div class="hazard-bar"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ========================================================================
+       POKU // ORIPA COLUMN TERMINAL v3 CONTROLLER
+       Wall-Mounted TV Typography + 100% Space Fill + Reactor Plasma Gauge
+       ======================================================================== */
+    (function () {
+      const STORAGE_KEY = 'POKU_ORIPA_COL_TERMINAL_V3_TV';
+      const ROTATE_MS = 6000;
+      const BIG_HIT_MS = 10000;
+
+      /* --------------------------------------------------------------------
+         1. PROCEDURAL HIGH-DETAIL TCG ORIPA POSTER GENERATOR (7 THEMES)
+         -------------------------------------------------------------------- */
+      const THEMES = {
+        charizard: { c1: '#190506', c2: '#3B0E0C', acc: '#FF5722', sub: '#FFD54F', badge: 'OBSIDIAN FLAME // 黑閃噴火龍', val: 'TOP CHASE HK$6,800+' },
+        moonbreon: { c1: '#070B1A', c2: '#1E153B', acc: '#F28705', sub: '#38BDF8', badge: 'EVOLVING SKIES // 蒼空月亮伊布', val: 'TOP CHASE HK$14,500+' },
+        luffy:     { c1: '#120921', c2: '#2C164D', acc: '#E0AAFF', sub: '#00F5D4', badge: 'ONE PIECE MANGA // 尼卡路飛', val: 'TOP CHASE HK$19,800+' },
+        pikachu:   { c1: '#171203', c2: '#332704', acc: '#FFD600', sub: '#2A9BB0', badge: 'SURGING SPARKS // 限定比卡超', val: 'TOP CHASE HK$8,800+' },
+        rayquaza:  { c1: '#041712', c2: '#0B3327', acc: '#3DDC97', sub: '#FFD54F', badge: 'EMERALD SKY // 蒼空烈空坐', val: 'TOP CHASE HK$9,200+' },
+        waifu:     { c1: '#1D0818', c2: '#3B112F', acc: '#FF6EC7', sub: '#FFE066', badge: 'TRAINER SAR // 女訓練家殿堂', val: 'TOP CHASE HK$12,000+' },
+        vipslab:   { c1: '#090B10', c2: '#1B2230', acc: '#FFD54F', sub: '#3DDC97', badge: 'PSA 10 VAULT // 黑金鑑定金庫', val: '100% AUTHENTIC GRADED' }
+      };
+
+      function esc(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderPosterSvg(pool, rowCode) {
+        const th = THEMES[pool.theme] || THEMES.charizard;
+        const uid = esc(rowCode + '_' + pool.theme);
+        const hero = esc(pool.heroCard || pool.nameZh);
+        const title = esc(pool.nameZh + ' // ' + pool.nameEn);
+        const priceStr = '$' + Number(pool.price).toLocaleString('en-US');
+
+        return (
+          /* Safe zones: y 0–78 HUD badges; y 500–620 price strip; art lives y 88–492 */
+          '<svg viewBox="0 0 600 620" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+            '<defs>' +
+              '<linearGradient id="g_' + uid + '" x1="0" y1="0" x2="1" y2="1">' +
+                '<stop offset="0%" stop-color="' + th.c1 + '"/>' +
+                '<stop offset="100%" stop-color="' + th.c2 + '"/>' +
+              '</linearGradient>' +
+              '<radialGradient id="r_' + uid + '" cx="50%" cy="42%" r="50%">' +
+                '<stop offset="0%" stop-color="' + th.acc + '" stop-opacity="0.38"/>' +
+                '<stop offset="100%" stop-color="' + th.c1 + '" stop-opacity="0"/>' +
+              '</radialGradient>' +
+              '<clipPath id="heroClip_' + uid + '"><rect x="0" y="0" width="220" height="28" rx="2"/></clipPath>' +
+              '<clipPath id="titleClip_' + uid + '"><rect x="0" y="0" width="520" height="28" rx="2"/></clipPath>' +
+            '</defs>' +
+            '<rect width="600" height="620" fill="url(#g_' + uid + ')"/>' +
+            '<rect width="600" height="620" fill="url(#r_' + uid + ')"/>' +
+            '<rect x="12" y="12" width="576" height="596" fill="none" stroke="' + th.acc + '" stroke-opacity="0.45" stroke-width="2"/>' +
+            /* theme badge below HUD safe zone */
+            '<text x="300" y="98" text-anchor="middle" fill="' + th.sub + '" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700" letter-spacing="1.2">' + esc(th.badge) + '</text>' +
+            '<polygon points="300,128 500,268 300,408 100,268" fill="none" stroke="' + th.acc + '" stroke-opacity="0.2" stroke-width="2"/>' +
+            '<g opacity="0.5" transform="translate(52, 168) rotate(-6)">' +
+              '<rect width="128" height="176" rx="6" fill="#0B0F17" stroke="' + th.sub + '" stroke-width="2"/>' +
+              '<rect x="8" y="8" width="112" height="26" fill="#F4F6F9" stroke="#D92D20" stroke-width="2"/>' +
+              '<text x="64" y="26" text-anchor="middle" fill="#111827" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="800">A-TIER</text>' +
+              '<rect x="10" y="42" width="108" height="120" fill="' + th.c1 + '" stroke="' + th.sub + '" stroke-width="1"/>' +
+              '<text x="64" y="110" text-anchor="middle" fill="' + th.sub + '" font-family="Barlow Condensed, sans-serif" font-size="22" font-weight="800">A賞</text>' +
+            '</g>' +
+            '<g opacity="0.5" transform="translate(420, 156) rotate(6)">' +
+              '<rect width="128" height="176" rx="6" fill="#0B0F17" stroke="' + th.sub + '" stroke-width="2"/>' +
+              '<rect x="8" y="8" width="112" height="26" fill="#F4F6F9" stroke="#D92D20" stroke-width="2"/>' +
+              '<text x="64" y="26" text-anchor="middle" fill="#111827" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="800">A-TIER</text>' +
+              '<rect x="10" y="42" width="108" height="120" fill="' + th.c1 + '" stroke="' + th.sub + '" stroke-width="1"/>' +
+              '<text x="64" y="110" text-anchor="middle" fill="' + th.sub + '" font-family="Barlow Condensed, sans-serif" font-size="22" font-weight="800">HIT</text>' +
+            '</g>' +
+            '<g transform="translate(190, 118)">' +
+              '<rect width="220" height="290" rx="10" fill="#0B0F18" stroke="' + th.acc + '" stroke-width="3.5"/>' +
+              '<rect x="12" y="12" width="196" height="44" rx="3" fill="#FFFFFF" stroke="#E53935" stroke-width="2.5"/>' +
+              '<text x="20" y="30" fill="#111827" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="800">GEM MT // POKU</text>' +
+              '<text x="20" y="48" fill="#D32F2F" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="800">S賞 CHASE</text>' +
+              '<text x="196" y="46" text-anchor="end" fill="#111827" font-family="Barlow Condensed, sans-serif" font-size="28" font-weight="800">10</text>' +
+              '<rect x="14" y="66" width="192" height="200" rx="4" fill="' + th.c1 + '" stroke="' + th.sub + '" stroke-width="2"/>' +
+              '<polygon points="110,84 176,160 110,236 44,160" fill="' + th.acc + '" fill-opacity="0.24" stroke="' + th.acc + '" stroke-width="2"/>' +
+              '<circle cx="110" cy="158" r="36" fill="none" stroke="' + th.sub + '" stroke-width="2" stroke-dasharray="6 4"/>' +
+              '<text x="110" y="166" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed, sans-serif" font-size="34" font-weight="800">PSA 10</text>' +
+              '<rect x="20" y="232" width="180" height="26" rx="2" fill="rgba(0,0,0,0.85)" stroke="' + th.acc + '" stroke-width="1.2"/>' +
+              '<g clip-path="url(#heroClip_' + uid + ')" transform="translate(0,232)">' +
+                '<text x="110" y="18" text-anchor="middle" fill="' + th.acc + '" font-family="Noto Sans TC, sans-serif" font-size="13" font-weight="900">' + hero + '</text>' +
+              '</g>' +
+            '</g>' +
+            '<rect x="30" y="430" width="540" height="36" rx="3" fill="rgba(4,6,10,0.94)" stroke="' + th.acc + '" stroke-width="1.5"/>' +
+            '<g clip-path="url(#titleClip_' + uid + ')" transform="translate(40,430)">' +
+              '<text x="260" y="24" text-anchor="middle" fill="#FFFFFF" font-family="Noto Sans TC, sans-serif" font-size="17" font-weight="900">' + title + '</text>' +
+            '</g>' +
+            '<rect x="12" y="480" width="576" height="128" fill="rgba(4,5,9,0.97)"/>' +
+            '<line x1="12" y1="480" x2="588" y2="480" stroke="' + th.acc + '" stroke-width="2"/>' +
+            '<text x="28" y="508" fill="' + th.sub + '" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="700">' + esc(th.val) + '</text>' +
+            '<text x="28" y="558" fill="' + th.acc + '" font-family="IBM Plex Mono, monospace" font-size="36" font-weight="800">' + priceStr + '<tspan font-size="18" fill="#FFFFFF"> / 口</tspan></text>' +
+            '<rect x="400" y="500" width="168" height="60" rx="3" fill="' + th.acc + '"/>' +
+            '<text x="484" y="524" text-anchor="middle" fill="#000000" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="800">TOTAL PACKS</text>' +
+            '<text x="484" y="548" text-anchor="middle" fill="#000000" font-family="Noto Sans TC, sans-serif" font-size="22" font-weight="900">全 ' + pool.total + ' 口</text>' +
+          '</svg>'
+        );
+      }
+
+      /* --------------------------------------------------------------------
+         2. REALISTIC CAUSEWAY BAY TCG DEMO DATA (COL-A 12 ROWS | COL-B 6 ROWS)
+         -------------------------------------------------------------------- */
+      const FACTORY_DATA = {
+        A: [
+          {
+            nameZh: '噴火龍ex 黑閃池', nameEn: 'CHARIZARD', theme: 'charizard', heroCard: 'PSA10 噴火龍ex SAR', customImg: '',
+            status: 'LIVE', forceSnipe: false, total: 100, left: 16, sLeft: 1, sTotal: 2, aLeft: 2, aTotal: 4, price: 200,
+            eb: { on: true, mode: 'pool', quota: 20, price: 168 },
+            bun: { on: true, q1: 5, p1: 950, q2: 10, p2: 1820 },
+            sw: { on: true, thresh: 18, mode: 'pct', val: 90 },
+            fl: { on: true, single: '保底$80回購', multi: '10連必中SAR/PSA10', last: '送151日版原盒' }
+          },
+          {
+            nameZh: '蒼空月亮伊布神池', nameEn: 'MOONBREON', theme: 'moonbreon', heroCard: 'PSA10 月亮伊布VMAX', customImg: '',
+            status: 'LIVE', forceSnipe: false, total: 100, left: 87, sLeft: 2, sTotal: 2, aLeft: 4, aTotal: 4, price: 180,
+            eb: { on: true, mode: 'pool', quota: 20, price: 138 },
+            bun: { on: true, q1: 5, p1: 850, q2: 10, p2: 1620 },
+            sw: { on: true, thresh: 15, mode: 'pct', val: 90 },
+            fl: { on: true, single: '保底$60回購', multi: '10連必中伊布SAR', last: '送蒼空摩天原盒' }
+          },
+          {
+            nameZh: '尼卡路飛漫畫王座池', nameEn: 'GEAR5 LUFFY', theme: 'luffy', heroCard: 'PSA10 尼卡路飛漫畫', customImg: '',
+            status: 'LIVE', forceSnipe: false, total: 60, left: 39, sLeft: 2, sTotal: 2, aLeft: 2, aTotal: 3, price: 380,
+            eb: { on: false, mode: 'pool', quota: 10, price: 330 },
+            bun: { on: true, q1: 5, p1: 1800, q2: 10, p2: 3450 },
+            sw: { on: true, thresh: 10, mode: 'flat', val: 400 },
+            fl: { on: true, single: '保底OP異圖', multi: '10連必中SP/PSA10', last: '送OP-05原盒' }
+          },
+          {
+            nameZh: '斗篷比卡超黃金池', nameEn: 'PONCHO PIKA', theme: 'pikachu', heroCard: 'PSA10 噴火龍斗篷比卡超', customImg: '',
+            status: 'LIVE', forceSnipe: false, total: 50, left: 9, sLeft: 1, sTotal: 2, aLeft: 1, aTotal: 2, price: 800,
+            eb: { on: false, mode: 'pool', quota: 10, price: 720 },
+            bun: { on: true, q1: 3, p1: 2280, q2: 5, p2: 3700 },
+            sw: { on: true, thresh: 10, mode: 'pct', val: 88 },
+            fl: { on: true, single: '保底$250回購', multi: '5連必中PSA10', last: '送梵高比卡超PSA10' }
+          },
+          {
+            nameZh: '女訓練家全圖幻彩池', nameEn: 'WAIFU SAR', theme: 'waifu', heroCard: 'PSA10 莉莉艾的全力', customImg: '',
+            status: 'LIVE', forceSnipe: false, total: 100, left: 74, sLeft: 3, sTotal: 3, aLeft: 4, aTotal: 5, price: 150,
+            eb: { on: false, mode: 'pool', quota: 20, price: 125 },
+            bun: { on: true, q1: 5, p1: 700, q2: 10, p2: 1350 },
+            sw: { on: true, thresh: 15, mode: 'pct', val: 90 },
+            fl: { on: true, single: '保底SR女角/AR', multi: '10連必中SAR+', last: '送閃色明星原盒' }
+          },
+          {
+            nameZh: '$50 銅鑼灣破冰快閃池', nameEn: 'FLASH 50', theme: 'pikachu', heroCard: 'PSA10 超電比卡超SAR', customImg: '',
+            status: 'LIVE', forceSnipe: false, total: 200, left: 138, sLeft: 3, sTotal: 4, aLeft: 6, aTotal: 8, price: 50,
+            eb: { on: true, mode: 'person', quota: 3, price: 38 },
+            bun: { on: true, q1: 5, p1: 230, q2: 10, p2: 440 },
+            sw: { on: true, thresh: 20, mode: 'pct', val: 88 },
+            fl: { on: true, single: '保底RR/AR閃卡', multi: '10連必中SR+', last: '送超電突圍原盒' }
+          },
+          {
+            nameZh: '蒼空烈空坐翠綠池', nameEn: 'RAYQUAZA', theme: 'rayquaza', heroCard: 'PSA10 烈空坐VMAX異圖', customImg: '',
+            status: 'LIVE', forceSnipe: false, total: 80, left: 46, sLeft: 2, sTotal: 2, aLeft: 3, aTotal: 4, price: 160,
+            eb: { on: false, mode: 'pool', quota: 15, price: 135 },
+            bun: { on: true, q1: 5, p1: 750, q2: 10, p2: 1440 },
+            sw: { on: true, thresh: 12, mode: 'pct', val: 90 },
+            fl: { on: true, single: '保底$50回購', multi: '10連必中SAR', last: '送天空並流原盒' }
+          },
+          {
+            nameZh: '寄賣#04 舊背御三家池', nameEn: 'VINTAGE 96', theme: 'charizard', heroCard: 'PSA9 1996 初版噴火龍', customImg: '',
+            status: 'LIVE', forceSnipe: false, total: 60, left: 13, sLeft: 1, sTotal: 2, aLeft: 1, aTotal: 3, price: 260,
+            eb: { on: false, mode: 'pool', quota: 10, price: 220 },
+            bun: { on: true, q1: 5, p1: 1200, q2: 0, p2: 0 },
+            sw: { on: true, thresh: 15, mode: 'flat', val: 380 },
+            fl: { on: true, single: '保底舊背閃卡', multi: '5連必中御三家', last: '送舊背卡磚組' }
+          },
+          {
+            nameZh: '太晶伊布家族極速池', nameEn: 'TERASTAL', theme: 'moonbreon', heroCard: 'PSA10 太晶月亮伊布', customImg: '',
+            status: 'LIVE', forceSnipe: false, total: 120, left: 82, sLeft: 2, sTotal: 3, aLeft: 4, aTotal: 5, price: 80,
+            eb: { on: false, mode: 'pool', quota: 20, price: 68 },
+            bun: { on: false, q1: 5, p1: 380, q2: 0, p2: 0 },
+            sw: { on: true, thresh: 15, mode: 'pct', val: 90 },
+            fl: { on: true, single: '保底$30積分券', multi: '10連必中SAR', last: '送SV8a太晶慶典盒' }
+          },
+          {
+            nameZh: '四皇紅髮霸氣漫畫池', nameEn: 'OP09 SHANKS', theme: 'luffy', heroCard: 'PSA10 紅髮傑克漫畫', customImg: '',
+            status: 'PAUSE', forceSnipe: false, total: 80, left: 31, sLeft: 1, sTotal: 2, aLeft: 2, aTotal: 3, price: 220,
+            eb: { on: false, mode: 'pool', quota: 15, price: 185 },
+            bun: { on: true, q1: 5, p1: 1040, q2: 10, p2: 1980 },
+            sw: { on: false, thresh: 12, mode: 'pct', val: 90 },
+            fl: { on: true, single: '店員點算核對中', multi: '點算後重開', last: '送OP-09原盒' }
+          },
+          {
+            nameZh: '100%必中PSA10金庫池', nameEn: 'PSA10 VAULT', theme: 'vipslab', heroCard: '100% 全池 PSA10 鑑定卡', customImg: '',
+            status: 'LIVE', forceSnipe: false, total: 40, left: 32, sLeft: 2, sTotal: 2, aLeft: 3, aTotal: 3, price: 450,
+            eb: { on: true, mode: 'pool', quota: 15, price: 398 },
+            bun: { on: true, q1: 3, p1: 1290, q2: 5, p2: 2100 },
+            sw: { on: true, thresh: 8, mode: 'pct', val: 92 },
+            fl: { on: true, single: '100%必出PSA10', multi: '5連必中人氣SAR', last: '送PSA鋁合金箱' }
+          },
+          {
+            nameZh: '週末感謝 $100 清台池', nameEn: 'WKND CLEAR', theme: 'waifu', heroCard: 'PSA10 奇樹 SAR', customImg: '',
+            status: 'SOLD', forceSnipe: false, total: 100, left: 0, sLeft: 0, sTotal: 2, aLeft: 0, aTotal: 4, price: 100,
+            eb: { on: false, mode: 'pool', quota: 20, price: 85 },
+            bun: { on: true, q1: 5, p1: 460, q2: 10, p2: 880 },
+            sw: { on: false, thresh: 15, mode: 'pct', val: 90 },
+            fl: { on: true, single: '本輪已完售', multi: '下輪準備中', last: '尾賞已送出' }
+          }
+        ],
+
+        B: [
+          {
+            nameZh: '特別賽莉莉艾黑金VIP池', nameEn: 'VIP LILLIE', theme: 'vipslab', heroCard: 'PSA10 特別賽莉莉艾', customImg: '',
+            status: 'LIVE', forceSnipe: false, total: 30, left: 7, sLeft: 1, sTotal: 1, aLeft: 2, aTotal: 3, price: 1500,
+            eb: { on: false, mode: 'pool', quota: 5, price: 1380 },
+            bun: { on: true, q1: 3, p1: 4290, q2: 5, p2: 6950 },
+            sw: { on: true, thresh: 8, mode: 'pct', val: 90 },
+            fl: { on: true, single: '保底$500回購/PSA10', multi: '3連必中人氣PSA10', last: '送黑標月亮伊布' }
+          },
+          {
+            nameZh: '初代151御三家殿堂池', nameEn: '151 MASTER', theme: 'charizard', heroCard: 'PSA10 151御三家大全套', customImg: '',
+            status: 'LIVE', forceSnipe: false, total: 60, left: 52, sLeft: 2, sTotal: 2, aLeft: 3, aTotal: 3, price: 280,
+            eb: { on: true, mode: 'pool', quota: 15, price: 238 },
+            bun: { on: true, q1: 5, p1: 1320, q2: 10, p2: 2520 },
+            sw: { on: true, thresh: 12, mode: 'pct', val: 90 },
+            fl: { on: true, single: '保底$90回購', multi: '10連必中御三家SAR', last: '送151原盒x2' }
+          },
+          {
+            nameZh: '海賊王四皇漫畫總決戰', nameEn: 'OP YONKO', theme: 'luffy', heroCard: 'PSA10 尼卡+紅髮雙頭獎', customImg: '',
+            status: 'LIVE', forceSnipe: false, total: 60, left: 37, sLeft: 2, sTotal: 2, aLeft: 2, aTotal: 4, price: 350,
+            eb: { on: false, mode: 'pool', quota: 10, price: 310 },
+            bun: { on: true, q1: 5, p1: 1650, q2: 10, p2: 3150 },
+            sw: { on: true, thresh: 10, mode: 'flat', val: 350 },
+            fl: { on: true, single: '保底SP/異圖領袖', multi: '10連必中PSA10', last: '送OP-09原盒x2' }
+          },
+          {
+            nameZh: '梵高比卡超美術館專池', nameEn: 'VAN GOGH', theme: 'pikachu', heroCard: 'PSA10 梵高比卡超 x3張', customImg: '',
+            status: 'LIVE', forceSnipe: false, total: 80, left: 19, sLeft: 1, sTotal: 3, aLeft: 2, aTotal: 4, price: 140,
+            eb: { on: false, mode: 'pool', quota: 15, price: 118 },
+            bun: { on: true, q1: 5, p1: 660, q2: 10, p2: 1260 },
+            sw: { on: true, thresh: 20, mode: 'pct', val: 90 },
+            fl: { on: true, single: '保底$45回購', multi: '10連必中比卡超特典', last: '送151強化盒' }
+          },
+          {
+            nameZh: '蒼空烈空坐高命中精選', nameEn: 'SKY DRAGON', theme: 'rayquaza', heroCard: 'PSA10 烈空坐VMAX異圖', customImg: '',
+            status: 'LIVE', forceSnipe: false, total: 80, left: 64, sLeft: 2, sTotal: 2, aLeft: 4, aTotal: 4, price: 190,
+            eb: { on: true, mode: 'person', quota: 2, price: 158 },
+            bun: { on: true, q1: 5, p1: 890, q2: 10, p2: 1700 },
+            sw: { on: true, thresh: 12, mode: 'pct', val: 90 },
+            fl: { on: true, single: '保底$60回購', multi: '5連必中SR/SAR', last: '送蒼空摩天原盒' }
+          },
+          {
+            nameZh: '今晚21:00直播聯動預備池', nameEn: 'NEXT DROP', theme: 'waifu', heroCard: 'PSA10 莎莉娜 + 奇樹雙賞', customImg: '',
+            status: 'NEXT', forceSnipe: false, total: 80, left: 80, sLeft: 2, sTotal: 2, aLeft: 4, aTotal: 4, price: 160,
+            eb: { on: true, mode: 'pool', quota: 20, price: 135 },
+            bun: { on: true, q1: 5, p1: 750, q2: 10, p2: 1440 },
+            sw: { on: true, thresh: 12, mode: 'pct', val: 90 },
+            fl: { on: true, single: '21:00準時開抽', multi: '10連必中女角SAR', last: '送白熱奧秘原盒' }
+          }
+        ]
+      };
+
+      /* --------------------------------------------------------------------
+         3. STATE, GHOST DEPLETION MEMORY & PERSISTENCE
+         -------------------------------------------------------------------- */
+      function clone(o) {
+        return JSON.parse(JSON.stringify(o));
+      }
+
+      function loadSaved() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && Array.isArray(p.A) && Array.isArray(p.B)) return p;
+          }
+        } catch (e) {}
+        return clone(FACTORY_DATA);
+      }
+
+      function persist() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cols));
+        } catch (e) {}
+      }
+
+      const FONT_MODES = [
+        { label: '標準', mult: 1 },
+        { label: '大+12%', mult: 1.12 },
+        { label: '特大+24%', mult: 1.24 }
+      ];
+
+      const RATIO_MODES = ['16:9', '滿屏AUTO', '16:10'];
+
+      const state = {
+        cols: loadSaved(),
+        colKey: 'A',
+        focusIdx: 0,
+        autoRotate: true,
+        fontIdx: 0,
+        ratioIdx: 0,
+        posterFit: 'contain',
+        adminOpen: false,
+        builderMode: 'edit',
+        draftImg: '',
+        ghostMap: {}, // key: 'A_0' -> previous higher percentage for Ghost Depletion Trail
+        rotTimer: null,
+        hitTimer: null
+      };
+
+      /* --------------------------------------------------------------------
+         4. PRICING & STATUS COMPUTATION
+         -------------------------------------------------------------------- */
+      function fmtMoney(v) {
+        return '$' + Math.max(0, Math.round(Number(v) || 0)).toLocaleString('en-US');
+      }
+
+      function rowCode(i) {
+        return 'R' + String(i + 1).padStart(2, '0');
+      }
+
+      function evalPool(p) {
+        const total = Math.max(1, Number(p.total) || 1);
+        const left = Math.max(0, Math.min(total, Number(p.left) || 0));
+        const sold = total - left;
+        const pct = left / total;
+        const pctInt = Math.round(pct * 100);
+
+        const sTotal = Math.max(0, Number(p.sTotal) || 0);
+        const sLeft = Math.max(0, Math.min(sTotal, Number(p.sLeft) || 0));
+        const aTotal = Math.max(0, Number(p.aTotal) || 0);
+        const aLeft = Math.max(0, Math.min(aTotal, Number(p.aLeft) || 0));
+
+        let st = p.status || 'LIVE';
+        if (left === 0) st = 'SOLD';
+        const isSnipe = st === 'LIVE' && left > 0 && (p.forceSnipe || (pct <= 0.28 && sLeft > 0));
+
+        // Plasma Spectrum Tier
+        let gaugeTier = 'tier-healthy';
+        if (isSnipe || pct <= 0.28) gaugeTier = 'tier-crit';
+        else if (pct <= 0.60) gaugeTier = 'tier-mid';
+
+        // 1) Sweep Auto-Buyout
+        let sweepOn = false;
+        let sweepPrice = 0;
+        let sweepPer = p.price;
+        if (p.sw && p.sw.on && st === 'LIVE' && left > 0 && left <= Number(p.sw.thresh || 15)) {
+          sweepOn = true;
+          const rawTotal = left * p.price;
+          if (p.sw.mode === 'flat') {
+            sweepPrice = Math.max(left, rawTotal - Number(p.sw.val || 0));
+          } else {
+            sweepPrice = Math.round((rawTotal * (Number(p.sw.val || 90) / 100)) / 10) * 10;
+          }
+          sweepPer = Math.round(sweepPrice / left);
+        }
+
+        // 2) Early Bird
+        let ebOn = false;
+        let ebRem = 0;
+        if (p.eb && p.eb.on && st !== 'SOLD') {
+          if (p.eb.mode === 'pool') {
+            ebRem = Math.max(0, Math.min(left, Number(p.eb.quota || 0) - sold));
+            ebOn = ebRem > 0;
+          } else {
+            ebRem = Number(p.eb.quota || 3);
+            ebOn = left > 0;
+          }
+        }
+
+        // 3) Bundles
+        const bundles = [];
+        if (p.bun && p.bun.on) {
+          const q1 = Number(p.bun.q1 || 0);
+          const p1 = Number(p.bun.p1 || 0);
+          if (q1 >= 2 && p1 > 0) {
+            bundles.push({ q: q1, total: p1, unit: Math.round(p1 / q1), ok: left >= q1 });
+          }
+          const q2 = Number(p.bun.q2 || 0);
+          const p2 = Number(p.bun.p2 || 0);
+          if (q2 >= 2 && p2 > 0) {
+            bundles.push({ q: q2, total: p2, unit: Math.round(p2 / q2), ok: left >= q2 });
+          }
+        }
+
+        // 4) Single Highest-Priority Promo Tag for the 12-Row Quote Board
+        let tag = { cls: 'pr-floor', text: '標準單抽池' };
+        if (st === 'SOLD') {
+          tag = { cls: '', text: '✕ 本輪完售' };
+        } else if (st === 'PAUSE') {
+          tag = { cls: '', text: '⏸ 點算核對中' };
+        } else if (sweepOn) {
+          tag = { cls: 'pr-sweep', text: '🔥全包' + fmtMoney(sweepPrice) };
+        } else if (ebOn && p.eb.mode === 'pool') {
+          tag = { cls: 'pr-early', text: '⚡首' + p.eb.quota + '口' + fmtMoney(p.eb.price) + '[剩' + ebRem + ']' };
+        } else if (ebOn && p.eb.mode === 'person') {
+          tag = { cls: 'pr-early', text: '⚡每人首' + p.eb.quota + '口' + fmtMoney(p.eb.price) };
+        } else if (bundles.length > 0 && bundles[0].ok) {
+          tag = { cls: 'pr-bundle', text: '📦' + bundles[0].q + '連' + fmtMoney(bundles[0].total) };
+        } else if (p.fl && p.fl.on && p.fl.single) {
+          tag = { cls: 'pr-floor', text: '🛡' + p.fl.single };
+        }
+
+        return {
+          total, left, sold, pct, pctInt,
+          sTotal, sLeft, aTotal, aLeft,
+          st, isSnipe, gaugeTier,
+          sweepOn, sweepPrice, sweepPer,
+          ebOn, ebRem, bundles, tag
+        };
+      }
+
+      /* --------------------------------------------------------------------
+         5. RENDER ENGINE + GHOST DEPLETION TRAIL ANIMATION
+         -------------------------------------------------------------------- */
+      function curPools() {
+        return state.cols[state.colKey] || [];
+      }
+
+      function recordGhostBeforeChange(idx) {
+        const pool = curPools()[idx];
+        if (!pool) return;
+        const pctInt = Math.round((Math.max(0, pool.left) / Math.max(1, pool.total)) * 100);
+        const key = state.colKey + '_' + idx;
+        state.ghostMap[key] = Math.max(state.ghostMap[key] || 0, pctInt);
+      }
+
+      function renderAll() {
+        const pools = curPools();
+        if (state.focusIdx >= pools.length) state.focusIdx = Math.max(0, pools.length - 1);
+
+        const count = Math.max(1, pools.length);
+        const tvFrame = document.getElementById('tvFrame');
+        if (count <= 7) tvFrame.setAttribute('data-density', 'spacious');
+        else if (count <= 9) tvFrame.setAttribute('data-density', 'medium');
+        else tvFrame.setAttribute('data-density', 'compact');
+
+        document.getElementById('brandTitle').textContent = '機柱獎池';
+        document.getElementById('tabColA').textContent = 'COL-A · ' + state.cols.A.length;
+        document.getElementById('tabColB').textContent = 'COL-B · ' + state.cols.B.length;
+        document.getElementById('tabColA').classList.toggle('active', state.colKey === 'A');
+        document.getElementById('tabColB').classList.toggle('active', state.colKey === 'B');
+
+        const boardRows = document.getElementById('boardRows');
+        boardRows.style.gridTemplateRows = 'repeat(' + count + ', minmax(0, 1fr))';
+
+        let liveN = 0;
+        let snipeN = 0;
+        let sHitsN = 0;
+        let packsN = 0;
+
+        boardRows.innerHTML = pools.map((p, idx) => {
+          const ev = evalPool(p);
+          if (ev.st === 'LIVE') liveN++;
+          if (ev.isSnipe) snipeN++;
+          if (ev.st !== 'SOLD') {
+            sHitsN += ev.sLeft;
+            packsN += ev.left;
+          }
+
+          let stCls = 'st-live';
+          let stTxt = '● 發售';
+          if (ev.st === 'SOLD') { stCls = 'st-sold'; stTxt = '✕ 完售'; }
+          else if (ev.st === 'PAUSE') { stCls = 'st-pause'; stTxt = '⏸ 點算'; }
+          else if (ev.st === 'NEXT') { stCls = 'st-next'; stTxt = '⏳ 預備'; }
+          else if (ev.isSnipe) { stCls = 'st-snipe'; stTxt = '⚡ SNIPE'; }
+
+          const gKey = state.colKey + '_' + idx;
+          const ghostPct = state.ghostMap[gKey] !== undefined ? state.ghostMap[gKey] : ev.pctInt;
+
+          const rowCls = [
+            'q-row', 'q-grid',
+            idx === state.focusIdx ? 'is-focused' : '',
+            ev.isSnipe ? 'is-snipe' : '',
+            (ev.st === 'SOLD' || ev.st === 'PAUSE') ? 'is-dimmed' : ''
+          ].filter(Boolean).join(' ');
+
+          return (
+            '<div class="' + rowCls + '" data-idx="' + idx + '">' +
+              '<span class="c-row-code">' + rowCode(idx) + '</span>' +
+              '<span class="c-status-pill ' + stCls + '">' + stTxt + '</span>' +
+              '<div class="c-pool-name">' +
+                '<span class="p-name-zh">' + esc(p.nameZh) + '</span>' +
+                (p.nameEn ? '<span class="p-name-en">' + esc(p.nameEn) + '</span>' : '') +
+              '</div>' +
+              '<div class="c-chase">' +
+                '<span class="s-chip ' + (ev.sLeft === 0 ? 'zero' : '') + '">★S:' + ev.sLeft + '/' + ev.sTotal + '</span>' +
+                '<span class="a-chip ' + (ev.aLeft === 0 ? 'zero' : '') + '">A:' + ev.aLeft + '/' + ev.aTotal + '</span>' +
+              '</div>' +
+              '<div class="c-rem-cell">' +
+                '<div class="plasma-gauge">' +
+                  '<div class="plasma-ghost" data-ghost-key="' + gKey + '" data-target-pct="' + ev.pctInt + '" style="width:' + ghostPct + '%;"></div>' +
+                  '<div class="plasma-fill ' + ev.gaugeTier + '" style="width:' + ev.pctInt + '%;">' +
+                    '<div class="plasma-wave"></div>' +
+                    (ev.pctInt > 0 ? '<div class="plasma-beacon"></div>' : '') +
+                  '</div>' +
+                  '<div class="plasma-segments"></div>' +
+                '</div>' +
+                '<span class="c-rem-digits ' + (ev.isSnipe ? 'crit' : '') + '">' + ev.left + '<small>/' + ev.total + '</small></span>' +
+              '</div>' +
+              '<span class="c-unit-price">' + fmtMoney(p.price) + '</span>' +
+              '<div class="c-promo-wrap"><span class="promo-pill ' + ev.tag.cls + '">' + esc(ev.tag.text) + '</span></div>' +
+            '</div>'
+          );
+        }).join('');
+
+        boardRows.querySelectorAll('.q-row').forEach(el => {
+          el.addEventListener('click', () => {
+            focusRow(Number(el.getAttribute('data-idx')), true);
+          });
+        });
+
+        // Animate any active Ghost Depletion Trails down to target width
+        requestAnimationFrame(() => {
+          document.querySelectorAll('[data-ghost-key]').forEach(gEl => {
+            const k = gEl.getAttribute('data-ghost-key');
+            const target = Number(gEl.getAttribute('data-target-pct'));
+            if (state.ghostMap[k] !== undefined && state.ghostMap[k] > target) {
+              void gEl.offsetWidth;
+              gEl.style.width = target + '%';
+              state.ghostMap[k] = target;
+            }
+          });
+        });
+
+        document.getElementById('kpiLive').textContent = liveN;
+        document.getElementById('kpiSnipe').textContent = snipeN;
+        document.getElementById('kpiSHits').textContent = sHitsN;
+        document.getElementById('kpiPacks').textContent = packsN;
+
+        renderLeftSpotlight();
+        renderTicker();
+        if (state.adminOpen) renderOpsTab();
+      }
+
+      function renderLeftSpotlight() {
+        const pools = curPools();
+        const p = pools[state.focusIdx];
+        if (!p) return;
+
+        const ev = evalPool(p);
+        const rCode = rowCode(state.focusIdx);
+
+        document.getElementById('spBadgeRow').textContent = rCode;
+        const stBadge = document.getElementById('spBadgeStatus');
+        if (ev.st === 'SOLD') {
+          stBadge.textContent = '✕ 已完售 SOLD';
+          stBadge.style.color = 'var(--text-muted)';
+          stBadge.style.borderColor = 'var(--border-mid)';
+        } else if (ev.st === 'PAUSE') {
+          stBadge.textContent = '⏸ 點算暫停 PAUSE';
+          stBadge.style.color = 'var(--text-secondary)';
+          stBadge.style.borderColor = 'var(--border-mid)';
+        } else if (ev.st === 'NEXT') {
+          stBadge.textContent = '⏳ 預備開池 NEXT';
+          stBadge.style.color = 'var(--amber)';
+          stBadge.style.borderColor = 'var(--amber)';
+        } else if (ev.isSnipe) {
+          stBadge.textContent = '⚡ 高狙擊 SNIPE';
+          stBadge.style.color = 'var(--red)';
+          stBadge.style.borderColor = 'var(--red)';
+        } else {
+          stBadge.textContent = '● 發售中 LIVE';
+          stBadge.style.color = 'var(--green)';
+          stBadge.style.borderColor = 'var(--green)';
+        }
+
+        const art = document.getElementById('posterArt');
+        art.classList.toggle('fit-cover', state.posterFit === 'cover');
+        art.classList.toggle('fit-contain', state.posterFit === 'contain');
+        if (p.customImg) {
+          art.innerHTML = '<img src="' + p.customImg + '" alt="' + esc(p.nameZh) + '" />';
+        } else {
+          art.innerHTML = renderPosterSvg(p, rCode);
+        }
+
+        // Lower HUD Title & Master Plasma Gauge
+        document.getElementById('fhTitle').textContent = rCode + ' ' + p.nameZh;
+        document.getElementById('fhSPill').textContent = '★S:' + ev.sLeft + '/' + ev.sTotal;
+        document.getElementById('fhAPill').textContent = 'A:' + ev.aLeft + '/' + ev.aTotal;
+        document.getElementById('fhRemText').innerHTML = ev.left + '<small>/' + ev.total + '口</small>';
+        document.getElementById('fhPctText').textContent = ev.pctInt + '%';
+
+        const fhFill = document.getElementById('fhFillBar');
+        fhFill.className = 'plasma-fill ' + ev.gaugeTier;
+        fhFill.style.width = ev.pctInt + '%';
+
+        const fhGhost = document.getElementById('fhGhostBar');
+        const gKey = state.colKey + '_' + state.focusIdx;
+        const prevGhost = state.ghostMap[gKey] !== undefined ? state.ghostMap[gKey] : ev.pctInt;
+        fhGhost.style.transition = 'none';
+        fhGhost.style.width = prevGhost + '%';
+        requestAnimationFrame(() => {
+          void fhGhost.offsetWidth;
+          fhGhost.style.transition = 'width 0.9s cubic-bezier(0.16, 1, 0.3, 1)';
+          fhGhost.style.width = ev.pctInt + '%';
+        });
+
+        // 2x2 Tight Bloomberg Pricing Matrix (label / value / note — never share one row)
+        const cell1 =
+          '<div class="pm-cell pm-base">' +
+            '<div class="pm-top">單抽 SINGLE</div>' +
+            '<div class="pm-val">' + fmtMoney(p.price) + ' <small>/口</small></div>' +
+          '</div>';
+
+        let cell2 = '';
+        if (p.eb && p.eb.on) {
+          if (p.eb.mode === 'pool') {
+            cell2 =
+              '<div class="pm-cell pm-early ' + (ev.ebOn ? '' : 'pm-inactive') + '">' +
+                '<div class="pm-top">⚡首' + p.eb.quota + '口早鳥</div>' +
+                '<div class="pm-val">' + fmtMoney(p.eb.price) + ' <small>/口</small></div>' +
+                '<div class="pm-sub-note">' + (ev.ebOn ? '剩' + ev.ebRem + '口' : '已額滿') + '</div>' +
+              '</div>';
+          } else {
+            cell2 =
+              '<div class="pm-cell pm-early ' + (ev.ebOn ? '' : 'pm-inactive') + '">' +
+                '<div class="pm-top">⚡新客破冰</div>' +
+                '<div class="pm-val">' + fmtMoney(p.eb.price) + ' <small>/口</small></div>' +
+                '<div class="pm-sub-note">每人首' + p.eb.quota + '口</div>' +
+              '</div>';
+          }
+        } else {
+          cell2 =
+            '<div class="pm-cell pm-inactive">' +
+              '<div class="pm-top">⚡首抽早鳥</div>' +
+              '<div class="pm-val">未設早鳥</div>' +
+            '</div>';
+        }
+
+        let cell3 = '';
+        if (ev.bundles.length > 0) {
+          const bMain = ev.bundles[0];
+          const bExtra = ev.bundles[1] ? (ev.bundles[1].q + '連' + fmtMoney(ev.bundles[1].total)) : ('均' + fmtMoney(bMain.unit) + '/口');
+          cell3 =
+            '<div class="pm-cell pm-bundle ' + (bMain.ok ? '' : 'pm-inactive') + '">' +
+              '<div class="pm-top">📦' + bMain.q + '連優惠</div>' +
+              '<div class="pm-val">' + fmtMoney(bMain.total) + ' <small>(' + fmtMoney(bMain.unit) + '/口)</small></div>' +
+              '<div class="pm-sub-note">' + bExtra + '</div>' +
+            '</div>';
+        } else {
+          cell3 =
+            '<div class="pm-cell pm-inactive">' +
+              '<div class="pm-top">📦多連優惠</div>' +
+              '<div class="pm-val">按單抽計</div>' +
+            '</div>';
+        }
+
+        let cell4 = '';
+        if (ev.sweepOn) {
+          cell4 =
+            '<div class="pm-cell pm-sweep">' +
+              '<div class="pm-top">🔥尾段全包 (' + ev.left + '口)</div>' +
+              '<div class="pm-val">' + fmtMoney(ev.sweepPrice) + '</div>' +
+              '<div class="pm-sub-note">均' + fmtMoney(ev.sweepPer) + '/口</div>' +
+            '</div>';
+        } else if (p.sw && p.sw.on) {
+          cell4 =
+            '<div class="pm-cell pm-inactive">' +
+              '<div class="pm-top">🔥尾段全包</div>' +
+              '<div class="pm-val">未達門檻</div>' +
+              '<div class="pm-sub-note">≤' + p.sw.thresh + '口啟動</div>' +
+            '</div>';
+        } else {
+          cell4 =
+            '<div class="pm-cell pm-inactive">' +
+              '<div class="pm-top">🔥全包清台</div>' +
+              '<div class="pm-val">標準清台</div>' +
+            '</div>';
+        }
+
+        document.getElementById('fhPriceMatrix').innerHTML = cell1 + cell2 + cell3 + cell4;
+
+        // Bottom Guarantee & Last-One Strip
+        const flParts = [];
+        if (p.fl && p.fl.on) {
+          if (p.fl.single) flParts.push('🛡' + p.fl.single);
+          if (p.fl.multi) flParts.push('🔒' + p.fl.multi);
+        }
+        const leftGuar = flParts.length > 0 ? flParts.join(' · ') : '🛡標準獎池保底配置';
+        const rightLast = (p.fl && p.fl.on && p.fl.last) ? ('🎁尾賞: ' + p.fl.last) : '';
+
+        document.getElementById('fhGuaranteeStrip').innerHTML =
+          '<span class="fg-left">' + esc(leftGuar) + '</span>' +
+          (rightLast ? '<span class="fg-right">' + esc(rightLast) + '</span>' : '');
+      }
+
+      function renderTicker() {
+        const pools = curPools();
+        const items = [];
+
+        pools.forEach((p, idx) => {
+          const ev = evalPool(p);
+          const rc = rowCode(idx);
+          if (ev.isSnipe) {
+            items.push('<span class="c-red">⚡高狙擊警報</span> <span>' + rc + ' ' + esc(p.nameZh) + ' 僅剩 ' + ev.left + '/' + ev.total + ' 口 · ★S賞仍在池!</span>');
+          } else if (ev.sweepOn) {
+            items.push('<span class="c-red">🔥尾段全包特價</span> <span>' + rc + ' ' + esc(p.nameZh) + ' 全清 ' + ev.left + ' 口只需 ' + fmtMoney(ev.sweepPrice) + '</span>');
+          } else if (ev.ebOn && p.eb.mode === 'pool') {
+            items.push('<span class="c-cyan">⚡早鳥優惠</span> <span>' + rc + ' ' + esc(p.nameZh) + ' 首抽 ' + fmtMoney(p.eb.price) + ' (剩 ' + ev.ebRem + ' 口)</span>');
+          }
+        });
+
+        items.push('<span class="c-amber">近期開出 RECENT</span> <span>恭喜客人於 COL-A 抽出 PSA10 梵高比卡超 &amp; 151 噴火龍ex SAR</span>');
+        items.push('<span class="c-green">🛡保底回購</span> <span>現場支援即抽即換 Store Credit 店內積分或現金買取</span>');
+
+        const grp = items.map(html => '<div class="tk-item">' + html + '</div>').join('');
+        document.getElementById('tickerTrack').innerHTML =
+          '<div class="tk-group">' + grp + '</div>' +
+          '<div class="tk-group" aria-hidden="true">' + grp + '</div>';
+      }
+
+      /* --------------------------------------------------------------------
+         6. POSTER ROTATION, FONT BOOST & ASPECT RATIO CONTROLS
+         -------------------------------------------------------------------- */
+      function resetRotProgress() {
+        const bar = document.getElementById('posterRotFill');
+        bar.style.transition = 'none';
+        bar.style.transform = 'scaleX(0)';
+        if (!state.autoRotate) return;
+        void bar.offsetWidth;
+        bar.style.transition = 'transform ' + ROTATE_MS + 'ms linear';
+        bar.style.transform = 'scaleX(1)';
+      }
+
+      function scheduleRotation() {
+        clearTimeout(state.rotTimer);
+        resetRotProgress();
+        const lockBtn = document.getElementById('btnCycleLock');
+        if (state.autoRotate) {
+          lockBtn.textContent = '▶ 輪播 6S';
+          lockBtn.classList.remove('locked');
+        } else {
+          lockBtn.textContent = '📌 鎖定中';
+          lockBtn.classList.add('locked');
+          return;
+        }
+
+        state.rotTimer = setTimeout(() => {
+          const pools = curPools();
+          if (pools.length > 1) {
+            let next = (state.focusIdx + 1) % pools.length;
+            for (let i = 0; i < pools.length; i++) {
+              const cand = (state.focusIdx + 1 + i) % pools.length;
+              if (evalPool(pools[cand]).st !== 'SOLD') {
+                next = cand;
+                break;
+              }
+            }
+            state.focusIdx = next;
+            renderAll();
+          }
+          scheduleRotation();
+        }, ROTATE_MS);
+      }
+
+      function focusRow(idx, lockRotation) {
+        const pools = curPools();
+        if (idx < 0 || idx >= pools.length) return;
+        state.focusIdx = idx;
+        if (lockRotation) state.autoRotate = false;
+        renderAll();
+        scheduleRotation();
+        if (state.adminOpen && state.builderMode === 'edit') {
+          fillBuilderForm(idx);
+        }
+      }
+
+      function applyRatioFrame() {
+        const host = document.getElementById('stageHost');
+        const frame = document.getElementById('tvFrame');
+        const mode = RATIO_MODES[state.ratioIdx];
+
+        // style.md default: letterboxed 16:9 host. AUTO fills viewport; other modes keep 16:9/16:10 inside host.
+        if (mode === '滿屏AUTO') {
+          host.style.width = '100vw';
+          host.style.height = '100vh';
+          frame.style.width = '100%';
+          frame.style.height = '100%';
+          host.classList.remove('framed');
+          return;
+        }
+
+        host.style.width = '';
+        host.style.height = '';
+        frame.style.width = '100%';
+        frame.style.height = '100%';
+        host.classList.add('framed');
+
+        if (mode === '16:10') {
+          const target = 16 / 10;
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+          if (vw / vh > target) {
+            host.style.height = vh + 'px';
+            host.style.width = Math.round(vh * target) + 'px';
+          } else {
+            host.style.width = vw + 'px';
+            host.style.height = Math.round(vw / target) + 'px';
+          }
+        }
+      }
+      window.addEventListener('resize', applyRatioFrame);
+
+      /* --------------------------------------------------------------------
+         7. ADMIN BACKEND (TAB 1 LIVE OPS & TAB 2 POOL BUILDER)
+         -------------------------------------------------------------------- */
+      function toggleAdmin(openVal) {
+        state.adminOpen = typeof openVal === 'boolean' ? openVal : !state.adminOpen;
+        document.getElementById('admDrawer').classList.toggle('open', state.adminOpen);
+        document.getElementById('admBackdrop').classList.toggle('open', state.adminOpen);
+        document.getElementById('btnOpenAdmin').classList.toggle('open', state.adminOpen);
+        if (state.adminOpen) {
+          renderOpsTab();
+          if (state.builderMode === 'edit') fillBuilderForm(state.focusIdx);
+        }
+      }
+
+      function renderOpsTab() {
+        const pools = curPools();
+        const p = pools[state.focusIdx];
+        if (!p) return;
+        const ev = evalPool(p);
+        const rc = rowCode(state.focusIdx);
+
+        document.getElementById('opsCurRowLabel').textContent = rc + ' · ' + p.nameZh;
+        document.getElementById('bEditCode').textContent = rc;
+
+        const grid = document.getElementById('opsSlotGrid');
+        grid.innerHTML = pools.map((_, i) =>
+          '<button type="button" class="slot-btn ' + (i === state.focusIdx ? 'active' : '') + '" data-slot="' + i + '">' + rowCode(i) + '</button>'
+        ).join('');
+        grid.querySelectorAll('[data-slot]').forEach(b => {
+          b.addEventListener('click', () => focusRow(Number(b.getAttribute('data-slot')), true));
+        });
+
+        document.getElementById('opsForceSnipe').checked = Boolean(p.forceSnipe);
+        document.querySelectorAll('#opsStatusBtns [data-st]').forEach(b => {
+          const st = b.getAttribute('data-st');
+          b.className = 'op-btn';
+          if (ev.st === st) {
+            if (st === 'LIVE') b.classList.add('on-green');
+            else if (st === 'NEXT') b.classList.add('on-amber');
+            else if (st === 'SOLD') b.classList.add('on-red');
+            else b.classList.add('on-cyan');
+          }
+        });
+
+        document.getElementById('opsRemInfo').textContent = '剩餘 ' + ev.left + ' / ' + ev.total + ' 口 (' + ev.pctInt + '%)';
+        document.getElementById('opsHitsInfo').textContent = '★S: ' + ev.sLeft + '/' + ev.sTotal + ' | A: ' + ev.aLeft + '/' + ev.aTotal;
+      }
+
+      function deductRowPacks(amount) {
+        const p = curPools()[state.focusIdx];
+        if (!p) return;
+        recordGhostBeforeChange(state.focusIdx);
+        p.left = Math.max(0, Number(p.left) - amount);
+        if (p.left === 0) p.status = 'SOLD';
+        else if (p.status === 'NEXT') p.status = 'LIVE';
+        persist();
+        renderAll();
+      }
+
+      /* --- Builder Tab --- */
+      function setBuilderMode(m) {
+        const pools = curPools();
+        if (m === 'add' && pools.length >= 12) m = 'edit';
+        state.builderMode = m;
+        document.getElementById('btnModeEdit').classList.toggle('on-amber', m === 'edit');
+        document.getElementById('btnModeAdd').classList.toggle('on-amber', m === 'add');
+        document.getElementById('btnDeleteRow').style.display = (m === 'edit' && pools.length > 1) ? 'block' : 'none';
+
+        if (m === 'edit') {
+          fillBuilderForm(state.focusIdx);
+        } else {
+          document.getElementById('fRowCode').value = rowCode(pools.length) + ' (新增)';
+          loadPresetTemplate('std');
+        }
+      }
+
+      function syncModCards() {
+        [
+          ['swEarly', 'mcEarly'],
+          ['swBundle', 'mcBundle'],
+          ['swSweep', 'mcSweep'],
+          ['swFloor', 'mcFloor']
+        ].forEach(([swId, cardId]) => {
+          document.getElementById(cardId).classList.toggle('on', document.getElementById(swId).checked);
+        });
+        updateBuilderPreviews();
+      }
+
+      function fillBuilderForm(idx) {
+        const p = curPools()[idx];
+        if (!p) return;
+        document.getElementById('fRowCode').value = rowCode(idx);
+        document.getElementById('fNameZh').value = p.nameZh || '';
+        document.getElementById('fNameEn').value = p.nameEn || '';
+        document.getElementById('fTotal').value = p.total;
+        document.getElementById('fLeft').value = p.left;
+        document.getElementById('fSLeft').value = p.sLeft;
+        document.getElementById('fSTotal').value = p.sTotal;
+        document.getElementById('fALeft').value = p.aLeft;
+        document.getElementById('fATotal').value = p.aTotal;
+        document.getElementById('fTheme').value = p.theme || 'charizard';
+        document.getElementById('fHeroCard').value = p.heroCard || '';
+        document.getElementById('fPrice').value = p.price;
+        document.getElementById('fStatus').value = p.status || 'LIVE';
+
+        state.draftImg = p.customImg || '';
+        document.getElementById('fPosterFile').value = '';
+        document.getElementById('fImgStatus').textContent = state.draftImg
+          ? '目前使用：自訂上傳海報圖片 ✓'
+          : '目前使用：內建高精細金屬卡磚海報';
+
+        const eb = p.eb || { on: false, mode: 'pool', quota: 20, price: 128 };
+        document.getElementById('swEarly').checked = Boolean(eb.on);
+        document.getElementById('fEbMode').value = eb.mode || 'pool';
+        document.getElementById('fEbQuota').value = eb.quota || 20;
+        document.getElementById('fEbPrice').value = eb.price || 128;
+
+        const bun = p.bun || { on: false, q1: 5, p1: 700, q2: 10, p2: 1350 };
+        document.getElementById('swBundle').checked = Boolean(bun.on);
+        document.getElementById('fB1Qty').value = bun.q1 || 5;
+        document.getElementById('fB1Price').value = bun.p1 || 700;
+        document.getElementById('fB2Qty').value = bun.q2 || 0;
+        document.getElementById('fB2Price').value = bun.p2 || 0;
+
+        const sw = p.sw || { on: false, thresh: 15, mode: 'pct', val: 90 };
+        document.getElementById('swSweep').checked = Boolean(sw.on);
+        document.getElementById('fSwThresh').value = sw.thresh || 15;
+        document.getElementById('fSwMode').value = sw.mode || 'pct';
+        document.getElementById('fSwVal').value = sw.val || 90;
+
+        const fl = p.fl || { on: false, single: '', multi: '', last: '' };
+        document.getElementById('swFloor').checked = Boolean(fl.on);
+        document.getElementById('fFloorSingle').value = fl.single || '';
+        document.getElementById('fFloorMulti').value = fl.multi || '';
+        document.getElementById('fLastOne').value = fl.last || '';
+
+        syncModCards();
+      }
+
+      function updateBuilderPreviews() {
+        const total = Math.max(1, Number(document.getElementById('fTotal').value) || 100);
+        const left = Math.max(0, Math.min(total, Number(document.getElementById('fLeft').value) || 0));
+        const sold = total - left;
+        const base = Math.max(1, Number(document.getElementById('fPrice').value) || 150);
+
+        // Early
+        const ebMode = document.getElementById('fEbMode').value;
+        const ebQ = Math.max(1, Number(document.getElementById('fEbQuota').value) || 20);
+        const ebP = Math.max(1, Number(document.getElementById('fEbPrice').value) || 128);
+        if (ebMode === 'pool') {
+          const rem = Math.max(0, Math.min(left, ebQ - sold));
+          document.getElementById('prevEarly').textContent =
+            '看板標籤：⚡首' + ebQ + '口' + fmtMoney(ebP) + (rem > 0 ? '[剩' + rem + ']' : ' (已額滿)');
+        } else {
+          document.getElementById('prevEarly').textContent =
+            '看板標籤：⚡每人首' + ebQ + '口' + fmtMoney(ebP);
+        }
+
+        // Bundle
+        const q1 = Math.max(2, Number(document.getElementById('fB1Qty').value) || 5);
+        const p1 = Math.max(1, Number(document.getElementById('fB1Price').value) || 700);
+        const q2 = Number(document.getElementById('fB2Qty').value) || 0;
+        const p2 = Number(document.getElementById('fB2Price').value) || 0;
+        let bStr = q1 + '連 = ' + fmtMoney(p1) + ' (折實 ' + fmtMoney(Math.round(p1 / q1)) + '/口)';
+        if (q2 >= 2 && p2 > 0) {
+          bStr += ' ｜ ' + q2 + '連 = ' + fmtMoney(p2) + ' (折實 ' + fmtMoney(Math.round(p2 / q2)) + '/口)';
+        }
+        document.getElementById('prevBundle').textContent = bStr;
+
+        // Sweep
+        const thresh = Math.max(1, Number(document.getElementById('fSwThresh').value) || 15);
+        const sMode = document.getElementById('fSwMode').value;
+        const sVal = Math.max(1, Number(document.getElementById('fSwVal').value) || 90);
+        const sampleLeft = (left > 0 && left <= thresh) ? left : thresh;
+        const raw = sampleLeft * base;
+        const clearSum = sMode === 'flat'
+          ? Math.max(sampleLeft, raw - sVal)
+          : Math.round((raw * (sVal / 100)) / 10) * 10;
+        document.getElementById('prevSweep').textContent =
+          '當剩 ' + sampleLeft + ' 口時，看板自動顯示：🔥全包' + fmtMoney(clearSum) + ' (均 ' + fmtMoney(Math.round(clearSum / sampleLeft)) + '/口)';
+      }
+
+      function loadPresetTemplate(key) {
+        if (key === 'copy') {
+          const codeKeep = document.getElementById('fRowCode').value;
+          fillBuilderForm(state.focusIdx);
+          document.getElementById('fRowCode').value = codeKeep;
+          document.getElementById('fNameZh').value += ' (新)';
+          return;
+        }
+        const map = {
+          std: {
+            zh: '新開寶可夢殿堂池', en: 'POKEMON SAR', total: 100, left: 100, sL: 2, sT: 2, aL: 4, aT: 4,
+            theme: 'moonbreon', hero: 'PSA10 頭獎 SAR', price: 150,
+            ebOn: true, ebM: 'pool', ebQ: 20, ebP: 128,
+            bOn: true, q1: 5, p1: 700, q2: 10, p2: 1350,
+            swOn: true, swT: 15, swM: 'pct', swV: 90,
+            sFl: '保底$50回購', mFl: '10連必中SAR', last: '送日版原盒'
+          },
+          vip: {
+            zh: '黑金PSA10高額VIP池', en: 'VIP VAULT', total: 30, left: 30, sL: 1, sT: 1, aL: 3, aT: 3,
+            theme: 'vipslab', hero: 'PSA10 頂級神卡', price: 1200,
+            ebOn: false, ebM: 'pool', ebQ: 5, ebP: 1100,
+            bOn: true, q1: 3, p1: 3450, q2: 5, p2: 5600,
+            swOn: true, swT: 8, swM: 'pct', swV: 90,
+            sFl: '100%必中PSA10', mFl: '3連必中人氣角', last: '送PSA鋁框保護箱'
+          },
+          flash: {
+            zh: '$50 極速破冰快閃池', en: 'FLASH 50', total: 200, left: 200, sL: 3, sT: 3, aL: 6, aT: 6,
+            theme: 'pikachu', hero: 'PSA10 超電比卡超', price: 50,
+            ebOn: true, ebM: 'person', ebQ: 3, ebP: 38,
+            bOn: true, q1: 5, p1: 230, q2: 10, p2: 440,
+            swOn: true, swT: 20, swM: 'pct', swV: 88,
+            sFl: '保底AR/RR閃', mFl: '10連必中SR+', last: '送超電突圍原盒'
+          }
+        };
+        const t = map[key] || map.std;
+        document.getElementById('fNameZh').value = t.zh;
+        document.getElementById('fNameEn').value = t.en;
+        document.getElementById('fTotal').value = t.total;
+        document.getElementById('fLeft').value = t.left;
+        document.getElementById('fSLeft').value = t.sL;
+        document.getElementById('fSTotal').value = t.sT;
+        document.getElementById('fALeft').value = t.aL;
+        document.getElementById('fATotal').value = t.aT;
+        document.getElementById('fTheme').value = t.theme;
+        document.getElementById('fHeroCard').value = t.hero;
+        document.getElementById('fPrice').value = t.price;
+        document.getElementById('fStatus').value = 'LIVE';
+
+        document.getElementById('swEarly').checked = t.ebOn;
+        document.getElementById('fEbMode').value = t.ebM;
+        document.getElementById('fEbQuota').value = t.ebQ;
+        document.getElementById('fEbPrice').value = t.ebP;
+
+        document.getElementById('swBundle').checked = t.bOn;
+        document.getElementById('fB1Qty').value = t.q1;
+        document.getElementById('fB1Price').value = t.p1;
+        document.getElementById('fB2Qty').value = t.q2;
+        document.getElementById('fB2Price').value = t.p2;
+
+        document.getElementById('swSweep').checked = t.swOn;
+        document.getElementById('fSwThresh').value = t.swT;
+        document.getElementById('fSwMode').value = t.swM;
+        document.getElementById('fSwVal').value = t.swV;
+
+        document.getElementById('swFloor').checked = true;
+        document.getElementById('fFloorSingle').value = t.sFl;
+        document.getElementById('fFloorMulti').value = t.mFl;
+        document.getElementById('fLastOne').value = t.last;
+
+        syncModCards();
+      }
+
+      function saveBuilder() {
+        const pools = curPools();
+        const total = Math.max(1, Number(document.getElementById('fTotal').value) || 100);
+        const left = Math.max(0, Math.min(total, Number(document.getElementById('fLeft').value) || 0));
+        const sTotal = Math.max(0, Number(document.getElementById('fSTotal').value) || 0);
+        const sLeft = Math.max(0, Math.min(sTotal, Number(document.getElementById('fSLeft').value) || 0));
+        const aTotal = Math.max(0, Number(document.getElementById('fATotal').value) || 0);
+        const aLeft = Math.max(0, Math.min(aTotal, Number(document.getElementById('fALeft').value) || 0));
+
+        const obj = {
+          nameZh: (document.getElementById('fNameZh').value || '未命名獎池').trim(),
+          nameEn: (document.getElementById('fNameEn').value || 'ORIPA').trim(),
+          theme: document.getElementById('fTheme').value,
+          heroCard: (document.getElementById('fHeroCard').value || '').trim(),
+          customImg: state.draftImg || '',
+          status: left === 0 ? 'SOLD' : document.getElementById('fStatus').value,
+          forceSnipe: state.builderMode === 'edit' && pools[state.focusIdx] ? Boolean(pools[state.focusIdx].forceSnipe) : false,
+          total, left, sLeft, sTotal, aLeft, aTotal,
+          price: Math.max(1, Number(document.getElementById('fPrice').value) || 100),
+          eb: {
+            on: document.getElementById('swEarly').checked,
+            mode: document.getElementById('fEbMode').value,
+            quota: Math.max(1, Number(document.getElementById('fEbQuota').value) || 20),
+            price: Math.max(1, Number(document.getElementById('fEbPrice').value) || 80)
+          },
+          bun: {
+            on: document.getElementById('swBundle').checked,
+            q1: Math.max(2, Number(document.getElementById('fB1Qty').value) || 5),
+            p1: Math.max(1, Number(document.getElementById('fB1Price').value) || 450),
+            q2: Math.max(0, Number(document.getElementById('fB2Qty').value) || 0),
+            p2: Math.max(0, Number(document.getElementById('fB2Price').value) || 0)
+          },
+          sw: {
+            on: document.getElementById('swSweep').checked,
+            thresh: Math.max(1, Number(document.getElementById('fSwThresh').value) || 15),
+            mode: document.getElementById('fSwMode').value,
+            val: Math.max(1, Number(document.getElementById('fSwVal').value) || 90)
+          },
+          fl: {
+            on: document.getElementById('swFloor').checked,
+            single: (document.getElementById('fFloorSingle').value || '').trim(),
+            multi: (document.getElementById('fFloorMulti').value || '').trim(),
+            last: (document.getElementById('fLastOne').value || '').trim()
+          }
+        };
+
+        if (state.builderMode === 'add' && pools.length < 12) {
+          pools.push(obj);
+          state.focusIdx = pools.length - 1;
+        } else {
+          recordGhostBeforeChange(state.focusIdx);
+          pools[state.focusIdx] = obj;
+        }
+
+        persist();
+        setBuilderMode('edit');
+        renderAll();
+      }
+
+      /* --------------------------------------------------------------------
+         8. 10-SECOND FULL-SCREEN BIG HIT OVERLAY
+         -------------------------------------------------------------------- */
+      function triggerBigHitOverlay(deductS) {
+        const pools = curPools();
+        const p = pools[state.focusIdx];
+        if (!p) return;
+
+        if (deductS) {
+          recordGhostBeforeChange(state.focusIdx);
+          if (p.sLeft > 0) p.sLeft -= 1;
+          if (p.left > 0) p.left -= 1;
+          if (p.left === 0) p.status = 'SOLD';
+          persist();
+          renderAll();
+        }
+
+        const ev = evalPool(p);
+        const rc = rowCode(state.focusIdx);
+        const cardWrap = document.getElementById('bhPosterCard');
+        cardWrap.innerHTML = p.customImg
+          ? '<img src="' + p.customImg + '" alt="Poster" />'
+          : renderPosterSvg(p, rc);
+
+        document.getElementById('bhLoc').textContent = 'COL-' + state.colKey + ' // ' + rc + ' · ' + p.nameEn;
+        document.getElementById('bhTitle').textContent = p.nameZh;
+        document.getElementById('bhChase').textContent = '★ 頭獎開出：' + (p.heroCard || 'PSA 10 GRAND CHASE');
+        document.getElementById('bhStatus').textContent =
+          '最新池況：剩餘 ' + ev.left + '/' + ev.total + ' 口 ｜ 大獎殘存 ★S:' + ev.sLeft + '/' + ev.sTotal + ' · A:' + ev.aLeft + '/' + ev.aTotal;
+
+        const bar = document.getElementById('bhTimerBar');
+        bar.style.transition = 'none';
+        bar.style.transform = 'scaleX(1)';
+        document.getElementById('bigHitModal').classList.add('open');
+
+        void bar.offsetWidth;
+        bar.style.transition = 'transform ' + BIG_HIT_MS + 'ms linear';
+        bar.style.transform = 'scaleX(0)';
+
+        clearTimeout(state.hitTimer);
+        state.hitTimer = setTimeout(closeBigHitOverlay, BIG_HIT_MS);
+      }
+
+      function closeBigHitOverlay() {
+        clearTimeout(state.hitTimer);
+        document.getElementById('bigHitModal').classList.remove('open');
+      }
+
+      /* --------------------------------------------------------------------
+         9. WIRE UP UI CONTROLS & KEYBOARD SHORTCUTS
+         -------------------------------------------------------------------- */
+      document.querySelectorAll('.col-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.colKey = btn.getAttribute('data-col');
+          state.focusIdx = 0;
+          state.autoRotate = true;
+          renderAll();
+          scheduleRotation();
+          if (state.adminOpen) setBuilderMode('edit');
+        });
+      });
+
+      document.getElementById('btnFontBoost').addEventListener('click', (e) => {
+        state.fontIdx = (state.fontIdx + 1) % FONT_MODES.length;
+        const fm = FONT_MODES[state.fontIdx];
+        document.documentElement.style.setProperty('--font-boost', String(fm.mult));
+        e.currentTarget.textContent = '[A+ ' + fm.label + ']';
+      });
+
+      document.getElementById('btnRatioCycle').addEventListener('click', (e) => {
+        state.ratioIdx = (state.ratioIdx + 1) % RATIO_MODES.length;
+        e.currentTarget.textContent = '[' + RATIO_MODES[state.ratioIdx] + ']';
+        applyRatioFrame();
+      });
+
+      document.getElementById('btnFitCycle').addEventListener('click', (e) => {
+        state.posterFit = state.posterFit === 'cover' ? 'contain' : 'cover';
+        e.currentTarget.textContent = '[海報 ' + state.posterFit.toUpperCase() + ']';
+        renderLeftSpotlight();
+      });
+
+      document.getElementById('btnCycleLock').addEventListener('click', () => {
+        state.autoRotate = !state.autoRotate;
+        scheduleRotation();
+      });
+
+      document.getElementById('btnQuickHit').addEventListener('click', () => triggerBigHitOverlay(false));
+      document.getElementById('btnOpenAdmin').addEventListener('click', () => toggleAdmin());
+      document.getElementById('btnCloseAdmin').addEventListener('click', () => toggleAdmin(false));
+      document.getElementById('admBackdrop').addEventListener('click', () => toggleAdmin(false));
+
+      function switchAdmTab(tab) {
+        document.querySelectorAll('.adm-tab').forEach(b =>
+          b.classList.toggle('active', b.getAttribute('data-tab') === tab)
+        );
+        document.getElementById('paneOps').classList.toggle('active', tab === 'ops');
+        document.getElementById('paneBuilder').classList.toggle('active', tab === 'builder');
+        if (tab === 'builder' && state.builderMode === 'edit') fillBuilderForm(state.focusIdx);
+      }
+
+      document.querySelectorAll('.adm-tab').forEach(b => {
+        b.addEventListener('click', () => switchAdmTab(b.getAttribute('data-tab')));
+      });
+
+      // Live Ops buttons
+      document.querySelectorAll('#opsStatusBtns [data-st]').forEach(b => {
+        b.addEventListener('click', () => {
+          const p = curPools()[state.focusIdx];
+          if (!p) return;
+          const st = b.getAttribute('data-st');
+          recordGhostBeforeChange(state.focusIdx);
+          p.status = st;
+          if (st === 'SOLD') p.left = 0;
+          else if (st === 'LIVE' && p.left === 0) p.left = p.total;
+          persist();
+          renderAll();
+        });
+      });
+
+      document.getElementById('opsForceSnipe').addEventListener('change', (e) => {
+        const p = curPools()[state.focusIdx];
+        if (!p) return;
+        p.forceSnipe = e.target.checked;
+        persist();
+        renderAll();
+      });
+
+      document.querySelectorAll('[data-deduct]').forEach(b => {
+        b.addEventListener('click', () => deductRowPacks(Number(b.getAttribute('data-deduct'))));
+      });
+
+      document.getElementById('btnOpsClearAll').addEventListener('click', () => {
+        const p = curPools()[state.focusIdx];
+        if (!p) return;
+        recordGhostBeforeChange(state.focusIdx);
+        p.left = 0;
+        p.sLeft = 0;
+        p.aLeft = 0;
+        p.status = 'SOLD';
+        persist();
+        renderAll();
+      });
+
+      document.getElementById('btnOpsPlus1').addEventListener('click', () => {
+        const p = curPools()[state.focusIdx];
+        if (!p) return;
+        p.left = Math.min(p.total, Number(p.left) + 1);
+        if (p.left > 0 && p.status === 'SOLD') p.status = 'LIVE';
+        state.ghostMap[state.colKey + '_' + state.focusIdx] = Math.round((p.left / p.total) * 100);
+        persist();
+        renderAll();
+      });
+
+      document.getElementById('btnOpsRefill').addEventListener('click', () => {
+        const p = curPools()[state.focusIdx];
+        if (!p) return;
+        p.left = p.total;
+        p.sLeft = p.sTotal;
+        p.aLeft = p.aTotal;
+        p.status = 'LIVE';
+        state.ghostMap[state.colKey + '_' + state.focusIdx] = 100;
+        persist();
+        renderAll();
+      });
+
+      document.getElementById('btnSMinus').addEventListener('click', () => {
+        const p = curPools()[state.focusIdx];
+        if (!p) return;
+        p.sLeft = Math.max(0, Number(p.sLeft) - 1);
+        persist();
+        renderAll();
+      });
+
+      document.getElementById('btnSPlus').addEventListener('click', () => {
+        const p = curPools()[state.focusIdx];
+        if (!p) return;
+        p.sLeft = Math.min(p.sTotal, Number(p.sLeft) + 1);
+        persist();
+        renderAll();
+      });
+
+      document.getElementById('btnAMinus').addEventListener('click', () => {
+        const p = curPools()[state.focusIdx];
+        if (!p) return;
+        p.aLeft = Math.max(0, Number(p.aLeft) - 1);
+        persist();
+        renderAll();
+      });
+
+      document.getElementById('btnAPlus').addEventListener('click', () => {
+        const p = curPools()[state.focusIdx];
+        if (!p) return;
+        p.aLeft = Math.min(p.aTotal, Number(p.aLeft) + 1);
+        persist();
+        renderAll();
+      });
+
+      document.getElementById('btnOpsBigHit').addEventListener('click', () => {
+        toggleAdmin(false);
+        triggerBigHitOverlay(true);
+      });
+
+      document.getElementById('btnGoEditTab').addEventListener('click', () => {
+        setBuilderMode('edit');
+        switchAdmTab('builder');
+      });
+
+      // Two-tap non-blocking reset (avoids browser confirm() popups on TV)
+      let resetConfirmTimer = null;
+      document.getElementById('btnResetFactory').addEventListener('click', (e) => {
+        const btn = e.currentTarget;
+        if (!btn.dataset.armed) {
+          btn.dataset.armed = '1';
+          btn.textContent = '⚠ 再按一次確認還原';
+          btn.classList.add('on-red');
+          clearTimeout(resetConfirmTimer);
+          resetConfirmTimer = setTimeout(() => {
+            delete btn.dataset.armed;
+            btn.textContent = '↺ 還原出廠示範數據';
+            btn.classList.remove('on-red');
+          }, 3000);
+          return;
+        }
+        clearTimeout(resetConfirmTimer);
+        delete btn.dataset.armed;
+        btn.classList.remove('on-red');
+        state.cols = clone(FACTORY_DATA);
+        state.ghostMap = {};
+        state.focusIdx = 0;
+        persist();
+        renderAll();
+        if (state.builderMode === 'edit') fillBuilderForm(0);
+        btn.textContent = '✓ 已還原出廠數據';
+        setTimeout(() => {
+          btn.textContent = '↺ 還原出廠示範數據';
+        }, 1500);
+      });
+
+      // Tab 2: Pool Builder Controls
+      document.getElementById('btnModeEdit').addEventListener('click', () => setBuilderMode('edit'));
+      document.getElementById('btnModeAdd').addEventListener('click', () => setBuilderMode('add'));
+
+      document.querySelectorAll('[data-tpl]').forEach(chip => {
+        chip.addEventListener('click', () => loadPresetTemplate(chip.getAttribute('data-tpl')));
+      });
+
+      // Modular Pricing Toggle Switches & Header Clicks
+      ['swEarly', 'swBundle', 'swSweep', 'swFloor'].forEach(swId => {
+        document.getElementById(swId).addEventListener('change', syncModCards);
+      });
+
+      document.querySelectorAll('.mod-head[data-sw]').forEach(head => {
+        head.addEventListener('click', () => {
+          const sw = document.getElementById(head.getAttribute('data-sw'));
+          if (sw) {
+            sw.checked = !sw.checked;
+            syncModCards();
+          }
+        });
+      });
+
+      // Live Pricing Formula Previews
+      [
+        'fTotal', 'fLeft', 'fPrice',
+        'fEbMode', 'fEbQuota', 'fEbPrice',
+        'fB1Qty', 'fB1Price', 'fB2Qty', 'fB2Price',
+        'fSwThresh', 'fSwMode', 'fSwVal'
+      ].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', updateBuilderPreviews);
+          el.addEventListener('change', updateBuilderPreviews);
+        }
+      });
+
+      // Quick Guarantee Preset Chips
+      document.querySelectorAll('[data-fchip]').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const parts = (chip.getAttribute('data-fchip') || '').split('|');
+          document.getElementById('fFloorSingle').value = parts[0] || '';
+          document.getElementById('fFloorMulti').value = parts[1] || '';
+          document.getElementById('fLastOne').value = parts[2] || '';
+          document.getElementById('swFloor').checked = true;
+          syncModCards();
+        });
+      });
+
+      // Custom Poster Upload (Canvas-compressed DataURL to fit localStorage safely)
+      document.getElementById('fPosterFile').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 900;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              const ratio = Math.min(maxDim / w, maxDim / h);
+              w = Math.round(w * ratio);
+              h = Math.round(h * ratio);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            state.draftImg = canvas.toDataURL('image/jpeg', 0.84);
+            document.getElementById('fImgStatus').textContent = '已載入自訂海報：' + file.name + ' (按儲存生效)';
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('btnClearImg').addEventListener('click', () => {
+        state.draftImg = '';
+        document.getElementById('fPosterFile').value = '';
+        document.getElementById('fImgStatus').textContent = '已清除自訂圖片，將使用內建高精細金屬卡磚海報';
+      });
+
+      // Save & Delete Row Actions
+      document.getElementById('btnSaveBuilder').addEventListener('click', (e) => {
+        const btn = e.currentTarget;
+        saveBuilder();
+        const orig = btn.textContent;
+        btn.textContent = '✓ 已儲存並同步至看板!';
+        setTimeout(() => {
+          btn.textContent = orig;
+        }, 1400);
+      });
+
+      let delConfirmTimer = null;
+      document.getElementById('btnDeleteRow').addEventListener('click', (e) => {
+        const pools = curPools();
+        if (pools.length <= 1) return;
+        const btn = e.currentTarget;
+        if (!btn.dataset.armed) {
+          btn.dataset.armed = '1';
+          btn.textContent = '⚠ 再按一次確認刪除';
+          clearTimeout(delConfirmTimer);
+          delConfirmTimer = setTimeout(() => {
+            delete btn.dataset.armed;
+            btn.textContent = '🗑 刪除此行獎池';
+          }, 3000);
+          return;
+        }
+        clearTimeout(delConfirmTimer);
+        delete btn.dataset.armed;
+        btn.textContent = '🗑 刪除此行獎池';
+        pools.splice(state.focusIdx, 1);
+        state.focusIdx = Math.max(0, Math.min(state.focusIdx, pools.length - 1));
+        state.ghostMap = {};
+        persist();
+        setBuilderMode('edit');
+        renderAll();
+      });
+
+      // Dismiss Big Hit Modal on Click
+      document.getElementById('bigHitModal').addEventListener('click', closeBigHitOverlay);
+
+      // Keyboard Shortcuts for TV Remote / Wireless Keyboard
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) || '';
+        const inInput = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA';
+
+        if (e.key === 'Escape') {
+          if (document.getElementById('bigHitModal').classList.contains('open')) {
+            closeBigHitOverlay();
+          } else if (state.adminOpen) {
+            toggleAdmin(false);
+          }
+          return;
+        }
+
+        if (inInput) return;
+
+        if (e.key === 'a' || e.key === 'A') {
+          e.preventDefault();
+          toggleAdmin();
+        } else if (e.key === 'h' || e.key === 'H') {
+          e.preventDefault();
+          triggerBigHitOverlay(false);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          const len = curPools().length;
+          if (len > 0) focusRow((state.focusIdx - 1 + len) % len, true);
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          const len = curPools().length;
+          if (len > 0) focusRow((state.focusIdx + 1) % len, true);
+        } else if (e.code === 'Space') {
+          e.preventDefault();
+          state.autoRotate = !state.autoRotate;
+          scheduleRotation();
+        }
+      });
+
+      /* --------------------------------------------------------------------
+         10. LIVE HKT CLOCK & INITIAL BOOTSTRAP
+         -------------------------------------------------------------------- */
+      function updateClock() {
+        try {
+          document.getElementById('clockBox').textContent = new Date().toLocaleTimeString('en-GB', {
+            timeZone: 'Asia/Hong_Kong',
+            hour12: false,
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+          });
+        } catch (err) {
+          document.getElementById('clockBox').textContent = 'LIVE HKT';
+        }
+      }
+
+      updateClock();
+      setInterval(updateClock, 1000);
+      applyRatioFrame();
+      renderAll();
+      scheduleRotation();
+    })();
+  </script>
+</body>
+</html>

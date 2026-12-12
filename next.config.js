@@ -218,6 +218,14 @@ const nextConfig = {
           destination: '/poku/dashboard/index.html',
         },
         {
+          source: '/poku/dashboard/oripa-column',
+          destination: '/poku/dashboard/oripa-column.html',
+        },
+        {
+          source: '/poku/dashboard/oripa-column/',
+          destination: '/poku/dashboard/oripa-column.html',
+        },
+        {
           source: '/collection/p/:id((?!view|_)[^/]+)/',
           destination: '/collection/p/view/',
         },
