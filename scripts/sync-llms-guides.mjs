@@ -45,6 +45,10 @@ const TOPICS = {
     'Storing graded slabs in Hong Kong humidity — 40-50% RH target, desiccant, dry cabinet, mould risks',
   'one-piece-psa-grading-checklist':
     'One Piece PSA grading checklist — centering 55/45, edge whitening, print lines, JP vs EN, submission prep',
+  'photograph-graded-slabs-for-listings':
+    'How to photograph graded slabs for listings — diffused light, front/back shots, label close-ups, honest flaw disclosure',
+  'psa-9-vs-psa-10-price-gap':
+    'PSA 9 vs PSA 10 price gap — when the premium matters, modern vs vintage gaps, submitting and buying decisions from sold prices',
 };
 
 const registry = readFileSync(registryPath, 'utf8');

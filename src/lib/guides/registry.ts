@@ -16,6 +16,8 @@ import whichCardsWorthPsaGradingEn from './content/en/which-cards-worth-psa-grad
 import psaVsCgcVsBgsEn from './content/en/psa-vs-cgc-vs-bgs';
 import storingSlabsHkHumidityEn from './content/en/storing-slabs-hong-kong-humidity';
 import onePiecePsaChecklistEn from './content/en/one-piece-psa-grading-checklist';
+import photographSlabsEn from './content/en/photograph-graded-slabs-for-listings';
+import psa9Vs10En from './content/en/psa-9-vs-psa-10-price-gap';
 import choose35ptZh from './content/zh/choose-35pt-slab-protector';
 import uvProtectionZh from './content/zh/uv-protection-graded-cards';
 import psa10CenteringZh from './content/zh/psa-10-centering-requirements';
@@ -34,6 +36,8 @@ import whichCardsWorthPsaGradingZh from './content/zh/which-cards-worth-psa-grad
 import psaVsCgcVsBgsZh from './content/zh/psa-vs-cgc-vs-bgs';
 import storingSlabsHkHumidityZh from './content/zh/storing-slabs-hong-kong-humidity';
 import onePiecePsaChecklistZh from './content/zh/one-piece-psa-grading-checklist';
+import photographSlabsZh from './content/zh/photograph-graded-slabs-for-listings';
+import psa9Vs10Zh from './content/zh/psa-9-vs-psa-10-price-gap';
 
 export const GUIDE_SLUGS = [
   'choose-35pt-slab-protector',
@@ -53,6 +57,8 @@ export const GUIDE_SLUGS = [
   'psa-vs-cgc-vs-bgs',
   'storing-slabs-hong-kong-humidity',
   'one-piece-psa-grading-checklist',
+  'photograph-graded-slabs-for-listings',
+  'psa-9-vs-psa-10-price-gap',
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
@@ -79,6 +85,8 @@ export const GUIDE_REGISTRY: GuideRegistryEntry[] = [
   { slug: 'psa-vs-cgc-vs-bgs', published: '2026-12-13', updated: '2026-12-13' },
   { slug: 'storing-slabs-hong-kong-humidity', published: '2026-12-13', updated: '2026-12-13' },
   { slug: 'one-piece-psa-grading-checklist', published: '2026-12-13', updated: '2026-12-13' },
+  { slug: 'photograph-graded-slabs-for-listings', published: '2026-12-13', updated: '2026-12-13' },
+  { slug: 'psa-9-vs-psa-10-price-gap', published: '2026-12-13', updated: '2026-12-13' },
 ];
 
 const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
@@ -100,6 +108,8 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'psa-vs-cgc-vs-bgs': psaVsCgcVsBgsEn,
     'storing-slabs-hong-kong-humidity': storingSlabsHkHumidityEn,
     'one-piece-psa-grading-checklist': onePiecePsaChecklistEn,
+    'photograph-graded-slabs-for-listings': photographSlabsEn,
+    'psa-9-vs-psa-10-price-gap': psa9Vs10En,
   },
   zh: {
     'choose-35pt-slab-protector': choose35ptZh,
@@ -119,6 +129,8 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'psa-vs-cgc-vs-bgs': psaVsCgcVsBgsZh,
     'storing-slabs-hong-kong-humidity': storingSlabsHkHumidityZh,
     'one-piece-psa-grading-checklist': onePiecePsaChecklistZh,
+    'photograph-graded-slabs-for-listings': photographSlabsZh,
+    'psa-9-vs-psa-10-price-gap': psa9Vs10Zh,
   },
 };
 

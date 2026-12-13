@@ -219,6 +219,22 @@ const GUIDE_KEYWORDS: Partial<Record<GuideSlug, string[]>> = {
     'One Piece 卡 PSA 鑑定',
     '航海王卡鑑定',
   ],
+  'photograph-graded-slabs-for-listings': [
+    'how to photograph graded cards',
+    'slab listing photos',
+    'photograph PSA slab for eBay',
+    'graded card photography tips',
+    '鑑定卡拍照',
+    '鑑定卡刊登照片',
+  ],
+  'psa-9-vs-psa-10-price-gap': [
+    'PSA 9 vs PSA 10 price',
+    'PSA 10 premium',
+    'is PSA 9 worth it',
+    'PSA 9 vs 10 value',
+    'PSA 9 與 PSA 10 價格',
+    'PSA 10 溢價',
+  ],
 
 };
 
