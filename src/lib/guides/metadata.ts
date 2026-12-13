@@ -196,6 +196,30 @@ const GUIDE_KEYWORDS: Partial<Record<GuideSlug, string[]>> = {
     'PSA 評級代送',
     '香港 PSA 評級代送',
   ],
+  'psa-vs-cgc-vs-bgs': [
+    'PSA vs CGC vs BGS',
+    'which grading company is best',
+    'BGS Black Label',
+    'CGC Pristine 10',
+    'PSA CGC BGS 比較',
+    '邊間鑑定公司好',
+  ],
+  'storing-slabs-hong-kong-humidity': [
+    'storing graded cards humidity',
+    'slab storage Hong Kong',
+    'graded card mould prevention',
+    '鑑定卡防潮',
+    '香港存放鑑定卡',
+    '鑑定卡濕度',
+  ],
+  'one-piece-psa-grading-checklist': [
+    'One Piece PSA grading',
+    'One Piece card grading checklist',
+    'One Piece PSA 10 centering',
+    'One Piece 卡 PSA 鑑定',
+    '航海王卡鑑定',
+  ],
+
 };
 
 function guideOgImage(guide: GuideContent): string {

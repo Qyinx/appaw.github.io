@@ -39,6 +39,12 @@ const TOPICS = {
     'PSA Hong Kong Submission Center vs local proxy drop-off at POKU — same US grading, account, packaging, hours, shipping fees, and Reholder limits',
   'which-cards-worth-psa-grading':
     'Which cards are worth PSA grading — sold comps vs fees and upcharge, condition pre-check, liquidity, and when not to submit; current fees on the service page',
+  'psa-vs-cgc-vs-bgs':
+    'PSA vs CGC vs BGS — resale liquidity, subgrades, Black Label, which grader suits your card',
+  'storing-slabs-hong-kong-humidity':
+    'Storing graded slabs in Hong Kong humidity — 40-50% RH target, desiccant, dry cabinet, mould risks',
+  'one-piece-psa-grading-checklist':
+    'One Piece PSA grading checklist — centering 55/45, edge whitening, print lines, JP vs EN, submission prep',
 };
 
 const registry = readFileSync(registryPath, 'utf8');
