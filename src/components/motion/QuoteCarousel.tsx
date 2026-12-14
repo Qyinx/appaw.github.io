@@ -1,7 +1,8 @@
 'use client';
 
+import { NavArrowLeft, NavArrowRight } from 'iconoir-react';
 import React, { useCallback, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+
 
 export interface QuoteItem {
   body: string;
@@ -100,7 +101,7 @@ export default function QuoteCarousel({
             onClick={goPrev}
             aria-label={prevLabel}
           >
-            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+            <NavArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span className="sr-only">{prevLabel}</span>
           </button>
 
@@ -119,7 +120,7 @@ export default function QuoteCarousel({
             onClick={goNext}
             aria-label={nextLabel}
           >
-            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            <NavArrowRight className="w-4 h-4" aria-hidden="true" />
             <span className="sr-only">{nextLabel}</span>
           </button>
         </div>

@@ -1,8 +1,9 @@
 'use client';
 
+import { NavArrowDown, Shop } from 'iconoir-react';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
-import { ChevronDown, Store } from 'lucide-react';
+
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp, faEtsy } from '@fortawesome/free-brands-svg-icons';
 import { PSA_DROP_OFF_MAPS_URL } from '@/lib/grading/psa-booking';
@@ -129,7 +130,7 @@ export default function ShopNowButton({
         className="flex items-center gap-4 px-5 py-3.5 min-h-11 hover:bg-surface-raised transition-colors group touch-manipulation"
       >
         <div className="w-9 h-9 border border-accent-brand/30 bg-accent-brand/10 flex items-center justify-center flex-shrink-0">
-          <Store className="w-4 h-4 text-accent-brand" aria-hidden="true" />
+          <Shop className="w-4 h-4 text-accent-brand" aria-hidden="true" />
         </div>
         <div className="flex-1 min-w-0">
           <p className="text-text-primary text-sm font-semibold leading-tight group-hover:text-accent-brand transition-colors">
@@ -211,7 +212,7 @@ export default function ShopNowButton({
         className={`${buttonClassName} cursor-pointer touch-manipulation`}
       >
         <span>{label}</span>
-        <ChevronDown
+        <NavArrowDown
           className={`${chevronSize} flex-shrink-0 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
           aria-hidden="true"
         />

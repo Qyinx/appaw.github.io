@@ -1,7 +1,8 @@
 'use client';
 
+import { Calendar, Search } from 'iconoir-react';
 import React, { useRef } from 'react';
-import { CalendarDays, Search } from 'lucide-react';
+
 import { useLanguage } from '@/context/LanguageContext';
 import Reveal from '@/components/ui/Reveal';
 import { useRevealOnScroll } from '@/hooks/useRevealOnScroll';
@@ -88,7 +89,7 @@ export default function PsaGradingHubClient() {
             rel="noopener noreferrer"
             className="btn btn-primary flex-1 min-h-[44px]"
           >
-            <CalendarDays className="w-4 h-4" aria-hidden="true" />
+            <Calendar className="w-4 h-4" aria-hidden="true" />
             <span>{copy.mobileSticky.book}</span>
           </a>
           <LocalLink href="/business/psa-grading/track" className="btn btn-secondary flex-1 min-h-[44px]">

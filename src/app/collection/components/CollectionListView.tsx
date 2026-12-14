@@ -1,14 +1,10 @@
 ﻿'use client';
 
+import { AlbumOpen, Check, EditPencil, Folder, FolderPlus, Globe, List, LogOut, NavArrowDown, NavArrowRight, Package, Plus, Refresh, Search, Settings, Trash, ViewGrid, WarningCircle, X } from 'iconoir-react';
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import type { User } from '@auth0/auth0-react';
-import {
-  Plus, Pencil, Trash2, X, Loader2, LogOut,
-  List, Package, Search, AlertCircle,
-  Check, RefreshCw, LayoutGrid, Folder, FolderOpen,
-  FolderPlus, Globe, ChevronRight, ChevronDown, Settings,
-} from 'lucide-react';
+
 import LocalLink from '@/components/LocalLink';
 import HeroStamp from '@/components/ui/HeroStamp';
 import { WorkspaceNotice } from './WorkspaceNotice';
@@ -266,7 +262,7 @@ export function CollectionListView({
           )}
           <div className="flex items-center justify-end gap-1">
             <button type="button" onClick={handleUpdatePortfolio} disabled={portfolioActionLoading} aria-label={t.collection.actions.confirm} className={portfolioIconBtnConfirm}>
-              {portfolioActionLoading ? <Loader2 className="w-3 h-3 animate-spin" aria-hidden="true" /> : <Check className="w-3 h-3" aria-hidden="true" />}
+              {portfolioActionLoading ? <Refresh className="w-3 h-3 animate-spin" aria-hidden="true" /> : <Check className="w-3 h-3" aria-hidden="true" />}
             </button>
             <button type="button" onClick={() => setEditingPortfolioId(null)} aria-label={t.common.cancel} className={portfolioIconBtnNeutral}><X className="w-3 h-3" aria-hidden="true" /></button>
           </div>
@@ -280,14 +276,14 @@ export function CollectionListView({
           onClick={() => selectPortfolio(p.id)}
           className={`flex-1 min-w-0 flex items-center gap-2 px-3 py-3 min-h-11 transition-[color,background-color,border-color] duration-150 text-left ${isActive ? navActive : navIdle}`}
         >
-          {isActive ? <FolderOpen className="w-3.5 h-3.5 text-accent-primary flex-shrink-0" aria-hidden="true" /> : <Folder className="w-3.5 h-3.5 flex-shrink-0 text-text-muted" aria-hidden="true" />}
+          {isActive ? <AlbumOpen className="w-3.5 h-3.5 text-accent-primary flex-shrink-0" aria-hidden="true" /> : <Folder className="w-3.5 h-3.5 flex-shrink-0 text-text-muted" aria-hidden="true" />}
           <span className="flex-1 text-sm font-medium truncate">{p.name}</span>
           {p.isPublic && <Globe className="w-3 h-3 text-accent-secondary flex-shrink-0" aria-hidden="true" />}
           <span className={`text-xs font-tabular flex-shrink-0 ${isActive ? 'text-accent-primary' : 'text-text-muted'}`}>{p.count}</span>
         </button>
         <div className="hidden group-hover:flex items-center gap-0.5 pr-1 flex-shrink-0">
-          <button type="button" onClick={() => { setEditingPortfolioId(p.id); setEditingName(p.name); setEditingForSale(p.isPublic); }} className={portfolioIconBtnNeutral} title={t.collection.account.rename} aria-label={t.collection.account.rename}><Pencil className="w-3 h-3" aria-hidden="true" /></button>
-          <button type="button" onClick={() => handleDeletePortfolio(p.id)} className={portfolioIconBtnDanger} title={t.collection.account.delete} aria-label={t.collection.account.delete}><Trash2 className="w-3 h-3" aria-hidden="true" /></button>
+          <button type="button" onClick={() => { setEditingPortfolioId(p.id); setEditingName(p.name); setEditingForSale(p.isPublic); }} className={portfolioIconBtnNeutral} title={t.collection.account.rename} aria-label={t.collection.account.rename}><EditPencil className="w-3 h-3" aria-hidden="true" /></button>
+          <button type="button" onClick={() => handleDeletePortfolio(p.id)} className={portfolioIconBtnDanger} title={t.collection.account.delete} aria-label={t.collection.account.delete}><Trash className="w-3 h-3" aria-hidden="true" /></button>
         </div>
       </div>
     );
@@ -301,7 +297,7 @@ export function CollectionListView({
       return (
         <div className="collection-card-actions">
           <button type="button" onClick={handleDelete} disabled={deleting} aria-label={t.collection.actions.confirm} className="collection-card-actions__btn collection-card-actions__btn--danger disabled:opacity-40">
-            {deleting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
+            {deleting ? <Refresh className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
           </button>
           <button type="button" onClick={() => setDeleteId(null)} aria-label={t.common.cancel} className="collection-card-actions__btn"><X className="w-3.5 h-3.5" /></button>
         </div>
@@ -310,15 +306,15 @@ export function CollectionListView({
     return (
       <div className="collection-card-actions">
         <button type="button" onClick={() => onOpenEdit(card)} className="collection-card-actions__btn" title={t.collection.account.edit} aria-label={t.collection.account.edit}>
-          <Pencil className={compact ? 'w-4 h-4' : 'w-3.5 h-3.5'} />
+          <EditPencil className={compact ? 'w-4 h-4' : 'w-3.5 h-3.5'} />
         </button>
         {activePortfolio ? (
           <button type="button" onClick={() => handleRemoveCard(card.id)} disabled={isRemoving} className="collection-card-actions__btn--remove disabled:opacity-40" title={t.collection.toolbar.remove} aria-label={t.collection.toolbar.remove}>
-            {isRemoving ? <Loader2 className="w-3 h-3 animate-spin" /> : <><X className="w-3 h-3" aria-hidden="true" />{!compact && t.collection.toolbar.remove}</>}
+            {isRemoving ? <Refresh className="w-3 h-3 animate-spin" /> : <><X className="w-3 h-3" aria-hidden="true" />{!compact && t.collection.toolbar.remove}</>}
           </button>
         ) : (
           <button type="button" onClick={() => setDeleteId(card.id)} className="collection-card-actions__btn collection-card-actions__btn--danger" title={t.collection.account.delete} aria-label={t.collection.account.delete}>
-            <Trash2 className={compact ? 'w-4 h-4' : 'w-3.5 h-3.5'} />
+            <Trash className={compact ? 'w-4 h-4' : 'w-3.5 h-3.5'} />
           </button>
         )}
       </div>
@@ -347,7 +343,7 @@ export function CollectionListView({
           {activePortfolio ? (
             <>
               <button type="button" onClick={() => selectPortfolio(null)} className="text-text-muted font-normal hover:text-text-primary transition-colors whitespace-nowrap">{t.collection.title}</button>
-              <ChevronRight className="w-3.5 h-3.5 text-text-muted flex-shrink-0" aria-hidden="true" />
+              <NavArrowRight className="w-3.5 h-3.5 text-text-muted flex-shrink-0" aria-hidden="true" />
               <span className="truncate">{activePortfolio.name}</span>
             </>
           ) : t.collection.title}
@@ -357,7 +353,7 @@ export function CollectionListView({
     trailing: (
       <>
         <button type="button" onClick={onRefresh} disabled={loading} className="collection-action-pill btn-icon" title={t.collection.account.refresh} aria-label={t.collection.account.refresh}>
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+          <Refresh className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
         </button>
 
         <div className="relative z-40">
@@ -378,7 +374,7 @@ export function CollectionListView({
                 <span className="collection-account-trigger__initial">{userName[0]?.toUpperCase()}</span>
               )}
             </span>
-            <ChevronDown className={`w-3.5 h-3.5 text-text-muted flex-shrink-0 transition-transform duration-150 ${showPlan ? 'rotate-180' : ''}`} aria-hidden="true" />
+            <NavArrowDown className={`w-3.5 h-3.5 text-text-muted flex-shrink-0 transition-transform duration-150 ${showPlan ? 'rotate-180' : ''}`} aria-hidden="true" />
           </button>
 
           {showPlan && (
@@ -484,7 +480,7 @@ export function CollectionListView({
                 className="collection-filter-pill"
                 aria-pressed={!activePortfolioId}
               >
-                <LayoutGrid className="w-3.5 h-3.5 inline-block mr-1 align-[-2px]" aria-hidden="true" />
+                <ViewGrid className="w-3.5 h-3.5 inline-block mr-1 align-[-2px]" aria-hidden="true" />
                 {t.collection.filters.all}
                 <span className={`ml-1 font-tabular ${!activePortfolioId ? '' : 'opacity-70'}`}>{cards.length}</span>
               </button>
@@ -531,7 +527,7 @@ export function CollectionListView({
               onClick={() => selectPortfolio(null)}
               className={`w-full flex items-center gap-2 px-3 py-2.5 transition-[color,background-color,border-color] duration-150 ${!activePortfolioId ? navActive : navIdle}`}
             >
-              <LayoutGrid className={`w-3.5 h-3.5 flex-shrink-0 ${!activePortfolioId ? 'text-accent-primary' : 'text-text-muted'}`} aria-hidden="true" />
+              <ViewGrid className={`w-3.5 h-3.5 flex-shrink-0 ${!activePortfolioId ? 'text-accent-primary' : 'text-text-muted'}`} aria-hidden="true" />
               <span className="flex-1 text-sm text-left">{t.collection.filters.all}</span>
               <span className={`text-xs font-tabular ${!activePortfolioId ? 'text-accent-primary' : 'text-text-muted'}`}>{cards.length}</span>
             </button>
@@ -558,7 +554,7 @@ export function CollectionListView({
                   </label>
                   <div className="flex items-center gap-1 flex-shrink-0">
                     <button type="button" onClick={handleCreatePortfolio} disabled={portfolioActionLoading || !newPortfolioName.trim()} aria-label={t.collection.actions.confirm} className={portfolioIconBtnConfirm}>
-                      {portfolioActionLoading ? <Loader2 className="w-3 h-3 animate-spin" aria-hidden="true" /> : <Check className="w-3 h-3" aria-hidden="true" />}
+                      {portfolioActionLoading ? <Refresh className="w-3 h-3 animate-spin" aria-hidden="true" /> : <Check className="w-3 h-3" aria-hidden="true" />}
                     </button>
                     <button type="button" onClick={() => { setCreatingPortfolio(false); setNewPortfolioName(''); setNewPortfolioForSale(false); }} aria-label={t.common.cancel} className={portfolioIconBtnNeutral}><X className="w-3 h-3" aria-hidden="true" /></button>
                   </div>
@@ -567,7 +563,7 @@ export function CollectionListView({
                 {!canListPublic && (
                   <div className="flex items-center justify-end gap-1">
                     <button type="button" onClick={handleCreatePortfolio} disabled={portfolioActionLoading || !newPortfolioName.trim()} aria-label={t.collection.actions.confirm} className={portfolioIconBtnConfirm}>
-                      {portfolioActionLoading ? <Loader2 className="w-3 h-3 animate-spin" aria-hidden="true" /> : <Check className="w-3 h-3" aria-hidden="true" />}
+                      {portfolioActionLoading ? <Refresh className="w-3 h-3 animate-spin" aria-hidden="true" /> : <Check className="w-3 h-3" aria-hidden="true" />}
                     </button>
                     <button type="button" onClick={() => { setCreatingPortfolio(false); setNewPortfolioName(''); setNewPortfolioForSale(false); }} aria-label={t.common.cancel} className={portfolioIconBtnNeutral}><X className="w-3 h-3" aria-hidden="true" /></button>
                   </div>
@@ -696,7 +692,7 @@ export function CollectionListView({
                   aria-label="Grid view"
                   aria-pressed={displayMode === 'grid'}
                 >
-                  <LayoutGrid className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ViewGrid className="w-3.5 h-3.5" aria-hidden="true" />
                   <span className="collection-view-toggle__label">Vault</span>
                 </button>
               </div>
@@ -739,7 +735,7 @@ export function CollectionListView({
                         className="collection-action-pill disabled:opacity-40 flex-shrink-0"
                         aria-label={t.collection.toolbar.addCards}
                       >
-                        {addingCardKey === activePortfolio.id + card.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <><Plus className="w-3.5 h-3.5" aria-hidden="true" />Add</>}
+                        {addingCardKey === activePortfolio.id + card.id ? <Refresh className="w-3.5 h-3.5 animate-spin" /> : <><Plus className="w-3.5 h-3.5" aria-hidden="true" />Add</>}
                       </button>
                     </div>
                   ))}
@@ -751,7 +747,7 @@ export function CollectionListView({
           {/* API Error */}
           {apiError && (
             <div className="mb-4 flex items-center gap-2 panel border-l-[3px] border-l-accent-danger px-4 py-3" role="alert">
-              <AlertCircle className="w-4 h-4 text-accent-danger flex-shrink-0" aria-hidden="true" />
+              <WarningCircle className="w-4 h-4 text-accent-danger flex-shrink-0" aria-hidden="true" />
               <p className="text-accent-danger text-sm">{apiError}</p>
             </div>
           )}
@@ -924,15 +920,15 @@ export function CollectionListView({
                     </div>
                     <div className="collection-vault-card__actions">
                       <button type="button" onClick={() => onOpenEdit(card)} className="collection-action-pill flex-1 justify-center">
-                        <Pencil className="w-3 h-3 shrink-0" aria-hidden="true" /> {t.collection.account.edit}
+                        <EditPencil className="w-3 h-3 shrink-0" aria-hidden="true" /> {t.collection.account.edit}
                       </button>
                       {activePortfolio ? (
                         <button type="button" onClick={() => handleRemoveCard(card.id)} disabled={removingCardId === card.id} className="collection-action-pill flex-1 justify-center disabled:opacity-40 hover:border-accent-danger/40 hover:text-accent-danger">
-                          {removingCardId === card.id ? <Loader2 className="w-3 h-3 shrink-0 animate-spin" /> : <><X className="w-3 h-3 shrink-0" aria-hidden="true" />{t.collection.toolbar.remove}</>}
+                          {removingCardId === card.id ? <Refresh className="w-3 h-3 shrink-0 animate-spin" /> : <><X className="w-3 h-3 shrink-0" aria-hidden="true" />{t.collection.toolbar.remove}</>}
                         </button>
                       ) : (
                         <button type="button" onClick={() => setDeleteId(card.id)} className="collection-action-pill flex-1 justify-center hover:border-accent-danger/40 hover:text-accent-danger">
-                          <Trash2 className="w-3 h-3 shrink-0" aria-hidden="true" /> {t.collection.account.delete}
+                          <Trash className="w-3 h-3 shrink-0" aria-hidden="true" /> {t.collection.account.delete}
                         </button>
                       )}
                     </div>

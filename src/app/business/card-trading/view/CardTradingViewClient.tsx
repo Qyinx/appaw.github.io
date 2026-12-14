@@ -1,7 +1,8 @@
 'use client';
 
+import { Refresh } from 'iconoir-react';
 import React, { useEffect, useMemo, useState } from 'react';
-import { Loader2 } from 'lucide-react';
+
 import { useBrowserPathname } from '@/hooks/useBrowserPathname';
 import { fetchPublicMarketplaceCard } from '@/lib/marketplace/publicCards';
 import { CARD_TRADING_PLACEHOLDER_ID } from '@/lib/marketplace-card-trading-static';
@@ -55,7 +56,7 @@ export function CardTradingViewClient({ id: idProp = '' }: { id?: string }) {
   if (state.status === 'loading') {
     return (
       <div className="min-h-dvh bg-surface-bg flex items-center justify-center">
-        <Loader2 className="w-6 h-6 text-accent-secondary animate-spin" aria-label="Loading" />
+        <Refresh className="w-6 h-6 text-accent-secondary animate-spin" aria-label="Loading" />
       </div>
     );
   }

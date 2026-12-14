@@ -1,8 +1,9 @@
 'use client';
 
+import { ArrowRight } from 'iconoir-react';
 import React from 'react';
 import LocalLink from '@/components/LocalLink';
-import { ArrowRight } from 'lucide-react';
+
 import type { GuideContent } from '@/lib/guides/types';
 
 type GuideRelatedProps = {

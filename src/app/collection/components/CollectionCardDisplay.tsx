@@ -1,7 +1,8 @@
 'use client';
 
+import { Package } from 'iconoir-react';
 import React from 'react';
-import { Package } from 'lucide-react';
+
 import { useLanguage } from '@/context/LanguageContext';
 import type { CollectorCard, Portfolio } from '../types';
 import { resolveAbsoluteBackendUrl } from '../lib/cardImages';

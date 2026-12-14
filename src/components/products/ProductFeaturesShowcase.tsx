@@ -1,8 +1,9 @@
 'use client';
 
+import { NavArrowLeft, NavArrowRight, Pause, Play } from 'iconoir-react';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Image from 'next/image';
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+
 import { getImagePath } from '@/lib/utils';
 
 const CAROUSEL_INTERVAL = 4000;
@@ -115,7 +116,7 @@ export default function ProductFeaturesShowcase({
                   {feature}
                 </span>
                 {isActive && (
-                  <ChevronRight className="w-4 h-4 text-accent-structural flex-shrink-0" aria-hidden="true" />
+                  <NavArrowRight className="w-4 h-4 text-accent-structural flex-shrink-0" aria-hidden="true" />
                 )}
               </button>
             );
@@ -151,10 +152,10 @@ export default function ProductFeaturesShowcase({
           </span>
           <div className="flex items-center gap-2" role="group" aria-label="Feature navigation">
             <button type="button" onClick={prev} className="btn btn-secondary btn-icon" aria-label="Previous feature">
-              <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+              <NavArrowLeft className="w-4 h-4" aria-hidden="true" />
             </button>
             <button type="button" onClick={next} className="btn btn-secondary btn-icon" aria-label="Next feature">
-              <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              <NavArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
         </div>

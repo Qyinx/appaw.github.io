@@ -1,7 +1,8 @@
 'use client';
 
+import { ClipboardCheck, Clock, WarningTriangle } from 'iconoir-react';
 import React from 'react';
-import { AlertTriangle, Clock, PackageCheck } from 'lucide-react';
+
 import type { GradingSubmission } from '@/lib/grading/types';
 import type { Translations } from '@/i18n/en';
 
@@ -50,8 +51,8 @@ export default function SubmissionStatusBadges({ submission, copy, badgeRefs }: 
     icon: React.ComponentType<{ className?: string }>;
     label: string;
   }> = [
-    { key: 'problem', show: submission.problemOrder, tone: 'danger', icon: AlertTriangle, label: copy.problemOrder },
-    { key: 'hold', show: submission.accountingHold, tone: 'warn', icon: AlertTriangle, label: copy.accountingHold },
+    { key: 'problem', show: submission.problemOrder, tone: 'danger', icon: WarningTriangle, label: copy.problemOrder },
+    { key: 'hold', show: submission.accountingHold, tone: 'warn', icon: WarningTriangle, label: copy.accountingHold },
     {
       key: 'label',
       show: submission.readyForLabelReview && !submission.gradesReady,
@@ -59,7 +60,7 @@ export default function SubmissionStatusBadges({ submission, copy, badgeRefs }: 
       icon: Clock,
       label: copy.readyForLabelReview,
     },
-    { key: 'grades', show: submission.gradesReady, tone: 'success', icon: PackageCheck, label: copy.gradesReady },
+    { key: 'grades', show: submission.gradesReady, tone: 'success', icon: ClipboardCheck, label: copy.gradesReady },
   ];
 
   const visible = badges.filter((b) => b.show);

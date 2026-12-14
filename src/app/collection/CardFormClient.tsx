@@ -1,11 +1,12 @@
 'use client';
 
+import { WarningCircle } from 'iconoir-react';
 import React, { useState, useCallback, useEffect, useRef, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useLocalizedPath } from '@/hooks/useLocalizedPath';
 import { useLanguage } from '@/context/LanguageContext';
 import { useAuth0 } from '@auth0/auth0-react';
-import { AlertCircle } from 'lucide-react';
+
 import {
   joinBackendUrl,
   type CollectorCard,
@@ -294,7 +295,7 @@ function CardFormInner({ cardId: cardIdProp }: CardFormClientProps) {
     return (
       <div className="min-h-dvh bg-surface-bg collection-workspace flex items-center justify-center p-4">
         <div className="panel max-w-md w-full p-6 border-l-[3px] border-l-accent-danger text-center">
-          <AlertCircle className="w-6 h-6 text-accent-danger mx-auto mb-3" aria-hidden="true" />
+          <WarningCircle className="w-6 h-6 text-accent-danger mx-auto mb-3" aria-hidden="true" />
           <p className="text-accent-danger text-sm mb-4">{dataError}</p>
           <button type="button" onClick={() => router.push(localize('/collection/list'))} className="collection-action-pill collection-action-pill--block min-h-11 w-full">
             {t.common.back}

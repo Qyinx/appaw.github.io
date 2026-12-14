@@ -1,10 +1,11 @@
 'use client';
 
+import { Check, Combine, DashboardSpeed, Eye, Globe, Hashtag, Label, NavArrowDown, OpenNewWindow, Package, Search, ShareIos, Shield, ShoppingBag, Sort, X, ZoomIn } from 'iconoir-react';
 import React, { useRef, useState, useEffect, useMemo, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import LocalLink from '@/components/LocalLink';
-import { Search, ArrowUpDown, ChevronDown, X, Package, Eye, ExternalLink, Hash, Globe, Tag, ZoomIn, Layers, Share2, Check, ShoppingBag, Tag as TagIcon, Shield, Gauge } from 'lucide-react';
+
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import { useLanguage } from '@/context/LanguageContext';
@@ -78,7 +79,7 @@ function TradingGuide({ guide, registerActivate }: {
                 : 'bg-surface-panel text-text-muted hover:text-text-primary hover:bg-surface-raised'
             }`}
           >
-            <TagIcon className="w-4 h-4" />
+            <Label className="w-4 h-4" />
             {guide.sellTab}
           </button>
         </div>
@@ -128,7 +129,7 @@ function TradingGuide({ guide, registerActivate }: {
                       onClick={() => setOpenFaq(openFaq === i ? null : i)}
                     >
                       <span className="text-text-primary text-sm font-medium leading-snug">{item.q}</span>
-                      <ChevronDown
+                      <NavArrowDown
                         className="flex-shrink-0 w-4 h-4 text-text-muted transition-transform duration-300"
                         style={{ transform: openFaq === i ? 'rotate(180deg)' : 'rotate(0deg)' }}
                       />
@@ -161,7 +162,7 @@ function WhyAppaw({ labels, onSeeCommission }: {
   const pillarMeta = [
     { icon: Shield, accent: 'var(--accent-primary)', link: '/products/psa-protectors' as string | null },
     { icon: Eye,    accent: 'var(--accent-secondary)', link: null },
-    { icon: Tag,    accent: 'var(--accent-success)', link: '#consign' as string | null },
+    { icon: Label,    accent: 'var(--accent-success)', link: '#consign' as string | null },
     { icon: Check,  accent: 'var(--accent-warn)', link: null },
   ];
 
@@ -216,7 +217,7 @@ function WhyAppaw({ labels, onSeeCommission }: {
                       style={{ color: accent }}
                     >
                       {p.linkText}
-                      <ExternalLink className="w-3 h-3" />
+                      <OpenNewWindow className="w-3 h-3" />
                     </button>
                   ) : (
                     <LocalLink
@@ -225,7 +226,7 @@ function WhyAppaw({ labels, onSeeCommission }: {
                       style={{ color: accent }}
                     >
                       {p.linkText}
-                      <ExternalLink className="w-3 h-3" />
+                      <OpenNewWindow className="w-3 h-3" />
                     </LocalLink>
                   )
                 )}
@@ -333,13 +334,13 @@ function CardDetailModal({ card, labels, onClose }: { card: TradingCard; labels:
   }, [onClose]);
 
   const infoRows: { icon: React.ReactNode; label: string; value: string }[] = [
-    { icon: <Tag className="w-3.5 h-3.5" />, label: labels.card.company, value: activeCard.company },
-    { icon: <Hash className="w-3.5 h-3.5" />, label: labels.card.grade, value: formatGrade(activeCard.grade, activeCard.isBlackLabel) },
-    { icon: <Hash className="w-3.5 h-3.5" />, label: labels.card.year, value: String(activeCard.year) },
-    ...(activeCard.set ? [{ icon: <ExternalLink className="w-3.5 h-3.5" />, label: labels.card.set, value: activeCard.set }] : []),
-    ...(activeCard.number ? [{ icon: <Hash className="w-3.5 h-3.5" />, label: labels.card.number, value: activeCard.number }] : []),
+    { icon: <Label className="w-3.5 h-3.5" />, label: labels.card.company, value: activeCard.company },
+    { icon: <Hashtag className="w-3.5 h-3.5" />, label: labels.card.grade, value: formatGrade(activeCard.grade, activeCard.isBlackLabel) },
+    { icon: <Hashtag className="w-3.5 h-3.5" />, label: labels.card.year, value: String(activeCard.year) },
+    ...(activeCard.set ? [{ icon: <OpenNewWindow className="w-3.5 h-3.5" />, label: labels.card.set, value: activeCard.set }] : []),
+    ...(activeCard.number ? [{ icon: <Hashtag className="w-3.5 h-3.5" />, label: labels.card.number, value: activeCard.number }] : []),
     ...(card.language ? [{ icon: <Globe className="w-3.5 h-3.5" />, label: labels.card.language, value: card.language }] : []),
-    ...(activeCard.certNumber ? [{ icon: <Hash className="w-3.5 h-3.5" />, label: labels.card.cert, value: activeCard.certNumber }] : []),
+    ...(activeCard.certNumber ? [{ icon: <Hashtag className="w-3.5 h-3.5" />, label: labels.card.cert, value: activeCard.certNumber }] : []),
   ];
 
   if (!mounted) return null;
@@ -376,13 +377,13 @@ function CardDetailModal({ card, labels, onClose }: { card: TradingCard; labels:
                 ? 'bg-emerald-500/20 text-emerald-400'
                 : 'bg-surface-raised hover:bg-surface-raised text-text-secondary hover:text-text-primary'
             }`}>
-            {copied ? <Check className="w-4 h-4" /> : <Share2 className="w-4 h-4" />}
+            {copied ? <Check className="w-4 h-4" /> : <ShareIos className="w-4 h-4" />}
           </button>
           {/* Open full page — carries ?card=N so the detail page pre-selects the right card */}
           <LocalLink href={`/business/card-trading/${card.id}/${selectedBundleIdx > 0 ? `?card=${selectedBundleIdx}` : ''}`}
             title={labels.detail?.viewPage ?? 'View full page'}
             className="min-h-11 min-w-11 flex items-center justify-center border border-border-default bg-surface-raised hover:bg-surface-raised text-text-secondary hover:text-text-primary transition-[color,background-color,border-color,opacity,transform,box-shadow]">
-            <ExternalLink className="w-4 h-4" />
+            <OpenNewWindow className="w-4 h-4" />
           </LocalLink>
           {/* Close */}
           <button
@@ -413,7 +414,7 @@ function CardDetailModal({ card, labels, onClose }: { card: TradingCard; labels:
               </div>
               {isBundle && (
                 <div className="flex items-center gap-1 px-2.5 h-7 bg-accent-cta text-accent-cta-ink border border-border-strong">
-                  <Layers className="w-3 h-3" />
+                  <Combine className="w-3 h-3" />
                   <span className="text-xs font-extrabold leading-none">{labels.bundle.fullSet}</span>
                 </div>
               )}
@@ -510,7 +511,7 @@ function CardDetailModal({ card, labels, onClose }: { card: TradingCard; labels:
             {isBundle && card.bundleCards && (
               <div className="flex items-center gap-2 mb-5">
                 <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-surface-raised border border-border-default">
-                  <Layers className="w-3.5 h-3.5 text-accent-brand" />
+                  <Combine className="w-3.5 h-3.5 text-accent-brand" />
                   <span className="text-accent-brand text-xs font-bold">{labels.bundle.fullSet} · {allInBundle.length} {labels.bundle.cards}</span>
                 </div>
                 <span className="text-text-muted text-xs italic">{labels.bundle.setOnly}</span>
@@ -604,7 +605,7 @@ function CardDetailModal({ card, labels, onClose }: { card: TradingCard; labels:
                               : 'bg-surface-raised text-text-muted hover:bg-surface-raised hover:text-text-secondary'
                           }`}
                         >
-                          <ExternalLink className="w-3 h-3" />
+                          <OpenNewWindow className="w-3 h-3" />
                         </LocalLink>
                       </button>
                     );
@@ -952,9 +953,9 @@ export default function CardTradingPage() {
             aria-expanded={showSort}
             aria-haspopup="listbox"
           >
-            <ArrowUpDown className="w-3.5 h-3.5" aria-hidden="true" />
+            <Sort className="w-3.5 h-3.5" aria-hidden="true" />
             <span className="hidden sm:inline max-w-[9rem] truncate">{activeSortLabel}</span>
-            <ChevronDown className={`w-3 h-3 transition-transform ${showSort ? 'rotate-180' : ''}`} aria-hidden="true" />
+            <NavArrowDown className={`w-3 h-3 transition-transform ${showSort ? 'rotate-180' : ''}`} aria-hidden="true" />
           </button>
           {showSort ? (
             <div
@@ -1070,7 +1071,7 @@ return (
             </p>
             <div className="flex flex-wrap items-center gap-3">
               <button type="button" onClick={handleSeeCommission} className="btn btn-primary">
-                <TagIcon className="w-4 h-4" aria-hidden="true" />
+                <Label className="w-4 h-4" aria-hidden="true" />
                 {mp.hero.linkConsign}
               </button>
               <a href="#consign" className="btn btn-secondary">
@@ -1082,7 +1083,7 @@ return (
                 {mp.hero.linkProtectors}
               </LocalLink>
               <LocalLink href="/tools/card-centering" className="hidden md:inline-flex btn btn-secondary">
-                <Gauge className="w-4 h-4" aria-hidden="true" />
+                <DashboardSpeed className="w-4 h-4" aria-hidden="true" />
                 {mp.hero.linkCentering}
               </LocalLink>
             </div>
@@ -1163,7 +1164,7 @@ return (
                     {isBundle && (
                       <div className="absolute bottom-2 left-2 flex items-center gap-1.5 z-10">
                         <div className="h-6 flex items-center gap-1 px-2 border border-border-strong bg-accent-cta text-accent-cta-ink">
-                          <Layers className="w-3 h-3" aria-hidden="true" />
+                          <Combine className="w-3 h-3" aria-hidden="true" />
                           <span className="font-mono text-xs font-bold uppercase tracking-wider leading-none">{mp.bundle.fullSet}</span>
                         </div>
                         <div className="h-6 flex items-center px-1.5 border border-border-default bg-surface-panel">

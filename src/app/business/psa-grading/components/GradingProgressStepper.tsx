@@ -1,19 +1,8 @@
 'use client';
 
+import { BadgeCheck, ClipboardCheck, Combine, Medal, MultiplePages, Package, PageSearch, SafeOpen, Send, ShieldCheck, TaskList } from 'iconoir-react';
 import React, { useEffect, useRef } from 'react';
-import {
-  Award,
-  BadgeCheck,
-  ClipboardList,
-  FileStack,
-  Layers,
-  Package,
-  PackageCheck,
-  PackageOpen,
-  ScanSearch,
-  Send,
-  ShieldCheck,
-} from 'lucide-react';
+
 import type { GradingProgressStep, GradingSubmission } from '@/lib/grading/types';
 import { submissionProgressPercent } from '@/lib/grading/mock-data';
 import Stepper, { type StepperItem, type StepperPhase } from '@/components/ui/Stepper';
@@ -36,17 +25,17 @@ type Props = {
 };
 
 const STEP_ICONS: Record<string, React.ReactNode> = {
-  'appaw-recorded': <ClipboardList className="w-4 h-4" aria-hidden="true" />,
+  'appaw-recorded': <TaskList className="w-4 h-4" aria-hidden="true" />,
   'appaw-sent-psa': <Send className="w-4 h-4" aria-hidden="true" />,
   'psa-1': <Package className="w-4 h-4" aria-hidden="true" />,
-  'psa-2': <FileStack className="w-4 h-4" aria-hidden="true" />,
-  'psa-3': <ScanSearch className="w-4 h-4" aria-hidden="true" />,
-  'psa-4': <Award className="w-4 h-4" aria-hidden="true" />,
-  'psa-5': <Layers className="w-4 h-4" aria-hidden="true" />,
+  'psa-2': <MultiplePages className="w-4 h-4" aria-hidden="true" />,
+  'psa-3': <PageSearch className="w-4 h-4" aria-hidden="true" />,
+  'psa-4': <Medal className="w-4 h-4" aria-hidden="true" />,
+  'psa-5': <Combine className="w-4 h-4" aria-hidden="true" />,
   'psa-6': <ShieldCheck className="w-4 h-4" aria-hidden="true" />,
   'psa-7': <BadgeCheck className="w-4 h-4" aria-hidden="true" />,
-  'psa-8': <PackageCheck className="w-4 h-4" aria-hidden="true" />,
-  'appaw-pickup': <PackageOpen className="w-4 h-4" aria-hidden="true" />,
+  'psa-8': <ClipboardCheck className="w-4 h-4" aria-hidden="true" />,
+  'appaw-pickup': <SafeOpen className="w-4 h-4" aria-hidden="true" />,
 };
 
 function stepPhase(step: GradingProgressStep): StepperPhase {

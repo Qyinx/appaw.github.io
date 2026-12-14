@@ -1,7 +1,8 @@
 'use client';
 
+import { ArrowRight, Globe, MapPin, Shop } from 'iconoir-react';
 import React, { useRef, useState, useEffect } from 'react';
-import { ArrowRight, MapPin, Globe, Store } from 'lucide-react';
+
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faInstagram, faEtsy, faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import { useLanguage } from '@/context/LanguageContext';
@@ -93,7 +94,7 @@ export default function RetailPartners() {
               <div className="flex flex-col min-w-0">
                 <div className="flex flex-wrap items-center gap-2 mb-5">
                   <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.22em] font-bold px-3 py-1 border border-accent-brand/30 text-accent-brand bg-accent-brand/10">
-                    <Store className="w-3 h-3" />
+                    <Shop className="w-3 h-3" />
                     {t.retailPartners?.tags?.main ?? t.retailPartners?.tags?.authorized ?? 'Main location'}
                   </span>
                 </div>
@@ -126,7 +127,7 @@ export default function RetailPartners() {
                     className="btn btn-secondary w-fit"
                   >
                     <FontAwesomeIcon icon={faInstagram} className="w-4 h-4" />
-                    {t.retailPartners?.visitStore ?? 'Visit Store'}
+                    {t.retailPartners?.visitStore ?? 'Visit Shop'}
                   </a>
                 </div>
               </div>

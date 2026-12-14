@@ -1,7 +1,8 @@
 'use client';
 
+import { Globe, Lock, Package } from 'iconoir-react';
 import React from 'react';
-import { Globe, Lock, Package } from 'lucide-react';
+
 import LocalLink from '@/components/LocalLink';
 import { useLanguage } from '@/context/LanguageContext';
 import { useSubHeader } from '@/hooks/useSubHeader';

@@ -1,5 +1,6 @@
-import type { LucideIcon } from 'lucide-react';
-import { Box, CheckCircle, Layers, Shield, Sun, Weight } from 'lucide-react';
+import { Box, CheckCircle, Combine, Shield, SunLight, Weight } from 'iconoir-react';
+import type { IconoirIcon } from '@/types/iconoir';
+
 import type { Translations } from '@/i18n';
 
 export type ProtectorSpecId =
@@ -12,7 +13,7 @@ export type ProtectorSpecId =
 
 export interface ProtectorSpecItem {
   id: ProtectorSpecId;
-  icon: LucideIcon;
+  icon: IconoirIcon;
   label: string;
   value: string;
   description: string;
@@ -27,11 +28,11 @@ const SPEC_ORDER: ProtectorSpecId[] = [
   'closure',
 ];
 
-const SPEC_ICONS: Record<ProtectorSpecId, LucideIcon> = {
+const SPEC_ICONS: Record<ProtectorSpecId, IconoirIcon> = {
   size: Box,
   weight: Weight,
-  materials: Layers,
-  uvProtection: Sun,
+  materials: Combine,
+  uvProtection: SunLight,
   compatibility: CheckCircle,
   closure: Shield,
 };

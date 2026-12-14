@@ -1,8 +1,9 @@
 'use client';
 
+import { Calendar } from 'iconoir-react';
 import React, { useMemo, useState } from 'react';
 import LocalLink from '@/components/LocalLink';
-import { CalendarDays } from 'lucide-react';
+
 import Reveal from '@/components/ui/Reveal';
 import { useRevealOnScroll } from '@/hooks/useRevealOnScroll';
 import {
@@ -144,7 +145,7 @@ export default function PsaGradingFaqSection({ copy }: Props) {
 
         <div className="panel-raised mt-10 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-start gap-3 min-w-0">
-            <CalendarDays className="w-6 h-6 text-accent-secondary shrink-0 mt-0.5" aria-hidden="true" />
+            <Calendar className="w-6 h-6 text-accent-secondary shrink-0 mt-0.5" aria-hidden="true" />
             <div>
               <h3 className="font-display font-bold text-text-primary">{copy.cta.title}</h3>
               <p className="text-sm text-text-secondary mt-1 leading-relaxed">{copy.cta.body}</p>
@@ -168,7 +169,7 @@ export default function PsaGradingFaqSection({ copy }: Props) {
               rel="noopener noreferrer"
               className="btn btn-primary min-h-[44px]"
             >
-              <CalendarDays className="w-4 h-4" aria-hidden="true" />
+              <Calendar className="w-4 h-4" aria-hidden="true" />
               <span>{copy.cta.book}</span>
             </a>
             <LocalLink href="/guides/psa-grading-standards/" className="btn btn-secondary min-h-[44px]">

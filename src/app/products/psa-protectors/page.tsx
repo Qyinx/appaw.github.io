@@ -1,8 +1,9 @@
 'use client';
 
+import { ArrowRight, NavArrowDown, NavArrowRight } from 'iconoir-react';
 import React, { useState } from 'react';
 import LocalLink from '@/components/LocalLink';
-import { ChevronRight, ChevronDown, ArrowRight } from 'lucide-react';
+
 import { useLanguage } from '@/context/LanguageContext';
 import { en } from '@/i18n';
 import RetailPartners from '@/components/RetailPartners';
@@ -80,7 +81,7 @@ function FaqAccordion({
               >
                 {item.q}
               </span>
-              <ChevronDown
+              <NavArrowDown
                 className={`flex-shrink-0 w-4 h-4 mt-0.5 transition-[transform,color] duration-300 ${isOpen ? 'text-accent-brand rotate-180' : 'text-text-muted rotate-0'}`}
               />
             </button>
@@ -322,7 +323,7 @@ export default function PSAProtectorPage() {
             </p>
             <LocalLink href="/tools/card-centering" className="btn btn-secondary">
               {centeringCrossLink.cta}
-              <ChevronRight className="w-4 h-4" />
+              <NavArrowRight className="w-4 h-4" />
             </LocalLink>
           </div>
         </div>

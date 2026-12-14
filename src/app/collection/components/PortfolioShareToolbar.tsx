@@ -1,7 +1,8 @@
 'use client';
 
+import { Download, Link, Refresh } from 'iconoir-react';
 import React, { useCallback, useState } from 'react';
-import { Download, Link2, Loader2 } from 'lucide-react';
+
 import { useLanguage } from '@/context/LanguageContext';
 import type { CollectorCard } from '@/app/collection/types';
 import type { MemberLevel } from '@/app/collection/components/shared';
@@ -90,7 +91,7 @@ export function PortfolioShareToolbar({
           className={`collection-action-pill ${linkCopied ? 'collection-action-pill--success' : ''}`}
           aria-pressed={linkCopied}
         >
-          <Link2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          <Link className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           {linkCopied ? t.collection.portfolio.linkCopied : t.collection.portfolio.copyLink}
         </button>
 
@@ -105,7 +106,7 @@ export function PortfolioShareToolbar({
               : t.collection.wts.downloadCollage}
           >
             {collageLoading ? (
-              <Loader2 className="w-3.5 h-3.5 shrink-0 animate-spin" aria-hidden="true" />
+              <Refresh className="w-3.5 h-3.5 shrink-0 animate-spin" aria-hidden="true" />
             ) : (
               <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             )}

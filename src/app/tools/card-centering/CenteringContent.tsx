@@ -1,7 +1,8 @@
 'use client';
 
+import { ArrowRight, DashboardSpeed, FrameSelect, MediaImage, OpenNewWindow, Settings } from 'iconoir-react';
 import React, { useEffect, useRef } from 'react';
-import { ImageUp, SlidersHorizontal, Frame, Gauge, ExternalLink, ArrowRight } from 'lucide-react';
+
 import LocalLink from '@/components/LocalLink';
 import GuideFaq from '@/components/guides/GuideFaq';
 import CenteringFollowCta from './CenteringFollowCta';
@@ -10,7 +11,7 @@ import { useCenteringGuide } from './CenteringGuideContext';
 import { STEP_COUNT, centeringHowToSteps } from './centering-guide';
 import styles from './card-centering.module.css';
 
-const STEP_ICONS = [ImageUp, SlidersHorizontal, Frame, Gauge] as const;
+const STEP_ICONS = [MediaImage, Settings, FrameSelect, DashboardSpeed] as const;
 
 const STEP_THEMES = [
   { accent: 'var(--accent-warn)', glow: 'color-mix(in srgb, var(--accent-warn) 14%, transparent)', border: 'color-mix(in srgb, var(--accent-warn) 28%, transparent)', variant: 'upload' as const },
@@ -148,7 +149,7 @@ function HowToSteps({
       <ol className={styles.stepGrid}>
         {steps.map((step, i) => {
           const theme = STEP_THEMES[i] ?? STEP_THEMES[0];
-          const Icon = STEP_ICONS[i] ?? ImageUp;
+          const Icon = STEP_ICONS[i] ?? MediaImage;
           const n = String(i + 1).padStart(2, '0');
           const stepState = getStepState(i);
 
@@ -226,7 +227,7 @@ function CenteringReferences({
                 className={styles.referenceLink}
               >
                 <span>{source.label}</span>
-                <ExternalLink className={styles.referenceExternalIcon} strokeWidth={2} aria-hidden="true" />
+                <OpenNewWindow className={styles.referenceExternalIcon} strokeWidth={2} aria-hidden="true" />
               </a>
             </li>
           ))}

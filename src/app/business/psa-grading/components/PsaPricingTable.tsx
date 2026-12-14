@@ -1,7 +1,8 @@
 'use client';
 
+import { Calendar } from 'iconoir-react';
 import React, { useState } from 'react';
-import { CalendarDays } from 'lucide-react';
+
 import { formatHkd } from '@/lib/grading/admin-format';
 import { planPricingAccent } from '@/lib/grading/plan-accent';
 import {
@@ -244,7 +245,7 @@ export default function PsaPricingTable({ copy }: Props) {
           rel="noopener noreferrer"
           className="btn btn-primary shrink-0 min-h-[44px]"
         >
-          <CalendarDays className="w-4 h-4" aria-hidden="true" />
+          <Calendar className="w-4 h-4" aria-hidden="true" />
           <span>{pricingText(copy, 'ctaBook')}</span>
         </a>
       </div>

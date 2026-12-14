@@ -1,7 +1,8 @@
 'use client';
 
+import { NavArrowDown } from 'iconoir-react';
 import React, { useId, type ReactNode } from 'react';
-import { ChevronDown } from 'lucide-react';
+
 
 type GuideFaqItemProps = {
   itemId: string;
@@ -38,7 +39,7 @@ export default function GuideFaqItem({
           <span className="guide-faq__index">{indexLabel}</span>
           <span className="guide-faq__question">{question}</span>
           <span className="guide-faq__chevron-wrap" aria-hidden="true">
-            <ChevronDown className="guide-faq__chevron" strokeWidth={2.5} />
+            <NavArrowDown className="guide-faq__chevron" strokeWidth={2.5} />
           </span>
         </button>
       </h3>

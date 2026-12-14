@@ -1,7 +1,8 @@
 'use client';
 
+import { ArrowRight } from 'iconoir-react';
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+
 import LocalLink from '@/components/LocalLink';
 import Reveal from '@/components/ui/Reveal';
 import { useRevealOnScroll } from '@/hooks/useRevealOnScroll';

@@ -1,9 +1,10 @@
 'use client';
 
+import { ArrowRight, Flash, Group, Heart, Medal } from 'iconoir-react';
 import React from 'react';
 import Image from 'next/image';
 import LocalLink from '@/components/LocalLink';
-import { Award, Heart, Users, Zap, ArrowRight } from 'lucide-react';
+
 import { useLanguage } from '@/context/LanguageContext';
 import { getImagePath } from '@/lib/utils';
 import Reveal, { MotionStagger } from '@/components/ui/Reveal';
@@ -19,10 +20,10 @@ export default function AboutPage() {
   const trustReveal = useRevealOnScroll<HTMLElement>();
 
   const values = [
-    { icon: Award, number: '01', title: t.about.values.quality.title,   description: t.about.values.quality.description,   accent: 'text-accent-link border-accent-link/30 bg-accent-link/10' },
+    { icon: Medal, number: '01', title: t.about.values.quality.title,   description: t.about.values.quality.description,   accent: 'text-accent-link border-accent-link/30 bg-accent-link/10' },
     { icon: Heart, number: '02', title: t.about.values.integrity.title,  description: t.about.values.integrity.description,  accent: 'text-accent-brand border-accent-brand/30 bg-accent-brand/10' },
-    { icon: Zap,   number: '03', title: t.about.values.passion.title,    description: t.about.values.passion.description,    accent: 'text-accent-link border-accent-link/30 bg-accent-link/10' },
-    { icon: Users, number: '04', title: t.about.values.service.title,    description: t.about.values.service.description,    accent: 'text-accent-link border-accent-link/30 bg-accent-link/10' },
+    { icon: Flash,   number: '03', title: t.about.values.passion.title,    description: t.about.values.passion.description,    accent: 'text-accent-link border-accent-link/30 bg-accent-link/10' },
+    { icon: Group, number: '04', title: t.about.values.service.title,    description: t.about.values.service.description,    accent: 'text-accent-link border-accent-link/30 bg-accent-link/10' },
   ];
 
   return (

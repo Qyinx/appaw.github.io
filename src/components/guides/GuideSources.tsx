@@ -1,5 +1,6 @@
+import { OpenNewWindow } from 'iconoir-react';
 import React from 'react';
-import { ExternalLink } from 'lucide-react';
+
 import type { GuideSourceLink } from '@/lib/guides/types';
 
 type GuideSourcesProps = {
@@ -25,7 +26,7 @@ export default function GuideSources({ sources, label }: GuideSourcesProps) {
               <span className="text-xs font-mono leading-snug text-text-secondary group-hover:text-accent-secondary">
                 {source.label}
               </span>
-              <ExternalLink
+              <OpenNewWindow
                 className="w-3.5 h-3.5 shrink-0 text-text-muted group-hover:text-accent-secondary"
                 aria-hidden="true"
               />

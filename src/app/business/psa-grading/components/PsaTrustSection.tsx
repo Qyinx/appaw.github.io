@@ -1,7 +1,8 @@
 'use client';
 
+import { Eye, MapPin, Search } from 'iconoir-react';
 import React from 'react';
-import { Eye, MapPin, Search } from 'lucide-react';
+
 import Reveal from '@/components/ui/Reveal';
 import { useRevealOnScroll } from '@/hooks/useRevealOnScroll';
 import type { Translations } from '@/i18n/en';

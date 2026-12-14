@@ -1,7 +1,8 @@
 'use client';
 
+import { DashboardSpeed, Microscope, ShieldAlert } from 'iconoir-react';
 import React from 'react';
-import { Gauge, ShieldAlert, Microscope } from 'lucide-react';
+
 import Reveal from '@/components/ui/Reveal';
 import { useRevealOnScroll } from '@/hooks/useRevealOnScroll';
 import type { Translations } from '@/i18n/en';
@@ -14,7 +15,7 @@ type Props = {
   omitHeader?: boolean;
 };
 
-const ICONS = [Microscope, ShieldAlert, Gauge] as const;
+const ICONS = [Microscope, ShieldAlert, DashboardSpeed] as const;
 
 export default function PsaAdvisorSection({ copy, omitHeader = false }: Props) {
   const reveal = useRevealOnScroll<HTMLDivElement>({ threshold: 0.08 });

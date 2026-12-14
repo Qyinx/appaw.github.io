@@ -1,7 +1,8 @@
 'use client';
 
+import { ArrowLeft, Calendar } from 'iconoir-react';
 import React from 'react';
-import { ArrowLeft, CalendarDays } from 'lucide-react';
+
 import { useLanguage } from '@/context/LanguageContext';
 import LocalLink from '@/components/LocalLink';
 import PsaGradingHero from '../components/PsaGradingHero';
@@ -25,7 +26,7 @@ export default function PsaGradingAdvisorClient() {
           rel="noopener noreferrer"
           className="btn btn-primary min-h-[44px]"
         >
-          <CalendarDays className="w-4 h-4" aria-hidden="true" />
+          <Calendar className="w-4 h-4" aria-hidden="true" />
           <span>{copy.hero.ctaBook}</span>
         </a>
         <LocalLink href="/business/psa-grading/" className="btn btn-secondary min-h-[44px]">
@@ -52,7 +53,7 @@ export default function PsaGradingAdvisorClient() {
           rel="noopener noreferrer"
           className="btn btn-primary w-full min-h-[44px]"
         >
-          <CalendarDays className="w-4 h-4" aria-hidden="true" />
+          <Calendar className="w-4 h-4" aria-hidden="true" />
           <span>{copy.mobileSticky.book}</span>
         </a>
       </div>

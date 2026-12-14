@@ -1,8 +1,9 @@
 'use client';
 
+import { ArrowRight } from 'iconoir-react';
 import React from 'react';
 import LocalLink from '@/components/LocalLink';
-import { ArrowRight } from 'lucide-react';
+
 import { useLanguage } from '@/context/LanguageContext';
 import { getAllGuides } from '@/lib/guides/registry';
 import Reveal, { MotionStagger } from '@/components/ui/Reveal';

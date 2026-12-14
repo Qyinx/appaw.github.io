@@ -1,7 +1,8 @@
 'use client';
 
+import { ChatBubble, Globe, Package, RefreshDouble } from 'iconoir-react';
 import React, { useMemo, useState } from 'react';
-import { Globe, MessageCircle, Package, RotateCcw } from 'lucide-react';
+
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import HeroStamp from '@/components/ui/HeroStamp';
@@ -60,7 +61,7 @@ function PublicCardImage({ card }: { card: PublicCard }) {
           title={showBack ? t.collection.wts.showFront : t.collection.wts.showBack}
           aria-label={showBack ? t.collection.wts.showFront : t.collection.wts.showBack}
         >
-          <RotateCcw className="w-3.5 h-3.5" />
+          <RefreshDouble className="w-3.5 h-3.5" />
         </button>
       )}
     </div>
@@ -283,7 +284,7 @@ export function PublicPortfolioView({ portfolio }: PublicPortfolioViewProps) {
               rel="noopener noreferrer"
               className="collection-action-pill collection-action-pill--primary shadow-lg"
             >
-              <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <ChatBubble className="w-4 h-4 shrink-0" aria-hidden="true" />
               {t.collection.wts.contactSeller}
             </a>
           </div>

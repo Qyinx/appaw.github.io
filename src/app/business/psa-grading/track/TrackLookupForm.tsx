@@ -1,7 +1,8 @@
 'use client';
 
+import { Refresh, Search, WarningCircle } from 'iconoir-react';
 import React, { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef } from 'react';
-import { Loader2, Search, AlertCircle } from 'lucide-react';
+
 import type { Translations } from '@/i18n/en';
 import LocalLink from '@/components/LocalLink';
 import TurnstileWidget from '@/components/TurnstileWidget';
@@ -211,7 +212,7 @@ const TrackLookupForm = forwardRef<TrackLookupFormHandle, Props>(function TrackL
             className="btn btn-primary w-full min-h-[44px] inline-flex items-center justify-center gap-2 !whitespace-normal normal-case tracking-normal font-sans text-sm text-center disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {state === 'loading' ? (
-              <Loader2 className="w-4 h-4 shrink-0 animate-spin" aria-hidden="true" />
+              <Refresh className="w-4 h-4 shrink-0 animate-spin" aria-hidden="true" />
             ) : (
               <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
             )}
@@ -248,7 +249,7 @@ const TrackLookupForm = forwardRef<TrackLookupFormHandle, Props>(function TrackL
             role="alert"
             className="flex gap-3 p-4 border border-accent-danger/30 bg-accent-danger/5 text-text-primary"
           >
-            <AlertCircle className="w-5 h-5 shrink-0 text-accent-danger mt-0.5" aria-hidden="true" />
+            <WarningCircle className="w-5 h-5 shrink-0 text-accent-danger mt-0.5" aria-hidden="true" />
             <div>
               <p className="font-medium">{copy.notFoundTitle}</p>
               <p className="text-sm text-text-secondary mt-1">{copy.notFoundBody}</p>

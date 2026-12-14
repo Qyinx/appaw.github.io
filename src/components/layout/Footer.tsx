@@ -1,14 +1,22 @@
 'use client';
 
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import LocalLink from '@/components/LocalLink';
 import { useLanguage } from '@/context/LanguageContext';
 import { COMPANY } from '@/lib/company';
 import { getImagePath } from '@/lib/utils';
 
+const CHROMELESS_PREFIX = '/poku/dashboard/oripa-column';
+
 export default function Footer() {
+  const pathname = usePathname();
   const { t } = useLanguage();
   const year = new Date().getFullYear();
+
+  if (pathname?.startsWith(CHROMELESS_PREFIX)) {
+    return null;
+  }
 
   return (
     <footer className="site-footer">

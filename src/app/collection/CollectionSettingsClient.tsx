@@ -1,9 +1,10 @@
 'use client';
 
+import { ArrowLeft, Check, Refresh } from 'iconoir-react';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth0 } from '@auth0/auth0-react';
-import { ArrowLeft, Check, Loader2 } from 'lucide-react';
+
 import HeroStamp from '@/components/ui/HeroStamp';
 import { useLanguage } from '@/context/LanguageContext';
 import { useLocalizedPath } from '@/hooks/useLocalizedPath';
@@ -165,7 +166,7 @@ export default function CollectionSettingsClient() {
         className="collection-action-pill collection-action-pill--primary min-h-11 px-3 flex-shrink-0 disabled:opacity-45"
       >
         {saving ? (
-          <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" aria-hidden="true" />
+          <Refresh className="w-3.5 h-3.5 animate-spin shrink-0" aria-hidden="true" />
         ) : (
           <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
         )}
@@ -324,7 +325,7 @@ export default function CollectionSettingsClient() {
                 className="collection-action-pill collection-action-pill--primary collection-action-pill--block sm:flex-1 disabled:opacity-45"
               >
                 {saving ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" aria-hidden="true" />
+                  <Refresh className="w-3.5 h-3.5 animate-spin shrink-0" aria-hidden="true" />
                 ) : (
                   <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 )}

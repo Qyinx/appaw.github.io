@@ -1,9 +1,10 @@
 'use client';
 
+import { ArrowLeft, Check, Clock, Combine, Globe, Hashtag, Label, OpenNewWindow, ShareIos, ShieldBroken, ZoomIn } from 'iconoir-react';
 import React, { useRef, useState, useEffect, useMemo, useCallback } from 'react';
 import Image from 'next/image';
 import LocalLink from '@/components/LocalLink';
-import { ArrowLeft, Hash, Globe, Tag, ExternalLink, ZoomIn, Layers, Share2, Check, ShieldOff, Clock } from 'lucide-react';
+
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import { useLanguage } from '@/context/LanguageContext';
@@ -126,15 +127,15 @@ export default function CardDetailClient({ card }: { card: TradingCard }) {
 
   /* ── Info rows ── */
   const infoRows: { icon: React.ReactNode; label: string; value: string }[] = [
-    { icon: <Tag className="w-3.5 h-3.5" />, label: mp.card.company, value: isBundle ? card.company : activeCard.company },
-    { icon: <Hash className="w-3.5 h-3.5" />, label: mp.card.grade, value: isBundle && card.bundleCards
+    { icon: <Label className="w-3.5 h-3.5" />, label: mp.card.company, value: isBundle ? card.company : activeCard.company },
+    { icon: <Hashtag className="w-3.5 h-3.5" />, label: mp.card.grade, value: isBundle && card.bundleCards
       ? `${Math.min(card.grade, ...card.bundleCards.map(bc => bc.grade))}–${Math.max(card.grade, ...card.bundleCards.map(bc => bc.grade))}`
       : formatGrade(activeCard.grade, activeCard.isBlackLabel) },
-    { icon: <Hash className="w-3.5 h-3.5" />, label: mp.card.year, value: String(card.year) },
-    ...(card.set ? [{ icon: <ExternalLink className="w-3.5 h-3.5" />, label: mp.card.set, value: card.set }] : []),
-    ...(card.number ? [{ icon: <Hash className="w-3.5 h-3.5" />, label: mp.card.number, value: card.number }] : []),
+    { icon: <Hashtag className="w-3.5 h-3.5" />, label: mp.card.year, value: String(card.year) },
+    ...(card.set ? [{ icon: <OpenNewWindow className="w-3.5 h-3.5" />, label: mp.card.set, value: card.set }] : []),
+    ...(card.number ? [{ icon: <Hashtag className="w-3.5 h-3.5" />, label: mp.card.number, value: card.number }] : []),
     ...(card.language ? [{ icon: <Globe className="w-3.5 h-3.5" />, label: mp.card.language, value: card.language }] : []),
-    ...(card.certNumber ? [{ icon: <Hash className="w-3.5 h-3.5" />, label: mp.card.cert, value: card.certNumber }] : []),
+    ...(card.certNumber ? [{ icon: <Hashtag className="w-3.5 h-3.5" />, label: mp.card.cert, value: card.certNumber }] : []),
   ];
 
   useSubHeader({
@@ -154,7 +155,7 @@ export default function CardDetailClient({ card }: { card: TradingCard }) {
       <div className="flex items-center gap-3">
         {card.sold && (
           <span className="flex items-center gap-1.5 px-2.5 py-1 border-2 border-accent-danger text-accent-danger text-xs font-bold uppercase tracking-wider">
-            <ShieldOff className="w-3 h-3" aria-hidden="true" />
+            <ShieldBroken className="w-3 h-3" aria-hidden="true" />
             {mp.card.sold}
           </span>
         )}
@@ -167,7 +168,7 @@ export default function CardDetailClient({ card }: { card: TradingCard }) {
               : 'btn-secondary'
           }`}
         >
-          {copied ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Share2 className="w-3.5 h-3.5" aria-hidden="true" />}
+          {copied ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <ShareIos className="w-3.5 h-3.5" aria-hidden="true" />}
           <span className="hidden sm:inline">{copied ? (mp.detail?.linkCopied ?? 'Link Copied!') : (mp.detail?.shareLink ?? 'Share Link')}</span>
         </button>
       </div>
@@ -200,7 +201,7 @@ export default function CardDetailClient({ card }: { card: TradingCard }) {
                   </div>
                   {isBundle && (
                     <div className="flex items-center gap-1 px-2.5 h-7 bg-accent-cta text-accent-cta-ink border border-border-strong">
-                      <Layers className="w-3 h-3" />
+                      <Combine className="w-3 h-3" />
                       <span className="text-xs font-extrabold leading-none">{mp.bundle.fullSet}</span>
                     </div>
                   )}
@@ -337,7 +338,7 @@ export default function CardDetailClient({ card }: { card: TradingCard }) {
               {isBundle && card.bundleCards && (
                 <div className="flex flex-wrap items-center gap-2 mb-5">
                   <div className="flex items-center gap-1.5 px-3 py-1.5 bg-surface-raised border-2 border-border-strong">
-                    <Layers className="w-3.5 h-3.5 text-accent-brand" />
+                    <Combine className="w-3.5 h-3.5 text-accent-brand" />
                     <span className="text-accent-brand text-xs font-bold">{mp.bundle.fullSet} · {allInBundle.length} {mp.bundle.cards}</span>
                   </div>
                   <span className="text-text-muted text-xs italic">{mp.bundle.setOnly}</span>
@@ -445,7 +446,7 @@ export default function CardDetailClient({ card }: { card: TradingCard }) {
                   {/* Sold banner */}
                   <div className="rounded-none bg-accent-danger/10 border border-accent-danger/25 p-4">
                     <div className="flex items-center gap-2.5 mb-2">
-                      <ShieldOff className="w-4 h-4 text-red-400" />
+                      <ShieldBroken className="w-4 h-4 text-red-400" />
                       <span className="text-red-400 text-sm font-bold">{mp.card.soldOut}</span>
                     </div>
                     <p className="text-text-muted text-xs leading-relaxed">{mp.card.soldDescription}</p>

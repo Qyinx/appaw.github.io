@@ -1,9 +1,10 @@
 'use client';
 
+import { ArrowRight, Calendar, Search } from 'iconoir-react';
 import React, { useEffect, useState } from 'react';
 import LocalLink from '@/components/LocalLink';
 import { renderGuideParagraph } from '@/lib/guides/parseParagraphLinks';
-import { ArrowRight, CalendarDays, Search } from 'lucide-react';
+
 import { PSA_HOW_TO_SCENES } from '@/lib/grading/how-to-scenes';
 import { PSA_SUBMISSION_APPOINTMENT_URL } from '@/lib/grading/psa-booking';
 import type { Translations } from '@/i18n/en';
@@ -59,7 +60,7 @@ export default function PsaGradingHowToSection({ badge, hero, howTo, aeo }: Prop
           rel="noopener noreferrer"
           className="btn btn-primary group min-h-[44px]"
         >
-          <CalendarDays className="w-4 h-4" aria-hidden="true" />
+          <Calendar className="w-4 h-4" aria-hidden="true" />
           <span>{hero.ctaBook}</span>
         </a>
         <LocalLink href="/business/psa-grading/track" className="btn btn-secondary group min-h-[44px]">

@@ -1,11 +1,12 @@
 'use client';
 
+import { ArrowRight } from 'iconoir-react';
 import React from 'react';
 import type { GradingRelatedSubmission } from '@/lib/grading/types';
 import type { GradingServicePlan } from '@/lib/grading/reference-code';
 import type { Translations } from '@/i18n/en';
 import ServicePlanBadge from '@/components/grading/ServicePlanBadge';
-import { ArrowRight } from 'lucide-react';
+
 
 type RelatedCopy = Translations['psaGradingTrack']['results']['relatedSubmissions'];
 type ServicePlanCopy = Translations['psaGradingTrack']['servicePlan'];

@@ -1,8 +1,9 @@
 'use client';
 
+import { Refresh } from 'iconoir-react';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useBrowserPathname } from '@/hooks/useBrowserPathname';
-import { Loader2 } from 'lucide-react';
+
 import {
   fetchPublicPortfolioForClient,
   type PublicPortfolio,
@@ -69,7 +70,7 @@ export function PublicPortfolioPageClient({ id: idProp = '' }: { id?: string }) 
   if (state.status === 'loading') {
     return (
       <div className="min-h-dvh bg-surface-bg flex items-center justify-center">
-        <Loader2 className="w-6 h-6 text-accent-secondary animate-spin" aria-label="Loading" />
+        <Refresh className="w-6 h-6 text-accent-secondary animate-spin" aria-label="Loading" />
       </div>
     );
   }

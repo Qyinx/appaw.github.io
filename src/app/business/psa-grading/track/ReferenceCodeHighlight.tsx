@@ -1,7 +1,8 @@
 'use client';
 
+import { Hashtag } from 'iconoir-react';
 import React, { useRef } from 'react';
-import { Hash } from 'lucide-react';
+
 import { GRADING_SERVICE_PLAN_SUFFIX_PATTERN } from '@/lib/grading/reference-code';
 import { animateSigilFocus } from './useGradingTrackAnime';
 
@@ -88,7 +89,7 @@ export default function ReferenceCodeHighlight({
       </label>
       <div className="grading-track-sigil-field group relative border border-border-default transition-[border-color,box-shadow] duration-150 focus-within:border-accent-brand focus-within:shadow-[inset_3px_0_0_0_var(--accent-brand)]">
         <div className="relative flex items-center gap-2 px-4 py-2.5 min-h-[44px]">
-          <Hash className="w-4 h-4 shrink-0 text-accent-brand" aria-hidden="true" />
+          <Hashtag className="w-4 h-4 shrink-0 text-accent-brand" aria-hidden="true" />
           <span
             className="font-mono text-base md:text-lg text-accent-brand tracking-[0.12em] shrink-0 select-none"
             aria-hidden="true"

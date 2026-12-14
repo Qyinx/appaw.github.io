@@ -1,8 +1,9 @@
 'use client';
 
+import { LogIn, OpenNewWindow, Refresh } from 'iconoir-react';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAuth0 } from '@auth0/auth0-react';
-import { ExternalLink, Loader2, LogIn } from 'lucide-react';
+
 import LocalLink from '@/components/LocalLink';
 import { useLanguage } from '@/context/LanguageContext';
 import { useLocalizedPath } from '@/hooks/useLocalizedPath';
@@ -162,7 +163,7 @@ export default function SellClient() {
   if (authLoading) {
     return (
       <div className="min-h-dvh bg-surface-bg flex items-center justify-center">
-        <Loader2 className="w-6 h-6 text-accent-secondary animate-spin" aria-label="Loading" />
+        <Refresh className="w-6 h-6 text-accent-secondary animate-spin" aria-label="Loading" />
       </div>
     );
   }
@@ -199,7 +200,7 @@ export default function SellClient() {
             rel="noopener noreferrer"
             className="btn btn-primary w-full min-h-11 text-sm font-semibold"
           >
-            <ExternalLink className="w-4 h-4" aria-hidden="true" />
+            <OpenNewWindow className="w-4 h-4" aria-hidden="true" />
             {copy.arenaCta}
           </a>
         </div>
@@ -215,7 +216,7 @@ export default function SellClient() {
         {error && <p className="text-sm text-accent-danger mb-4">{error}</p>}
         {loading ? (
           <div className="flex justify-center py-16">
-            <Loader2 className="w-6 h-6 text-accent-secondary animate-spin" aria-label="Loading" />
+            <Refresh className="w-6 h-6 text-accent-secondary animate-spin" aria-label="Loading" />
           </div>
         ) : cards.length === 0 ? (
           <div className="panel p-8 text-center">

@@ -1,12 +1,9 @@
 'use client';
 
+import { ArrowRight, Combine, Database, GraphUp, Lock, LogIn, Package, Plus, Refresh, Reports, Scanning, Shield, Sparks, ViewGrid } from 'iconoir-react';
 import React from 'react';
 import Image from 'next/image';
-import {
-  Package, LogIn, TrendingUp, Shield, ScanLine,
-  ArrowRight, Loader2, LayoutGrid, Database, Layers,
-  Lock, BarChart3, Plus, Sparkles,
-} from 'lucide-react';
+
 import { useAuth0 } from '@auth0/auth0-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { useLocalizedPath } from '@/hooks/useLocalizedPath';
@@ -17,8 +14,8 @@ import Reveal, { MotionStagger } from '@/components/ui/Reveal';
 import { useHeroMount, useRevealOnScroll } from '@/hooks/useRevealOnScroll';
 import SectionHeroBackground from '@/components/atmosphere/SectionHeroBackground';
 
-const FEATURE_ICONS = [LayoutGrid, Database, Layers, ScanLine];
-const STEP_ICONS = [LogIn, Plus, BarChart3];
+const FEATURE_ICONS = [ViewGrid, Database, Combine, Scanning];
+const STEP_ICONS = [LogIn, Plus, Reports];
 const PREVIEW_CARDS = [
   '/images/describe/sell 1.png',
   '/images/describe/sell 2.png',
@@ -227,7 +224,7 @@ export default function CollectionLandingClient() {
                   className="btn btn-primary disabled:opacity-50"
                 >
                   {isLoading ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <Refresh className="w-4 h-4 animate-spin" />
                   ) : (
                     <>
                       <PrimaryIcon className="w-4 h-4" />
@@ -322,7 +319,7 @@ export default function CollectionLandingClient() {
 
                       {isWide && (
                         <div className="mt-4 inline-flex items-center gap-2 text-accent-link/70 font-mono text-xs uppercase tracking-[0.2em]">
-                          <Sparkles className="w-3 h-3" />
+                          <Sparks className="w-3 h-3" />
                           {L.aiBadge}
                         </div>
                       )}
@@ -363,7 +360,7 @@ export default function CollectionLandingClient() {
               </div>
               <ul className="space-y-3">
                 {L.privacy.points.map((point, pi) => {
-                  const PointIcon = [Lock, Shield, TrendingUp][pi] ?? Shield;
+                  const PointIcon = [Lock, Shield, GraphUp][pi] ?? Shield;
                   return (
                     <li key={point} className="spec-row !grid-cols-[auto_1fr] !gap-3 !py-3 !px-4 bg-surface-raised border border-border-default">
                       <div className="w-8 h-8 border border-accent-link/20 bg-accent-link/10 flex items-center justify-center flex-shrink-0">
@@ -397,7 +394,7 @@ export default function CollectionLandingClient() {
               className="btn btn-secondary disabled:opacity-40"
             >
               {isLoading ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
+                <Refresh className="w-4 h-4 animate-spin" />
               ) : (
                 <>
                   <LogIn className="w-4 h-4" />

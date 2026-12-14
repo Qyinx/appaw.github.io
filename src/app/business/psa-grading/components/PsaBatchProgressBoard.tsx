@@ -1,7 +1,8 @@
 'use client';
 
+import { Calendar, NavArrowDown, Search } from 'iconoir-react';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CalendarDays, ChevronDown, Search } from 'lucide-react';
+
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -127,7 +128,7 @@ function BatchStrip({
               rel="noopener noreferrer"
               className="btn btn-primary w-full md:w-auto min-h-[44px]"
             >
-              <CalendarDays className="w-4 h-4" aria-hidden="true" />
+              <Calendar className="w-4 h-4" aria-hidden="true" />
               <span>{copy.bookCta}</span>
             </a>
           ) : (
@@ -339,7 +340,7 @@ function OtherRoundsAccordion({
         </span>
         <span className="flex items-center gap-2 font-mono text-xs text-text-muted">
           {toggleLabel}
-          <ChevronDown
+          <NavArrowDown
             className={`w-4 h-4 transition-transform ${open ? 'rotate-180' : ''}`}
             aria-hidden="true"
           />
@@ -461,7 +462,7 @@ export default function PsaBatchProgressBoard() {
               rel="noopener noreferrer"
               className="btn btn-primary min-h-[44px] inline-flex"
             >
-              <CalendarDays className="w-4 h-4" aria-hidden="true" />
+              <Calendar className="w-4 h-4" aria-hidden="true" />
               <span>{copy.emptyCta}</span>
             </a>
           </div>

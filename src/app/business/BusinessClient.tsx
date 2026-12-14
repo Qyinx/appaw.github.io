@@ -1,13 +1,10 @@
 'use client';
 
+import { ArrowRight, Calendar, CheckCircle, Eye, Lock, Search, Shield, XmarkCircle } from 'iconoir-react';
 import React from 'react';
 import Image from 'next/image';
 import LocalLink from '@/components/LocalLink';
-import {
-  Shield, ArrowRight, CheckCircle, XCircle,
-  Eye, Lock,
-  Search, CalendarDays,
-} from 'lucide-react';
+
 import { useLanguage } from '@/context/LanguageContext';
 import { getImagePath } from '@/lib/utils';
 import ShopNowButton from '@/components/ui/ShopNowButton';
@@ -214,7 +211,7 @@ export default function BusinessClient() {
                     </div>
                     <div className="h-px bg-border-default" />
                     <div className="flex items-start gap-3">
-                      <XCircle className="w-4 h-4 text-accent-danger/70 flex-shrink-0 mt-0.5" />
+                      <XmarkCircle className="w-4 h-4 text-accent-danger/70 flex-shrink-0 mt-0.5" />
                       <div>
                         <p className="text-accent-danger/70 text-xs uppercase tracking-[0.2em] font-semibold mb-1">{t.business.cardProtector.notFitsLabel}</p>
                         <p className="text-text-secondary text-sm leading-relaxed">{t.business.cardProtector.compatibility.notFits}</p>
@@ -294,7 +291,7 @@ export default function BusinessClient() {
                     rel="noopener noreferrer"
                     className="btn btn-primary"
                   >
-                    <CalendarDays className="w-3.5 h-3.5" />
+                    <Calendar className="w-3.5 h-3.5" />
                     {t.business.psaGrading.bookCta}
                   </a>
                   <LocalLink href="/business/psa-grading" className="btn btn-secondary">

@@ -1,8 +1,9 @@
 'use client';
 
+import { Check, InfoCircle, Refresh, WarningCircle, X } from 'iconoir-react';
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AlertCircle, Check, Info, Loader2, X } from 'lucide-react';
+
 
 export type WorkspaceNoticeTone = 'success' | 'error' | 'info' | 'loading';
 
@@ -18,19 +19,19 @@ const TONE_STYLES: Record<
   },
   error: {
     border: 'border-l-accent-danger',
-    icon: <AlertCircle className="w-4 h-4 text-accent-danger" aria-hidden="true" />,
+    icon: <WarningCircle className="w-4 h-4 text-accent-danger" aria-hidden="true" />,
     spec: 'ERR',
     modifier: 'workspace-notice--error',
   },
   info: {
     border: 'border-l-accent-secondary',
-    icon: <Info className="w-4 h-4 text-accent-secondary" aria-hidden="true" />,
+    icon: <InfoCircle className="w-4 h-4 text-accent-secondary" aria-hidden="true" />,
     spec: 'INFO',
     modifier: 'workspace-notice--info',
   },
   loading: {
     border: 'border-l-accent-secondary',
-    icon: <Loader2 className="w-4 h-4 text-accent-secondary animate-spin" aria-hidden="true" />,
+    icon: <Refresh className="w-4 h-4 text-accent-secondary animate-spin" aria-hidden="true" />,
     spec: 'SYNC',
     modifier: 'workspace-notice--info',
   },

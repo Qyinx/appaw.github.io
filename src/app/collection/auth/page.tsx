@@ -1,8 +1,9 @@
 'use client';
 
+import { LogIn, Package, WarningCircle } from 'iconoir-react';
 import { useEffect } from 'react';
 import { useAuth0 } from '@auth0/auth0-react';
-import { LogIn, Package, AlertCircle } from 'lucide-react';
+
 import { useLocalizedPath } from '@/hooks/useLocalizedPath';
 import { authAuthorizationParams } from '@/app/collection/lib/authSession';
 import { CollectionLoadingSkeleton } from '@/app/collection/components/CollectionLoadingSkeleton';
@@ -62,7 +63,7 @@ export default function CollectionAuthPage() {
       <div className="min-h-dvh bg-surface-bg collection-workspace page-blueprint flex items-center justify-center p-4 overflow-x-clip">
         <AuthPanel>
           <div className="w-12 h-12 border border-accent-danger/30 bg-accent-danger/10 flex items-center justify-center mx-auto mb-5">
-            <AlertCircle className="w-6 h-6 text-accent-danger" aria-hidden="true" />
+            <WarningCircle className="w-6 h-6 text-accent-danger" aria-hidden="true" />
           </div>
           <h2 className="text-text-primary font-bold text-lg mb-2">Sign-in Failed</h2>
           <p className="text-text-secondary text-sm mb-1 leading-relaxed">{error.message}</p>

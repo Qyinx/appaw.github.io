@@ -1,10 +1,11 @@
 'use client';
 
+import { ArrowRight, HalfMoon, SunLight } from 'iconoir-react';
 import React, { useEffect, useState } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import Button from '@/components/ui/Button';
 import { MemberBadge, MEMBER_LEVELS, type MemberLevel } from '@/app/collection/components/shared';
-import { ArrowRight, Sun, Moon } from 'lucide-react';
+
 
 const semanticTokens = [
   { name: 'surface-frame', var: '--surface-frame', use: 'Coral viewport frame' },
@@ -57,7 +58,7 @@ export default function StyleGuidePage() {
               className="btn btn-secondary shrink-0"
               aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
             >
-              {theme === 'light' ? <Moon className="w-4 h-4" aria-hidden="true" /> : <Sun className="w-4 h-4" aria-hidden="true" />}
+              {theme === 'light' ? <HalfMoon className="w-4 h-4" aria-hidden="true" /> : <SunLight className="w-4 h-4" aria-hidden="true" />}
               {theme === 'light' ? 'Dark mode' : 'Light mode'}
             </button>
           </div>

@@ -2,8 +2,10 @@
 
 > **Surface:** 16:9 Smart TV & In-Store Retail Terminal  
 > - Ecosystem board: `public/poku/dashboard/index.html` → `/poku/dashboard/`  
-> - Cabinet Oripa column: `public/poku/dashboard/oripa-column.html` → `/poku/dashboard/oripa-column/`  
-> **Aesthetic:** Bloomberg Terminal (pure black canvas, signature amber, high-contrast tabular data, 1px hairline grids)  
+> - Cabinet Oripa column: `src/app/poku/dashboard/oripa-column/` → `/poku/dashboard/oripa-column/`  
+> **Aesthetic:** POKU plate — matte charcoal, champagne gold chrome, signal vermillion interrupts  
+> **Vocabulary:** Oripa 檔主 → **Pool Designer** (never frame cash buyback / 回購)  
+> **Posters:** real A4 or Instagram 1:1 only; blank bay →「Rx Poster準備中」/ Rx Poster Preparing  
 > **Mode:** Operate / Ambient Broadcast (`zh-HK` + `EN` bilingual)
 
 ---
@@ -13,48 +15,74 @@
 All styling is engineered for 60fps playback on Smart TV browsers and low-power kiosk hardware:
 
 - **Zero `backdrop-filter`** (no blur layers).
-- **Zero animated `box-shadow`** (elevation comes from surface value steps + 1px hairline borders).
+- **No animated `box-shadow`** — static gold glow tokens only (`--glow-accent`, `--text-glow`).
 - **GPU-composited transitions only:** `transform` (`translate3d`, `scaleX`, `scale`) and `opacity`.
 - **`prefers-reduced-motion: reduce`:** disables slide/pulse/overlay transitions and dot/stripe animations.
-- **Locked 16:9 Frame (`.tv-shell`):**
+- **Locked 16:9 Frame (`.tv-shell` / `.stage-host`):**
   - Sized via `width: min(100vw, calc(100vh * 16 / 9))` and `height: min(100vh, calc(100vw * 9 / 16))` with `container-type: size; container-name: tv`.
   - All internal sizing, spacing, and typography use **container-query units (`cqw` / `cqh`)** inside `clamp(...)` so proportions stay identical on 4K TVs, 1080p screens, ultrawide monitors, and desktop windows.
+- **Anti-alias:** `-webkit-font-smoothing: antialiased`; avoid `skewX` on gauges/foils (TV panel jagged edges).
 
 ---
 
 ## 2. Color Tokens
 
-Defined in `:root` (`color-scheme: dark`):
+Defined in `:root` (`color-scheme: dark`). Source plate: POKU “CONSIGNMENT IS OPEN” art.
 
 | Token | Value | Role |
 |---|---|---|
-| `--bg-canvas` | `#000000` | Master canvas, ticker base, recessed contrast |
-| `--bg-bay` | `#04070C` | Recessed inspection bays, table header, telemetry boxes |
-| `--bg-panel` | `#0A0F18` | Primary card, sidebar panel, top bar, drawer surface |
-| `--bg-row-alt` | `#06090F` | Alternating table row zebra fill |
-| `--bg-panel-alt` | `#102040` | Progress track background, demo button base |
-| `--border-hairline` | `#1E2A36` | Internal 1px structural dividers |
-| `--border-bright` | `#33414A` | Outer grid dividers, corner reticles, button borders |
+| `--bg-canvas` | `#050505` | Master canvas, ticker base, recessed contrast |
+| `--bg-bay` | `#080808` | Recessed inspection bays, table header |
+| `--bg-panel` | `#111111` | Primary card, sidebar panel, top bar, drawer |
+| `--bg-row-alt` | `#0C0C0C` | Alternating table row zebra fill |
+| `--bg-panel-alt` | `#181713` | Raised / warm dark panel (from plate midtones) |
+| `--border-hairline` | `#2A2824` | Internal 1px structural dividers |
+| `--border-bright` | `#3D3A32` | Outer grid dividers, button borders |
 
-### Semantic & Brand Accents
+### Chrome accent (champagne gold — calm UI)
 
 | Token | Value | Dim / Tint | Usage |
 |---|---|---|---|
-| `--amber` | `#F28705` | `--amber-dim` (`rgba(242,135,5,0.14)`) | Primary Bloomberg accent: headings, active nav, Gold Tier, SC quotes, `LIVE FEED` bar, Big Hit alert |
-| `--amber-bright` | `#FFA126` | — | High-emphasis SC values and active labels |
-| `--cyan` | `#2A9BB0` | `--cyan-dim` (`rgba(25,98,115,0.30)`) | Info & grading: PSA 10 badges, Silver Tier, `RESTOCK` events, `NEXT` stream highlight |
-| `--cyan-deep` | `#196273` | — | Subtle borders for cyan tags (`HKG`, `PKM`, `PSA 10`) |
-| `--green` | `#3DDC97` | `--green-dim` (`rgba(61,220,151,0.14)`) | Live/positive state: `LIVE` dot, `IN STOCK`, `+15%` bonus, `NET +SC`, `BATCH ARRIVED` |
-| `--red` | `#E03A4E` | `--red-dim` (`rgba(166,33,57,0.28)`) | Claimed/exhausted state: `HIT // 已抽出` stamp, `SOLD OUT` |
+| `--amber` | `#C4B99A` | `--amber-dim` `rgba(196,185,154,0.16)` | Headings, active nav, LIVE, Gold Tier, ticker |
+| `--amber-bright` | `#E8DFC4` | — | High-emphasis values, glow text |
+| `--amber-mid` | `rgba(196,185,154,0.28)` | — | Soft fills / sweep cells |
+| `--green` | `#C4B99A` | `--green-dim` | Alias → live/positive = gold |
+| `--cyan` | `#A8A49A` | `--cyan-dim` | Alias → info/secondary silver |
+
+### Signal accent (interrupt only — vivid but premium)
+
+**Signal vermillion** `#E85A3C` / bright `#FF8A68` — warm coral-garnet. Pops on charcoal; jewelry-case luxury (not neon cyan/lime). Use **only** for attention interrupts:
+
+| Token | Value | Usage |
+|---|---|---|
+| `--signal` | `#E85A3C` | Big Hit stripe / kicker / SNIPE fill |
+| `--signal-bright` | `#FF8A68` | Alert titles, claimed stamp |
+| `--signal-deep` | `#A83A28` | Timer rail deep stop |
+| `--signal-dim` / `--signal-mid` | rgba fills | Soft alert surfaces |
+| `--glow-signal` / `--text-glow-signal` | coral bloom | Overlay cards, HIT button |
+| `--red` | `var(--signal)` | Compat alias for alert semantics |
+
+**Do use signal for:** Big Hit overlay, hazard stripes, SNIPE pill, claimed `HIT // 已抽出`, `[★ HIT]` control, critical plasma tier.  
+**Do not use signal for:** calm chrome, LIVE feed label, prices, column tabs.
 
 ### Text Hierarchy
 
 | Token | Value | Usage |
 |---|---|---|
-| `--text-primary` | `#FFFFFF` | Card names, tabular figures, primary headlines |
-| `--text-secondary` | `#C2CBD4` | Chinese subtitles, Cash prices, secondary metadata |
-| `--text-muted` | `#84919D` | Column codes, labels, timestamps, muted hints |
-| `--text-on-amber` | `#000000` | Text/icons on solid amber/green/cyan fills |
+| `--text-primary` | `#EBEBE9` | Warm off-white data, headlines |
+| `--text-secondary` | `#A8A49A` | Chinese subtitles, secondary metadata |
+| `--text-muted` | `#6E6A62` | Labels, timestamps, muted hints |
+| `--text-on-amber` | `#050505` | Text/icons on solid gold fills |
+
+### Emphasis Glow (UNLOCKED plate)
+
+| Token | Value | Usage |
+|---|---|---|
+| `--glow-accent` | `0 0 0 1px rgba(196,185,154,0.55), 0 0 14px …, 0 0 32px …` | Active tabs, LIVE badge, SNIPE, slide num |
+| `--glow-accent-soft` | `0 0 10px rgba(196,185,154,0.22)` | Soft object lift |
+| `--text-glow` | `0 0 10px rgba(232,223,196,0.35)` | Emphasized gold type |
+
+Apply glow to: brand pill, active column tab, HUD row badge, ticker `LIVE FEED`, focused quote row rail, SNIPE pill, slide number, primary prices.
 
 ---
 
@@ -62,12 +90,12 @@ Defined in `:root` (`color-scheme: dark`):
 
 | Role | Stack | Usage |
 |---|---|---|
-| `--font-display` | `'Barlow Condensed', 'Noto Sans TC', sans-serif` | Slide titles (`800`), card titles (`700`), KPI values, prices, `21:00 HKT`, `LIVE FEED` |
-| `--font-mono` | `'IBM Plex Mono', 'Noto Sans TC', monospace` | Top bar, tables, badges, cert numbers, HKT clock, ticker items, controls |
-| `--font-zh` | `'Noto Sans TC', sans-serif` | Bilingual Traditional Chinese subtitles and labels |
+| `--font-display` | `'Barlow Condensed', 'Noto Sans TC', sans-serif` | Slide titles, KPI values, prices, `LIVE FEED` |
+| `--font-mono` | `'IBM Plex Mono', 'Noto Sans TC', monospace` | Top bar, tables, badges, HKT clock, ticker, controls |
+| `--font-zh` | `'Noto Sans TC', sans-serif` | Traditional Chinese titles and labels |
 
-- **Tabular alignment:** Apply `.tabular` (`font-variant-numeric: tabular-nums`) to all prices, counts, clocks, percentages, and table cells.
-- **Currency prefix:** `.q-ccy` (`HK$`) is rendered at `0.72em` in `--text-muted` so numeric columns align cleanly down the right edge.
+- **Tabular alignment:** `font-variant-numeric: tabular-nums` on prices, counts, clocks, percentages.
+- **Pool names:** ZH over EN stack (`.c-pool-name` column) for TV scan distance.
 
 ---
 
@@ -75,55 +103,39 @@ Defined in `:root` (`color-scheme: dark`):
 
 ```
 +-------------------------------------------------------------------+
-| TOP BAR (5.5% height)                                             |
-| [POKU + CWB TERMINAL + HKG]  [01..06 Function Keys]  [1/6 LIVE HKT] |
+| TOP BAR (~6% height)                                              |
+| [POKU + brand]  [function / column keys]  [LIVE · clock · ctrl]   |
 +-------------------------------------------+-----------------------+
-| ZONE A: MAIN STAGE (64fr)                 | ZONE B1 (58fr)        |
-|                                           | HOUSE ORIPA POOLS     |
-| 6 Auto-Rotating Slides (10s each)         +-----------------------+
-| 01 ORIPA · 02 BUY · 03 PSA                | ZONE B2 (42fr)        |
-| 04 CONSIGN · 05 LIVE · 06 SHOP            | PULSE (3 Views, 12s)  |
+| ZONE A / LEFT SPOTLIGHT                   | ZONE B / QUOTE BOARD  |
+| Poster + pricing HUD  or  rotating slides | House pools / pulse   |
 +-------------------------------------------+-----------------------+
-| ZONE C: LIVE FEED TICKER (6% height) — Infinite translate3d loop  |
+| LIVE FEED TICKER (~6% height) — infinite translate3d loop         |
 +-------------------------------------------------------------------+
 ```
 
-- Grid gaps are `1px` over `--border-bright` (`#33414A`), creating crisp terminal dividers without double borders.
-- `.hit-overlay` and `.demo-drawer` sit inside `.tv-shell` (`position: absolute`) to preserve the 16:9 coordinate system.
+- Grid gaps are `1px` over `--border-bright`, creating crisp terminal dividers without double borders.
+- Overlays / drawers sit inside the 16:9 host (`position: absolute`) to preserve the coordinate system.
 
 ---
 
 ## 5. Core Visual Patterns & Components
 
 ### Terminal Cards & Inspection Bays
-- **Top Status Rule:** Cards use `1px solid var(--border-hairline)` + `border-top: 2px solid <semantic-color>` (amber for S-Tier/Gold/Hit, cyan for PSA/Silver/Restock, red for Claimed). Avoid thick side borders (`border-left: 3px+`).
-- **Recessed Image Bay (`.bay-frame`):** `--bg-bay` (`#04070C`) with 12px CSS linear-gradient corner reticles (`--border-bright`) and `object-fit: contain`.
-- **Claimed State (`.slab-card.tier-hit`):** Dim and desaturate only the slab image (`opacity: 0.38; filter: grayscale(0.65)`) and overlay `.claimed-stamp` (`HIT // 已抽出`) while keeping card text at full contrast.
+- **Top Status Rule:** Cards use `1px solid var(--border-hairline)` + `border-top: 2px solid var(--amber)` (or muted silver for secondary). Avoid rainbow semantic borders.
+- **Recessed Image Bay:** `--bg-bay` with hairline reticles; poster SVG themes stay charcoal + gold.
+- **Claimed / dim states:** opacity + muted text — not saturated red stamps.
 
-### Data Visualization & Schematics
-- **Segmented Pool Gauge (`.bar-track`):** `scaleX()` fill bar overlaid with a 10-tick CSS `repeating-linear-gradient` mask (`10%` intervals), paired with `% LEFT` and `low-stock` (`<= 20%`) / `sold-out` (`0`) states.
-- **Quote Board Micro-Viz (Slide 2):**
-  - `.q-ip-tag`: `PKM` (cyan) / `OP` (amber) series badges.
-  - `.bid-meter`: 5-bar ascending demand equalizer (`lvl-3`..`lvl-5`).
-  - `.q-ratio-bar`: `85%` muted Cash base + `15%` green Store Credit uplift bar under SC quotes.
-- **PSA Telemetry (Slide 3):** 4-stage batch rail (`SENT` -> `GRADED` -> `SHIP` -> `IN CWB`), `80% GEM 10` stacked grade bar, and cutoff window bar.
-- **Consignment Telemetry SVGs (Slide 4):** Each quadrant pairs text with a `viewBox="0 0 116 80"` technical schematic inside `.consign-viz` (6×4 store rack minimaps highlighting `#12`/`#04`/`#19`, and a 10×5 = 50-pack Oripa matrix for `#08`).
-- **Live Streaming (Slide 5):** 9-bar broadcast equalizer SVG (`.stream-eq`), timeline node indicators (`.sched-node`), and amber reticle-framed `./stream-qr.png`.
-- **New Drops (Slide 6):** Isometric 3D booster box technical SVG schematics (`viewBox="0 0 240 170"`) with face-aligned `translate(...) skewY(...)` typography.
+### Energy / Plasma Gauge
+- **No `skewX`** (TV aliasing). Soft 10-tick segment mask. Fill gradients stay inside gold → bronze family by tier.
 
 ### Icons
-- Local Iconoir SVG masks in `/poku/dashboard/icons/*.svg` rendered via `.ico` (`background-color: currentColor; mask: var(--ico) center / contain no-repeat`). Never use emoji or mixed icon libraries.
+- Local Iconoir SVG masks in `/poku/dashboard/icons/*.svg` via `.ico` (`background-color: currentColor`). Prefer monochrome currentColor over multi-hue icons. (Keep only icons referenced by `index.html`; React oripa-column uses `iconoir-react`.)
 
 ---
 
 ## 6. Interaction, States & Keyboard Shortcuts
 
 - **Focus & Selection:** `::selection` uses `--amber` / `--text-on-amber`; `:focus-visible` uses `2px solid var(--amber)` with `2px` offset.
-- **Pause State:** `.live-pill` switches to `.is-paused` (amber `PAUSED` badge with static square dot).
-- **Shortcuts:**
-  - `1`–`6`: Jump to Slide 01–06
-  - `ArrowLeft` / `ArrowRight`: Previous / Next slide
-  - `Space`: Pause / Resume slide rotation
-  - `C`: Toggle Staff Demo Controller (`.demo-drawer`)
-  - `H`: Trigger 15s Big Hit interrupt overlay (`.hit-overlay`)
-  - `Esc`: Dismiss active overlay or close drawer
+- **Pause State:** LIVE pill drops glow and goes muted silver.
+- **Shortcuts (oripa-column):** `↑/↓` row · `Space` lock rotate · `A` admin · `H` big hit · `Esc` close
+- **Shortcuts (index):** `1`–`6` slides · arrows · `Space` pause · `C` demo · `H` big hit · `Esc` dismiss

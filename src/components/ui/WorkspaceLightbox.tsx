@@ -1,8 +1,9 @@
 'use client';
 
+import { X } from 'iconoir-react';
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { X } from 'lucide-react';
+
 
 export type WorkspaceLightboxImage = {
   src: string;

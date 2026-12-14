@@ -1,10 +1,11 @@
 'use client';
 
+import { ArrowRight, Eye, Lock, Shield } from 'iconoir-react';
 import React from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import LocalLink from '@/components/LocalLink';
-import { ArrowRight, Eye, Lock, Shield } from 'lucide-react';
+
 import { useLanguage } from '@/context/LanguageContext';
 import ShopNowButton from '@/components/ui/ShopNowButton';
 import HomeHero from '@/components/home/HomeExhibit';

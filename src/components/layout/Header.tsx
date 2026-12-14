@@ -1,12 +1,13 @@
 'use client';
 
+import { Menu, NavArrowDown, X } from 'iconoir-react';
 import React, { useState, useEffect, useRef } from 'react';
 import LocalLink from '@/components/LocalLink';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import { stripZhPrefix, toggleLocalePath } from '@/lib/i18n-routing';
 import { writeLocalePreference } from '@/lib/locale-preference';
-import { Menu, X, ChevronDown } from 'lucide-react';
+
 import { useLanguage } from '@/context/LanguageContext';
 import { getImagePath } from '@/lib/utils';
 
@@ -300,7 +301,7 @@ export default function Header() {
                       aria-haspopup="true"
                     >
                       {link.label}
-                      <ChevronDown
+                      <NavArrowDown
                         className="w-3.5 h-3.5 shrink-0"
                         style={{ transform: isBusinessOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
                         aria-hidden="true"
@@ -409,7 +410,7 @@ export default function Header() {
                       >
                         <span className="flex w-full items-center justify-between gap-2">
                           {link.label}
-                          <ChevronDown
+                          <NavArrowDown
                             className="w-4 h-4 shrink-0"
                             style={{ transform: isMobileBusinessOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
                             aria-hidden="true"

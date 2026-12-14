@@ -1,12 +1,10 @@
 'use client';
 
+import { ArrowLeft, Camera, Check, Eye, EyeClosed, Folder, MediaImagePlus, Refresh, Scanning, Sparks, WarningCircle, X, ZoomIn } from 'iconoir-react';
 import React, { useState, useRef, useEffect, useMemo, type ChangeEvent, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { useLanguage } from '@/context/LanguageContext';
-import {
-  X, Loader2, ArrowLeft,
-  AlertCircle, Check, Camera, ScanLine, Sparkles, Folder, ImagePlus, ZoomIn, Eye, EyeOff,
-} from 'lucide-react';
+
 import {
   type CardFormState,
   type CollectorCard,
@@ -222,7 +220,7 @@ export function CardFormView({
         aria-label={saveLabel}
         className="inline-flex collection-action-pill collection-action-pill--primary min-h-11 px-2.5 sm:px-3 flex-shrink-0 disabled:opacity-45"
       >
-        {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> : <Check className="w-3.5 h-3.5" aria-hidden="true" />}
+        {saving ? <Refresh className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> : <Check className="w-3.5 h-3.5" aria-hidden="true" />}
         <span className="hidden sm:inline">{saveLabel}</span>
       </button>
     ),
@@ -261,7 +259,7 @@ export function CardFormView({
                 <CardThumbnail card={previewCard} size="md" />
                 {loadingPhotos && !form.frontImage && serverImageFlags?.front && (
                   <div className="absolute inset-0 flex items-center justify-center bg-surface-panel/80" aria-hidden="true">
-                    <Loader2 className="w-5 h-5 text-accent-secondary animate-spin" />
+                    <Refresh className="w-5 h-5 text-accent-secondary animate-spin" />
                   </div>
                 )}
               </div>
@@ -283,7 +281,7 @@ export function CardFormView({
               {scanState === 'idle' && (
                 <div className="panel flex flex-col sm:flex-row sm:items-center gap-3 px-4 py-3 border-l-[3px] border-l-accent-secondary">
                   <div className="flex items-start gap-2 flex-1 min-w-0">
-                    <Sparkles className="w-4 h-4 text-accent-secondary flex-shrink-0 mt-0.5" aria-hidden="true" />
+                    <Sparks className="w-4 h-4 text-accent-secondary flex-shrink-0 mt-0.5" aria-hidden="true" />
                     <div className="min-w-0">
                       <p className="text-text-primary text-sm font-medium">{t.collection.form.scan.title}</p>
                       <p className="text-text-muted text-xs leading-relaxed mt-0.5">{t.collection.form.scan.subtitle}</p>
@@ -294,7 +292,7 @@ export function CardFormView({
                     onClick={() => scanRef.current?.click()}
                     className="collection-action-pill collection-action-pill--primary text-xs min-h-11 w-full sm:w-auto px-4 flex-shrink-0"
                   >
-                    <ScanLine className="w-3.5 h-3.5" aria-hidden="true" />
+                    <Scanning className="w-3.5 h-3.5" aria-hidden="true" />
                     {t.collection.form.scan.scanButton}
                   </button>
                 </div>
@@ -302,7 +300,7 @@ export function CardFormView({
 
               {scanState === 'scanning' && (
                 <div className="panel flex items-center gap-3 px-4 py-3 border-l-[3px] border-l-accent-secondary" aria-live="polite">
-                  <Loader2 className="w-4 h-4 text-accent-secondary animate-spin flex-shrink-0" aria-hidden="true" />
+                  <Refresh className="w-4 h-4 text-accent-secondary animate-spin flex-shrink-0" aria-hidden="true" />
                   <p className="text-text-secondary text-sm flex-1 font-mono">{t.collection.form.scan.analysing}</p>
                 </div>
               )}
@@ -350,7 +348,7 @@ export function CardFormView({
               aria-live="assertive"
             >
               <p className="text-accent-danger text-xs font-bold mb-2 flex items-center gap-1.5">
-                <AlertCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                <WarningCircle className="w-3.5 h-3.5" aria-hidden="true" />
                 {t.collection.form.fixFollowing}
               </p>
               <ul className="list-disc list-inside space-y-0.5">
@@ -517,7 +515,7 @@ export function CardFormView({
                   }}
                   label={(
                     <span className="inline-flex items-center gap-2">
-                      {loadingPhotos ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : (photosCollapsed ? <EyeOff className="w-4 h-4" aria-hidden="true" /> : <Eye className="w-4 h-4" aria-hidden="true" />)}
+                      {loadingPhotos ? <Refresh className="w-4 h-4 animate-spin" aria-hidden="true" /> : (photosCollapsed ? <EyeClosed className="w-4 h-4" aria-hidden="true" /> : <Eye className="w-4 h-4" aria-hidden="true" />)}
                       {t.collection.form.photos}
                     </span>
                   )}
@@ -550,7 +548,7 @@ export function CardFormView({
                           aria-labelledby={`${inputId}-label`}
                           className="flex flex-col items-center justify-center gap-2 aspect-[3/4] min-h-[12rem] border-2 border-dashed border-border-default hover:border-border-strong bg-surface-panel hover:bg-surface-raised text-text-muted hover:text-text-primary transition-[color,background-color,border-color] w-full touch-manipulation"
                         >
-                          <ImagePlus className="w-6 h-6" aria-hidden="true" />
+                          <MediaImagePlus className="w-6 h-6" aria-hidden="true" />
                           <span className="text-xs font-medium">{t.collection.form.addPrefix} {label}</span>
                         </button>
                       )}
@@ -599,7 +597,7 @@ export function CardFormView({
               {t.common.cancel}
             </button>
             <button type="submit" disabled={saving} className="collection-action-pill collection-action-pill--primary min-h-11 disabled:opacity-45">
-              {saving ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : <Check className="w-4 h-4" aria-hidden="true" />}
+              {saving ? <Refresh className="w-4 h-4 animate-spin" aria-hidden="true" /> : <Check className="w-4 h-4" aria-hidden="true" />}
               {saveLabel}
             </button>
           </div>

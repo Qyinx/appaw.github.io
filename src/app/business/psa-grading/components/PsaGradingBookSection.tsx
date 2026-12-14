@@ -1,7 +1,8 @@
 'use client';
 
+import { Calendar, MapPin, OpenNewWindow } from 'iconoir-react';
 import React from 'react';
-import { CalendarDays, ExternalLink, MapPin } from 'lucide-react';
+
 import Reveal from '@/components/ui/Reveal';
 import ArenaMap from '@/components/ArenaMap';
 import { useLanguage } from '@/context/LanguageContext';
@@ -67,7 +68,7 @@ export default function PsaGradingBookSection({ copy, dropOffAddress, hoursNote 
                   className="inline-flex items-center gap-2 text-sm text-accent-secondary hover:underline min-h-[44px]"
                 >
                   <span>{copy.directionsLink}</span>
-                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                  <OpenNewWindow className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
 
                 <a
@@ -76,7 +77,7 @@ export default function PsaGradingBookSection({ copy, dropOffAddress, hoursNote 
                   rel="noopener noreferrer"
                   className="btn btn-primary min-h-[44px] mt-auto"
                 >
-                  <CalendarDays className="w-4 h-4" aria-hidden="true" />
+                  <Calendar className="w-4 h-4" aria-hidden="true" />
                   <span>{copy.ctaBook}</span>
                 </a>
 

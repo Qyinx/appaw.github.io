@@ -33,7 +33,7 @@ const nextConfig = {
     cpus: 4,
     staticGenerationMaxConcurrency: 4,
     inlineCss: true,
-    optimizePackageImports: ['lucide-react'],
+    optimizePackageImports: ['iconoir-react'],
   },
   images: {
     unoptimized: true,
@@ -216,14 +216,6 @@ const nextConfig = {
         {
           source: '/poku/dashboard/',
           destination: '/poku/dashboard/index.html',
-        },
-        {
-          source: '/poku/dashboard/oripa-column',
-          destination: '/poku/dashboard/oripa-column.html',
-        },
-        {
-          source: '/poku/dashboard/oripa-column/',
-          destination: '/poku/dashboard/oripa-column.html',
         },
         {
           source: '/collection/p/:id((?!view|_)[^/]+)/',

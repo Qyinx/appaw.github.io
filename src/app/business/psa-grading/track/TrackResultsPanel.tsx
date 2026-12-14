@@ -1,7 +1,8 @@
 'use client';
 
+import { Check, Copy, Download, List, OpenNewWindow, PathArrow, Search } from 'iconoir-react';
 import React, { useEffect, useRef, useState } from 'react';
-import { Check, Copy, Download, ExternalLink, List, Route, Search } from 'lucide-react';
+
 import type { AdminCustomerOrderDetail } from '@/lib/grading/admin-types';
 import { exportCustomerOrderInvoicePdf } from '@/lib/grading/invoice-pdf';
 import type { GradingRelatedSubmission, GradingSubmission } from '@/lib/grading/types';
@@ -381,7 +382,7 @@ export default function TrackResultsPanel({
               aria-pressed={activeTab === 'status'}
               onClick={() => setActiveTab('status')}
             >
-              <Route className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <PathArrow className="w-4 h-4 shrink-0" aria-hidden="true" />
               {copy.tabs.status}
             </button>
             <button
@@ -442,7 +443,7 @@ export default function TrackResultsPanel({
                       className="inline-flex items-center gap-2 mt-4 text-sm text-accent-secondary hover:underline min-h-[44px]"
                     >
                       {copy.trackPackage}
-                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                      <OpenNewWindow className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
                   )}
                 </div>
