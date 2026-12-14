@@ -69,19 +69,24 @@ export default function PsaGradingTrackPageShell({ locale = 'en' }: Props) {
       <StructuredData data={structuredData} />
       <div className="bg-surface-bg grading-track-page">
         <div className="container-tool pt-10 md:pt-14 pb-10 md:pb-14">
-          <header className="grading-track-hero mb-8 md:mb-10 flex flex-col items-start">
+          <header className="grading-track-hero mb-6 md:mb-10 flex flex-col items-start">
             <LocalLink
               href="/business/psa-grading"
-              className="grading-track-hero__back inline-flex items-center text-sm text-text-secondary hover:text-text-primary transition-colors min-h-11 mb-6"
+              className="grading-track-hero__back inline-flex items-center text-sm text-text-secondary hover:text-text-primary transition-colors min-h-11 mb-4 md:mb-6"
             >
               {copy.backToHub}
             </LocalLink>
-            <p className="section-label mb-4">{copy.badge}</p>
-            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-text-primary leading-[1.06] tracking-tight text-balance">
+            <p className="section-label mb-3 md:mb-4">{copy.badge}</p>
+            <h1 className="grading-track-hero__title font-display font-bold text-text-primary tracking-tight text-balance">
               {copy.title}
             </h1>
-            <p className="mt-4 text-base md:text-lg text-text-secondary leading-relaxed max-w-xl psa-grading-track-aeo-answer">
+            <p className="grading-track-hero__subtitle grading-track-hero__subtitle--aeo psa-grading-track-aeo-answer">
               {copy.subtitle}
+            </p>
+            <p className="grading-track-hero__subtitle grading-track-hero__subtitle--results">
+              {(copy.resultsSubtitle ?? '{ref} · Part {part}')
+                .replace('{ref}', copy.results.refLabel)
+                .replace('{part}', copy.resultsPanelPart)}
             </p>
           </header>
 

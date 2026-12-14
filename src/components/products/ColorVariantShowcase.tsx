@@ -210,26 +210,24 @@ export default function ColorVariantShowcase({
               >
                 <div className="relative w-full">
                   {isActive && (
-                    <span className="color-swatch-index font-mono text-[0.6rem] text-accent-warn absolute -top-1 left-0 z-10 font-tabular">
+                    <span className="color-swatch-index font-mono text-[0.6rem] text-text-muted absolute -top-1 left-0 z-10 font-tabular">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                   )}
                   <div
-                    className="color-swatch-chip w-full h-7 border border-border-default"
+                    className="color-swatch-chip w-full h-5 sm:h-7 border border-border-default"
                     style={{
                       background: color.hex2
                         ? `linear-gradient(135deg, ${color.hex} 0%, ${color.hex2} 100%)`
                         : color.hex,
-                      outline: isActive ? `2px solid ${color.ring}` : '2px solid transparent',
+                      outline: isActive ? '1px solid var(--text-primary)' : '1px solid transparent',
                       outlineOffset: '2px',
-                      boxShadow: isActive
-                        ? `0 3px 10px ${color.glow}, inset 0 0 0 1px rgba(255,255,255,0.12)`
-                        : undefined,
+                      filter: isActive ? 'saturate(0.85)' : 'saturate(0.55)',
                     }}
                   />
                 </div>
                 <span
-                  className={`color-swatch-label text-[0.65rem] uppercase tracking-[0.1em] leading-tight text-center line-clamp-1 w-full ${
+                  className={`color-swatch-label text-[0.6rem] sm:text-[0.65rem] uppercase tracking-[0.08em] leading-tight text-center line-clamp-2 w-full break-words ${
                     isActive ? 'text-text-primary font-medium' : 'text-text-muted'
                   }`}
                 >
@@ -240,7 +238,7 @@ export default function ColorVariantShowcase({
           })}
         </div>
 
-        <div className="panel p-3.5 flex items-center justify-between gap-3 flex-wrap border-l-[3px] border-l-accent-primary mt-auto">
+        <div className="panel p-3.5 flex items-center justify-between gap-3 flex-wrap border-l border-l-border-strong mt-auto">
           <div className="flex-1 min-w-0">
             <p className="spec-row__label mb-0.5">{startingPriceLabel}</p>
             <div

@@ -247,12 +247,19 @@ const TrackLookupForm = forwardRef<TrackLookupFormHandle, Props>(function TrackL
             ref={errorAlertRef}
             id={errorId}
             role="alert"
-            className="flex gap-3 p-4 border border-accent-danger/30 bg-accent-danger/5 text-text-primary"
+            className="grading-track-not-found flex gap-3 p-3.5 border border-accent-primary text-text-primary"
           >
-            <WarningCircle className="w-5 h-5 shrink-0 text-accent-danger mt-0.5" aria-hidden="true" />
-            <div>
-              <p className="font-medium">{copy.notFoundTitle}</p>
-              <p className="text-sm text-text-secondary mt-1">{copy.notFoundBody}</p>
+            <WarningCircle className="w-5 h-5 shrink-0 text-accent-primary mt-0.5" aria-hidden="true" />
+            <div className="min-w-0 flex-1">
+              <p className="font-medium text-sm">{copy.notFoundTitle}</p>
+              <p className="text-sm text-text-secondary mt-1 leading-snug">{copy.notFoundBody}</p>
+              <button
+                type="submit"
+                disabled={submitDisabled}
+                className="btn btn-secondary mt-3 min-h-11 px-4 text-sm"
+              >
+                {copy.retryLookup ?? 'Try again'}
+              </button>
             </div>
           </div>
         )}

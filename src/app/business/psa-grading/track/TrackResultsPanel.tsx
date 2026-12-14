@@ -1,13 +1,15 @@
 'use client';
 
 import { Check, Copy, Download, List, OpenNewWindow, PathArrow, Search } from 'iconoir-react';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 import type { AdminCustomerOrderDetail } from '@/lib/grading/admin-types';
 import { exportCustomerOrderInvoicePdf } from '@/lib/grading/invoice-pdf';
+import { getPsaPricingRows } from '@/lib/grading/psa-pricing';
 import type { GradingRelatedSubmission, GradingSubmission } from '@/lib/grading/types';
 import type { GradingServicePlan } from '@/lib/grading/reference-code';
 import type { Translations } from '@/i18n/en';
+import { useLanguage } from '@/context/LanguageContext';
 import GradingProgressStepper from '../components/GradingProgressStepper';
 import SubmissionItemsTable from '../components/SubmissionItemsTable';
 import SubmissionNotesMessage from '../components/SubmissionNotesMessage';
@@ -115,6 +117,26 @@ function carrierTrackingUrl(carrier: string, tracking: string): string | null {
   return null;
 }
 
+function planTurnaroundDays(plan: GradingServicePlan | null): string | null {
+  if (!plan) return null;
+  const row = getPsaPricingRows().find((r) => r.plan === plan);
+  if (!row?.turnaroundDays || row.turnaroundDays === '—') return null;
+  return row.turnaroundDays;
+}
+
+/** Single display format for Last updated (summary only — no footer duplicate). */
+function formatLastSynced(iso: string, language: 'en' | 'zh'): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  return date.toLocaleString(language === 'zh' ? 'zh-HK' : 'en-HK', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
+
 function defaultTab(submission: GradingSubmission): ResultsTab {
   const hasCardsDetail =
     submission.gradesReady ||
@@ -141,14 +163,13 @@ export default function TrackResultsPanel({
   activeTab: controlledTab,
   onTabChange,
 }: Props) {
-  const panelRef = useRef<HTMLDivElement>(null);
+  const { language } = useLanguage();
   const headerRef = useRef<HTMLDivElement>(null);
   const codeRef = useRef<HTMLParagraphElement>(null);
   const statusBlockRef = useRef<HTMLDivElement>(null);
   const statusTabRef = useRef<HTMLDivElement>(null);
   const cardsTabRef = useRef<HTMLDivElement>(null);
   const tableRef = useRef<HTMLDivElement>(null);
-  const footerRef = useRef<HTMLParagraphElement>(null);
   const badgeRefs = useRef<HTMLSpanElement[]>([]);
   const statusBadgeRefs = useRef<HTMLSpanElement[]>([]);
   const prevTabRef = useRef<ResultsTab | null>(null);
@@ -163,6 +184,11 @@ export default function TrackResultsPanel({
 
   const planLabel = servicePlanLabel(submission.servicePlan, servicePlanCopy);
   const cardsTabLabel = copy.tabs.cards.replace('{count}', String(submission.items.length));
+  const turnaroundDays = useMemo(
+    () => planTurnaroundDays(submission.servicePlan),
+    [submission.servicePlan],
+  );
+  const lastSyncedLabel = formatLastSynced(submission.lastSyncedAt, language);
 
   const localizedSubmission: GradingSubmission = {
     ...submission,
@@ -188,9 +214,11 @@ export default function TrackResultsPanel({
   }, [submission.id, controlledTab]);
 
   useEffect(() => {
+    /* Animate header/body only — never the sticky tabs wrapper (transform kills sticky). */
     const sections: HTMLElement[] = [];
-    if (panelRef.current) sections.push(panelRef.current);
-    if (footerRef.current) sections.push(footerRef.current);
+    if (headerRef.current) sections.push(headerRef.current);
+    if (statusTabRef.current) sections.push(statusTabRef.current);
+    if (cardsTabRef.current) sections.push(cardsTabRef.current);
 
     const timelineCleanup = animateResultsTimeline(sections);
     const statusFields: HTMLElement[] = [];
@@ -271,71 +299,113 @@ export default function TrackResultsPanel({
       : null;
 
   return (
-    <div className="min-w-0">
-      <div
-        ref={panelRef}
-        className="grading-track-results grading-track-dossier border border-border-strong bg-surface-panel min-w-0"
-      >
-        <div className="grading-track-results__header grading-track-dossier-header">
-          <p className="sr-only" data-part={resultsPanelPart}>
-            Part {resultsPanelPart}
-          </p>
+    <div className="grading-track-results-shell min-w-0">
+      <div className="grading-track-results grading-track-dossier border border-border-strong bg-surface-panel min-w-0">
+        <div ref={headerRef} className="grading-track-results__header grading-track-dossier-header">
+          {/* Part label: hero results subtitle only (no sr-only duplicate). */}
+          <span hidden data-part={resultsPanelPart} />
 
-          <div ref={headerRef} className="grading-track-results__identity">
-            <div className="grading-track-results__ref min-w-0 flex-1">
-              <span className="spec-row__label">{copy.refLabel}</span>
+          <div className="grading-track-results__summary">
+            <div className="grading-track-results__status-row min-w-0">
+              <div className="grading-track-results__status-now min-w-0">
+                <span className="grading-track-results__status-label">{copy.statusLabel}</span>
+                <p className="grading-track-results__status-value">
+                  {localizedSubmission.statusSummary}
+                </p>
+              </div>
+              <div className="grading-track-results__badges">
+                <SubmissionStatusBadges
+                  submission={submission}
+                  copy={copy.status}
+                  badgeRefs={statusBadgeRefs}
+                />
+              </div>
+            </div>
+
+            <div className="grading-track-results__meta-grid">
+              <div className="grading-track-results__meta-item min-w-0">
+                <span className="grading-track-results__status-label">
+                  {copy.expectedLabel ?? 'Est. turnaround'}
+                </span>
+                <p className="grading-track-results__status-value font-mono tabular-nums">
+                  {turnaroundDays
+                    ? (copy.expectedValue ?? '{days} business days').replace(
+                        '{days}',
+                        turnaroundDays,
+                      )
+                    : (copy.expectedUnavailable ?? '—')}
+                </p>
+              </div>
+              <div className="grading-track-results__meta-item min-w-0">
+                <span className="grading-track-results__status-label">
+                  {copy.lastSyncedLabel ?? 'Last updated'}
+                </span>
+                <p className="grading-track-results__status-value font-mono tabular-nums">
+                  {lastSyncedLabel}
+                </p>
+              </div>
+            </div>
+
+            <div className="grading-track-results__ref-row min-w-0">
+              <span className="grading-track-results__status-label">{copy.refLabel}</span>
               <p
                 ref={codeRef}
-                className="grading-track-results__sigil font-mono text-sm text-accent-brand tabular-nums tracking-[0.06em] uppercase break-all mt-0.5"
+                className="grading-track-results__sigil font-mono tabular-nums uppercase"
               >
                 {submission.referenceCode}
               </p>
             </div>
 
-            <div className="grading-track-results__aside">
-              <dl className="grading-track-results__meta">
-                <div className="grading-track-results__meta-item">
-                  <dt>{summaryCopy.phoneLabel}</dt>
-                  <dd className="font-mono tabular-nums">{maskPhone(phone)}</dd>
-                </div>
-                {submission.servicePlan && planLabel && (
-                  <div className="grading-track-results__meta-item">
-                    <dt>{copy.servicePlanLabel}</dt>
-                    <dd>
-                      <ServicePlanBadge plan={submission.servicePlan} label={planLabel} />
-                    </dd>
-                  </div>
-                )}
-              </dl>
-              <div className="flex flex-wrap gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => void exportInvoice()}
-                  disabled={!invoiceDetail || exportingInvoice}
-                  title={
-                    invoiceDetail
-                      ? 'Download English A4 invoice PDF'
-                      : 'Invoice unavailable — complete a new lookup'
-                  }
-                  className="btn btn-secondary min-h-[44px] inline-flex items-center justify-center gap-2 px-3 text-sm"
-                >
-                  <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  {exportingInvoice ? 'Generating PDF…' : 'Download Invoice'}
-                </button>
-                <button
-                  type="button"
-                  onClick={onNewLookup}
-                  className="btn btn-secondary min-h-[44px] inline-flex items-center justify-center gap-2 px-3 text-sm"
-                >
-                  <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  {summaryCopy.newLookup}
-                </button>
+            <dl className="grading-track-results__phone-plan">
+              <div className="grading-track-results__meta-item min-w-0">
+                <dt>{summaryCopy.phoneLabel}</dt>
+                <dd className="font-mono tabular-nums">{maskPhone(phone)}</dd>
               </div>
+              <div className="grading-track-results__meta-item min-w-0">
+                <dt>{copy.servicePlanLabel}</dt>
+                <dd>
+                  {submission.servicePlan && planLabel ? (
+                    <ServicePlanBadge
+                      plan={submission.servicePlan}
+                      label={planLabel}
+                      variant="neutral"
+                      showPlanCode={false}
+                    />
+                  ) : (
+                    '—'
+                  )}
+                </dd>
+              </div>
+            </dl>
+
+            <div className="grading-track-results__actions">
+              <button
+                type="button"
+                onClick={() => void exportInvoice()}
+                disabled={!invoiceDetail || exportingInvoice}
+                title={
+                  invoiceDetail
+                    ? 'Download English A4 invoice PDF'
+                    : 'Invoice unavailable — complete a new lookup'
+                }
+                className="btn btn-secondary grading-track-results__action-btn"
+              >
+                <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+                {exportingInvoice ? 'Generating PDF…' : 'Download Invoice'}
+              </button>
+              <button
+                type="button"
+                onClick={onNewLookup}
+                className="btn btn-secondary grading-track-results__action-btn"
+              >
+                <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
+                {summaryCopy.newLookup}
+              </button>
             </div>
           </div>
 
           {(invoiceMessage || invoiceError) && (
-            <div className="mt-2 space-y-1">
+            <div className="grading-track-results__invoice-msg">
               {invoiceMessage && (
                 <p role="status" aria-live="polite" className="text-sm text-accent-success">
                   {invoiceMessage}
@@ -348,53 +418,35 @@ export default function TrackResultsPanel({
               )}
             </div>
           )}
+        </div>
 
-          <div className="grading-track-results__badges">
-            <SubmissionStatusBadges
-              submission={submission}
-              copy={copy.status}
-              badgeRefs={statusBadgeRefs}
-            />
-          </div>
+        <div
+          className="grading-track-results__tabs"
+          role="group"
+          aria-label={copy.tabsLabel}
+        >
+          <button
+            type="button"
+            className="grading-track-results__tab"
+            aria-pressed={activeTab === 'status'}
+            onClick={() => setActiveTab('status')}
+          >
+            <PathArrow className="w-4 h-4 shrink-0" aria-hidden="true" />
+            {copy.tabs.status}
+          </button>
+          <button
+            type="button"
+            className="grading-track-results__tab"
+            aria-pressed={activeTab === 'cards'}
+            onClick={() => setActiveTab('cards')}
+          >
+            <List className="w-4 h-4 shrink-0" aria-hidden="true" />
+            {cardsTabLabel}
+          </button>
         </div>
 
         <div className="grading-track-results__body space-y-4">
           <SubmissionNotesMessage title={copy.notesTitle} html={submission.notes} />
-
-          {submission.gradesReady && (
-            <div className="panel border border-border-default p-4 sm:p-5">
-              <p className="font-display font-semibold text-text-primary mb-1">
-                {copy.trustpilotReview.title}
-              </p>
-              <p className="text-sm text-text-secondary mb-4">{copy.trustpilotReview.body}</p>
-              <TrustpilotReviewCollector />
-            </div>
-          )}
-
-          <div
-            className="grading-track-results__tabs"
-            role="group"
-            aria-label={copy.tabsLabel}
-          >
-            <button
-              type="button"
-              className="grading-track-results__tab"
-              aria-pressed={activeTab === 'status'}
-              onClick={() => setActiveTab('status')}
-            >
-              <PathArrow className="w-4 h-4 shrink-0" aria-hidden="true" />
-              {copy.tabs.status}
-            </button>
-            <button
-              type="button"
-              className="grading-track-results__tab"
-              aria-pressed={activeTab === 'cards'}
-              onClick={() => setActiveTab('cards')}
-            >
-              <List className="w-4 h-4 shrink-0" aria-hidden="true" />
-              {cardsTabLabel}
-            </button>
-          </div>
 
           <div hidden={activeTab !== 'status'} className={activeTab === 'status' ? 'min-w-0' : 'hidden'}>
             <div ref={statusTabRef} className="min-w-0">
@@ -419,7 +471,9 @@ export default function TrackResultsPanel({
                     <div className="spec-row px-0">
                       <span className="spec-row__label">{copy.trackingLabel}</span>
                       <span className="spec-row__value inline-flex flex-wrap items-center justify-end gap-2 min-w-0">
-                        <span className="font-mono tabular-nums break-all">{submission.shipTrackingNumber}</span>
+                        <span className="font-mono tabular-nums grading-track-results__tracking-num">
+                          {submission.shipTrackingNumber}
+                        </span>
                         <button
                           type="button"
                           onClick={(e) => copyTracking(submission.shipTrackingNumber!, e.currentTarget)}
@@ -452,7 +506,7 @@ export default function TrackResultsPanel({
           </div>
 
           <div hidden={activeTab !== 'cards'} className={activeTab === 'cards' ? 'min-w-0' : 'hidden'}>
-            <div ref={cardsTabRef} className="min-w-0 overflow-x-auto">
+            <div ref={cardsTabRef} className="min-w-0">
               <div ref={tableRef}>
                 <SubmissionItemsTable
                   items={submission.items}
@@ -467,7 +521,7 @@ export default function TrackResultsPanel({
           {relatedSubmissions &&
             relatedSubmissions.length > 0 &&
             onSelectReference && (
-              <div className="panel border border-accent-warn/30 p-0 overflow-hidden">
+              <div className="panel border border-border-default p-0 overflow-hidden">
                 <RelatedSubmissionsStrip
                   currentReferenceCode={submission.referenceCode}
                   related={relatedSubmissions}
@@ -478,12 +532,19 @@ export default function TrackResultsPanel({
                 />
               </div>
             )}
+
+          {submission.gradesReady && (
+            <div className="panel border border-border-default p-4 sm:p-5">
+              <p className="font-display font-semibold text-text-primary mb-1">
+                {copy.trustpilotReview.title}
+              </p>
+              <p className="text-sm text-text-secondary mb-4">{copy.trustpilotReview.body}</p>
+              <TrustpilotReviewCollector />
+            </div>
+          )}
         </div>
       </div>
 
-      <p ref={footerRef} className="text-xs font-mono text-text-muted mt-3 px-1">
-        {copy.lastSynced.replace('{date}', new Date(submission.lastSyncedAt).toLocaleString())}
-      </p>
     </div>
   );
 }

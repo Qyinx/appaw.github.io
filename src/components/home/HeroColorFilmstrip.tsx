@@ -163,16 +163,13 @@ export default function HeroColorFilmstrip({
                   background: color.hex2
                     ? `linear-gradient(135deg, ${color.hex} 0%, ${color.hex2} 100%)`
                     : color.hex,
-                  outline: isActive ? `2px solid ${color.ring}` : '2px solid transparent',
-                  outlineOffset: '1px',
-                  boxShadow: isActive
-                    ? `0 4px 12px ${color.glow}, inset 0 0 0 1px rgba(255,255,255,0.1)`
-                    : undefined,
+                  outline: isActive ? '1px solid var(--text-primary)' : '1px solid transparent',
+                  outlineOffset: '2px',
                 }}
               />
               <span
                 className={`home-hero-filmstrip__slot-index font-mono font-tabular text-xs ${
-                  isActive ? 'text-accent-warn' : 'text-text-muted'
+                  isActive ? 'text-text-primary' : 'text-text-muted'
                 }`}
                 aria-hidden="true"
               >

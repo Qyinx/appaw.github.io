@@ -7,6 +7,7 @@ import { createPortal } from 'react-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faWhatsapp, faEtsy } from '@fortawesome/free-brands-svg-icons';
 import { PSA_DROP_OFF_MAPS_URL } from '@/lib/grading/psa-booking';
+import { useMagneticButton } from '@/hooks/useMagneticButton';
 import CarousellIcon from './CarousellIcon';
 
 const ETSY_URL = 'https://appawstore.etsy.com/';
@@ -37,6 +38,8 @@ interface ShopNowButtonProps {
   chevronSize?: string;
   /** Optional click handler for analytics or custom actions */
   onClick?: () => void;
+  /** Desktop primary CTA magnetic hover (fine pointer only) */
+  magnetic?: boolean;
 }
 
 const DEFAULT_BUTTON_CLASS = 'btn btn-primary inline-flex items-center gap-2';
@@ -48,11 +51,21 @@ export default function ShopNowButton({
   buttonClassName = DEFAULT_BUTTON_CLASS,
   chevronSize = 'w-4 h-4',
   onClick,
+  magnetic = false,
 }: ShopNowButtonProps) {
   const [open, setOpen] = useState(false);
   const [dropdownStyle, setDropdownStyle] = useState<React.CSSProperties>({});
   const btnRef = useRef<HTMLButtonElement>(null);
+  const magneticRef = useMagneticButton<HTMLButtonElement>(magnetic);
   const rootRef = useRef<HTMLDivElement>(null);
+
+  const setButtonRef = useCallback(
+    (node: HTMLButtonElement | null) => {
+      btnRef.current = node;
+      magneticRef.current = node;
+    },
+    [magneticRef],
+  );
 
   const waUrl = whatsappMessage
     ? `${WA_BASE}?text=${encodeURIComponent(whatsappMessage)}`
@@ -129,8 +142,8 @@ export default function ShopNowButton({
         onClick={() => setOpen(false)}
         className="flex items-center gap-4 px-5 py-3.5 min-h-11 hover:bg-surface-raised transition-colors group touch-manipulation"
       >
-        <div className="w-9 h-9 border border-accent-brand/30 bg-accent-brand/10 flex items-center justify-center flex-shrink-0">
-          <Shop className="w-4 h-4 text-accent-brand" aria-hidden="true" />
+        <div className="w-9 h-9 border border-border-default bg-surface-raised flex items-center justify-center flex-shrink-0">
+          <Shop className="w-4 h-4 text-text-primary" aria-hidden="true" />
         </div>
         <div className="flex-1 min-w-0">
           <p className="text-text-primary text-sm font-semibold leading-tight group-hover:text-accent-brand transition-colors">
@@ -201,7 +214,7 @@ export default function ShopNowButton({
   return (
     <div ref={rootRef} className="relative inline-flex">
       <button
-        ref={btnRef}
+        ref={setButtonRef}
         type="button"
         aria-expanded={open}
         aria-haspopup="menu"
@@ -209,7 +222,7 @@ export default function ShopNowButton({
           if (typeof onClick === 'function') onClick();
           setOpen((o) => !o);
         }}
-        className={`${buttonClassName} cursor-pointer touch-manipulation`}
+        className={`${buttonClassName}${magnetic ? ' btn-magnetic' : ''} cursor-pointer touch-manipulation`}
       >
         <span>{label}</span>
         <NavArrowDown

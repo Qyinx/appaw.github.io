@@ -243,7 +243,7 @@ export default function BusinessClient() {
                 delay={i * 40}
                 className="p-8 md:p-10 bg-surface-panel hover:bg-surface-raised transition-colors duration-300"
               >
-                <div className="w-10 h-10 border border-accent-brand/30 bg-accent-brand/10 flex items-center justify-center mb-5">
+                <div className="w-10 h-10 border border-border-default flex items-center justify-center mb-5">
                   <Icon className="w-4 h-4 text-accent-brand" />
                 </div>
                 <h3 className="font-display text-text-primary font-bold text-lg mb-3">{title}</h3>

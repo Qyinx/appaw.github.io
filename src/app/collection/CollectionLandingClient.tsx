@@ -23,7 +23,7 @@ const PREVIEW_CARDS = [
 ];
 
 function SectionLabel({ text }: { text: string }) {
-  return <p className="section-label mb-5 text-accent-link before:bg-accent-link">{text}</p>;
+  return <p className="section-label mb-5">{text}</p>;
 }
 
 function HowItWorksSteps({
@@ -78,10 +78,10 @@ function HowItWorksSteps({
                 </span>
 
                 <div className="relative z-10 flex items-center gap-3 mb-5 md:mb-6">
-                  <div className="w-11 h-11 border border-accent-link/30 bg-accent-link/10 flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
-                    <Icon className="w-5 h-5 text-accent-link" />
+                  <div className="w-11 h-11 border border-border-default bg-surface-raised flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+                    <Icon className="w-5 h-5 text-text-primary" />
                   </div>
-                  <span className="md:hidden font-mono text-xs uppercase tracking-[0.22em] text-accent-link/70 font-semibold">
+                  <span className="md:hidden font-mono text-xs uppercase tracking-[0.22em] text-text-muted font-semibold">
                     {stepLabel.replace('{n}', String(i + 1))}
                   </span>
                 </div>
@@ -103,7 +103,7 @@ function DashboardPreview({ labels }: { labels: ReturnType<typeof useLanguage>['
       <div className="panel p-0 overflow-hidden">
         <div className="flex items-center justify-between px-4 py-3 border-b border-border-default bg-surface-raised">
           <div className="flex items-center gap-2">
-            <div className="w-2 h-2 bg-accent-link/80" />
+            <div className="w-2 h-2 bg-text-muted" />
             <div className="w-2 h-2 bg-border-strong" />
             <div className="w-2 h-2 bg-border-strong" />
           </div>
@@ -117,11 +117,11 @@ function DashboardPreview({ labels }: { labels: ReturnType<typeof useLanguage>['
               <p className="text-text-primary font-semibold text-sm">{labels.cardCount.replace('{n}', '12')}</p>
             </div>
             <div className="flex gap-2">
-              <div className="px-2.5 py-1 border border-accent-success/20 bg-accent-success/10">
-                <span className="text-accent-success text-xs font-bold">8 {labels.statActive}</span>
+              <div className="px-2.5 py-1 border border-border-default bg-surface-raised">
+                <span className="text-text-primary text-xs font-bold">8 {labels.statActive}</span>
               </div>
-              <div className="px-2.5 py-1 border border-accent-danger/20 bg-accent-danger/10">
-                <span className="text-accent-danger/80 text-xs font-bold">4 {labels.statSold}</span>
+              <div className="px-2.5 py-1 border border-border-default">
+                <span className="text-text-muted text-xs font-bold">4 {labels.statSold}</span>
               </div>
             </div>
           </div>
@@ -136,8 +136,8 @@ function DashboardPreview({ labels }: { labels: ReturnType<typeof useLanguage>['
                 <Image src={getImagePath(src)} alt="" fill className="object-contain p-1" sizes="72px" />
               </div>
             ))}
-            <div className="flex-shrink-0 w-[72px] h-[96px] border border-dashed border-accent-link/30 bg-accent-link/5 flex items-center justify-center">
-              <Plus className="w-4 h-4 text-accent-link/60" />
+            <div className="flex-shrink-0 w-[72px] h-[96px] border border-dashed border-border-default bg-surface-raised flex items-center justify-center">
+              <Plus className="w-4 h-4 text-text-muted" />
             </div>
           </div>
 
@@ -150,8 +150,8 @@ function DashboardPreview({ labels }: { labels: ReturnType<typeof useLanguage>['
                 <p className="text-text-primary text-xs font-semibold truncate">{labels.sampleCard}</p>
                 <p className="text-text-muted text-xs truncate mb-2">{labels.sampleSet}</p>
                 <div className="flex flex-wrap gap-1.5">
-                  <span className="px-1.5 py-0.5 text-xs font-bold bg-accent-danger/90 text-text-primary">{labels.sampleGrade.split(' ')[0]}</span>
-                  <span className="px-1.5 py-0.5 text-xs font-black bg-accent-link/20 text-accent-link border border-accent-link/30">10</span>
+                  <span className="px-1.5 py-0.5 text-xs font-bold bg-surface-inverse text-text-on-inverse">{labels.sampleGrade.split(' ')[0]}</span>
+                  <span className="px-1.5 py-0.5 text-xs font-black bg-surface-raised text-text-primary border border-border-default">10</span>
                 </div>
               </div>
               <div className="text-right flex-shrink-0">
@@ -205,12 +205,12 @@ export default function CollectionLandingClient() {
         <div className="container-custom py-24 md:py-32 relative z-[2]">
           <div className="grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
             <MotionStagger visible={heroMounted}>
-              <p className="section-label mb-8 text-accent-link before:bg-accent-link motion-stagger-item">{L.badge}</p>
+              <p className="section-label mb-8 motion-stagger-item">{L.badge}</p>
 
               <h1 className="motion-stagger-item font-display text-4xl sm:text-5xl md:text-6xl lg:text-[3.4rem] font-bold text-text-primary leading-[1.05] tracking-tight mb-6">
                 {L.titleLine1}
                 <br />
-                <span className="text-accent-link">{L.titleAccent}</span>
+                <span className="text-text-primary">{L.titleAccent}</span>
               </h1>
 
               <p className="motion-stagger-item text-text-secondary text-base md:text-lg leading-relaxed max-w-lg mb-10">
@@ -308,9 +308,9 @@ export default function CollectionLandingClient() {
 
                   <div className={isWide ? 'md:flex md:items-start md:gap-6' : ''}>
                     <div
-                      className={`border border-accent-link/25 bg-accent-link/10 flex items-center justify-center mb-5 md:mb-0 transition-transform duration-300 group-hover:scale-110 flex-shrink-0 ${isHero ? 'w-12 h-12' : 'w-10 h-10'}`}
+                      className={`border border-border-default bg-surface-raised flex items-center justify-center mb-5 md:mb-0 transition-transform duration-300 group-hover:scale-110 flex-shrink-0 ${isHero ? 'w-12 h-12' : 'w-10 h-10'}`}
                     >
-                      <Icon className={`text-accent-link ${isHero ? 'w-5 h-5' : 'w-4 h-4'}`} />
+                      <Icon className={`text-text-primary ${isHero ? 'w-5 h-5' : 'w-4 h-4'}`} />
                     </div>
 
                     <div className={isWide ? 'flex-1 min-w-0' : ''}>
@@ -318,7 +318,7 @@ export default function CollectionLandingClient() {
                       <p className={`text-text-secondary leading-relaxed ${isHero ? 'text-sm max-w-md' : 'text-sm'}`}>{body}</p>
 
                       {isWide && (
-                        <div className="mt-4 inline-flex items-center gap-2 text-accent-link/70 font-mono text-xs uppercase tracking-[0.2em]">
+                        <div className="mt-4 inline-flex items-center gap-2 text-text-muted font-mono text-xs uppercase tracking-[0.2em]">
                           <Sparks className="w-3 h-3" />
                           {L.aiBadge}
                         </div>
@@ -363,8 +363,8 @@ export default function CollectionLandingClient() {
                   const PointIcon = [Lock, Shield, GraphUp][pi] ?? Shield;
                   return (
                     <li key={point} className="spec-row !grid-cols-[auto_1fr] !gap-3 !py-3 !px-4 bg-surface-raised border border-border-default">
-                      <div className="w-8 h-8 border border-accent-link/20 bg-accent-link/10 flex items-center justify-center flex-shrink-0">
-                        <PointIcon className="w-3.5 h-3.5 text-accent-link" />
+                      <div className="w-8 h-8 border border-border-default bg-surface-raised flex items-center justify-center flex-shrink-0">
+                        <PointIcon className="w-3.5 h-3.5 text-text-primary" />
                       </div>
                       <span className="text-text-secondary text-sm self-center">{point}</span>
                     </li>
@@ -381,7 +381,7 @@ export default function CollectionLandingClient() {
         <Reveal visible={ctaRef.visible} dir="up" className="relative py-20 md:py-28 text-center bg-surface-panel">
           <div className="absolute inset-0 pointer-events-none" aria-hidden="true" />
           <div className="container-custom relative">
-            <p className="section-label mb-5 justify-center text-accent-link before:bg-accent-link">{L.finalCta.eyebrow}</p>
+            <p className="section-label mb-5 justify-center">{L.finalCta.eyebrow}</p>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-text-primary leading-tight mb-4">
               {L.finalCta.title}
             </h2>

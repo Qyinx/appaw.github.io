@@ -1,5 +1,6 @@
 'use client';
 
+import { Check } from 'iconoir-react';
 import React, { useEffect, useRef } from 'react';
 
 function prefersReducedMotion(): boolean {
@@ -143,14 +144,15 @@ export default function Stepper({
               >
                 [{phaseCodes[phase]}] {phaseLabels[phase]}
               </h3>
-              <ol className="space-y-5" aria-label={phaseLabels[phase]}>
+              <ol className="stepper-timeline__phase-list" aria-label={phaseLabels[phase]}>
                 {phaseItems.map((item) => {
                   const index = globalIndex++;
                   const isActive = item.state === 'active';
+                  const isComplete = item.state === 'complete';
                   const isCurrentStage = index === currentStepIndex;
                   const caption =
                     item.caption ??
-                    (item.state === 'complete'
+                    (isComplete
                       ? statusWords.complete
                       : item.state === 'active'
                         ? statusWords.active
@@ -169,13 +171,18 @@ export default function Stepper({
                         className="stepper-timeline__node"
                         aria-hidden="true"
                       >
-                        {item.icon}
+                        {isComplete ? <Check className="w-4 h-4" aria-hidden="true" /> : item.icon}
                       </span>
 
                       <div className="stepper-timeline__body">
                         <div className="stepper-timeline__body-inner">
-                          <div className="flex items-center justify-between gap-3 mb-2">
-                            <span className="stepper-timeline__badge">{caption}</span>
+                          <div className="flex items-center justify-between gap-3 mb-1">
+                            <span className="stepper-timeline__badge">
+                              {isComplete ? (
+                                <Check className="w-3 h-3 shrink-0" aria-hidden="true" />
+                              ) : null}
+                              {caption}
+                            </span>
                           </div>
                           <p className="stepper-timeline__title text-sm leading-snug text-pretty">
                             {item.title}

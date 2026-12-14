@@ -60,17 +60,18 @@ export default function RelatedSubmissionsStrip({
               type="button"
               disabled={switchDisabled}
               onClick={() => onSelectReference(item.referenceCode)}
-              className="grading-track-related-strip__item w-full text-left flex flex-wrap items-center gap-2 px-3 py-3 min-h-[44px] border border-border-default bg-surface-panel hover:border-accent-secondary/50 transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:border-border-default disabled:hover:bg-surface-panel"
+              className="grading-track-related-strip__item w-full text-left flex flex-wrap items-center gap-2 px-3 py-2.5 min-h-[44px] border border-border-default bg-surface-panel disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <span className="font-mono text-sm text-accent-brand tabular-nums">
+              <span className="font-mono text-sm text-text-primary tabular-nums">
                 {item.referenceCode}
               </span>
               <ServicePlanBadge
                 plan={item.servicePlan}
                 label={planLabel(item.servicePlan, servicePlanCopy)}
+                variant="neutral"
               />
-              <span className="text-sm text-text-muted flex-1 min-w-[8rem]">{item.statusSummary}</span>
-              <ArrowRight className="w-4 h-4 shrink-0 text-text-muted" aria-hidden="true" />
+              <span className="text-sm text-text-secondary flex-1 min-w-[8rem]">{item.statusSummary}</span>
+              <ArrowRight className="w-4 h-4 shrink-0 text-text-secondary" aria-hidden="true" />
               <span className="sr-only">{copy.switch}</span>
             </button>
           </li>

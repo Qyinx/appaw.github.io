@@ -468,14 +468,25 @@ export default function TrackWorkspaceClient() {
           {state === 'loading' && (
             <div
               ref={skeletonRef}
-              className="grading-track-skeleton min-w-0 min-h-[12rem] mt-6"
+              className="grading-track-skeleton min-w-0 mt-6"
               aria-live="polite"
               aria-busy="true"
               aria-label={copy.skeletonLabel}
             >
-              <div data-skeleton-item className="grading-track-skeleton__row h-5 w-40" />
-              <div data-skeleton-item className="grading-track-skeleton__panel h-28" />
-              <div data-skeleton-item className="grading-track-skeleton__panel h-44" />
+              <div data-skeleton-item className="grading-track-skeleton__row h-4 w-32" />
+              <div data-skeleton-item className="grading-track-skeleton__panel h-16" />
+              <div className="grading-track-skeleton__grid" data-skeleton-item>
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <div key={i} className="grading-track-skeleton__card">
+                    <div className="grading-track-skeleton__card-thumb" />
+                    <div className="grading-track-skeleton__card-lines">
+                      <div className="grading-track-skeleton__card-line" style={{ width: '80%' }} />
+                      <div className="grading-track-skeleton__card-line" style={{ width: '48%' }} />
+                      <div className="grading-track-skeleton__card-line" style={{ width: '64%' }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
 

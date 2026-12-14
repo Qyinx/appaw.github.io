@@ -1,24 +1,10 @@
 'use client';
 
-import { useEffect } from 'react';
-
-/** Drive the site-frame (body padding) from a product finish. */
-export function useSiteFrameColor(hex: string | undefined, hex2?: string) {
-  useEffect(() => {
-    if (!hex) return;
-    const root = document.documentElement;
-    root.style.setProperty('--surface-frame', hex);
-    if (hex2) {
-      root.style.setProperty(
-        '--surface-frame-image',
-        `linear-gradient(160deg, ${hex} 0%, ${hex2} 100%)`,
-      );
-    } else {
-      root.style.setProperty('--surface-frame-image', 'none');
-    }
-    return () => {
-      root.style.removeProperty('--surface-frame');
-      root.style.removeProperty('--surface-frame-image');
-    };
-  }, [hex, hex2]);
+/**
+ * Formerly tinted the coral site frame from a product finish.
+ * Grand minimalism keeps a flush off-white canvas — hook is a no-op so
+ * product pages do not reintroduce a coloured viewport frame.
+ */
+export function useSiteFrameColor(_hex: string | undefined, _hex2?: string) {
+  // Intentionally empty: --surface-frame stays on the design-token canvas.
 }

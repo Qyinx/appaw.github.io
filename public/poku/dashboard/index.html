@@ -31,16 +31,16 @@
       --border-hairline: #2A2824;
       --border-bright: #3D3A32;
 
-      /* Chrome accent — champagne gold (calm UI) */
+      /* Chrome — champagne gold (calm UI) */
       --amber: #C4B99A;
       --amber-bright: #E8DFC4;
       --amber-dim: rgba(196, 185, 154, 0.16);
       --amber-mid: rgba(196, 185, 154, 0.28);
-      --green: #C4B99A;
-      --green-dim: rgba(196, 185, 154, 0.14);
-      --cyan: #A8A49A;
-      --cyan-dim: rgba(168, 164, 154, 0.22);
-      --cyan-deep: #6E6A62;
+
+      /* Chrome — silver (secondary / info) */
+      --silver: #A8A49A;
+      --silver-dim: rgba(168, 164, 154, 0.22);
+      --silver-deep: #6E6A62;
 
       /* Signal vermillion — Big Hit / interrupt only (jewelry-case coral) */
       --signal: #E85A3C;
@@ -49,9 +49,6 @@
       --signal-dim: rgba(232, 90, 60, 0.18);
       --signal-mid: rgba(232, 90, 60, 0.30);
       --text-on-signal: #050505;
-      --red: var(--signal);
-      --red-deep: var(--signal-deep);
-      --red-dim: var(--signal-dim);
 
       /* Text hierarchy: warm off-white -> silver -> muted stone */
       --text-primary: #EBEBE9;
@@ -250,9 +247,9 @@
       font-family: var(--font-mono);
       font-size: clamp(9px, 0.7cqw, 12px);
       font-weight: 700;
-      color: var(--cyan);
-      border: 1px solid var(--cyan-deep);
-      background: var(--cyan-dim);
+      color: var(--silver);
+      border: 1px solid var(--silver-deep);
+      background: var(--silver-dim);
       padding: 0 0.5em;
       letter-spacing: 0.06em;
       line-height: 1;
@@ -626,11 +623,11 @@
     }
 
     .slab-card.tier-psa {
-      border-top: 2px solid var(--cyan);
+      border-top: 2px solid var(--silver);
     }
 
     .slab-card.tier-hit {
-      border-top: 2px solid var(--red);
+      border-top: 2px solid var(--signal);
     }
 
     .slab-top-row {
@@ -652,7 +649,7 @@
     }
 
     .slab-card.tier-psa .slab-tier-tag {
-      color: var(--cyan);
+      color: var(--silver);
     }
 
     .slab-card.tier-hit .slab-tier-tag {
@@ -671,21 +668,21 @@
     }
 
     .status-live {
-      color: var(--green);
-      background: var(--green-dim);
-      border: 1px solid var(--green);
+      color: var(--amber);
+      background: var(--amber-dim);
+      border: 1px solid var(--amber);
     }
 
-    .status-cyan {
-      color: var(--cyan);
-      background: var(--cyan-dim);
-      border: 1px solid var(--cyan);
+    .status-silver {
+      color: var(--silver);
+      background: var(--silver-dim);
+      border: 1px solid var(--silver);
     }
 
     .status-hit {
-      color: var(--red);
-      background: var(--red-dim);
-      border: 1px solid var(--red);
+      color: var(--signal);
+      background: var(--signal-dim);
+      border: 1px solid var(--signal);
     }
 
     .slab-card.tier-hit .bay-frame img {
@@ -826,9 +823,9 @@
       font-weight: 700;
       padding: 0.1em 0.35em;
       letter-spacing: 0.04em;
-      border: 1px solid var(--cyan-deep);
-      color: var(--cyan);
-      background: var(--cyan-dim);
+      border: 1px solid var(--silver-deep);
+      color: var(--silver);
+      background: var(--silver-dim);
     }
 
     .q-ip-tag.op {
@@ -877,9 +874,9 @@
       font-family: var(--font-mono);
       font-size: clamp(10px, 0.86cqw, 16px);
       font-weight: 700;
-      color: var(--cyan);
-      border: 1px solid var(--cyan-deep);
-      background: var(--cyan-dim);
+      color: var(--silver);
+      border: 1px solid var(--silver-deep);
+      background: var(--silver-dim);
       padding: 0.25cqh 0.48cqw;
       white-space: nowrap;
     }
@@ -932,7 +929,7 @@
     .q-ratio-bonus {
       width: 15%;
       height: 100%;
-      background: var(--green);
+      background: var(--amber);
     }
 
     .bid-meter {
@@ -955,14 +952,14 @@
     .bid-meter i:nth-child(5) { height: 100%; }
 
     .bid-meter.lvl-5 i { background: var(--amber); }
-    .bid-meter.lvl-4 i:nth-child(-n+4) { background: var(--green); }
-    .bid-meter.lvl-3 i:nth-child(-n+3) { background: var(--cyan); }
+    .bid-meter.lvl-4 i:nth-child(-n+4) { background: var(--amber); }
+    .bid-meter.lvl-3 i:nth-child(-n+3) { background: var(--silver); }
 
     .q-gain {
       font-family: var(--font-mono);
       font-size: clamp(10px, 0.9cqw, 17px);
       font-weight: 600;
-      color: var(--green);
+      color: var(--amber);
       white-space: nowrap;
     }
 
@@ -973,8 +970,8 @@
       font-family: var(--font-mono);
       font-size: clamp(10px, 0.92cqw, 17px);
       font-weight: 700;
-      color: var(--green);
-      background: var(--green-dim);
+      color: var(--amber);
+      background: var(--amber-dim);
       border: 1px solid rgba(196, 185, 154, 0.4);
       padding: 0.24cqh 0.5cqw;
       white-space: nowrap;
@@ -993,7 +990,7 @@
     .kpi-box {
       background: var(--bg-panel);
       border: 1px solid var(--border-hairline);
-      border-top: 2px solid var(--cyan);
+      border-top: 2px solid var(--silver);
       padding: 1cqh 1cqw;
       display: flex;
       flex-direction: column;
@@ -1002,7 +999,7 @@
     }
 
     .kpi-box.amber { border-top-color: var(--amber); }
-    .kpi-box.green { border-top-color: var(--green); }
+    .kpi-box.silver { border-top-color: var(--silver); }
 
     .kpi-lbl {
       font-size: clamp(9px, 0.78cqw, 14px);
@@ -1019,9 +1016,8 @@
       line-height: 1.05;
     }
 
-    .kpi-val.cyan { color: var(--cyan); }
+    .kpi-val.silver { color: var(--silver); }
     .kpi-val.amber { color: var(--amber); }
-    .kpi-val.green { color: var(--green); }
 
     .kpi-viz-rail {
       display: grid;
@@ -1036,9 +1032,9 @@
       font-weight: 700;
       text-align: center;
       padding: 0.2cqh 0;
-      background: var(--green-dim);
-      color: var(--green);
-      border-top: 2px solid var(--green);
+      background: var(--amber-dim);
+      color: var(--amber);
+      border-top: 2px solid var(--amber);
     }
 
     .kpi-grade-bar {
@@ -1055,7 +1051,7 @@
       overflow: hidden;
     }
 
-    .kpi-seg-10 { width: 80%; background: var(--cyan); }
+    .kpi-seg-10 { width: 80%; background: var(--silver); }
     .kpi-seg-9 { width: 20%; background: var(--border-bright); }
 
     .kpi-viz-note {
@@ -1143,7 +1139,7 @@
     .consign-card {
       background: var(--bg-panel);
       border: 1px solid var(--border-hairline);
-      border-top: 2px solid var(--cyan);
+      border-top: 2px solid var(--silver);
       padding: 1.5cqh 1.3cqw;
       display: flex;
       flex-direction: column;
@@ -1157,7 +1153,7 @@
     }
 
     .consign-card.restock-accent {
-      border-top-color: var(--cyan);
+      border-top-color: var(--silver);
     }
 
     .consign-top {
@@ -1195,9 +1191,9 @@
     }
 
     .event-restock {
-      color: var(--cyan);
-      background: var(--cyan-dim);
-      border: 1px solid var(--cyan);
+      color: var(--silver);
+      background: var(--silver-dim);
+      border: 1px solid var(--silver);
     }
 
     .event-hit {
@@ -1340,7 +1336,7 @@
     }
 
     .sched-row.is-next {
-      border-color: var(--cyan);
+      border-color: var(--silver);
       background: linear-gradient(90deg, rgba(168, 164, 154, 0.12) 0%, var(--bg-panel) 60%);
     }
 
@@ -1353,14 +1349,14 @@
     }
 
     .sched-row.is-next .sched-node {
-      border-color: var(--cyan);
-      background: var(--cyan);
+      border-color: var(--silver);
+      background: var(--silver);
     }
 
     .sched-day {
       font-family: var(--font-mono);
       font-weight: 700;
-      color: var(--cyan);
+      color: var(--silver);
       font-size: clamp(11px, 1cqw, 18px);
     }
 
@@ -1394,7 +1390,7 @@
       font-size: 0.82em;
       font-weight: 700;
       color: var(--bg-canvas);
-      background: var(--cyan);
+      background: var(--silver);
       padding: 0.12em 0.42em;
     }
 
@@ -1489,7 +1485,7 @@
     .drop-tile {
       background: var(--bg-panel);
       border: 1px solid var(--border-hairline);
-      border-top: 2px solid var(--cyan);
+      border-top: 2px solid var(--silver);
       padding: 1.4cqh 1.1cqw;
       display: flex;
       flex-direction: column;
@@ -1513,7 +1509,7 @@
       font-family: var(--font-mono);
       font-size: clamp(9px, 0.8cqw, 14px);
       font-weight: 700;
-      color: var(--cyan);
+      color: var(--silver);
       letter-spacing: 0.05em;
     }
 
@@ -1521,9 +1517,9 @@
       font-family: var(--font-mono);
       font-size: clamp(8px, 0.72cqw, 13px);
       font-weight: 700;
-      color: var(--green);
+      color: var(--amber);
       border: 1px solid rgba(196, 185, 154, 0.4);
-      background: var(--green-dim);
+      background: var(--amber-dim);
       padding: 0.15em 0.45em;
     }
 
@@ -1555,13 +1551,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--green-dim);
-      border: 1px solid var(--green);
+      background: var(--amber-dim);
+      border: 1px solid var(--amber);
       padding: 1.05cqh 1.3cqw;
       font-family: var(--font-mono);
       font-size: clamp(11px, 1cqw, 19px);
       font-weight: 700;
-      color: var(--green);
+      color: var(--amber);
       flex-shrink: 0;
     }
 
@@ -1628,8 +1624,8 @@
       align-items: center;
       gap: 0.28em;
     }
-    .legend-live { color: var(--green); }
-    .legend-hit { color: var(--red); }
+    .legend-live { color: var(--amber); }
+    .legend-hit { color: var(--signal); }
 
     /* Zone B1: Oripa Pools */
     .pools-stack {
@@ -1648,9 +1644,9 @@
       padding: 1.2cqh 1.05cqw;
     }
 
-    .pool-card.silver { border-top-color: var(--cyan); }
+    .pool-card.silver { border-top-color: var(--silver); }
     .pool-card.low-stock { border-color: rgba(196, 185, 154, 0.55); }
-    .pool-card.sold-out { border-top-color: var(--red); opacity: 0.75; }
+    .pool-card.sold-out { border-top-color: var(--signal); opacity: 0.75; }
 
     .pool-top {
       display: flex;
@@ -1666,7 +1662,7 @@
     }
 
     .pool-card.gold .pool-name { color: var(--amber); }
-    .pool-card.silver .pool-name { color: var(--cyan); }
+    .pool-card.silver .pool-name { color: var(--silver); }
 
     .pool-name span {
       font-family: var(--font-zh);
@@ -1718,8 +1714,8 @@
       color: var(--amber);
     }
 
-    .pool-card.silver .pool-pct { color: var(--cyan); }
-    .pool-card.sold-out .pool-pct { color: var(--red); }
+    .pool-card.silver .pool-pct { color: var(--silver); }
+    .pool-card.sold-out .pool-pct { color: var(--signal); }
 
     .pool-rem-lbl {
       font-family: var(--font-mono);
@@ -1759,8 +1755,8 @@
     }
 
     .pool-card.gold .bar-fill { background: var(--amber); }
-    .pool-card.silver .bar-fill { background: var(--cyan); }
-    .pool-card.sold-out .bar-fill { background: var(--red); }
+    .pool-card.silver .bar-fill { background: var(--silver); }
+    .pool-card.sold-out .bar-fill { background: var(--signal); }
 
     .chase-strip {
       display: flex;
@@ -1781,12 +1777,12 @@
     }
 
     .chase-chip.live {
-      border-color: var(--green);
+      border-color: var(--amber);
       color: var(--text-primary);
     }
 
     .chase-chip.live .ico-live {
-      color: var(--green);
+      color: var(--amber);
     }
 
     .chase-chip.hit {
@@ -1796,7 +1792,7 @@
     }
 
     .chase-chip.hit .ico-xmark {
-      color: var(--red);
+      color: var(--signal);
       text-decoration: none;
     }
 
@@ -1847,7 +1843,7 @@
     }
 
     .p-dot.active {
-      background: var(--cyan);
+      background: var(--silver);
     }
 
     .pulse-kicker {
@@ -1860,7 +1856,7 @@
     .pulse-psa-box {
       background: var(--bg-canvas);
       border: 1px solid var(--border-hairline);
-      border-top: 2px solid var(--cyan);
+      border-top: 2px solid var(--silver);
       padding: 1.2cqh 1.05cqw;
       display: flex;
       flex-direction: column;
@@ -1883,14 +1879,14 @@
     .pulse-psa-fill {
       width: 65%;
       height: 100%;
-      background: var(--cyan);
+      background: var(--silver);
     }
 
     .psa-date {
       font-family: var(--font-display);
       font-size: clamp(26px, 2.95cqw, 54px);
       font-weight: 800;
-      color: var(--cyan);
+      color: var(--silver);
       line-height: 1;
     }
 
@@ -1969,7 +1965,7 @@
     }
 
     .mini-buy-bar span:first-child { width: 85%; background: var(--text-muted); }
-    .mini-buy-bar span:last-child { width: 15%; background: var(--green); }
+    .mini-buy-bar span:last-child { width: 15%; background: var(--amber); }
 
     .mini-buy-name {
       color: var(--text-primary);
@@ -2070,9 +2066,9 @@
     }
 
     .t-hit { background: var(--amber); color: var(--text-on-amber); }
-    .t-restock { background: var(--cyan); color: var(--text-on-amber); }
-    .t-psa { background: var(--green); color: var(--text-on-amber); }
-    .t-buy { background: var(--green-dim); color: var(--green); border: 1px solid var(--green); }
+    .t-restock { background: var(--silver); color: var(--text-on-amber); }
+    .t-psa { background: var(--amber); color: var(--text-on-amber); }
+    .t-buy { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber); }
     .t-oripa { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber); }
 
     /* ==========================================================================
@@ -2337,10 +2333,10 @@
       color: var(--amber);
     }
 
-    .d-btn.cyan {
-      background: var(--cyan-dim);
-      border-color: var(--cyan);
-      color: var(--cyan);
+    .d-btn.silver {
+      background: var(--silver-dim);
+      border-color: var(--silver);
+      color: var(--silver);
     }
 
     .d-btn.full {
@@ -2462,7 +2458,7 @@
                 <div class="slab-name-en">CHARIZARD EX FULL ART</div>
                 <div class="slab-meta-row">
                   <span class="slab-name-zh">リザードンEX · PSA 10</span>
-                  <span class="slab-sub-code" style="color:var(--red);">CLAIMED</span>
+                  <span class="slab-sub-code" style="color:var(--signal);">CLAIMED</span>
                 </div>
               </div>
             </div>
@@ -2566,9 +2562,9 @@
           </div>
 
           <div class="kpi-strip tabular">
-            <div class="kpi-box green">
+            <div class="kpi-box amber">
               <div class="kpi-lbl">STATUS 批次狀態</div>
-              <div class="kpi-val green">BATCH #26-12 ARRIVED</div>
+              <div class="kpi-val amber">BATCH #26-12 ARRIVED</div>
               <div class="kpi-viz-rail" aria-hidden="true">
                 <span class="kpi-stage-pill">SENT</span>
                 <span class="kpi-stage-pill">GRADED</span>
@@ -2576,12 +2572,12 @@
                 <span class="kpi-stage-pill">IN CWB</span>
               </div>
             </div>
-            <div class="kpi-box cyan">
+            <div class="kpi-box silver">
               <div class="kpi-lbl">RECENT RESULTS 實績</div>
-              <div class="kpi-val cyan">12x <i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</div>
+              <div class="kpi-val silver">12x <i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</div>
               <div class="kpi-grade-bar">
                 <div class="kpi-stacked" aria-hidden="true"><span class="kpi-seg-10"></span><span class="kpi-seg-9"></span></div>
-                <span class="kpi-viz-note" style="color:var(--cyan);">80% GEM 10</span>
+                <span class="kpi-viz-note" style="color:var(--silver);">80% GEM 10</span>
               </div>
             </div>
             <div class="kpi-box amber">
@@ -2598,7 +2594,7 @@
             <div class="slab-card tier-psa">
               <div class="slab-top-row">
                 <span class="slab-tier-tag">CERT #94821044</span>
-                <span class="status-badge status-cyan"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span>
+                <span class="status-badge status-silver"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span>
               </div>
               <div class="bay-frame">
                 <img src="/images-optimized/describe/color/color-dark.webp" alt="PSA 10 Meowth" width="440" height="620" loading="lazy" decoding="async" />
@@ -2615,7 +2611,7 @@
             <div class="slab-card tier-psa">
               <div class="slab-top-row">
                 <span class="slab-tier-tag">CERT #94821089</span>
-                <span class="status-badge status-cyan"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span>
+                <span class="status-badge status-silver"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span>
               </div>
               <div class="bay-frame">
                 <img src="/images-optimized/describe/color/color-purple.webp" alt="PSA 10 Slowpoke e-Reader promo" width="440" height="620" loading="lazy" decoding="async" />
@@ -2632,7 +2628,7 @@
             <div class="slab-card tier-psa">
               <div class="slab-top-row">
                 <span class="slab-tier-tag">CERT #94821102</span>
-                <span class="status-badge status-cyan"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span>
+                <span class="status-badge status-silver"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span>
               </div>
               <div class="bay-frame">
                 <img src="/images-optimized/describe/color/color-blue-dark-grey.webp" alt="PSA 10 Mega Charizard X ex SAR" width="440" height="620" loading="lazy" decoding="async" />
@@ -2651,9 +2647,9 @@
             <div class="flow-steps">
               <span class="flow-node"><span class="flow-step-idx">[1]</span> SUBMIT 送鑑</span>
               <span class="flow-arrow"><i class="ico ico-arrow-right" aria-hidden="true"></i></span>
-              <span class="flow-node" style="color:var(--cyan);"><span class="flow-step-idx">[2]</span> <i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span>
+              <span class="flow-node" style="color:var(--silver);"><span class="flow-step-idx">[2]</span> <i class="ico ico-rhombus" aria-hidden="true"></i> PSA 10</span>
               <span class="flow-arrow"><i class="ico ico-arrow-right" aria-hidden="true"></i></span>
-              <span class="flow-node" style="color:var(--green);"><span class="flow-step-idx">[3]</span> 02 POOL DESIGNER</span>
+              <span class="flow-node" style="color:var(--amber);"><span class="flow-step-idx">[3]</span> 02 POOL DESIGNER</span>
               <span class="flow-arrow">/</span>
               <span class="flow-node" style="color:var(--amber);">04 POOL DESIGNER</span>
             </div>
@@ -2873,7 +2869,7 @@
                 <div class="flow-steps">
                   <span class="flow-node"><i class="ico ico-play" aria-hidden="true"></i> LIVE PULL 拆卡</span>
                   <span class="flow-arrow"><i class="ico ico-arrow-right" aria-hidden="true"></i></span>
-                  <span class="flow-node" style="color:var(--cyan);"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 代鑑</span>
+                  <span class="flow-node" style="color:var(--silver);"><i class="ico ico-rhombus" aria-hidden="true"></i> PSA 代鑑</span>
                   <span class="flow-arrow"><i class="ico ico-arrow-right" aria-hidden="true"></i></span>
                   <span class="flow-node" style="color:var(--amber);">CWB PICKUP 取卡</span>
                 </div>
@@ -3090,7 +3086,7 @@
           <div class="pulse-stage">
             <!-- View 1: PSA Cutoff -->
             <div class="pulse-view active" data-pulse="0">
-              <div class="pulse-kicker" style="color:var(--cyan);">
+              <div class="pulse-kicker" style="color:var(--silver);">
                 <i class="ico ico-rhombus" aria-hidden="true"></i> PSA NEXT CUTOFF 下期截單
               </div>
               <div class="pulse-psa-box tabular">
@@ -3104,7 +3100,7 @@
               </div>
               <div class="pulse-sub-bar tabular">
                 <span>EST. FEE: <strong style="color:var(--text-primary);">HK$165/CARD</strong></span>
-                <span style="color:var(--green);"><i class="ico ico-antenna" aria-hidden="true"></i> ACCEPTING 收件中</span>
+                <span style="color:var(--amber);"><i class="ico ico-antenna" aria-hidden="true"></i> ACCEPTING 收件中</span>
               </div>
             </div>
 
@@ -3131,7 +3127,7 @@
 
             <!-- View 3: Instant Buyback Top 3 -->
             <div class="pulse-view" data-pulse="2">
-              <div class="pulse-kicker" style="color:var(--green);">
+              <div class="pulse-kicker" style="color:var(--amber);">
                 <i class="ico ico-arrow-up" aria-hidden="true"></i> INSTANT REMOVED  (CASH / SC)
               </div>
               <div class="mini-buy-list tabular">
@@ -3226,7 +3222,7 @@
         <div class="drawer-lbl">LIVE POOL SIMULATION (ZONE B1)</div>
         <div class="drawer-grid-2">
           <button class="d-btn amber" type="button" id="btnGoldMinus">-1 GOLD PACK</button>
-          <button class="d-btn cyan" type="button" id="btnSilverMinus">-1 SILVER PACK</button>
+          <button class="d-btn silver" type="button" id="btnSilverMinus">-1 SILVER PACK</button>
         </div>
         <button class="d-btn full" type="button" id="btnResetPools">RESET POOLS (18 / 42)</button>
       </div>
@@ -3235,7 +3231,7 @@
         <div class="drawer-lbl">BROADCAST EVENTS (OVERLAY / TICKER)</div>
         <button class="d-btn amber full" type="button" id="btnHouseHit"><i class="ico ico-star" aria-hidden="true"></i> TRIGGER HOUSE BIG HIT [H]</button>
         <button class="d-btn amber full" type="button" id="btnConsignHit"><i class="ico ico-star" aria-hidden="true"></i> TRIGGER POOL DESIGNER BIG HIT</button>
-        <button class="d-btn cyan full" type="button" id="btnRestock"><i class="ico ico-flash" aria-hidden="true"></i> PUSH POOL DESIGNER RESTOCK</button>
+        <button class="d-btn silver full" type="button" id="btnRestock"><i class="ico ico-flash" aria-hidden="true"></i> PUSH POOL DESIGNER RESTOCK</button>
       </div>
     </aside>
   </div>

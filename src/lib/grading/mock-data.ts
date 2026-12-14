@@ -34,6 +34,11 @@ export const DEMO_REFERENCES: Record<GradingServicePlan, string> = {
   PRE3: formatBatchReferenceCode(2026, 7, 'PRE3', 99),
 };
 
+const DEMO_FRONT =
+  '/images-optimized/guides/identify-fake-psa-slabs/appaw-store-real-psa-front-old-label.jpg';
+const DEMO_BACK =
+  '/images-optimized/guides/identify-fake-psa-slabs/appaw-store-real-psa-back-old-label.jpg';
+
 const BASE_ITEMS_EXP = [
   {
     id: 'item-exp-1',
@@ -41,14 +46,8 @@ const BASE_ITEMS_EXP = [
     certNumber: null as string | null,
     grade: null as string | null,
     images: [
-      {
-        seq: 1,
-        url: '/images-optimized/guides/identify-fake-psa-slabs/appaw-store-real-psa-front-old-label.jpg',
-      },
-      {
-        seq: 2,
-        url: '/images-optimized/guides/identify-fake-psa-slabs/appaw-store-real-psa-back-old-label.jpg',
-      },
+      { seq: 1, url: DEMO_FRONT },
+      { seq: 2, url: DEMO_BACK },
     ],
   },
   {
@@ -57,15 +56,57 @@ const BASE_ITEMS_EXP = [
     certNumber: null as string | null,
     grade: null as string | null,
     images: [
-      {
-        seq: 1,
-        url: '/images-optimized/guides/identify-fake-psa-slabs/appaw-store-real-psa-front-old-label.jpg',
-      },
-      {
-        seq: 2,
-        url: '/images-optimized/guides/identify-fake-psa-slabs/appaw-store-real-psa-back-old-label.jpg',
-      },
+      { seq: 1, url: DEMO_FRONT },
+      { seq: 2, url: DEMO_BACK },
     ],
+  },
+  {
+    id: 'item-exp-3',
+    description: '2023 Pokémon SV4a — Mew ex SAR',
+    certNumber: null as string | null,
+    grade: null as string | null,
+    images: [{ seq: 1, url: DEMO_FRONT }],
+  },
+  {
+    id: 'item-exp-4',
+    description: '2022 Pokémon SWSH12 — Lugia VSTAR #138',
+    certNumber: null as string | null,
+    grade: null as string | null,
+    images: [{ seq: 1, url: DEMO_FRONT }],
+  },
+  {
+    id: 'item-exp-5',
+    description: '2021 Pokémon SWSH7 — Umbreon VMAX #215',
+    certNumber: null as string | null,
+    grade: null as string | null,
+  },
+  {
+    id: 'item-exp-6',
+    description: '2020 Pokémon SWSH — Charizard VMAX #20',
+    certNumber: null as string | null,
+    grade: null as string | null,
+    images: [{ seq: 1, url: '/images-optimized/missing-demo-thumb.jpg' }],
+  },
+  {
+    id: 'item-exp-7',
+    description: '2019 Pokémon SM — Mewtwo & Mew GX #242',
+    certNumber: null as string | null,
+    grade: null as string | null,
+    images: [{ seq: 1, url: DEMO_FRONT }],
+  },
+  {
+    id: 'item-exp-8',
+    description: '2016 Pokémon XY — Charizard Holo #11',
+    certNumber: null as string | null,
+    grade: null as string | null,
+    images: [{ seq: 1, url: DEMO_FRONT }],
+  },
+  {
+    id: 'item-exp-9',
+    description: '1999 Pokémon Base Set — Blastoise #2',
+    certNumber: null as string | null,
+    grade: null as string | null,
+    images: [{ seq: 1, url: DEMO_FRONT }],
   },
 ];
 
@@ -159,10 +200,11 @@ function buildExpressSubmission(variant: GradingDemoVariant): GradingSubmission 
       readyForLabelReview: false,
       shipCarrier: null,
       shipTrackingNumber: null,
-      items: [
-        { ...BASE_ITEMS_EXP[0], certNumber: '91234567', grade: '10' },
-        { ...BASE_ITEMS_EXP[1], certNumber: '91234568', grade: '9' },
-      ],
+      items: BASE_ITEMS_EXP.map((item, i) => ({
+        ...item,
+        certNumber: String(91234567 + i),
+        grade: i % 3 === 0 ? '10' : i % 3 === 1 ? '9' : '8',
+      })),
     };
   }
 
@@ -175,10 +217,11 @@ function buildExpressSubmission(variant: GradingDemoVariant): GradingSubmission 
       readyForLabelReview: false,
       shipCarrier: 'FedEx',
       shipTrackingNumber: '7946 1234 5678',
-      items: [
-        { ...BASE_ITEMS_EXP[0], certNumber: '91234567', grade: '10' },
-        { ...BASE_ITEMS_EXP[1], certNumber: '91234568', grade: '9' },
-      ],
+      items: BASE_ITEMS_EXP.map((item, i) => ({
+        ...item,
+        certNumber: String(91234567 + i),
+        grade: i % 3 === 0 ? '10' : i % 3 === 1 ? '9' : '8',
+      })),
     };
   }
 

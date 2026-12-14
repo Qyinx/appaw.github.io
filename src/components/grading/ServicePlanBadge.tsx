@@ -27,27 +27,50 @@ type Props = {
   className?: string;
   /** Override label (i18n). Defaults to English GRADING_SERVICE_PLAN_LABELS. */
   label?: string;
+  /**
+   * `hue` — legacy per-plan colours (admin tables).
+   * `neutral` — charcoal outline + text (customer track / grand minimalism).
+   */
+  variant?: 'hue' | 'neutral';
+  /**
+   * When false, plan code (e.g. VBLK) stays out of visible label and accessible name.
+   * Intentional on customer track — not truncation. Code remains in `title` tooltip.
+   */
+  showPlanCode?: boolean;
 };
 
-export default function ServicePlanBadge({ plan, className = '', label }: Props) {
+export default function ServicePlanBadge({
+  plan,
+  className = '',
+  label,
+  variant = 'hue',
+  showPlanCode = true,
+}: Props) {
   const resolvedLabel =
     label ?? (plan === '—' ? '—' : GRADING_SERVICE_PLAN_LABELS[plan]);
-  const title = plan === '—' ? 'Unknown plan' : `${resolvedLabel} (${plan})`;
+  const withCode =
+    plan === '—' ? 'Unknown plan' : `${resolvedLabel} (${plan})`;
+  const accessibleName = showPlanCode ? withCode : resolvedLabel;
   const hue = SERVICE_PLAN_HUE[plan];
+  const neutral = variant === 'neutral';
 
   return (
     <span
-      title={title}
-      aria-label={title}
+      title={withCode}
+      aria-label={accessibleName}
       data-plan={plan}
       className={`inline-flex items-center text-xs font-medium px-1.5 py-0.5 border whitespace-nowrap ${
         plan === 'PRE3' ? 'font-semibold' : ''
-      } ${className}`}
-      style={{
-        color: hue,
-        borderColor: `color-mix(in srgb, ${hue} 50%, transparent)`,
-        backgroundColor: `color-mix(in srgb, ${hue} 14%, transparent)`,
-      }}
+      } ${neutral ? 'text-text-primary border-border-strong bg-transparent' : ''} ${className}`}
+      style={
+        neutral
+          ? undefined
+          : {
+              color: hue,
+              borderColor: `color-mix(in srgb, ${hue} 50%, transparent)`,
+              backgroundColor: `color-mix(in srgb, ${hue} 14%, transparent)`,
+            }
+      }
     >
       {resolvedLabel}
     </span>

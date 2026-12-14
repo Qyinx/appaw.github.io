@@ -20,10 +20,10 @@ export default function AboutPage() {
   const trustReveal = useRevealOnScroll<HTMLElement>();
 
   const values = [
-    { icon: Medal, number: '01', title: t.about.values.quality.title,   description: t.about.values.quality.description,   accent: 'text-accent-link border-accent-link/30 bg-accent-link/10' },
-    { icon: Heart, number: '02', title: t.about.values.integrity.title,  description: t.about.values.integrity.description,  accent: 'text-accent-brand border-accent-brand/30 bg-accent-brand/10' },
-    { icon: Flash,   number: '03', title: t.about.values.passion.title,    description: t.about.values.passion.description,    accent: 'text-accent-link border-accent-link/30 bg-accent-link/10' },
-    { icon: Group, number: '04', title: t.about.values.service.title,    description: t.about.values.service.description,    accent: 'text-accent-link border-accent-link/30 bg-accent-link/10' },
+    { icon: Medal, number: '01', title: t.about.values.quality.title,   description: t.about.values.quality.description },
+    { icon: Heart, number: '02', title: t.about.values.integrity.title,  description: t.about.values.integrity.description },
+    { icon: Flash,   number: '03', title: t.about.values.passion.title,    description: t.about.values.passion.description },
+    { icon: Group, number: '04', title: t.about.values.service.title,    description: t.about.values.service.description },
   ];
 
   return (
@@ -59,8 +59,8 @@ export default function AboutPage() {
               </p>
 
               <div className="flex items-center gap-3 mb-10 pt-5 border-t border-border-default">
-                <div className="w-9 h-9 border border-accent-brand/30 bg-accent-brand/10 flex items-center justify-center flex-shrink-0">
-                  <span className="text-accent-brand text-sm font-black">{t.about.story.founderName.charAt(0)}</span>
+                <div className="w-9 h-9 border border-border-default bg-surface-raised flex items-center justify-center flex-shrink-0">
+                  <span className="text-text-primary text-sm font-black">{t.about.story.founderName.charAt(0)}</span>
                 </div>
                 <div>
                   <p className="text-text-primary text-sm font-semibold">{t.about.story.founderName}</p>
@@ -138,7 +138,7 @@ export default function AboutPage() {
                     {value.number}
                   </span>
 
-                  <div className={`w-14 h-14 border flex items-center justify-center mb-8 relative ${value.accent}`}>
+                  <div className="w-14 h-14 border border-border-default bg-surface-raised flex items-center justify-center mb-8 relative text-text-primary">
                     <Icon className="w-6 h-6" />
                   </div>
 

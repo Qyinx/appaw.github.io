@@ -177,9 +177,19 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isBusinessOpen, setIsBusinessOpen] = useState(false);
   const [isMobileBusinessOpen, setIsMobileBusinessOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [profile, setProfile] = useState<UserProfile | null>(cachedProfile);
   const { language, setLanguage, t } = useLanguage();
   const menuToggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 12);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (cachedProfile) {
@@ -255,7 +265,7 @@ export default function Header() {
 
   return (
     <header
-      className="site-header"
+      className={`site-header${isScrolled ? ' site-header--scrolled' : ''}`}
       data-chrome="sheet"
     >
       <div className="site-header__sheet">
@@ -263,7 +273,7 @@ export default function Header() {
         <div className="flex items-center justify-between gap-2 min-w-0 h-[var(--site-header-height)] relative z-10">
 
           <LocalLink href="/" className="flex shrink-0 items-center gap-2 sm:gap-3 group min-w-0">
-            <div className="w-9 h-9 shrink-0 overflow-hidden border-2 border-border-strong">
+            <div className="w-9 h-9 shrink-0 overflow-hidden border border-border-default">
               <Image
                 src={getImagePath('/images/logo.png')}
                 alt="Appaw Store Logo"
@@ -272,7 +282,7 @@ export default function Header() {
                 className="h-full w-full object-cover"
               />
             </div>
-            <span className="hidden sm:inline font-serif italic text-[16px] sm:text-[17px] font-medium tracking-normal whitespace-nowrap text-text-primary">
+            <span className="hidden sm:inline font-display text-[16px] sm:text-[17px] font-bold tracking-tight whitespace-nowrap text-text-primary">
               Appaw Store
             </span>
           </LocalLink>
@@ -310,7 +320,7 @@ export default function Header() {
                     <div
                       className={`absolute top-full left-0 z-[60] pt-1 ${isBusinessOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'}`}
                     >
-                      <div className="min-w-[220px] panel border-2 border-border-strong bg-surface-panel py-1 shadow-[var(--shadow-press)]">
+                      <div className="min-w-[220px] panel border border-border-default bg-surface-bg py-1">
                         {link.children.map((child) => {
                           const isChildActive = isActivePath(child.href);
                           return (

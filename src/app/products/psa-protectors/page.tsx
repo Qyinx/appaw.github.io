@@ -90,7 +90,7 @@ function FaqAccordion({
               style={{ maxHeight: isOpen ? '480px' : '0px', opacity: isOpen ? 1 : 0 }}
             >
               <div className="pl-14 pr-5 pb-6">
-                <div className="flex gap-4 border-l border-accent-brand/30 pl-4">
+                <div className="flex gap-4 border-l border-border-default pl-4">
                   <p className="text-text-secondary text-sm leading-relaxed">{renderFaqAnswer(item.a)}</p>
                 </div>
               </div>

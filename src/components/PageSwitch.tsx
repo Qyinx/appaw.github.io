@@ -3,37 +3,20 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 
-const FAILSAFE_MS = 2500;
-
-/**
- * CodePen slice: direction=up bands=6 stagger=0.05 hold=0 duration=0.35
- * ease=power2.inOut (CSS cubic-bezier). CSS @keyframes so Safari compositor
- * keeps the ease; GSAP ticks die on WebKit during router.push.
- */
-const DURATION = 0.35;
-const STAGGER = 0.05;
-const BAND_COUNT = 6;
-
-const BAND_COLORS = [
-  '#C94B3E',
-  '#3F3832',
-  '#F3EBDA',
-] as const;
-
-const REVERSE = true;
+const FAILSAFE_MS = 1800;
+const FADE_MS = 220;
 
 type Phase = 'idle' | 'covering' | 'hold' | 'revealing';
 
 let hostEl: HTMLDivElement | null = null;
-let trackEl: HTMLDivElement | null = null;
+let veilEl: HTMLDivElement | null = null;
 let phase: Phase = 'idle';
 let routeAtStart = '';
 let pendingHref: string | null = null;
 let navigateTo: ((href: string) => void) | null = null;
-let bands: HTMLDivElement[] = [];
 let failsafeTimer: ReturnType<typeof setTimeout> | null = null;
-let sliceDoneTimer: ReturnType<typeof setTimeout> | null = null;
-let sliceGen = 0;
+let animTimer: ReturnType<typeof setTimeout> | null = null;
+let animGen = 0;
 let clickBound = false;
 let viewportBound = false;
 let tapStart: { x: number; y: number; anchor: HTMLAnchorElement } | null = null;
@@ -41,14 +24,10 @@ let tapStart: { x: number; y: number; anchor: HTMLAnchorElement } | null = null;
 function syncHostToViewport() {
   if (!hostEl) return;
   hostEl.style.position = 'fixed';
-  hostEl.style.left = '0';
-  hostEl.style.top = '0';
-  hostEl.style.right = '0';
-  hostEl.style.bottom = '0';
+  hostEl.style.inset = '0';
   hostEl.style.width = 'auto';
   hostEl.style.height = 'auto';
   hostEl.style.margin = '0';
-  hostEl.style.inset = '0';
 }
 
 function onViewportChange() {
@@ -74,7 +53,7 @@ function ensureHost(): HTMLDivElement {
   const existing = document.getElementById('page-switch-slice');
   if (existing instanceof HTMLDivElement) {
     hostEl = existing;
-    trackEl = existing.querySelector('.page-switch__track');
+    veilEl = existing.querySelector('.page-switch__veil');
     bindViewport();
     return existing;
   }
@@ -85,13 +64,13 @@ function ensureHost(): HTMLDivElement {
   host.setAttribute('aria-hidden', 'true');
   host.style.pointerEvents = 'none';
 
-  const track = document.createElement('div');
-  track.className = 'page-switch__track';
-  host.appendChild(track);
+  const veil = document.createElement('div');
+  veil.className = 'page-switch__veil';
+  host.appendChild(veil);
 
   document.documentElement.appendChild(host);
   hostEl = host;
-  trackEl = track;
+  veilEl = veil;
   bindViewport();
   return host;
 }
@@ -139,16 +118,7 @@ function blockScrollEvent(event: Event) {
 }
 
 function blockScrollKey(event: KeyboardEvent) {
-  const keys = [
-    ' ',
-    'Spacebar',
-    'ArrowUp',
-    'ArrowDown',
-    'PageUp',
-    'PageDown',
-    'Home',
-    'End',
-  ];
+  const keys = [' ', 'Spacebar', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End'];
   if (keys.includes(event.key)) event.preventDefault();
 }
 
@@ -169,22 +139,21 @@ function unlockScroll() {
   window.removeEventListener('keydown', blockScrollKey, { capture: true } as EventListenerOptions);
 }
 
-function cancelSlice() {
-  sliceGen += 1;
-  if (sliceDoneTimer) {
-    clearTimeout(sliceDoneTimer);
-    sliceDoneTimer = null;
+function cancelAnim() {
+  animGen += 1;
+  if (animTimer) {
+    clearTimeout(animTimer);
+    animTimer = null;
   }
 }
 
 function hideHost() {
-  cancelSlice();
+  cancelAnim();
   if (hostEl?.parentNode) {
     hostEl.parentNode.removeChild(hostEl);
   }
   hostEl = null;
-  trackEl = null;
-  bands = [];
+  veilEl = null;
   unlockScroll();
 }
 
@@ -194,95 +163,48 @@ function resetIdle() {
   pendingHref = null;
 }
 
-function clearBandAnimation(band: HTMLDivElement) {
-  band.style.removeProperty('animation');
-  band.style.removeProperty('animation-delay');
-  band.style.removeProperty('-webkit-animation');
-  band.style.removeProperty('-webkit-animation-delay');
-}
-
-function playSlice(mode: 'cover' | 'reveal', onDone: () => void) {
+function playFade(mode: 'cover' | 'reveal', onDone: () => void) {
   const host = hostEl;
-  if (!host || !bands.length) {
+  if (!host) {
     onDone();
     return;
   }
 
-  const gen = ++sliceGen;
-  host.classList.remove('is-cover', 'is-reveal');
-  for (const band of bands) {
-    clearBandAnimation(band);
-  }
+  const gen = ++animGen;
+  host.classList.remove('is-cover', 'is-reveal', 'is-visible');
   void host.offsetWidth;
 
-  bands.forEach((band, i) => {
-    const delay = `${i * STAGGER}s`;
-    band.style.animationDelay = delay;
-    band.style.setProperty('-webkit-animation-delay', delay);
-  });
-
-  const finished = new Set<EventTarget>();
-  const totalMs = (DURATION + STAGGER * (BAND_COUNT - 1)) * 1000 + 80;
-  let settled = false;
-
   const finish = () => {
-    if (gen !== sliceGen || settled) return;
-    settled = true;
-    host.removeEventListener('animationend', onAnim);
-    host.removeEventListener('webkitAnimationEnd', onAnim);
-    if (sliceDoneTimer) {
-      clearTimeout(sliceDoneTimer);
-      sliceDoneTimer = null;
+    if (gen !== animGen) return;
+    if (animTimer) {
+      clearTimeout(animTimer);
+      animTimer = null;
     }
     onDone();
   };
 
-  const onAnim = (event: Event) => {
-    const target = event.target;
-    if (!(target instanceof Element) || !target.classList.contains('page-switch__band')) {
-      return;
-    }
-    finished.add(target);
-    if (finished.size >= bands.length) finish();
-  };
-
-  host.addEventListener('animationend', onAnim);
-  host.addEventListener('webkitAnimationEnd', onAnim);
-
-  if (sliceDoneTimer) clearTimeout(sliceDoneTimer);
-  sliceDoneTimer = setTimeout(finish, totalMs);
+  if (animTimer) clearTimeout(animTimer);
+  animTimer = setTimeout(finish, FADE_MS + 40);
 
   host.classList.add(mode === 'cover' ? 'is-cover' : 'is-reveal');
+  if (mode === 'cover') {
+    requestAnimationFrame(() => host.classList.add('is-visible'));
+  } else {
+    host.classList.add('is-visible');
+    requestAnimationFrame(() => host.classList.remove('is-visible'));
+  }
 }
 
-function buildBands(): HTMLDivElement[] {
+function prepareHost() {
   const host = ensureHost();
-  const track = trackEl ?? host;
-
-  host.classList.remove('is-cover', 'is-reveal');
-  track.innerHTML = '';
-  track.style.flexDirection = 'row';
-
-  const els: HTMLDivElement[] = [];
-  for (let i = 0; i < BAND_COUNT; i++) {
-    const band = document.createElement('div');
-    band.className = 'page-switch__band';
-    band.style.background = BAND_COLORS[i % BAND_COLORS.length];
-    track.appendChild(band);
-    els.push(band);
-  }
-
-  const ordered = REVERSE ? [...els].reverse() : els;
-
+  host.classList.remove('is-cover', 'is-reveal', 'is-visible');
   lockScroll();
   syncHostToViewport();
   host.style.display = 'block';
   host.style.visibility = 'visible';
   host.style.pointerEvents = 'none';
   void host.offsetHeight;
-
-  bands = ordered;
-  return ordered;
+  return host;
 }
 
 function commitPendingNav() {
@@ -295,14 +217,10 @@ function commitPendingNav() {
 
 function beginReveal() {
   if (phase !== 'hold') return;
-  if (!bands.length) {
-    resetIdle();
-    return;
-  }
 
   phase = 'revealing';
 
-  if (prefersReducedMotion()) {
+  if (prefersReducedMotion() || !hostEl) {
     resetIdle();
     return;
   }
@@ -310,7 +228,7 @@ function beginReveal() {
   afterPaint(() => {
     if (phase !== 'revealing') return;
     syncHostToViewport();
-    playSlice('reveal', () => {
+    playFade('reveal', () => {
       resetIdle();
     });
   });
@@ -330,18 +248,12 @@ function onCoverComplete() {
 function beginCover() {
   if (phase !== 'idle') return;
 
-  cancelSlice();
+  cancelAnim();
   if (failsafeTimer) clearTimeout(failsafeTimer);
 
   phase = 'covering';
   routeAtStart = currentRouteKey();
-
-  const nextBands = buildBands();
-  if (!nextBands.length) {
-    commitPendingNav();
-    resetIdle();
-    return;
-  }
+  prepareHost();
 
   if (prefersReducedMotion()) {
     onCoverComplete();
@@ -351,7 +263,7 @@ function beginCover() {
   afterPaint(() => {
     if (phase !== 'covering') return;
     syncHostToViewport();
-    playSlice('cover', onCoverComplete);
+    playFade('cover', onCoverComplete);
   });
 
   failsafeTimer = setTimeout(() => {
@@ -436,7 +348,7 @@ function bindClick() {
   const leftover = document.getElementById('page-switch-slice');
   if (leftover) leftover.remove();
   hostEl = null;
-  trackEl = null;
+  veilEl = null;
   document.addEventListener('click', onDocumentClick, true);
   document.addEventListener('touchstart', onTouchStart, { capture: true, passive: true });
   document.addEventListener('touchend', onTouchEnd, { capture: true, passive: false });

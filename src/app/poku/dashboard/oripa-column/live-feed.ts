@@ -13,7 +13,7 @@ export type FeedKind =
   | 'next'
   | 'ambient';
 
-export type FeedTone = 'signal' | 'amber' | 'cyan' | 'muted' | 'plain';
+export type FeedTone = 'signal' | 'amber' | 'silver' | 'muted' | 'plain';
 
 export interface FeedPattern {
   id: string;
@@ -113,21 +113,21 @@ export const FEED_PATTERNS: FeedPattern[] = [
     id: 'eb-01',
     kind: 'early',
     badge: '早鳥優惠',
-    tone: 'cyan',
+    tone: 'silver',
     body: '{rc} {nameZh} 首抽 {ebPrice} · 早鳥名額剩 {ebRem} 口',
   },
   {
     id: 'eb-02',
     kind: 'early',
     badge: 'EARLY DROP',
-    tone: 'cyan',
+    tone: 'silver',
     body: '{nameEn} 早鳥位仍開 · 首 {ebQuota} 口特惠 {ebPrice}',
   },
   {
     id: 'eb-03',
     kind: 'early',
     badge: '破冰價',
-    tone: 'cyan',
+    tone: 'silver',
     body: '新客／首抽友好：{rc} {nameZh} 現以 {ebPrice} 起步',
   },
 
@@ -233,7 +233,7 @@ export const FEED_PATTERNS: FeedPattern[] = [
     id: 'nx-02',
     kind: 'next',
     badge: 'NEXT UP',
-    tone: 'cyan',
+    tone: 'silver',
     body: 'NEXT UP {rc} · {nameEn} · 頭獎預告 {hero}',
   },
 

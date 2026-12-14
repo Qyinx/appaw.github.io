@@ -86,14 +86,10 @@ export default function RetailPartners() {
         {/* Primary: POKU */}
         {arena && (
           <div className="border border-border-default bg-surface-panel relative overflow-hidden mb-px">
-            <div
-              className="absolute inset-0 bg-gradient-to-br from-accent-brand/12 via-transparent to-accent-secondary/8"
-              aria-hidden="true"
-            />
             <div className="relative z-[1] grid lg:grid-cols-[minmax(0,1fr)_minmax(16rem,1.05fr)] gap-6 p-6 md:p-8 lg:p-10">
               <div className="flex flex-col min-w-0">
                 <div className="flex flex-wrap items-center gap-2 mb-5">
-                  <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.22em] font-bold px-3 py-1 border border-accent-brand/30 text-accent-brand bg-accent-brand/10">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] font-medium px-3 py-1 border border-border-default text-text-muted">
                     <Shop className="w-3 h-3" />
                     {t.retailPartners?.tags?.main ?? t.retailPartners?.tags?.authorized ?? 'Main location'}
                   </span>
@@ -107,7 +103,7 @@ export default function RetailPartners() {
                   </p>
                 )}
                 <div className="panel-raised flex items-start gap-3 p-4 mb-6 max-w-xl">
-                  <MapPin className="w-5 h-5 flex-shrink-0 mt-0.5 text-accent-brand" />
+                  <MapPin className="w-5 h-5 flex-shrink-0 mt-0.5 text-text-muted" />
                   <p className="text-text-secondary text-sm leading-relaxed">{arena.location}</p>
                 </div>
                 <div className="flex flex-wrap gap-3 mt-auto">
@@ -143,7 +139,7 @@ export default function RetailPartners() {
         {online && (
           <div className="border border-border-default bg-border-default">
             <div className="bg-surface-panel px-6 md:px-8 py-5 border-b border-border-default">
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.22em] font-bold px-3 py-1 border border-accent-success/30 text-accent-success bg-accent-success/10 mb-3">
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] font-medium px-3 py-1 border border-border-default text-text-muted mb-3">
                 <Globe className="w-3 h-3" />
                 {t.retailPartners?.types?.online ?? 'Online'}
               </span>

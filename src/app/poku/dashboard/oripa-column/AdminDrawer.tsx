@@ -315,10 +315,10 @@ export default function AdminDrawer({
 
   const statusBtnClass = (st: PoolStatus) => {
     if (!ev || ev.st !== st) return 'op-btn';
-    if (st === 'LIVE') return 'op-btn on-green';
+    if (st === 'LIVE') return 'op-btn on-ok';
     if (st === 'NEXT') return 'op-btn on-amber';
-    if (st === 'SOLD') return 'op-btn on-red';
-    return 'op-btn on-cyan';
+    if (st === 'SOLD') return 'op-btn on-hot';
+    return 'op-btn on-mute';
   };
 
   return (
@@ -383,7 +383,7 @@ export default function AdminDrawer({
               <div className="adm-box">
                 <div className="adm-lbl">
                   <span>2. 一鍵切換狀態 (STATUS)</span>
-                  <label style={{ color: 'var(--red)', cursor: 'pointer' }}>
+                  <label style={{ color: 'var(--signal)', cursor: 'pointer' }}>
                     <input
                       type="checkbox"
                       checked={Boolean(focusPool.forceSnipe)}
@@ -418,13 +418,13 @@ export default function AdminDrawer({
               <div className="adm-box">
                 <div className="adm-lbl">
                   <span>3. 免打字扣減口數</span>
-                  <span className="c-green">
+                  <span className="c-amber">
                     剩餘 {ev.left} / {ev.total} 口 ({ev.pctInt}%)
                   </span>
                 </div>
                 <div className="g-3" style={{ marginBottom: 6 }}>
                   {[1, 5, 10].map((n) => (
-                    <button key={n} type="button" className="op-btn on-green" onClick={() => deductPacks(n)}>
+                    <button key={n} type="button" className="op-btn on-ok" onClick={() => deductPacks(n)}>
                       -{n}
                     </button>
                   ))}
@@ -432,7 +432,7 @@ export default function AdminDrawer({
                 <div className="g-3">
                   <button
                     type="button"
-                    className="op-btn on-red"
+                    className="op-btn on-hot"
                     onClick={() => {
                       recordGhostBeforeChange(focusIdx);
                       patchFocusPool((p) => {
@@ -853,11 +853,11 @@ function ButtonRow({
 }) {
   return (
     <div className="g-2" style={{ marginTop: 12 }}>
-      <button type="button" className="op-btn on-green" style={{ padding: 12 }} onClick={saveBuilder}>
+      <button type="button" className="op-btn on-ok" style={{ padding: 12 }} onClick={saveBuilder}>
         儲存並更新看板
       </button>
       {canDelete && (
-        <button type="button" className="op-btn on-red" style={{ padding: 12 }} onClick={onDelete}>
+        <button type="button" className="op-btn on-hot" style={{ padding: 12 }} onClick={onDelete}>
           刪除此行獎池
         </button>
       )}

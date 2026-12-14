@@ -41,6 +41,15 @@ export function gradingImageUrlForBrowser(url: string): string {
     return trimmed;
   }
 
+  // Site-static assets (public/) must stay on the store origin — never the API host.
+  if (
+    trimmed.startsWith('/images') ||
+    trimmed.startsWith('/images-optimized') ||
+    trimmed.startsWith('/poku/')
+  ) {
+    return pinToSiteOrigin(trimmed);
+  }
+
   const joined = joinBackendUrl(trimmed);
   if (/^https?:\/\//i.test(joined)) return joined;
   return pinToSiteOrigin(joined);

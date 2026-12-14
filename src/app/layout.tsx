@@ -1,10 +1,9 @@
 import type { Viewport } from 'next';
 import Script from 'next/script';
 import {
+  Archivo,
   IBM_Plex_Mono,
-  Inter,
-  Newsreader,
-  Syne,
+  Noto_Sans_TC,
 } from 'next/font/google';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { SiteShell, Footer } from '@/components/layout';
@@ -23,10 +22,18 @@ import '@/styles/globals.css';
 const GA_ID = 'G-MTFS1VS5S4';
 const CLARITY_ID = 'sm2b2ujusi';
 
-const inter = Inter({
+const archivo = Archivo({
+  subsets: ['latin', 'latin-ext'],
+  weight: 'variable',
+  axes: ['wdth'],
+  variable: '--font-archivo',
+  display: 'swap',
+});
+
+const notoSansTc = Noto_Sans_TC({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-inter',
+  weight: ['400', '500', '700'],
+  variable: '--font-noto-sans-tc',
   display: 'swap',
 });
 
@@ -37,35 +44,19 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: 'swap',
 });
 
-const syne = Syne({
-  subsets: ['latin'],
-  weight: ['700', '800'],
-  variable: '--font-syne',
-  display: 'swap',
-});
-
-const newsreader = Newsreader({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  style: ['normal', 'italic'],
-  variable: '--font-newsreader',
-  display: 'swap',
-});
-
 export const metadata = rootMetadata;
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#F3EBDA',
+  themeColor: '#F4F1EA',
   colorScheme: 'light dark',
 };
 
 const fontVariables = [
-  inter.variable,
+  archivo.variable,
+  notoSansTc.variable,
   ibmPlexMono.variable,
-  syne.variable,
-  newsreader.variable,
 ].join(' ');
 
 export default function RootLayout({

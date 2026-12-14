@@ -1,6 +1,6 @@
 'use client';
 
-import { ClipboardCheck, Clock, WarningTriangle } from 'iconoir-react';
+import { Check, Clock, WarningTriangle } from 'iconoir-react';
 import React from 'react';
 
 import type { GradingSubmission } from '@/lib/grading/types';
@@ -20,23 +20,19 @@ function StatusBadge({
   label,
   badgeRef,
 }: {
-  tone: 'success' | 'warn' | 'danger' | 'info';
+  tone: 'action' | 'neutral' | 'done';
   icon: React.ComponentType<{ className?: string }>;
   label: string;
   badgeRef?: (el: HTMLSpanElement | null) => void;
 }) {
   const toneClass = {
-    success: 'border-accent-success/40 bg-accent-success/10 text-accent-success',
-    warn: 'border-accent-warn/40 bg-accent-warn/10 text-accent-warn',
-    danger: 'border-accent-danger/40 bg-accent-danger/10 text-accent-danger',
-    info: 'border-accent-secondary/40 bg-accent-secondary/10 text-accent-secondary',
+    action: 'grading-track-status-badge grading-track-status-badge--action',
+    neutral: 'grading-track-status-badge grading-track-status-badge--neutral',
+    done: 'grading-track-status-badge grading-track-status-badge--done',
   }[tone];
 
   return (
-    <span
-      ref={badgeRef}
-      className={`inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium border ${toneClass}`}
-    >
+    <span ref={badgeRef} className={toneClass}>
       <Icon className="w-3.5 h-3.5" aria-hidden="true" />
       {label}
     </span>
@@ -47,20 +43,38 @@ export default function SubmissionStatusBadges({ submission, copy, badgeRefs }: 
   const badges: Array<{
     key: string;
     show: boolean;
-    tone: 'success' | 'warn' | 'danger' | 'info';
+    tone: 'action' | 'neutral' | 'done';
     icon: React.ComponentType<{ className?: string }>;
     label: string;
   }> = [
-    { key: 'problem', show: submission.problemOrder, tone: 'danger', icon: WarningTriangle, label: copy.problemOrder },
-    { key: 'hold', show: submission.accountingHold, tone: 'warn', icon: WarningTriangle, label: copy.accountingHold },
+    {
+      key: 'problem',
+      show: submission.problemOrder,
+      tone: 'action',
+      icon: WarningTriangle,
+      label: copy.problemOrder,
+    },
+    {
+      key: 'hold',
+      show: submission.accountingHold,
+      tone: 'action',
+      icon: WarningTriangle,
+      label: copy.accountingHold,
+    },
     {
       key: 'label',
       show: submission.readyForLabelReview && !submission.gradesReady,
-      tone: 'info',
+      tone: 'action',
       icon: Clock,
       label: copy.readyForLabelReview,
     },
-    { key: 'grades', show: submission.gradesReady, tone: 'success', icon: ClipboardCheck, label: copy.gradesReady },
+    {
+      key: 'grades',
+      show: submission.gradesReady,
+      tone: 'done',
+      icon: Check,
+      label: copy.gradesReady,
+    },
   ];
 
   const visible = badges.filter((b) => b.show);
@@ -69,7 +83,7 @@ export default function SubmissionStatusBadges({ submission, copy, badgeRefs }: 
   let badgeIndex = 0;
 
   return (
-    <div className="flex flex-wrap gap-2" role="status" aria-live="polite">
+    <div className="flex flex-wrap gap-1.5" role="status" aria-live="polite">
       {visible.map((b) => {
         const idx = badgeIndex++;
         return (

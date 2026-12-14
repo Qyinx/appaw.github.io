@@ -22,41 +22,8 @@ interface HomeHeroProps {
   onCenteringClick?: () => void;
 }
 
-function DisplayLine({
-  text,
-  isZh,
-  accent,
-}: {
-  text: string;
-  isZh: boolean;
-  accent?: boolean;
-}) {
-  if (!accent) {
-    return <span className="home-hero-poster__line">{text}</span>;
-  }
-
-  if (isZh) {
-    return (
-      <span className="home-hero-poster__line">
-        <span className="home-hero-poster__mark">{text.slice(0, 1)}</span>
-        {text.slice(1)}
-      </span>
-    );
-  }
-
-  const vowel = /[aeiou]/i;
-  const idx = [...text].findIndex((ch) => vowel.test(ch));
-  if (idx < 0) {
-    return <span className="home-hero-poster__line">{text}</span>;
-  }
-
-  return (
-    <span className="home-hero-poster__line">
-      {text.slice(0, idx)}
-      <span className="home-hero-poster__mark">{text[idx]}</span>
-      {text.slice(idx + 1)}
-    </span>
-  );
+function DisplayLine({ text }: { text: string }) {
+  return <span className="home-hero-poster__line">{text}</span>;
 }
 
 export default function HomeHero({ onShopClick }: HomeHeroProps) {
@@ -101,7 +68,7 @@ export default function HomeHero({ onShopClick }: HomeHeroProps) {
   ];
 
   return (
-    <section className="home-hero-exhibit home-hero-exhibit--plate relative flex flex-col border-b-2 border-border-strong bg-surface-bg">
+    <section className="home-hero-exhibit home-hero-exhibit--plate relative flex flex-col border-b border-border-default bg-surface-bg">
       <div className="home-hero-plate">
         <Reveal visible={mounted} dir="up" delay={0} className="home-hero-plate__kicker">
           <p className="home-hero-kicker home-hero-kicker--stamp">{h.badge}</p>
@@ -115,12 +82,7 @@ export default function HomeHero({ onShopClick }: HomeHeroProps) {
           >
             <span className="sr-only">{h.h1Keyword}. </span>
             {h.headlineLines.map((line) => (
-              <DisplayLine
-                key={line.text}
-                text={line.text}
-                isZh={isZh}
-                accent={line.accent}
-              />
+              <DisplayLine key={line.text} text={line.text} />
             ))}
           </h1>
           <ul className="home-hero-plate__chips" aria-label={h.badge}>
@@ -175,6 +137,7 @@ export default function HomeHero({ onShopClick }: HomeHeroProps) {
               shopOptions={t.shopOptions}
               whatsappMessage={t.business.cardProtector.whatsappOrder}
               buttonClassName="btn btn-primary w-full sm:w-auto"
+              magnetic
               onClick={onShopClick}
             />
             <LocalLink href="/products/psa-protectors" className="btn btn-secondary w-full sm:w-auto">

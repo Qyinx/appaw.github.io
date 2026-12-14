@@ -108,11 +108,11 @@ function ChaseCell({
 function feedToneClass(tone: FeedTone): string {
   switch (tone) {
     case 'signal':
-      return 'c-red';
+      return 'c-signal';
     case 'amber':
       return 'c-amber';
-    case 'cyan':
-      return 'c-cyan';
+    case 'silver':
+      return 'c-silver';
     case 'muted':
       return 'c-muted';
     case 'plain':
@@ -429,10 +429,10 @@ function TerminalStage(props: {
   const spStatus = (() => {
     if (!focusEv) return { text: 'LIVE', style: {} as React.CSSProperties };
     if (focusEv.st === 'SOLD') {
-      return { text: '已完售 SOLD', style: { color: 'var(--text-muted)', borderColor: 'var(--border-mid)' } };
+      return { text: '已完售 SOLD', style: { color: 'var(--text-muted)', borderColor: 'var(--border-bright)' } };
     }
     if (focusEv.st === 'PAUSE') {
-      return { text: '點算暫停 PAUSE', style: { color: 'var(--text-secondary)', borderColor: 'var(--border-mid)' } };
+      return { text: '點算暫停 PAUSE', style: { color: 'var(--text-secondary)', borderColor: 'var(--border-bright)' } };
     }
     if (focusEv.st === 'NEXT') {
       return { text: '預備開池 NEXT', style: { color: 'var(--amber)', borderColor: 'var(--amber)' } };
@@ -448,7 +448,7 @@ function TerminalStage(props: {
         },
       };
     }
-    return { text: '發售中 LIVE', style: { color: 'var(--green)', borderColor: 'var(--green)' } };
+    return { text: '發售中 LIVE', style: { color: 'var(--amber)', borderColor: 'var(--amber)' } };
   })();
 
   return (
