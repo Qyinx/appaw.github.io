@@ -51,6 +51,8 @@ Chinese (zh-HK) mirror: prefix any public path with `/zh/` (e.g. https://appaw.s
 | one-piece-psa-grading-checklist | https://appaw.store/guides/one-piece-psa-grading-checklist/ | https://appaw.store/zh/guides/one-piece-psa-grading-checklist/ | One Piece PSA grading checklist — centering 55/45, edge whitening, print lines, JP vs EN, submission prep |
 | photograph-graded-slabs-for-listings | https://appaw.store/guides/photograph-graded-slabs-for-listings/ | https://appaw.store/zh/guides/photograph-graded-slabs-for-listings/ | How to photograph graded slabs for listings — diffused light, front/back shots, label close-ups, honest flaw disclosure |
 | psa-9-vs-psa-10-price-gap | https://appaw.store/guides/psa-9-vs-psa-10-price-gap/ | https://appaw.store/zh/guides/psa-9-vs-psa-10-price-gap/ | PSA 9 vs PSA 10 price gap — when the premium matters, modern vs vintage gaps, submitting and buying decisions from sold prices |
+| raw-vs-graded-cards | https://appaw.store/guides/raw-vs-graded-cards/ | https://appaw.store/zh/guides/raw-vs-graded-cards/ | Raw vs graded cards — when to submit, keep raw or buy graded, decided from sold prices and total cost |
+| how-to-pack-cards-for-grading | https://appaw.store/guides/how-to-pack-cards-for-grading/ | https://appaw.store/zh/guides/how-to-pack-cards-for-grading/ | How to pack cards for grading submission — sleeve, semi-rigid holder, cardboard sandwich, box, labelling and mistakes |
 
 ## Purchase channels
 

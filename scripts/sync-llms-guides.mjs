@@ -49,6 +49,10 @@ const TOPICS = {
     'How to photograph graded slabs for listings — diffused light, front/back shots, label close-ups, honest flaw disclosure',
   'psa-9-vs-psa-10-price-gap':
     'PSA 9 vs PSA 10 price gap — when the premium matters, modern vs vintage gaps, submitting and buying decisions from sold prices',
+  'raw-vs-graded-cards':
+    'Raw vs graded cards — when to submit, keep raw or buy graded, decided from sold prices and total cost',
+  'how-to-pack-cards-for-grading':
+    'How to pack cards for grading submission — sleeve, semi-rigid holder, cardboard sandwich, box, labelling and mistakes',
 };
 
 const registry = readFileSync(registryPath, 'utf8');

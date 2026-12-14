@@ -18,6 +18,8 @@ import storingSlabsHkHumidityEn from './content/en/storing-slabs-hong-kong-humid
 import onePiecePsaChecklistEn from './content/en/one-piece-psa-grading-checklist';
 import photographSlabsEn from './content/en/photograph-graded-slabs-for-listings';
 import psa9Vs10En from './content/en/psa-9-vs-psa-10-price-gap';
+import rawVsGradedEn from './content/en/raw-vs-graded-cards';
+import packCardsEn from './content/en/how-to-pack-cards-for-grading';
 import choose35ptZh from './content/zh/choose-35pt-slab-protector';
 import uvProtectionZh from './content/zh/uv-protection-graded-cards';
 import psa10CenteringZh from './content/zh/psa-10-centering-requirements';
@@ -38,6 +40,8 @@ import storingSlabsHkHumidityZh from './content/zh/storing-slabs-hong-kong-humid
 import onePiecePsaChecklistZh from './content/zh/one-piece-psa-grading-checklist';
 import photographSlabsZh from './content/zh/photograph-graded-slabs-for-listings';
 import psa9Vs10Zh from './content/zh/psa-9-vs-psa-10-price-gap';
+import rawVsGradedZh from './content/zh/raw-vs-graded-cards';
+import packCardsZh from './content/zh/how-to-pack-cards-for-grading';
 
 export const GUIDE_SLUGS = [
   'choose-35pt-slab-protector',
@@ -59,6 +63,8 @@ export const GUIDE_SLUGS = [
   'one-piece-psa-grading-checklist',
   'photograph-graded-slabs-for-listings',
   'psa-9-vs-psa-10-price-gap',
+  'raw-vs-graded-cards',
+  'how-to-pack-cards-for-grading',
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
@@ -87,6 +93,8 @@ export const GUIDE_REGISTRY: GuideRegistryEntry[] = [
   { slug: 'one-piece-psa-grading-checklist', published: '2026-12-13', updated: '2026-12-13' },
   { slug: 'photograph-graded-slabs-for-listings', published: '2026-12-13', updated: '2026-12-13' },
   { slug: 'psa-9-vs-psa-10-price-gap', published: '2026-12-13', updated: '2026-12-13' },
+  { slug: 'raw-vs-graded-cards', published: '2026-12-14', updated: '2026-12-14' },
+  { slug: 'how-to-pack-cards-for-grading', published: '2026-12-14', updated: '2026-12-14' },
 ];
 
 const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
@@ -110,6 +118,8 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'one-piece-psa-grading-checklist': onePiecePsaChecklistEn,
     'photograph-graded-slabs-for-listings': photographSlabsEn,
     'psa-9-vs-psa-10-price-gap': psa9Vs10En,
+    'raw-vs-graded-cards': rawVsGradedEn,
+    'how-to-pack-cards-for-grading': packCardsEn,
   },
   zh: {
     'choose-35pt-slab-protector': choose35ptZh,
@@ -131,6 +141,8 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'one-piece-psa-grading-checklist': onePiecePsaChecklistZh,
     'photograph-graded-slabs-for-listings': photographSlabsZh,
     'psa-9-vs-psa-10-price-gap': psa9Vs10Zh,
+    'raw-vs-graded-cards': rawVsGradedZh,
+    'how-to-pack-cards-for-grading': packCardsZh,
   },
 };
 

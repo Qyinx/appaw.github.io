@@ -235,6 +235,22 @@ const GUIDE_KEYWORDS: Partial<Record<GuideSlug, string[]>> = {
     'PSA 9 與 PSA 10 價格',
     'PSA 10 溢價',
   ],
+  'raw-vs-graded-cards': [
+    'raw vs graded cards',
+    'should I grade my card',
+    'buy raw or graded',
+    '裸卡還是鑑定卡',
+    '裸卡送鑑定',
+    '買裸卡定鑑定卡',
+  ],
+  'how-to-pack-cards-for-grading': [
+    'how to pack cards for grading',
+    'pack cards for PSA submission',
+    'ship cards for grading safely',
+    '包裝卡牌提交鑑定',
+    '寄卡鑑定包裝',
+    'PSA 提交包裝',
+  ],
 
 };
 
