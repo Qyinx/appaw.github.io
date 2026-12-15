@@ -252,6 +252,24 @@ const GUIDE_KEYWORDS: Partial<Record<GuideSlug, string[]>> = {
     'PSA 提交包裝',
   ],
 
+  'card-sleeves-and-toploaders-guide': [
+    'card sleeves and toploaders',
+    'penny sleeve vs perfect fit',
+    'toploader size guide',
+    'semi rigid card holder grading',
+    '卡套點揀',
+    'toploader 尺寸',
+    '裸卡保護套',
+  ],
+  'uv-light-card-fading-guide': [
+    'UV light card fading',
+    'graded card fading sunlight',
+    'protect cards from UV',
+    'card display lighting',
+    '卡牌褪色 UV',
+    '鑑定卡防UV',
+    '卡牌展示燈光',
+  ],
 };
 
 function guideOgImage(guide: GuideContent): string {

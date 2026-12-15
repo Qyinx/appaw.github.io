@@ -53,6 +53,10 @@ const TOPICS = {
     'Raw vs graded cards — when to submit, keep raw or buy graded, decided from sold prices and total cost',
   'how-to-pack-cards-for-grading':
     'How to pack cards for grading submission — sleeve, semi-rigid holder, cardboard sandwich, box, labelling and mistakes',
+  'card-sleeves-and-toploaders-guide':
+    'Card sleeves and toploaders — penny vs perfect-fit sleeves, toploader thickness, semi-rigid holders, archival materials and fit checks',
+  'uv-light-card-fading-guide':
+    'UV light and card fading — how fading happens, signs to spot, display lighting, rotation and UV-blocking protection for slabs',
 };
 
 const registry = readFileSync(registryPath, 'utf8');

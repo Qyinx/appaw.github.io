@@ -20,6 +20,8 @@ import photographSlabsEn from './content/en/photograph-graded-slabs-for-listings
 import psa9Vs10En from './content/en/psa-9-vs-psa-10-price-gap';
 import rawVsGradedEn from './content/en/raw-vs-graded-cards';
 import packCardsEn from './content/en/how-to-pack-cards-for-grading';
+import sleevesToploadersEn from './content/en/card-sleeves-and-toploaders-guide';
+import uvFadingEn from './content/en/uv-light-card-fading-guide';
 import choose35ptZh from './content/zh/choose-35pt-slab-protector';
 import uvProtectionZh from './content/zh/uv-protection-graded-cards';
 import psa10CenteringZh from './content/zh/psa-10-centering-requirements';
@@ -42,6 +44,8 @@ import photographSlabsZh from './content/zh/photograph-graded-slabs-for-listings
 import psa9Vs10Zh from './content/zh/psa-9-vs-psa-10-price-gap';
 import rawVsGradedZh from './content/zh/raw-vs-graded-cards';
 import packCardsZh from './content/zh/how-to-pack-cards-for-grading';
+import sleevesToploadersZh from './content/zh/card-sleeves-and-toploaders-guide';
+import uvFadingZh from './content/zh/uv-light-card-fading-guide';
 
 export const GUIDE_SLUGS = [
   'choose-35pt-slab-protector',
@@ -65,6 +69,8 @@ export const GUIDE_SLUGS = [
   'psa-9-vs-psa-10-price-gap',
   'raw-vs-graded-cards',
   'how-to-pack-cards-for-grading',
+  'card-sleeves-and-toploaders-guide',
+  'uv-light-card-fading-guide',
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
@@ -95,6 +101,8 @@ export const GUIDE_REGISTRY: GuideRegistryEntry[] = [
   { slug: 'psa-9-vs-psa-10-price-gap', published: '2026-12-13', updated: '2026-12-13' },
   { slug: 'raw-vs-graded-cards', published: '2026-12-14', updated: '2026-12-14' },
   { slug: 'how-to-pack-cards-for-grading', published: '2026-12-14', updated: '2026-12-14' },
+  { slug: 'card-sleeves-and-toploaders-guide', published: '2026-12-15', updated: '2026-12-15' },
+  { slug: 'uv-light-card-fading-guide', published: '2026-12-15', updated: '2026-12-15' },
 ];
 
 const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
@@ -120,6 +128,8 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'psa-9-vs-psa-10-price-gap': psa9Vs10En,
     'raw-vs-graded-cards': rawVsGradedEn,
     'how-to-pack-cards-for-grading': packCardsEn,
+    'card-sleeves-and-toploaders-guide': sleevesToploadersEn,
+    'uv-light-card-fading-guide': uvFadingEn,
   },
   zh: {
     'choose-35pt-slab-protector': choose35ptZh,
@@ -143,6 +153,8 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'psa-9-vs-psa-10-price-gap': psa9Vs10Zh,
     'raw-vs-graded-cards': rawVsGradedZh,
     'how-to-pack-cards-for-grading': packCardsZh,
+    'card-sleeves-and-toploaders-guide': sleevesToploadersZh,
+    'uv-light-card-fading-guide': uvFadingZh,
   },
 };
 
