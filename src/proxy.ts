@@ -60,8 +60,12 @@ export function proxy(req: NextRequest) {
   return NextResponse.next();
 }
 
-/** Phone pages are HTTPS. The worker is HTTP on :8787, which the phone blocks.
- *  Forward /grading on this dev server to the local worker. */
+/**
+ * Phone pages are HTTPS. The worker is HTTP on :8787, which the phone blocks.
+ * Forward /grading on this dev server to the local worker.
+ * Strip trailing slashes — Next `trailingSlash` adds them; the worker router
+ * does not want them on `/grading/items/:id/images/:seq`.
+ */
 async function proxyGradingDev(req: NextRequest) {
   const path = req.nextUrl.pathname.replace(/\/+$/, '') || '/grading';
   const dest = new URL(`http://127.0.0.1:8787${path}${req.nextUrl.search}`);
@@ -90,6 +94,10 @@ export const config = {
     '/zh/business/card-trading/:path*',
     '/admin/:path*',
     '/api/admin/:path*',
+    // Match with and without trailing slash — `trailingSlash: true` otherwise
+    // 308s first and proxy never sees the original path.
+    '/grading',
+    '/grading/',
     '/grading/:path*',
   ],
 };

@@ -5207,7 +5207,7 @@ main {
   justify-content: center;
   flex-shrink: 0;
   width: 4rem; /* 64px mobile */
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 1 / 1.69; /* height:width = 1.69:1 */
   padding: 0;
   border: 1px solid var(--border-default);
   background: var(--surface-raised);
@@ -5215,7 +5215,6 @@ main {
   cursor: default;
   transition:
     border-color 140ms ease,
-    box-shadow 140ms ease,
     transform 140ms ease;
 }
 
@@ -5263,39 +5262,8 @@ button.grading-track-thumb:active {
   animation: grading-track-shimmer 1.2s linear infinite;
 }
 
-.grading-track-thumb__frame {
-  position: absolute;
-  inset: 0;
-  display: block;
-  pointer-events: none;
-}
-
-.grading-track-thumb__frame-outer {
-  position: absolute;
-  inset: 12%;
-  border: 1px solid color-mix(in srgb, var(--text-primary) 28%, transparent);
-}
-
-.grading-track-thumb__frame-inner {
-  position: absolute;
-  inset: 22% 18% 28%;
-  border: 1px solid color-mix(in srgb, var(--text-primary) 16%, transparent);
-}
-
-.grading-track-thumb__frame-mark {
-  position: absolute;
-  left: 18%;
-  right: 18%;
-  bottom: 28%;
-  height: 1px;
-  background: color-mix(in srgb, var(--text-primary) 18%, transparent);
-}
-
-.grading-track-thumb__no-image {
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: 8%;
+.grading-track-thumb__placeholder {
+  padding: 0.25rem;
   font-family: var(--font-mono);
   font-size: 0.5rem;
   font-weight: 600;
@@ -5639,17 +5607,15 @@ button.grading-track-thumb:active {
 
 .grading-track-empty__thumb {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 4rem;
   aspect-ratio: 3 / 4;
   flex-shrink: 0;
   background: var(--surface-raised);
   border: 1px solid var(--border-default);
   overflow: hidden;
-}
-
-.grading-track-empty__thumb .grading-track-thumb__frame {
-  position: absolute;
-  inset: 0;
 }
 
 .grading-track-empty--filtered {

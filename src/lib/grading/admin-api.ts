@@ -105,7 +105,8 @@ export function hasOpsSession(): boolean {
 
 /**
  * Resolve a grading image URL for an ops-authenticated fetch.
- * Do not run through sameOriginGradingUrl — a trailing slash breaks image routes.
+ * Uses gradingImageUrlForBrowser (same-origin + trailing slash in dev).
+ * Do not point at the worker host directly — HTTPS pages block :8787.
  */
 export function resolveOpsImageUrl(url: string): string {
   return gradingImageUrlForBrowser(url);

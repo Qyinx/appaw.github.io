@@ -115,15 +115,8 @@ function itemStatus(item: GradingSubmissionItem, gradesReady: boolean): ItemStat
   return 'pending';
 }
 
-function CardFramePlaceholder({ noImageLabel }: { noImageLabel: string }) {
-  return (
-    <span className="grading-track-thumb__frame" aria-hidden="true">
-      <span className="grading-track-thumb__frame-outer" />
-      <span className="grading-track-thumb__frame-inner" />
-      <span className="grading-track-thumb__frame-mark" />
-      <span className="grading-track-thumb__no-image">{noImageLabel}</span>
-    </span>
-  );
+function CardThumbPlaceholder({ noImageLabel }: { noImageLabel: string }) {
+  return <span className="grading-track-thumb__placeholder">{noImageLabel}</span>;
 }
 
 function CardThumb({
@@ -156,14 +149,14 @@ function CardThumb({
       {phase === 'loading' && url ? (
         <span className="grading-track-thumb__skeleton" aria-hidden="true" />
       ) : null}
-      {showNoImage ? <CardFramePlaceholder noImageLabel={noImageLabel} /> : null}
+      {showNoImage ? <CardThumbPlaceholder noImageLabel={noImageLabel} /> : null}
       {url && phase !== 'error' ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={gradingImageUrlForBrowser(url)}
           alt=""
           width={48}
-          height={64}
+          height={81}
           className={`grading-track-thumb__img${phase === 'ready' ? ' is-ready' : ''}`}
           loading="lazy"
           decoding="async"
@@ -274,7 +267,7 @@ export default function SubmissionItemsTable({
     return (
       <div className="grading-track-empty" role="status">
         <div className="grading-track-empty__thumb" aria-hidden="true">
-          <CardFramePlaceholder noImageLabel={noImageLabel} />
+          <CardThumbPlaceholder noImageLabel={noImageLabel} />
         </div>
         <div className="min-w-0">
           <p className="grading-track-empty__title">{copy.emptyTitle ?? copy.title}</p>

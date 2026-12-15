@@ -5,12 +5,35 @@ function isLoopbackHost(hostname: string): boolean {
 }
 
 /**
+ * Dev site uses `trailingSlash: true`, which 308s `/grading/...` → `/grading/.../`
+ * *before* `src/proxy.ts` runs. That drops custom headers on some browsers and
+ * breaks signed image GETs. Same-origin grading paths need the slash up front.
+ * The proxy strips trailing slashes before forwarding to the worker.
+ */
+function withDevSiteTrailingSlash(pathWithQuery: string): string {
+  const queryAt = pathWithQuery.indexOf('?');
+  const path = queryAt === -1 ? pathWithQuery : pathWithQuery.slice(0, queryAt);
+  const query = queryAt === -1 ? '' : pathWithQuery.slice(queryAt);
+  if (path.endsWith('/')) return pathWithQuery;
+  return `${path}/${query}`;
+}
+
+/**
  * A path-only URL is resolved against the current page. On
  * /business/psa-grading/track/ that becomes
  * /business/psa-grading/track/grading/items/... and Next returns 404.
  * Pin same-origin grading paths to the site origin.
  */
-function pinToSiteOrigin(pathWithQuery: string): string {
+function pinGradingPathToSiteOrigin(pathWithQuery: string): string {
+  const raw = pathWithQuery.startsWith('/')
+    ? pathWithQuery
+    : `/${pathWithQuery.replace(/^\.\//, '')}`;
+  const withSlash = withDevSiteTrailingSlash(raw);
+  if (typeof window === 'undefined') return withSlash;
+  return new URL(withSlash, window.location.origin).href;
+}
+
+function pinStaticPathToSiteOrigin(pathWithQuery: string): string {
   const path = pathWithQuery.startsWith('/')
     ? pathWithQuery
     : `/${pathWithQuery.replace(/^\.\//, '')}`;
@@ -33,7 +56,7 @@ export function gradingImageUrlForBrowser(url: string): string {
     try {
       const parsed = new URL(trimmed);
       if (isLoopbackHost(parsed.hostname) && parsed.pathname.startsWith('/grading/')) {
-        return pinToSiteOrigin(`${parsed.pathname}${parsed.search}`);
+        return pinGradingPathToSiteOrigin(`${parsed.pathname}${parsed.search}`);
       }
     } catch {
       return trimmed;
@@ -47,10 +70,26 @@ export function gradingImageUrlForBrowser(url: string): string {
     trimmed.startsWith('/images-optimized') ||
     trimmed.startsWith('/poku/')
   ) {
-    return pinToSiteOrigin(trimmed);
+    return pinStaticPathToSiteOrigin(trimmed);
+  }
+
+  // Relative grading API paths must hit the same-origin dev proxy — never
+  // joinBackendUrl(:8787), which mixed-content-blocks on HTTPS next dev.
+  if (trimmed.startsWith('/grading/') || trimmed === '/grading') {
+    return pinGradingPathToSiteOrigin(trimmed);
   }
 
   const joined = joinBackendUrl(trimmed);
-  if (/^https?:\/\//i.test(joined)) return joined;
-  return pinToSiteOrigin(joined);
+  if (/^https?:\/\//i.test(joined)) {
+    try {
+      const parsed = new URL(joined);
+      if (isLoopbackHost(parsed.hostname) && parsed.pathname.startsWith('/grading/')) {
+        return pinGradingPathToSiteOrigin(`${parsed.pathname}${parsed.search}`);
+      }
+    } catch {
+      return joined;
+    }
+    return joined;
+  }
+  return pinStaticPathToSiteOrigin(joined);
 }
