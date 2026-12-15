@@ -2,6 +2,7 @@
 
 import React from 'react';
 import type { AdminPartner } from '@/lib/grading/admin-types';
+import { safeHttpsHref } from '@/lib/grading/safe-url';
 
 type Props = {
   id?: string;
@@ -23,6 +24,7 @@ export default function AdminPartnerPicker({
   hint = 'Drop-off and pick-up venue for this batch.',
 }: Props) {
   const selected = partners.find((p) => p.id === value);
+  const safeMapsHref = safeHttpsHref(selected?.mapsUrl);
 
   return (
     <div>
@@ -49,13 +51,13 @@ export default function AdminPartnerPicker({
       </select>
       <p className="text-xs text-text-muted mt-1">
         {hint}
-        {selected?.mapsUrl ? (
+        {safeMapsHref ? (
           <>
             {' '}
             <a
-              href={selected.mapsUrl}
+              href={safeMapsHref}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="text-accent-link hover:underline"
             >
               Map

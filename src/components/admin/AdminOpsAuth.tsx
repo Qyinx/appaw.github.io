@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { verifyGradingAdminAuth } from '@/lib/grading/admin-api';
+import { getRememberedOpsEmail, verifyGradingAdminAuth } from '@/lib/grading/admin-api';
 import TurnstileWidget from '@/components/TurnstileWidget';
 
 type Props = {
@@ -17,6 +17,7 @@ export default function AdminOpsAuth({
   title = 'Admin',
   description = 'Staff access required.',
 }: Props) {
+  const [email, setEmail] = useState(() => getRememberedOpsEmail());
   const [password, setPassword] = useState('');
   const [turnstileToken, setTurnstileToken] = useState('');
   const [resetSignal, setResetSignal] = useState(0);
@@ -34,13 +35,17 @@ export default function AdminOpsAuth({
       setAuthError('Turnstile site key not configured (NEXT_PUBLIC_TURNSTILE_SITE_KEY).');
       return;
     }
+    if (!email.trim()) {
+      setAuthError('Email required.');
+      return;
+    }
     if (!turnstileToken) {
       setAuthError('Complete the security check first.');
       return;
     }
     setLoading(true);
     try {
-      await verifyGradingAdminAuth(password, turnstileToken);
+      await verifyGradingAdminAuth(email, password, turnstileToken);
       onUnlock();
       setPassword('');
       resetTurnstile();
@@ -57,8 +62,12 @@ export default function AdminOpsAuth({
         setAuthError('Login succeeded but no ops token returned. Check POST /grading/auth.');
       } else if (message.includes('Session expired')) {
         setAuthError('Session expired — log in again.');
-      } else if (message.includes('Invalid password')) {
-        setAuthError('Wrong password.');
+      } else if (message.includes('Invalid email or password') || message.includes('Invalid password')) {
+        setAuthError('Wrong email or password.');
+      } else if (message.includes('Account disabled')) {
+        setAuthError('Account disabled.');
+      } else if (message.includes('Email required')) {
+        setAuthError('Email required.');
       } else if (message.includes('Password required')) {
         setAuthError('Password required.');
       } else if (message.includes('Turnstile token required')) {
@@ -84,7 +93,19 @@ export default function AdminOpsAuth({
           <p className="text-sm text-text-muted mt-1">{description}</p>
         </div>
         <input
+          type="email"
+          autoComplete="username"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Email"
+          className="w-full border border-border-default bg-surface-bg px-3 py-2.5 min-h-[44px]"
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') void unlock();
+          }}
+        />
+        <input
           type="password"
+          autoComplete="current-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Password"

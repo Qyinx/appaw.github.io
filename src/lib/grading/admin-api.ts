@@ -154,17 +154,49 @@ async function parseJsonResponse(res: Response) {
   return payload;
 }
 
-/** POST /grading/auth — no X-Ops-Key (API-ADMIN.md § Login). */
-async function gradingLogin(password: string, turnstileToken: string): Promise<string> {
+export type GradingOpsUser = {
+  id: string;
+  email: string;
+  displayName: string;
+  role: 'super_admin' | 'grader' | 'store_manager';
+  assignedPartnerIds: string[];
+};
+
+const OPS_EMAIL_KEY = 'aaw-grading-ops-email';
+
+export function getRememberedOpsEmail(): string {
+  const store = opsStorage();
+  if (!store) return '';
+  return store.getItem(OPS_EMAIL_KEY) || '';
+}
+
+function rememberOpsEmail(email: string): void {
+  const store = opsStorage();
+  if (!store) return;
+  const normalized = email.trim().toLowerCase();
+  if (normalized) store.setItem(OPS_EMAIL_KEY, normalized);
+  else store.removeItem(OPS_EMAIL_KEY);
+}
+
+/** POST /grading/auth — email + password + Turnstile (API-ADMIN.md § Login). */
+async function gradingLogin(
+  email: string,
+  password: string,
+  turnstileToken: string,
+): Promise<{ token: string; user?: GradingOpsUser }> {
   const res = await fetch(gradingPath('auth'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ password, turnstileToken }),
+    body: JSON.stringify({ email, password, turnstileToken }),
   });
 
-  const payload = (await parseJsonResponse(res)) as { ok?: boolean; token?: string };
+  const payload = (await parseJsonResponse(res)) as {
+    ok?: boolean;
+    token?: string;
+    user?: GradingOpsUser;
+  };
   if (!payload.token) throw new Error('Auth response missing token');
-  return payload.token;
+  return { token: payload.token, user: payload.user };
 }
 
 /** Ops routes — X-Ops-Key JWT on every request (API-ADMIN.md § Ops requests). */
@@ -186,20 +218,47 @@ async function gradingOpsFetch(path: string, init?: RequestInit): Promise<Respon
 }
 
 export async function verifyGradingAdminAuth(
+  email: string,
   password: string,
   turnstileToken: string,
-): Promise<void> {
+): Promise<GradingOpsUser | undefined> {
+  if (!email.trim()) {
+    throw new Error('Email required');
+  }
   if (!turnstileToken.trim()) {
     throw new Error('Turnstile token required');
   }
   try {
-    setOpsToken(await gradingLogin(password, turnstileToken));
+    const { token, user } = await gradingLogin(email, password, turnstileToken);
+    setOpsToken(token);
+    rememberOpsEmail(email);
+    return user;
   } catch (error) {
     if (error instanceof TypeError) {
       throw new Error('Cannot reach grading backend. Is the Worker running on :8787?');
     }
     throw error;
   }
+}
+
+/** GET /grading/auth/me */
+export async function fetchGradingOpsMe(): Promise<GradingOpsUser> {
+  const res = await gradingOpsFetch('/grading/auth/me');
+  const payload = (await parseJsonResponse(res)) as { user?: GradingOpsUser };
+  if (!payload.user) throw new Error('Auth me response missing user');
+  return payload.user;
+}
+
+/** POST /grading/auth/logout + clear local session */
+export async function logoutGradingOps(): Promise<void> {
+  try {
+    if (getOpsToken()) {
+      await gradingOpsFetch('/grading/auth/logout', { method: 'POST', body: '{}' });
+    }
+  } catch {
+    /* still clear local session */
+  }
+  clearOpsSession();
 }
 
 function mapGradingCustomer(row: Record<string, unknown>): AdminGradingCustomer {
@@ -857,4 +916,205 @@ export async function fetchOpsImageObjectUrl(url: string): Promise<string> {
   if (!res.ok) throw new Error(`Image fetch failed (${res.status})`);
   const blob = await res.blob();
   return URL.createObjectURL(blob);
+}
+
+/* ── Phase 3: ops admin (super_admin) ── */
+
+export type OpsPartnerAdmin = {
+  id: string;
+  slug: string;
+  name: string;
+  addressLine?: string | null;
+  mapsUrl?: string | null;
+  instagramUrl?: string | null;
+  isActive: boolean;
+  createdAt?: string | null;
+  updatedAt?: string | null;
+};
+
+export type OpsUserAdmin = {
+  id: string;
+  email: string;
+  displayName: string;
+  role: 'super_admin' | 'grader' | 'store_manager';
+  isActive: boolean;
+  assignedPartnerIds: string[];
+  createdAt?: string | null;
+  updatedAt?: string | null;
+};
+
+export type OpsAuditLog = {
+  id: string;
+  actorId: string;
+  actorEmail?: string | null;
+  actorDisplayName?: string | null;
+  action: string;
+  targetType: string;
+  targetId: string;
+  partnerId?: string | null;
+  beforeData?: unknown;
+  afterData?: unknown;
+  createdAt: string;
+};
+
+export type OpsOverview = {
+  filter: { partnerId: string | null; month: string | null };
+  totals: {
+    batchCount: number;
+    cardCount: number;
+    totalCostSum: number;
+    receivedCostSum: number;
+  };
+  batches: Array<{
+    id: string;
+    referenceCode: string;
+    partnerId: string;
+    partnerName?: string | null;
+    completedStepIndex: number;
+    cardCount: number;
+    totalCostSum: number;
+    receivedCostSum: number;
+  }>;
+  unpaidOrders: Array<{
+    id: number;
+    submissionId: string;
+    referenceCode: string;
+    customerName: string;
+    phoneNumber: string;
+    partnerId: string;
+    itemCount: number;
+    paidCount: number;
+    totalCostSum: number;
+    receivedCostSum: number;
+  }>;
+};
+
+export async function listOpsPartnersAdmin(): Promise<OpsPartnerAdmin[]> {
+  const res = await gradingOpsFetch('/grading/ops/partners');
+  const payload = (await parseJsonResponse(res)) as { partners?: OpsPartnerAdmin[] };
+  return payload.partners ?? [];
+}
+
+export async function createOpsPartner(payload: {
+  name: string;
+  slug?: string;
+  addressLine?: string;
+  mapsUrl?: string;
+  instagramUrl?: string;
+  isActive?: boolean;
+}): Promise<OpsPartnerAdmin> {
+  const res = await gradingOpsFetch('/grading/ops/partners', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+  const body = (await parseJsonResponse(res)) as { partner?: OpsPartnerAdmin };
+  if (!body.partner) throw new Error('Create partner response missing partner');
+  return body.partner;
+}
+
+export async function updateOpsPartner(
+  id: string,
+  payload: Partial<{
+    name: string;
+    slug: string;
+    addressLine: string | null;
+    mapsUrl: string | null;
+    instagramUrl: string | null;
+    isActive: boolean;
+  }>,
+): Promise<OpsPartnerAdmin> {
+  const res = await gradingOpsFetch(`/grading/ops/partners/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+  const body = (await parseJsonResponse(res)) as { partner?: OpsPartnerAdmin };
+  if (!body.partner) throw new Error('Update partner response missing partner');
+  return body.partner;
+}
+
+export async function listOpsUsersAdmin(): Promise<OpsUserAdmin[]> {
+  const res = await gradingOpsFetch('/grading/ops/users');
+  const payload = (await parseJsonResponse(res)) as { users?: OpsUserAdmin[] };
+  return payload.users ?? [];
+}
+
+export async function createOpsUser(payload: {
+  email: string;
+  displayName?: string;
+  role: OpsUserAdmin['role'];
+  password: string;
+  assignedPartnerIds?: string[];
+}): Promise<OpsUserAdmin> {
+  const res = await gradingOpsFetch('/grading/ops/users', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+  const body = (await parseJsonResponse(res)) as { user?: OpsUserAdmin };
+  if (!body.user) throw new Error('Create user response missing user');
+  return body.user;
+}
+
+export async function updateOpsUser(
+  id: string,
+  payload: Partial<{
+    email: string;
+    displayName: string;
+    role: OpsUserAdmin['role'];
+    isActive: boolean;
+    assignedPartnerIds: string[];
+  }>,
+): Promise<OpsUserAdmin> {
+  const res = await gradingOpsFetch(`/grading/ops/users/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(payload),
+  });
+  const body = (await parseJsonResponse(res)) as { user?: OpsUserAdmin };
+  if (!body.user) throw new Error('Update user response missing user');
+  return body.user;
+}
+
+export async function resetOpsUserPassword(id: string, password: string): Promise<void> {
+  const res = await gradingOpsFetch(`/grading/ops/users/${encodeURIComponent(id)}/password`, {
+    method: 'POST',
+    body: JSON.stringify({ password }),
+  });
+  await parseJsonResponse(res);
+}
+
+export async function changeOwnOpsPassword(
+  currentPassword: string,
+  newPassword: string,
+): Promise<void> {
+  const res = await gradingOpsFetch('/grading/auth/password', {
+    method: 'POST',
+    body: JSON.stringify({ currentPassword, newPassword }),
+  });
+  await parseJsonResponse(res);
+}
+
+export async function listOpsAuditLogs(opts?: {
+  action?: string;
+  targetType?: string;
+  limit?: number;
+}): Promise<OpsAuditLog[]> {
+  const params = new URLSearchParams();
+  if (opts?.action) params.set('action', opts.action);
+  if (opts?.targetType) params.set('targetType', opts.targetType);
+  if (opts?.limit) params.set('limit', String(opts.limit));
+  const qs = params.toString();
+  const res = await gradingOpsFetch(`/grading/ops/audit-logs${qs ? `?${qs}` : ''}`);
+  const payload = (await parseJsonResponse(res)) as { logs?: OpsAuditLog[] };
+  return payload.logs ?? [];
+}
+
+export async function fetchOpsOverview(opts?: {
+  partnerId?: string;
+  month?: string;
+}): Promise<OpsOverview> {
+  const params = new URLSearchParams();
+  if (opts?.partnerId) params.set('partnerId', opts.partnerId);
+  if (opts?.month) params.set('month', opts.month);
+  const qs = params.toString();
+  const res = await gradingOpsFetch(`/grading/ops/overview${qs ? `?${qs}` : ''}`);
+  return (await parseJsonResponse(res)) as OpsOverview;
 }

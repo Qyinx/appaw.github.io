@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { normalizeBatchNotesHtml } from '@/lib/grading/batch-notes';
+import { normalizeBatchNotesHtml, sanitizeBatchNotesHtml } from '@/lib/grading/batch-notes';
 
 type Props = {
   title: string;
@@ -14,13 +14,15 @@ const proseClassName =
 export default function SubmissionNotesMessage({ title, html }: Props) {
   const normalized = normalizeBatchNotesHtml(html);
   if (!normalized) return null;
+  // Defense in depth: sanitize again at render even if stored HTML is older/unsanitized.
+  const safeHtml = sanitizeBatchNotesHtml(normalized);
 
   return (
     <section className="panel border border-accent-warn/30 panel-raised px-4 py-3 min-w-0">
       <h2 className="text-sm font-display font-semibold text-accent-warn uppercase tracking-wide mb-2">
         {title}
       </h2>
-      <div className={proseClassName} dangerouslySetInnerHTML={{ __html: normalized }} />
+      <div className={proseClassName} dangerouslySetInnerHTML={{ __html: safeHtml }} />
     </section>
   );
 }
