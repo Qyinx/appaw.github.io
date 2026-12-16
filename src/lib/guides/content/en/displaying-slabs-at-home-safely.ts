@@ -26,6 +26,15 @@ const guide: GuideContent = {
         'Heat and humidity come next. Slabs should not live above a radiator, against a steamy bathroom wall, or in a room that swings between air-conditioned cold and warm damp air, because condensation and mould attack labels, cases and eventually card stock. In Hong Kong this is the everyday version of the problem, and [storing slabs in Hong Kong humidity](/guides/storing-slabs-hong-kong-humidity/) sets out target conditions. A display cabinet with a door solves several problems at once: it cuts dust, slows humidity swings, keeps curious hands off, and lets you control lighting with a modest LED strip rather than room spotlights.',
       ],
       bridge: 'Once the spot is safe, the hardware only has to do one job: hold the slab still.',
+      subsections: [
+        {
+          title: 'Displaying slabs at home',
+          images: [
+            { src: '/images-optimized/describe/sell%205.webp', caption: 'Two PSA 10 slabs on a stand at home, away from direct sun' },
+            { src: '/images-optimized/background/display-graded-cards.webp', caption: 'Illustration: placing graded slabs on a shelf with care' },
+          ],
+        },
+      ],
     },
     {
       id: 'stands-frames-and-walls',

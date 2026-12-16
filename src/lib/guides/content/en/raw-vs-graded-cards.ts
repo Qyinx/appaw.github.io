@@ -26,6 +26,15 @@ const guide: GuideContent = {
         'Use sold prices, not asking prices. Listings show what sellers hope for; completed sales show what buyers actually paid. For the gap between grades, see our guide to the [PSA 9 vs PSA 10 price gap](/guides/psa-9-vs-psa-10-price-gap/).',
       ],
       bridge: 'With the numbers in hand, four questions settle most cases.',
+      subsections: [
+        {
+          title: 'What grading gives you',
+          images: [
+            { src: '/images-optimized/describe/sell%203.webp', caption: 'A graded slab sealed in its holder, ready to display or sell' },
+            { src: '/images-optimized/describe/sell%202.webp', caption: 'Two PSA 10 slabs side by side, grades verifiable from the labels' },
+          ],
+        },
+      ],
     },
     {
       id: 'four-questions',

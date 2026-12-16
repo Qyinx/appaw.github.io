@@ -26,6 +26,15 @@ const guide: GuideContent = {
         '由此得出兩個結論。第一，置中是上限，而非分數：一張卡可以在其他各方面無瑕，卻仍被邊框壓在最高評級以下。第二，你應在決定送鑑的任何其他事項之前先測量，因為這是最快判斷一張卡是否值得送鑑的方法。這就是它位於[裸卡與鑑定卡](/zh/guides/raw-vs-graded-cards/)決策過程起點的原因，也是為何在測量任何邊框之前，值得先閱讀[PSA 10 置中要求](/zh/guides/psa-10-centering-requirements/)中的評級門檻本身。',
       ],
       bridge: '定義清楚之後，測量方法是大部份家居評估出錯的地方。',
+      subsections: [
+        {
+          title: '提交前檢查置中',
+          images: [
+            { src: '/images-optimized/background/psa-10-centering-requirements.webp', caption: '示意圖：用放大鏡量度邊框比例' },
+            { src: '/images-optimized/describe/sell%203.webp', caption: 'PSA 10 Pokémon 鑑定卡；置中睇嘅係入面張卡，唔係個殼' },
+          ],
+        },
+      ],
     },
     {
       id: 'how-to-measure',

@@ -26,6 +26,15 @@ const guide: GuideContent = {
         '褪色亦不均勻，因為不同油墨老化速度不同。一般而言，紅色、洋紅色與部分黃色屬於較早減弱的顏色，藍色與黑色則傾向維持較久，確切次序取決於油墨組合、卡紙與印刷年代。結果不只是卡牌變淡，而是色彩平衡偏移：膚色變灰，紅色邊框變粉紅或橙色，曾經豐富的圖案變得平淡。由於變化漸進，收藏家往往要到卡牌與未褪色副本並排時才察覺——例如為刊登出售而拍照時，誠實的顏色尤其重要，可參閱[為刊登拍攝鑑定卡](/zh/guides/photograph-graded-slabs-for-listings/)。',
       ],
       bridge: '明白機制之後，早期警號便較容易辨認。',
+      subsections: [
+        {
+          title: '光線係慢性敵人',
+          images: [
+            { src: '/images-optimized/background/uv-protection-graded-cards.webp', caption: '示意圖：紫外線會令卡面油墨慢慢褪色，隔住鑑定殼都一樣' },
+            { src: '/images-optimized/describe/sell%205.webp', caption: '近窗展示嘅鑑定卡需要防 UV 保護，擋住日光' },
+          ],
+        },
+      ],
     },
     {
       id: 'signs-and-slabs',

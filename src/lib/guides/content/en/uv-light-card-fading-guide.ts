@@ -26,6 +26,15 @@ const guide: GuideContent = {
         'Fading is also uneven, because inks do not age at the same rate. In general, reds, magentas and some yellows are among the first colours to weaken, while blues and blacks tend to hold up longer, though the exact order depends on the ink set, the card stock and the era of printing. The result is not simply a paler card; it is a card whose colour balance has shifted. Skin tones go grey, red borders turn pink or orange, and artwork that once looked rich looks flat. Because the change is gradual, owners often notice it only when the card is placed beside an unfaded copy — for example when photographing it for a listing, where honest colour matters, as covered in [photographing graded slabs for listings](/guides/photograph-graded-slabs-for-listings/).',
       ],
       bridge: 'Knowing the mechanism makes the warning signs easier to spot early.',
+      subsections: [
+        {
+          title: 'Light is the slow enemy',
+          images: [
+            { src: '/images-optimized/background/uv-protection-graded-cards.webp', caption: 'Illustration: UV exposure fades card inks over time, even through a slab' },
+            { src: '/images-optimized/describe/sell%205.webp', caption: 'Slabs displayed near a window need UV protection against daylight' },
+          ],
+        },
+      ],
     },
     {
       id: 'signs-and-slabs',

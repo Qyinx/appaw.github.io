@@ -26,6 +26,15 @@ const guide: GuideContent = {
         '其次是正面平拍。傾斜的鑑定卡看起來較小、標籤變形，亦會令人懷疑賣家有所隱瞞。讓卡牌填滿畫面、邊緣與照片邊緣平行，背面照片亦要同樣認真——認真的買家在出價之前，會先檢查背面標籤、證書編號與卡背狀況。',
       ],
       bridge: '光線與角度處理好之後，所需的照片清單其實很短。',
+      subsections: [
+        {
+          title: '好嘅刊登相係點',
+          images: [
+            { src: '/images-optimized/describe/sell%202.webp', caption: '兩張 PSA 10 鑑定卡正面平拍，光線均勻，標籤清晰可讀' },
+            { src: '/images-optimized/describe/sell%204.webp', caption: '標籤近拍，清楚顯示等級同認證編號' },
+          ],
+        },
+      ],
     },
     {
       id: 'shot-list',

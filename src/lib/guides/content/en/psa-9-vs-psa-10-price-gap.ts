@@ -26,6 +26,15 @@ const guide: GuideContent = {
         'So the useful question is never "how much more is a 10 worth?" in general. It is "for this card, in this language and variant, what have 9s and 10s actually sold for recently — and which side of that gap should I be on?"',
       ],
       bridge: 'Three forces decide how wide the gap runs.',
+      subsections: [
+        {
+          title: 'The label buyers pay for',
+          images: [
+            { src: '/images-optimized/describe/sell%204.webp', caption: 'Close-up of a PSA GEM MT 10 label, the grade that carries the premium' },
+            { src: '/images-optimized/describe/sell%203.webp', caption: 'A PSA 10 slab in a magnetic UV glass protector' },
+          ],
+        },
+      ],
     },
     {
       id: 'what-drives-gap',

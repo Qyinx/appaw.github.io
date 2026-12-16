@@ -26,6 +26,15 @@ const guide: GuideContent = {
         'Then shoot straight on. A tilted slab looks smaller, distorts the label, and quietly suggests the seller is hiding something. Fill the frame, keep the edges parallel to the photo edges, and take the back as carefully as the front — serious buyers check the back label, the cert number and the card reverse before they bid.',
       ],
       bridge: 'With light and angle sorted, the shot list itself is short.',
+      subsections: [
+        {
+          title: 'What good listing photos look like',
+          images: [
+            { src: '/images-optimized/describe/sell%202.webp', caption: 'Two PSA 10 slabs photographed straight on in even light, labels fully legible' },
+            { src: '/images-optimized/describe/sell%204.webp', caption: 'A label close-up showing the grade and cert details clearly' },
+          ],
+        },
+      ],
     },
     {
       id: 'shot-list',

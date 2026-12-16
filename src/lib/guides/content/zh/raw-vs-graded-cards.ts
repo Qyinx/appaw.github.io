@@ -26,6 +26,15 @@ const guide: GuideContent = {
         '請使用成交價，而非叫價。刊登價格反映賣家的希望，成交紀錄才反映買家實際付出的金額。分數之間的差距，可參閱 [PSA 9 與 PSA 10 的價格差距](/zh/guides/psa-9-vs-psa-10-price-gap/)。',
       ],
       bridge: '掌握數字之後，四個問題便能解決大部分情況。',
+      subsections: [
+        {
+          title: '鑑定帶嚟咩',
+          images: [
+            { src: '/images-optimized/describe/sell%203.webp', caption: '鑑定卡封存喺殼內，可直接展示或出售' },
+            { src: '/images-optimized/describe/sell%202.webp', caption: '兩張 PSA 10 鑑定卡並排，標籤可核實等級' },
+          ],
+        },
+      ],
     },
     {
       id: 'four-questions',

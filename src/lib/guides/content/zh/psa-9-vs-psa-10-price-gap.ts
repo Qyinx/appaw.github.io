@@ -26,6 +26,15 @@ const guide: GuideContent = {
         '因此，有用的問題從來不是「10 分一般貴多少」，而是「這張卡、這個語言與版本，9 分與 10 分近期實際成交價是多少——而我應該站在差距的哪一邊？」',
       ],
       bridge: '有三股力量決定差距的寬窄。',
+      subsections: [
+        {
+          title: '買家願意畀溢價嘅標籤',
+          images: [
+            { src: '/images-optimized/describe/sell%204.webp', caption: 'PSA GEM MT 10 標籤近拍，溢價主要嚟自呢個等級' },
+            { src: '/images-optimized/describe/sell%203.webp', caption: 'PSA 10 鑑定卡放入磁吸防 UV 玻璃保護殼' },
+          ],
+        },
+      ],
     },
     {
       id: 'what-drives-gap',

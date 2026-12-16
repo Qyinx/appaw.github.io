@@ -26,6 +26,15 @@ const guide: GuideContent = {
         'Two consequences follow. First, centering is a ceiling, not a score: a card can be flawless in every other respect and still be held below the top grade by its borders. Second, you should measure before you decide anything else about a submission, because it is the fastest way to rule a card in or out. That is why it sits at the start of the decision process in [raw vs graded cards](/guides/raw-vs-graded-cards/) and why the grade thresholds themselves are worth reading in [PSA 10 centering requirements](/guides/psa-10-centering-requirements/) before you measure a single border.',
       ],
       bridge: 'With the definition clear, the measuring method is where most home assessments go wrong.',
+      subsections: [
+        {
+          title: 'Checking centering before you submit',
+          images: [
+            { src: '/images-optimized/background/psa-10-centering-requirements.webp', caption: 'Illustration: measuring border ratios under magnification' },
+            { src: '/images-optimized/describe/sell%203.webp', caption: 'A PSA 10 Pokémon slab; centering is judged on the card inside, not the holder' },
+          ],
+        },
+      ],
     },
     {
       id: 'how-to-measure',

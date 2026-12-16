@@ -26,6 +26,15 @@ const guide: GuideContent = {
         '其次是熱力與濕度。鑑定卡不應放在暖爐上方、蒸氣瀰漫的浴室牆邊，或在冷氣冷空氣與溫暖潮濕空氣之間大幅波動的房間，因為冷凝與霉菌會侵襲標籤、保護殼，最終波及卡紙。在香港，這是日常版本的問題，[在香港潮濕環境保存鑑定卡](/zh/guides/storing-slabs-hong-kong-humidity/)列出了目標條件。有門的展示櫃一次解決多個問題：減少灰塵、減緩濕度波動、擋住好奇的手，並讓你以適度的 LED 燈條控制照明，而非依賴房間射燈。',
       ],
       bridge: '位置安全之後，硬件只需完成一項工作：讓鑑定卡保持靜止。',
+      subsections: [
+        {
+          title: '喺屋企展示鑑定卡',
+          images: [
+            { src: '/images-optimized/describe/sell%205.webp', caption: '兩張 PSA 10 鑑定卡放喺屋企展示架，避開直射陽光' },
+            { src: '/images-optimized/background/display-graded-cards.webp', caption: '示意圖：小心將鑑定卡放上層架展示' },
+          ],
+        },
+      ],
     },
     {
       id: 'stands-frames-and-walls',
