@@ -22,6 +22,8 @@ import rawVsGradedEn from './content/en/raw-vs-graded-cards';
 import packCardsEn from './content/en/how-to-pack-cards-for-grading';
 import sleevesToploadersEn from './content/en/card-sleeves-and-toploaders-guide';
 import uvFadingEn from './content/en/uv-light-card-fading-guide';
+import displayHomeEn from './content/en/displaying-slabs-at-home-safely';
+import pokemonCenteringEn from './content/en/pokemon-card-centering-guide';
 import choose35ptZh from './content/zh/choose-35pt-slab-protector';
 import uvProtectionZh from './content/zh/uv-protection-graded-cards';
 import psa10CenteringZh from './content/zh/psa-10-centering-requirements';
@@ -46,6 +48,8 @@ import rawVsGradedZh from './content/zh/raw-vs-graded-cards';
 import packCardsZh from './content/zh/how-to-pack-cards-for-grading';
 import sleevesToploadersZh from './content/zh/card-sleeves-and-toploaders-guide';
 import uvFadingZh from './content/zh/uv-light-card-fading-guide';
+import displayHomeZh from './content/zh/displaying-slabs-at-home-safely';
+import pokemonCenteringZh from './content/zh/pokemon-card-centering-guide';
 
 export const GUIDE_SLUGS = [
   'choose-35pt-slab-protector',
@@ -71,6 +75,8 @@ export const GUIDE_SLUGS = [
   'how-to-pack-cards-for-grading',
   'card-sleeves-and-toploaders-guide',
   'uv-light-card-fading-guide',
+  'displaying-slabs-at-home-safely',
+  'pokemon-card-centering-guide',
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
@@ -103,6 +109,8 @@ export const GUIDE_REGISTRY: GuideRegistryEntry[] = [
   { slug: 'how-to-pack-cards-for-grading', published: '2026-12-14', updated: '2026-12-14' },
   { slug: 'card-sleeves-and-toploaders-guide', published: '2026-12-15', updated: '2026-12-15' },
   { slug: 'uv-light-card-fading-guide', published: '2026-12-15', updated: '2026-12-15' },
+  { slug: 'displaying-slabs-at-home-safely', published: '2026-12-16', updated: '2026-12-16' },
+  { slug: 'pokemon-card-centering-guide', published: '2026-12-16', updated: '2026-12-16' },
 ];
 
 const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
@@ -130,6 +138,8 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'how-to-pack-cards-for-grading': packCardsEn,
     'card-sleeves-and-toploaders-guide': sleevesToploadersEn,
     'uv-light-card-fading-guide': uvFadingEn,
+    'displaying-slabs-at-home-safely': displayHomeEn,
+    'pokemon-card-centering-guide': pokemonCenteringEn,
   },
   zh: {
     'choose-35pt-slab-protector': choose35ptZh,
@@ -155,6 +165,8 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'how-to-pack-cards-for-grading': packCardsZh,
     'card-sleeves-and-toploaders-guide': sleevesToploadersZh,
     'uv-light-card-fading-guide': uvFadingZh,
+    'displaying-slabs-at-home-safely': displayHomeZh,
+    'pokemon-card-centering-guide': pokemonCenteringZh,
   },
 };
 

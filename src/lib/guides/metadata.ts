@@ -270,6 +270,24 @@ const GUIDE_KEYWORDS: Partial<Record<GuideSlug, string[]>> = {
     '鑑定卡防UV',
     '卡牌展示燈光',
   ],
+  'displaying-slabs-at-home-safely': [
+    'displaying slabs at home',
+    'display graded cards safely',
+    'slab display stand',
+    'graded card display cabinet',
+    '鑑定卡展示',
+    '在家展示鑑定卡',
+    '鑑定卡支架',
+  ],
+  'pokemon-card-centering-guide': [
+    'Pokemon card centering',
+    'how to measure card centering',
+    'centering for grading',
+    'Pokemon centering guide',
+    '寶可夢卡置中',
+    '置中測量',
+    '送鑑置中',
+  ],
 };
 
 function guideOgImage(guide: GuideContent): string {

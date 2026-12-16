@@ -57,6 +57,10 @@ const TOPICS = {
     'Card sleeves and toploaders — penny vs perfect-fit sleeves, toploader thickness, semi-rigid holders, archival materials and fit checks',
   'uv-light-card-fading-guide':
     'UV light and card fading — how fading happens, signs to spot, display lighting, rotation and UV-blocking protection for slabs',
+  'displaying-slabs-at-home-safely':
+    'Displaying slabs at home safely — placement away from sun and humidity, stands and frames, LED lighting, cleaning and rotation',
+  'pokemon-card-centering-guide':
+    'Pokémon card centering guide for grading — measuring both axes front and back, ratios, tools, era differences and measuring errors',
 };
 
 const registry = readFileSync(registryPath, 'utf8');
