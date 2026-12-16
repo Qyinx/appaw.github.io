@@ -30,7 +30,6 @@ const guide: GuideContent = {
         {
           title: '提交前檢查置中',
           images: [
-            { src: '/images-optimized/background/psa-10-centering-requirements.webp', caption: '示意圖：用放大鏡量度邊框比例' },
             { src: '/images-optimized/describe/sell%203.webp', caption: 'PSA 10 Pokémon 鑑定卡；置中睇嘅係入面張卡，唔係個殼' },
           ],
         },

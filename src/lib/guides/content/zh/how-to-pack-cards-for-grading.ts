@@ -26,14 +26,6 @@ const guide: GuideContent = {
         '包裝前務必查閱鑑定公司或代送服務的最新提交指示，因為卡夾偏好與標籤要求可能改變。以下方法遵循廣泛使用的標準；若指示有所不同，請以其指示為準。',
       ],
       bridge: '請按次序逐層處理。',
-      subsections: [
-        {
-          title: '出發前先保護好張卡',
-          images: [
-            { src: '/images-optimized/describe/sell%201.webp', caption: '由包裝到鑑定完成，硬質保護每一步都重要' },
-          ],
-        },
-      ],
     },
     {
       id: 'layers',

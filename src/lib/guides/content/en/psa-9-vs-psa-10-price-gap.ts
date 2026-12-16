@@ -31,7 +31,6 @@ const guide: GuideContent = {
           title: 'The label buyers pay for',
           images: [
             { src: '/images-optimized/describe/sell%204.webp', caption: 'Close-up of a PSA GEM MT 10 label, the grade that carries the premium' },
-            { src: '/images-optimized/describe/sell%203.webp', caption: 'A PSA 10 slab in a magnetic UV glass protector' },
           ],
         },
       ],

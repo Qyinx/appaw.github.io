@@ -31,7 +31,7 @@ const guide: GuideContent = {
           title: '好嘅刊登相係點',
           images: [
             { src: '/images-optimized/describe/sell%202.webp', caption: '兩張 PSA 10 鑑定卡正面平拍，光線均勻，標籤清晰可讀' },
-            { src: '/images-optimized/describe/sell%204.webp', caption: '標籤近拍，清楚顯示等級同認證編號' },
+            { src: '/images-optimized/describe/sell%204.webp', caption: '標籤近拍，清楚顯示 GEM MT 10 等級' },
           ],
         },
       ],

@@ -30,8 +30,7 @@ const guide: GuideContent = {
         {
           title: '喺屋企展示鑑定卡',
           images: [
-            { src: '/images-optimized/describe/sell%205.webp', caption: '兩張 PSA 10 鑑定卡放喺屋企展示架，避開直射陽光' },
-            { src: '/images-optimized/background/display-graded-cards.webp', caption: '示意圖：小心將鑑定卡放上層架展示' },
+            { src: '/images-optimized/describe/sell%205.webp', caption: '兩張 PSA 10 鑑定卡放喺屋企木展示架' },
           ],
         },
       ],

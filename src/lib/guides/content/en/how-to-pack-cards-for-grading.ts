@@ -26,14 +26,6 @@ const guide: GuideContent = {
         'Always check the current submission instructions from the grading company or your submission service before packing, because holder preferences and labelling requirements can change. The method below follows the widely used standard; where instructions differ, follow theirs.',
       ],
       bridge: 'Work through the layers in order.',
-      subsections: [
-        {
-          title: 'Protect the card before it travels',
-          images: [
-            { src: '/images-optimized/describe/sell%201.webp', caption: 'Rigid protection matters at every stage, from packing to the graded slab' },
-          ],
-        },
-      ],
     },
     {
       id: 'layers',

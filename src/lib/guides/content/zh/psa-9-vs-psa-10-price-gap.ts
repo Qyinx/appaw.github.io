@@ -31,7 +31,6 @@ const guide: GuideContent = {
           title: '買家願意畀溢價嘅標籤',
           images: [
             { src: '/images-optimized/describe/sell%204.webp', caption: 'PSA GEM MT 10 標籤近拍，溢價主要嚟自呢個等級' },
-            { src: '/images-optimized/describe/sell%203.webp', caption: 'PSA 10 鑑定卡放入磁吸防 UV 玻璃保護殼' },
           ],
         },
       ],

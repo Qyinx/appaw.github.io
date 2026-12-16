@@ -31,7 +31,6 @@ const guide: GuideContent = {
           title: '鑑定帶嚟咩',
           images: [
             { src: '/images-optimized/describe/sell%203.webp', caption: '鑑定卡封存喺殼內，可直接展示或出售' },
-            { src: '/images-optimized/describe/sell%202.webp', caption: '兩張 PSA 10 鑑定卡並排，標籤可核實等級' },
           ],
         },
       ],

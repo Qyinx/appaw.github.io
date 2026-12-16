@@ -30,8 +30,7 @@ const guide: GuideContent = {
         {
           title: 'Displaying slabs at home',
           images: [
-            { src: '/images-optimized/describe/sell%205.webp', caption: 'Two PSA 10 slabs on a stand at home, away from direct sun' },
-            { src: '/images-optimized/background/display-graded-cards.webp', caption: 'Illustration: placing graded slabs on a shelf with care' },
+            { src: '/images-optimized/describe/sell%205.webp', caption: 'Two PSA 10 slabs on a wooden stand at home' },
           ],
         },
       ],

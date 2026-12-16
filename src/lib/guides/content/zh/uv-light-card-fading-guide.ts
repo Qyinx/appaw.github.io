@@ -30,7 +30,6 @@ const guide: GuideContent = {
         {
           title: '光線係慢性敵人',
           images: [
-            { src: '/images-optimized/background/uv-protection-graded-cards.webp', caption: '示意圖：紫外線會令卡面油墨慢慢褪色，隔住鑑定殼都一樣' },
             { src: '/images-optimized/describe/sell%205.webp', caption: '近窗展示嘅鑑定卡需要防 UV 保護，擋住日光' },
           ],
         },

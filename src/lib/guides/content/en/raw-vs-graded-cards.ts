@@ -31,7 +31,6 @@ const guide: GuideContent = {
           title: 'What grading gives you',
           images: [
             { src: '/images-optimized/describe/sell%203.webp', caption: 'A graded slab sealed in its holder, ready to display or sell' },
-            { src: '/images-optimized/describe/sell%202.webp', caption: 'Two PSA 10 slabs side by side, grades verifiable from the labels' },
           ],
         },
       ],

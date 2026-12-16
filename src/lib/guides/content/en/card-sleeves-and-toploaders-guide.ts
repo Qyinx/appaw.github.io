@@ -26,14 +26,6 @@ const guide: GuideContent = {
         'Neither is automatically better. Penny sleeves are safer for everyday handling because insertion takes almost no force, which matters for cards with delicate foil surfaces or slightly raised edges. Perfect-fit sleeves look neater and stop the card shifting, but that snug fit means more friction on the way in and out, and a slightly oversized or miscut card can catch on the seam. If you sleeve and unsleeve a card often, or plan to submit it for grading, a good penny sleeve is usually the calmer choice. If the card is going into a binder or a magnetic case and staying there, perfect-fit gives a cleaner result. Whichever you choose, replace sleeves that are scratched, cloudy or split; a worn sleeve dragged across a foil surface does more harm than no sleeve at all.',
       ],
       bridge: 'Once the card is sleeved, the outer holder should match how you store, display or ship it.',
-      subsections: [
-        {
-          title: 'From sleeve to slab protection',
-          images: [
-            { src: '/images-optimized/background/guide-35pt-slab-protector.webp', caption: 'Illustration: choosing protection that fits the card and holder properly' },
-          ],
-        },
-      ],
     },
     {
       id: 'holders-compared',

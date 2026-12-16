@@ -31,7 +31,7 @@ const guide: GuideContent = {
           title: 'What good listing photos look like',
           images: [
             { src: '/images-optimized/describe/sell%202.webp', caption: 'Two PSA 10 slabs photographed straight on in even light, labels fully legible' },
-            { src: '/images-optimized/describe/sell%204.webp', caption: 'A label close-up showing the grade and cert details clearly' },
+            { src: '/images-optimized/describe/sell%204.webp', caption: 'A label close-up showing the GEM MT 10 grade' },
           ],
         },
       ],

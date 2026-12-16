@@ -30,7 +30,6 @@ const guide: GuideContent = {
         {
           title: 'Checking centering before you submit',
           images: [
-            { src: '/images-optimized/background/psa-10-centering-requirements.webp', caption: 'Illustration: measuring border ratios under magnification' },
             { src: '/images-optimized/describe/sell%203.webp', caption: 'A PSA 10 Pokémon slab; centering is judged on the card inside, not the holder' },
           ],
         },

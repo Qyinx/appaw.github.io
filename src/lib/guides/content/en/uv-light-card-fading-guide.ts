@@ -30,7 +30,6 @@ const guide: GuideContent = {
         {
           title: 'Light is the slow enemy',
           images: [
-            { src: '/images-optimized/background/uv-protection-graded-cards.webp', caption: 'Illustration: UV exposure fades card inks over time, even through a slab' },
             { src: '/images-optimized/describe/sell%205.webp', caption: 'Slabs displayed near a window need UV protection against daylight' },
           ],
         },
