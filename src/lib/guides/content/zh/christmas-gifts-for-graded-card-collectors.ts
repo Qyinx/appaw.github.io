@@ -41,7 +41,15 @@ const guide: GuideContent = {
       title: '應節卡是體貼的主題',
       paragraphs: [
         '冬天或聖誕主題卡，是少數即使你不知道他們確切心願清單也行得通的卡牌禮物，因為圖案本身帶出節日氣氛。最知名的例子是寶可夢 Holiday Calendar 的雪花印章 Holiday Calendar Pikachu，編號 SWSH153。日本冬天與聖誕主題卡同樣值得瀏覽：應節圖案、拆禮物時有清楚的故事，而且感覺是為十二月挑選，而非從通用暢銷清單隨手拿來。盡可能讓角色配合他們的收藏——一張他們已經收藏的寶可夢應節卡，勝過一張他們不收藏的更知名卡牌。',
+        '其他值得認識的應節例子包括 151 Holiday Calendar 雪花印 Pikachu、雪花印 Pikachu ex、日版 Mega Symphonia 的冬天造型 Delibird 全圖罕有卡，以及札幌雪祭推廣的 Sapporo\'s Pikachu。它們的價格層次相差很遠，正因如此這個主題行得通：你可以按預算選卡，而非勉強預算去遷就一張名卡。以下卡圖只作辨認用途；來源：PriceCharting 的 [Pikachu SWSH153](https://www.pricecharting.com/game/pokemon-promo/pikachu-snowflake-stamp-swsh153)、[Pikachu Holiday Calendar 25](https://www.pricecharting.com/game/pokemon-scarlet-&-violet-151/pikachu-holiday-calendar-25)、[Pikachu ex 雪花印](https://www.pricecharting.com/game/pokemon-paldea-evolved/pikachu-ex-snowflake-stamp-63)、[Delibird 74](https://www.pricecharting.com/game/pokemon-japanese-mega-symphonia/delibird-74) 與 [Sapporo\'s Pikachu](https://www.pricecharting.com/game/pokemon-japanese-promo/sapporo%27s-pikachu-5sm-p)。',
         '關於價格要誠實提醒一點。SWSH153 的 PSA 10 標題價格建基於非常單薄的成交，因此單一搶眼數字不代表該卡可靠地以該金額成交，更不代表你應在聖誕前匆忙支付該價。查看近期成交紀錄，看看任何引述價格背後實際有多少宗成交；如最高評級看起來過熱，願意選擇較低評級、狀況良好的裸卡，或另一張應節卡。任何因十二月而價格似乎跳升的應節卡都適用同一謹慎原則：季節需求真實存在，但不是多付錢的理由。',
+      ],
+      images: [
+        { src: '/images-optimized/guides/christmas-pikachu-swsh153.svg', caption: 'Pikachu［雪花印］SWSH153，Holiday Calendar。圖片來源：PriceCharting' },
+        { src: '/images-optimized/guides/christmas-pikachu-holiday-calendar-25.svg', caption: 'Pikachu［Holiday Calendar］25，151 雪花印。圖片來源：PriceCharting' },
+        { src: '/images-optimized/guides/christmas-pikachu-ex-snowflake-63.svg', caption: 'Pikachu ex［雪花印］63。圖片來源：PriceCharting' },
+        { src: '/images-optimized/guides/christmas-delibird-74.svg', caption: 'Delibird 074/063 全圖罕有卡，日版 Mega Symphonia。圖片來源：PriceCharting' },
+        { src: '/images-optimized/guides/christmas-sapporo-pikachu.svg', caption: "Sapporo's Pikachu 005/SM-P，札幌雪祭推廣卡。圖片來源：PriceCharting" },
       ],
     },
     {
