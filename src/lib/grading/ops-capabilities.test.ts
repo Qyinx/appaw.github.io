@@ -4,7 +4,7 @@ import {
   filterIntakeItemDraft,
   filterItemWritePayload,
   opsCapabilities,
-} from './ops-capabilities.ts';
+} from './ops-capabilities';
 
 describe('opsCapabilities (UI flags only)', () => {
   it('grader: price + payment + structural; no batch create / money overview', () => {
