@@ -61,6 +61,10 @@ const TOPICS = {
     'Displaying slabs at home safely — placement away from sun and humidity, stands and frames, LED lighting, cleaning and rotation',
   'pokemon-card-centering-guide':
     'Pokémon card centering guide for grading — measuring both axes front and back, ratios, tools, era differences and measuring errors',
+  'christmas-gifts-for-graded-card-collectors':
+    'Christmas gifts for graded card collectors — seasonal snowflake-stamp cards, UV protectors, display and storage, grading as a gift, and what not to buy',
+  'japanese-vs-english-pokemon-cards-grading':
+    'Japanese vs English Pokémon cards for grading — print quality, exclusives, liquidity, sold-price comparison and choosing by exact card',
 };
 
 const registry = readFileSync(registryPath, 'utf8');

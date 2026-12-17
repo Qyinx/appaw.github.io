@@ -288,6 +288,23 @@ const GUIDE_KEYWORDS: Partial<Record<GuideSlug, string[]>> = {
     '置中測量',
     '送鑑置中',
   ],
+  'christmas-gifts-for-graded-card-collectors': [
+    'Christmas gifts for card collectors',
+    'graded card gift ideas',
+    'Pokemon Christmas card gift',
+    'snowflake stamp Pikachu gift',
+    '鑑定卡聖誕禮物',
+    '卡牌收藏家禮物',
+    '聖誕寶可夢卡',
+  ],
+  'japanese-vs-english-pokemon-cards-grading': [
+    'Japanese vs English Pokemon cards',
+    'Japanese Pokemon cards grading',
+    'JP vs EN Pokemon card value',
+    '日版英版寶可夢卡',
+    '日版卡鑑定',
+    '寶可夢卡語言版本比較',
+  ],
 };
 
 function guideOgImage(guide: GuideContent): string {

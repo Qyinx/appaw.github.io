@@ -24,6 +24,8 @@ import sleevesToploadersEn from './content/en/card-sleeves-and-toploaders-guide'
 import uvFadingEn from './content/en/uv-light-card-fading-guide';
 import displayHomeEn from './content/en/displaying-slabs-at-home-safely';
 import pokemonCenteringEn from './content/en/pokemon-card-centering-guide';
+import christmasGiftsEn from './content/en/christmas-gifts-for-graded-card-collectors';
+import jpVsEnPokemonEn from './content/en/japanese-vs-english-pokemon-cards-grading';
 import choose35ptZh from './content/zh/choose-35pt-slab-protector';
 import uvProtectionZh from './content/zh/uv-protection-graded-cards';
 import psa10CenteringZh from './content/zh/psa-10-centering-requirements';
@@ -50,6 +52,8 @@ import sleevesToploadersZh from './content/zh/card-sleeves-and-toploaders-guide'
 import uvFadingZh from './content/zh/uv-light-card-fading-guide';
 import displayHomeZh from './content/zh/displaying-slabs-at-home-safely';
 import pokemonCenteringZh from './content/zh/pokemon-card-centering-guide';
+import christmasGiftsZh from './content/zh/christmas-gifts-for-graded-card-collectors';
+import jpVsEnPokemonZh from './content/zh/japanese-vs-english-pokemon-cards-grading';
 
 export const GUIDE_SLUGS = [
   'choose-35pt-slab-protector',
@@ -77,6 +81,8 @@ export const GUIDE_SLUGS = [
   'uv-light-card-fading-guide',
   'displaying-slabs-at-home-safely',
   'pokemon-card-centering-guide',
+  'christmas-gifts-for-graded-card-collectors',
+  'japanese-vs-english-pokemon-cards-grading',
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
@@ -140,6 +146,8 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'uv-light-card-fading-guide': uvFadingEn,
     'displaying-slabs-at-home-safely': displayHomeEn,
     'pokemon-card-centering-guide': pokemonCenteringEn,
+    'christmas-gifts-for-graded-card-collectors': christmasGiftsEn,
+    'japanese-vs-english-pokemon-cards-grading': jpVsEnPokemonEn,
   },
   zh: {
     'choose-35pt-slab-protector': choose35ptZh,
@@ -167,6 +175,8 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'uv-light-card-fading-guide': uvFadingZh,
     'displaying-slabs-at-home-safely': displayHomeZh,
     'pokemon-card-centering-guide': pokemonCenteringZh,
+    'christmas-gifts-for-graded-card-collectors': christmasGiftsZh,
+    'japanese-vs-english-pokemon-cards-grading': jpVsEnPokemonZh,
   },
 };
 
