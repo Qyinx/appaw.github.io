@@ -27,6 +27,20 @@ export type FlatCatsEngine = {
 };
 
 const IDLE_TIMEOUT_MS = 8000;
+/** Sleep / idle breath does not need 60fps — save main-thread work. */
+const SLEEP_FRAME_MS = 55;
+/** Mobile / coarse-pointer devices: cap active animation at ~30fps. */
+const MOBILE_FRAME_MS = 33;
+
+function detectMobileLikeDevice(): boolean {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
+  const coarse = window.matchMedia('(pointer: coarse)').matches;
+  const noHover = window.matchMedia('(hover: none)').matches;
+  const touchPoints = navigator.maxTouchPoints > 0;
+  const narrow = window.matchMedia('(max-width: 768px)').matches;
+  // Coarse pointer or no-hover touch devices; narrow+touch covers phones in desktop UA spoof.
+  return coarse || (noHover && touchPoints) || (narrow && touchPoints);
+}
 
 export function createFlatCatsEngine(
   root: HTMLElement,
@@ -42,9 +56,25 @@ export function createFlatCatsEngine(
 
   const onStatus = options.onStatus;
   const reducedMotion = Boolean(options.reducedMotion);
-  let paused = false;
+  let offscreen = false;
+  let pageHidden = document.hidden;
   let rafId = 0;
   let enteringTimer: ReturnType<typeof setTimeout> | null = null;
+  const particleTimers = new Set<ReturnType<typeof setTimeout>>();
+  let stageRect = stageEl.getBoundingClientRect();
+  let svgRect = svgEl.getBoundingClientRect();
+  let pointerRaf = 0;
+  let pendingPointer: { clientX: number; clientY: number } | null = null;
+  let lastFrameAt = 0;
+  const mobileLike = detectMobileLikeDevice();
+
+  const isPaused = () => offscreen || pageHidden || reducedMotion;
+
+  function frameBudgetMs(mode: FlatCatsMode | string): number {
+    if (mode === 'sleep') return SLEEP_FRAME_MS;
+    if (mobileLike) return MOBILE_FRAME_MS;
+    return 0;
+  }
 
   const external: {
     activeField: 'email' | 'password' | null;
@@ -223,7 +253,17 @@ function spawnParticle(x, y, symbol, color, cls, size = 17) {
       text.setAttribute('class', cls);
       text.textContent = symbol;
       particlesLayerEl.appendChild(text);
-      setTimeout(() => text.remove(), cls === 'fx-zzz' ? 2300 : 1050);
+      const delay = cls === 'fx-zzz' ? 2300 : 1050;
+      const timer = setTimeout(() => {
+        particleTimers.delete(timer);
+        text.remove();
+      }, delay);
+      particleTimers.add(timer);
+    }
+
+    function refreshLayoutRects() {
+      stageRect = stageEl.getBoundingClientRect();
+      svgRect = svgEl.getBoundingClientRect();
     }
 
     
@@ -521,15 +561,31 @@ const state = {
 
   const startTime = performance.now();
 
+  function ensureLoop() {
+    if (isPaused() || rafId) return;
+    rafId = requestAnimationFrame(animate);
+  }
+
   function animate(now: number) {
-      if (paused) { rafId = 0; return; }
-      const time = (now - startTime) * 0.001;
+      if (offscreen || pageHidden) {
+        rafId = 0;
+        return;
+      }
 
       if (!state.isSleeping && !external.isPasswordShown && !external.isError && (now - state.lastActivityTime > IDLE_TIMEOUT_MS)) {
         state.isSleeping = true;
       }
 
       const mode = getMode();
+      const minFrameMs = frameBudgetMs(mode);
+      // Sleep ~18fps; mobile active ~30fps; desktop active uncapped.
+      if (minFrameMs > 0 && lastFrameAt > 0 && now - lastFrameAt < minFrameMs) {
+        rafId = requestAnimationFrame(animate);
+        return;
+      }
+      lastFrameAt = now;
+
+      const time = (now - startTime) * 0.001;
       {
         const label = onStatus?.(mode as FlatCatsMode, { toyEnabled: state.toyEnabled, inStage: state.inStage });
         if (statusBadgeEl && label && statusBadgeEl.textContent !== label) statusBadgeEl.textContent = label;
@@ -808,7 +864,7 @@ const state = {
         extra.toyBall.setAttribute('transform', `translate(${bx}, ${by}) rotate(${-state.toyVelX * 1.3 + hitJolt * 2})`);
       }
 
-      if (reducedMotion) {
+      if (reducedMotion || offscreen || pageHidden) {
         rafId = 0;
         return;
       }
@@ -824,33 +880,78 @@ const state = {
     cats[keys[Math.floor(Math.random() * keys.length)]].twitchR = 5.5;
   }
 
-  function onPointerMove(e: PointerEvent) {
-    if (paused || reducedMotion) return;
-    recordActivity();
-    const rect = stageEl.getBoundingClientRect();
-    const cx = rect.left + rect.width * 0.5;
-    const cy = rect.top + rect.height * 0.6;
-    state.mouseX = clamp(-1, (e.clientX - cx) / 260, 1);
-    state.mouseY = clamp(-1, (e.clientY - cy) / 220, 1);
-    const inside =
-      e.clientX >= rect.left && e.clientX <= rect.right &&
-      e.clientY >= rect.top && e.clientY <= rect.bottom;
+  function applyPointer(clientX: number, clientY: number, inside: boolean) {
+    const cx = stageRect.left + stageRect.width * 0.5;
+    const cy = stageRect.top + stageRect.height * 0.6;
+    state.mouseX = clamp(-1, (clientX - cx) / 260, 1);
+    state.mouseY = clamp(-1, (clientY - cy) / 220, 1);
     state.inStage = inside;
-    if (inside) {
-      const svgRect = svgEl.getBoundingClientRect();
-      const newSvgX = ((e.clientX - svgRect.left) / svgRect.width) * 430;
-      const newSvgY = ((e.clientY - svgRect.top) / svgRect.height) * 385;
+    if (!inside) return;
+    recordActivity();
+    if (svgRect.width > 0 && svgRect.height > 0) {
+      const newSvgX = ((clientX - svgRect.left) / svgRect.width) * 430;
+      const newSvgY = ((clientY - svgRect.top) / svgRect.height) * 385;
       state.toyVelX = clamp(-28, (newSvgX - state.svgMouseX) * 1.4, 28);
       state.svgMouseX = newSvgX;
       state.svgMouseY = newSvgY;
     }
   }
 
-  const onKey = () => recordActivity();
-  const onDown = () => recordActivity();
-  window.addEventListener('pointermove', onPointerMove, { passive: true });
+  function onPointerMove(e: PointerEvent) {
+    if (isPaused()) return;
+    pendingPointer = { clientX: e.clientX, clientY: e.clientY };
+    if (pointerRaf) return;
+    pointerRaf = requestAnimationFrame(() => {
+      pointerRaf = 0;
+      if (!pendingPointer || isPaused()) return;
+      applyPointer(pendingPointer.clientX, pendingPointer.clientY, true);
+      pendingPointer = null;
+    });
+  }
+
+  function onPointerLeave() {
+    state.inStage = false;
+    pendingPointer = null;
+  }
+
+  function onPointerEnter() {
+    if (isPaused()) return;
+    refreshLayoutRects();
+  }
+
+  const onKey = () => {
+    if (isPaused()) return;
+    recordActivity();
+  };
+  const onStageDown = () => {
+    if (isPaused()) return;
+    refreshLayoutRects();
+    recordActivity();
+  };
+  const onVisibility = () => {
+    pageHidden = document.hidden;
+    if (pageHidden) {
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = 0;
+      return;
+    }
+    refreshLayoutRects();
+    ensureLoop();
+  };
+  const onResize = () => {
+    if (isPaused()) return;
+    refreshLayoutRects();
+  };
+
+  // Pointer only on stage — avoids page-wide move work; form typing still wakes via keydown.
+  stageEl.addEventListener('pointermove', onPointerMove, { passive: true });
+  stageEl.addEventListener('pointerleave', onPointerLeave);
+  stageEl.addEventListener('pointerenter', onPointerEnter);
+  stageEl.addEventListener('pointerdown', onStageDown, { passive: true });
   window.addEventListener('keydown', onKey);
-  window.addEventListener('pointerdown', onDown);
+  document.addEventListener('visibilitychange', onVisibility);
+  window.addEventListener('resize', onResize, { passive: true });
+  window.addEventListener('scroll', onResize, { passive: true, capture: true });
 
   function playEnter() {
     root.classList.add('flat-cats-stage--entering');
@@ -874,13 +975,25 @@ const state = {
 
   return {
     destroy() {
-      paused = true;
+      offscreen = true;
+      pageHidden = true;
       if (rafId) cancelAnimationFrame(rafId);
       rafId = 0;
+      if (pointerRaf) cancelAnimationFrame(pointerRaf);
+      pointerRaf = 0;
+      pendingPointer = null;
       if (enteringTimer) clearTimeout(enteringTimer);
-      window.removeEventListener('pointermove', onPointerMove);
+      for (const timer of particleTimers) clearTimeout(timer);
+      particleTimers.clear();
+      particlesLayerEl.replaceChildren();
+      stageEl.removeEventListener('pointermove', onPointerMove);
+      stageEl.removeEventListener('pointerleave', onPointerLeave);
+      stageEl.removeEventListener('pointerenter', onPointerEnter);
+      stageEl.removeEventListener('pointerdown', onStageDown);
       window.removeEventListener('keydown', onKey);
-      window.removeEventListener('pointerdown', onDown);
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('scroll', onResize, true);
     },
     setExternal(next) {
       if (next.activeField !== undefined) external.activeField = next.activeField;
@@ -899,11 +1012,14 @@ const state = {
     recordActivity: () => recordActivity(),
     triggerTypingAction,
     setPaused(next) {
-      const was = paused;
-      paused = next;
-      if (was && !paused && !reducedMotion && !rafId) {
-        rafId = requestAnimationFrame(animate);
+      offscreen = next;
+      if (offscreen) {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = 0;
+        return;
       }
+      refreshLayoutRects();
+      ensureLoop();
     },
     playEnter,
   };
