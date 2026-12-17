@@ -89,7 +89,7 @@ const guide: GuideContent = {
   ],
   cta: {
     title: '在香港把送鑑當禮物？',
-    body: 'Appaw Store 提供 PSA評級代送鑑定服務，於銅鑼灣 POKU 面交評估卡況及提交，包括在批次處理前初步檢視置中、邊角與表面狀況。POKU 負責場地與收款支援，Appaw 負責提交與後續跟進。',
+    body: 'Appaw Store 提供 PSA 代送評級服務，於銅鑼灣 POKU 面交評估卡況及提交，包括在批次處理前初步檢視置中、邊角與表面狀況。POKU 負責場地與收款支援，Appaw 負責提交與後續跟進。',
     primary: { label: 'PSA 鑑定提交服務', href: '/business/psa-grading/' },
     secondary: { label: '哪些卡值得 PSA 鑑定', href: '/zh/guides/which-cards-worth-psa-grading/' },
   },

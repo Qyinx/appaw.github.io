@@ -31,6 +31,7 @@ const guide: GuideContent = {
           title: '鑑定帶嚟咩',
           images: [
             { src: '/images-optimized/describe/sell%203.webp', caption: '鑑定卡封存喺殼內，可直接展示或出售' },
+            { src: '/images-optimized/guides/charizard-ex-199.svg', caption: '151 Charizard ex 199/165，裸卡與鑑定卡成交量都高。圖片：PriceCharting' },
           ],
         },
       ],
@@ -49,7 +50,7 @@ const guide: GuideContent = {
           ['乾淨的現代熱門卡，有力衝擊 10 分', '提交鑑定', '10 分溢價大，9 分亦能覆蓋成本'],
           ['品相處於邊緣，9 分價接近裸卡價值', '保留或出售裸卡', '費用吃掉上升空間；裸卡保留下一位買家的希望'],
           ['個人收藏，只作展示', '裸卡加優質保護', '視覺享受相同，省下的錢可用於下一張卡'],
-          ['高價值古董卡', '鑑定，或購買鑑定卡', '真偽驗證與品相認證在此最重要'],
+          ['高價值早期卡', '鑑定，或購買鑑定卡', '真偽驗證與品相認證在此最重要'],
           ['買入後快速轉售', '購買鑑定卡', '分數已知、銷售較快、無需等待或承擔鑑定風險'],
         ],
       },
@@ -91,7 +92,7 @@ const guide: GuideContent = {
   ],
   cta: {
     title: '在香港提交鑑定？',
-    body: 'Appaw Store 提供 PSA評級代送鑑定服務，於銅鑼灣 POKU 面交評估卡況及提交，包括在批次處理前初步檢視置中、邊角與表面狀況。POKU 負責場地與收款支援，Appaw 負責提交與後續跟進。',
+    body: 'Appaw Store 提供 PSA 代送評級服務，於銅鑼灣 POKU 面交評估卡況及提交，包括在批次處理前初步檢視置中、邊角與表面狀況。POKU 負責場地與收款支援，Appaw 負責提交與後續跟進。',
     primary: { label: 'PSA 鑑定提交服務', href: '/business/psa-grading/' },
     secondary: { label: '哪些卡牌值得鑑定', href: '/zh/guides/which-cards-worth-psa-grading/' },
   },

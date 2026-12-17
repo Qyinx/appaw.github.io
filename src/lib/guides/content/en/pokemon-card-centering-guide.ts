@@ -31,6 +31,7 @@ const guide: GuideContent = {
           title: 'Checking centering before you submit',
           images: [
             { src: '/images-optimized/describe/sell%203.webp', caption: 'A PSA 10 Pokémon slab; centering is judged on the card inside, not the holder' },
+            { src: '/images-optimized/guides/base-set-charizard-4.svg', caption: 'Base Set Charizard 4/102 — the yellow border is what you measure. Image: PriceCharting' },
           ],
         },
       ],
@@ -65,7 +66,7 @@ const guide: GuideContent = {
       id: 'myths',
       title: 'Three myths worth dropping',
       paragraphs: [
-        'Myth one: if it looks centred, it is centred. The eye is good at spotting gross off-centering and poor at distinguishing 55/45 from 62/38, which is exactly the range that decides top grades. Measure; do not vibe. Myth two: the back does not matter. Back tolerance is looser, but an extreme back still counts, and skipping it means your assessment is half finished. Myth three: an app percentage settles the question. An app measures the photo, not the card — tilt, lens distortion and cropping all move the number. A straight photo, a ruler and two minutes beat a confident app reading from a crooked image.',
+        'Myth one: if it looks centred, it is centred. The eye is good at spotting gross off-centering and poor at distinguishing 55/45 from 62/38, which is exactly the range that decides top grades. Measure it; do not guess. Myth two: the back does not matter. Back tolerance is looser, but an extreme back still counts, and skipping it means your assessment is half finished. Myth three: an app percentage settles the question. An app measures the photo, not the card — tilt, lens distortion and cropping all move the number. A straight photo, a ruler and two minutes beat a confident app reading from a crooked image.',
         'Centering rewards honesty because it is knowable in advance. Measure both axes on both sides, compare against the tolerance for the grade you want, and let the result shape the submission decision. Collectors lose money submitting cards whose borders had already decided the grade; a ruler prevents most of those submissions.',
       ],
     },

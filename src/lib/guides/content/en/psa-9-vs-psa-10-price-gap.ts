@@ -31,6 +31,7 @@ const guide: GuideContent = {
           title: 'The label buyers pay for',
           images: [
             { src: '/images-optimized/describe/sell%204.webp', caption: 'Close-up of a PSA GEM MT 10 label, the grade that carries the premium' },
+            { src: '/images-optimized/guides/umbreon-vmax-215.svg', caption: 'Umbreon VMAX 215/203 (Moonbreon), a modern chase card where the 9-to-10 gap is wide. Image: PriceCharting' },
           ],
         },
       ],
@@ -40,7 +41,8 @@ const guide: GuideContent = {
       title: 'What drives the PSA 9 to PSA 10 gap',
       paragraphs: [
         'First, population. If 10s are plentiful relative to demand, the gap narrows; if the card is notoriously hard to grade — poor centering from the factory, fragile edges, print lines — 10s stay scarce and the gap widens. Population reports tell you how many of each grade exist, which is a better guide than anyone\'s opinion.',
-        'Second, who is buying. Modern cards attract buyers who specifically want the 10 label for sets, registries and resale, and they will pay up rather than settle. Vintage and niche cards attract condition-focused collectors who happily take a strong 9. Third, liquidity: a grade that sells every week has a reliable price, while a grade that sells twice a year has a guess. A wide but illiquid gap is worth less than it looks.',
+        'Second, who is buying. Modern cards attract buyers who specifically want the 10 label for sets, registries and resale, and they will pay up rather than settle. Vintage and niche cards attract condition-focused collectors who happily take a strong 9.',
+        'Third, liquidity — how often the card actually sells: a grade that sells every week has a reliable price, while a grade that sells twice a year has a guess. A wide but illiquid gap is worth less than it looks.',
       ],
       table: {
         headers: ['Card type', 'Typical gap behaviour', 'Why'],
@@ -86,7 +88,7 @@ const guide: GuideContent = {
     },
     {
       q: 'Should I buy the PSA 9 or save for the PSA 10?',
-      a: 'For display and personal enjoyment, the 9 usually offers far better value per dollar, especially on modern cards. For resale, registry sets or cards with scarce 10 populations, the 10 tends to hold demand better. Let recent sold prices for the specific card decide.',
+      a: 'For display and personal enjoyment, the 9 usually offers far better value for the money, especially on modern cards. For resale, registry sets or cards with scarce 10 populations, the 10 tends to hold demand better. Let recent sold prices for the specific card decide.',
     },
   ],
   cta: {

@@ -5,7 +5,7 @@ const guide: GuideContent = {
   title: 'Japanese vs English Pokémon Cards for Grading',
   badge: 'Grading Guide',
   lead:
-    'Japanese and English Pokémon cards are graded to the same standards, but they are not the same product. Print quality, set structure, exclusives and buyer demand differ enough that the right choice depends on the specific card and the market you collect or sell in. This guide separates the differences that genuinely matter for grading from the lazy assumptions that cost collectors money.',
+    'Japanese and English Pokémon cards are graded to the same standards, but they are not the same product. Print quality, set structure, exclusives and buyer demand differ enough that the right choice depends on the specific card and the market you collect or sell in. This guide separates the differences that genuinely matter for grading from the common assumptions that cost collectors money.',
   metaDescription:
     'Japanese vs English Pokémon cards for grading: print quality, centering, card stock, exclusives, demand and liquidity, price gaps, and how to decide card by card.',
   published: '2026-12-17',
@@ -39,7 +39,7 @@ const guide: GuideContent = {
       title: 'Price gaps and how grading treats language',
       paragraphs: [
         'Price gaps between Japanese and English versions are card-specific, full stop. Sometimes the English version commands more because of demand; sometimes the Japanese version does, because of scarcity, print quality or collector preference; sometimes they sit close together. Never assume Japanese is always cheaper, and never assume it is always better value. The only sound method is to compare recent sold prices for the exact card, in the exact language, at the exact grade you are considering — and to check how many sales sit behind those prices. The logic is the same one that governs [PSA 9 vs PSA 10](/guides/psa-9-vs-psa-10-price-gap/): small differences in what you are actually buying produce large differences in what it sells for.',
-        'Grading itself does not favour a language. The same standards for centering, corners, edges and surface apply, and the slab label records the card and its language so buyers know exactly what they are getting. What changes with language is your starting material and your resale audience, not the rubric. That is also why the [raw vs graded](/guides/raw-vs-graded-cards/) decision should be made separately for each language version: the raw price, the likely grade and the graded sold prices can all point in different directions for the Japanese and English copies of the same artwork.',
+        'Grading itself does not favour a language. The same standards for centering, corners, edges and surface apply, and the slab label records the card and its language so buyers know exactly what they are getting. What changes with language is your starting material and your resale audience, not the standard. That is also why the [raw vs graded](/guides/raw-vs-graded-cards/) decision should be made separately for each language version: the raw price, the likely grade and the graded sold prices can all point in different directions for the Japanese and English copies of the same artwork.',
       ],
       table: {
         headers: ['Question', 'Japanese version', 'English version'],

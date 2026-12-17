@@ -58,7 +58,7 @@ const guide: GuideContent = {
       title: 'Beating glare without special equipment',
       paragraphs: [
         'Glare comes from a small, bright light source reflecting in the plastic. A window is a large, soft source, which is why window light works. If reflections persist, rotate the slab a few degrees at a time rather than tilting it dramatically, or hold a sheet of white paper or a white T-shirt opposite the window to bounce light back and even things out.',
-        'Clean the holder first. Fingerprints and dust that are invisible in hand show up clearly in a bright photo, and buyers read them as carelessness. A microfibre cloth is enough; never use solvents on a slab. If the holder is genuinely scratched, photograph the scratches honestly and consider whether a [magnetic graded slab protector](/products/psa-protectors/) over the top would present the card better and prevent further marks.',
+        'Clean the holder first. Fingerprints and dust that are invisible in hand show up clearly in a bright photo, and buyers read them as carelessness. A microfibre cloth is enough; never use solvents on a slab. If the holder is genuinely scratched, photograph the scratches as they are and describe them in the listing. A protector can prevent further marks once the card is sold, but it should not be used to hide existing ones in your photos.',
         'One common mistake is photographing through a protector, a sleeve or a display case. Extra plastic layers multiply reflections and soften detail. Take the slab out, photograph it bare, and mention the protector in the listing text instead.',
       ],
     },

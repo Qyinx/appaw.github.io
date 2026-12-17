@@ -15,7 +15,7 @@ const guide: GuideContent = {
     { label: 'Best starting point', value: 'What they already collect' },
     { label: 'Safest practical gift', value: 'UV protection, display or storage' },
     { label: 'Seasonal theme', value: 'Winter and Christmas artwork cards' },
-    { label: 'Biggest trap', value: 'Random slabs and thin price headlines' },
+    { label: 'Biggest trap', value: 'Random slabs and overpriced seasonal cards' },
   ],
   sections: [
     {

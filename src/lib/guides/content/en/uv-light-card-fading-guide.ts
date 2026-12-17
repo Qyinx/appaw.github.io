@@ -31,6 +31,7 @@ const guide: GuideContent = {
           title: 'Light is the slow enemy',
           images: [
             { src: '/images-optimized/describe/sell%205.webp', caption: 'Slabs displayed near a window need UV protection against daylight' },
+            { src: '/images-optimized/guides/base-set-blastoise-2.svg', caption: 'Base Set Blastoise 2/102, a vintage holo whose colours fade with light exposure. Image: PriceCharting' },
           ],
         },
       ],
@@ -66,7 +67,9 @@ const guide: GuideContent = {
       id: 'myths',
       title: 'Three myths worth dropping',
       paragraphs: [
-        'Myth one: only sunlight matters. Sunlight is the fastest route to a faded card, but visible light from lamps and bright rooms fades ink too, only more slowly. Indoor display is safer, not safe by definition. Myth two: if a card has been on display for years and looks fine, it is fine. Fading is gradual and your eyes adapt; the comparison that reveals it is against an unfaded copy or a shielded edge, not against your memory of the card. Myth three: fading can be reversed with cleaning, pressing or a brighter photograph. It cannot. The ink molecules are gone, and no treatment restores them; editing a listing photo to hide fading only stores up a dispute with the buyer.',
+        'Myth one: only sunlight matters. Sunlight is the fastest route to a faded card, but visible light from lamps and bright rooms fades ink too, only more slowly. Indoor display is safer, not safe by definition.',
+        'Myth two: if a card has been on display for years and looks fine, it is fine. Fading is gradual and your eyes adapt; the comparison that reveals it is against an unfaded copy or a shielded edge, not against your memory of the card.',
+        'Myth three: fading can be reversed with cleaning, pressing or a brighter photograph. It cannot. The ink molecules are gone, and no treatment restores them; editing a listing photo to hide fading only stores up a dispute with the buyer.',
         'None of this means cards must live in darkness. It means light should be a deliberate choice: modest LED lighting, no sun patches, a UV-blocking case for permanent display pieces, and rotation for everything else. Collectors pay premiums for colour and eye appeal, and those are exactly what light takes away first. Protect the colour and you protect much of what makes the card worth displaying at all.',
       ],
     },

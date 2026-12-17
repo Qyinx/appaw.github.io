@@ -31,6 +31,7 @@ const guide: GuideContent = {
           title: 'What grading gives you',
           images: [
             { src: '/images-optimized/describe/sell%203.webp', caption: 'A graded slab sealed in its holder, ready to display or sell' },
+            { src: '/images-optimized/guides/charizard-ex-199.svg', caption: 'Charizard ex 199/165 from 151, traded heavily both raw and graded. Image: PriceCharting' },
           ],
         },
       ],
@@ -41,7 +42,8 @@ const guide: GuideContent = {
       paragraphs: [
         'First, what is the card realistically going to grade? Measure centering against the [PSA 10 centering requirements](/guides/psa-10-centering-requirements/), then check corners, edges and surface under bright light. Borderline centering or a visible print line means you should price the submission as a likely 9, not a hoped-for 10.',
         'Second, what will you do with the card? For a binder or display shelf, a clean raw copy in a good sleeve and toploader often gives the same enjoyment for far less money. For resale, set completion or long-term storage of a valuable card, the slab earns its keep through buyer confidence and physical protection.',
-        'Third, how liquid is each version? A graded copy of a popular card sells to a worldwide pool of buyers who trust the label. A raw copy sells to buyers who must trust your photos and description, so expect more questions, more discounting and slower sales. Fourth, what is the total cost, not just the grading fee? Add shipping both ways, insurance, submission service fees and your time without the card. Our guide to [which cards are worth grading](/guides/which-cards-worth-psa-grading/) works through the full calculation.',
+        'Third, how liquid is each version? A graded copy of a popular card sells to a worldwide pool of buyers who trust the label. A raw copy sells to buyers who must trust your photos and description, so expect more questions, more discounting and slower sales.',
+        'Fourth, what is the total cost, not just the grading fee? Add shipping both ways, insurance, submission service fees and your time without the card. Our guide to [which cards are worth grading](/guides/which-cards-worth-psa-grading/) works through the full calculation.',
       ],
       table: {
         headers: ['Situation', 'Usually favours', 'Why'],
@@ -58,7 +60,7 @@ const guide: GuideContent = {
       id: 'buying-graded',
       title: 'Buying graded instead of submitting',
       paragraphs: [
-        'New collectors often assume submitting their own raw card is always cheaper than buying a slab. It is not, once you count the copies that grade 9 or lower, the fees, and the months of waiting. Buying a graded 9 of a modern card frequently costs less than the all-in cost of producing one yourself, and you know exactly what you are getting.',
+        'New collectors often assume submitting their own raw card is always cheaper than buying a slab. It is not, once you count the copies that grade 9 or lower, the fees, and the waiting time. Buying a graded 9 of a modern card frequently costs less than the all-in cost of producing one yourself, and you know exactly what you are getting.',
         'The exception is the card you already own and have inspected carefully. If your copy is genuinely centred, clean and sharp, submitting converts your inspection skill into value. That is a skill worth building slowly, starting with cards where a 9 outcome would not hurt.',
       ],
     },
@@ -74,7 +76,7 @@ const guide: GuideContent = {
   faq: [
     {
       q: 'Is it better to buy raw or graded cards?',
-      a: 'For personal enjoyment and display, raw usually gives better value per dollar. For resale, authentication and certified condition, graded is safer and more liquid. Compare recent sold prices for raw, 9 and 10 copies of the exact card before deciding.',
+      a: 'For personal enjoyment and display, raw usually gives better value for the money. For resale, authentication and certified condition, graded is safer and more liquid. Compare recent sold prices for raw, 9 and 10 copies of the exact card before deciding.',
     },
     {
       q: 'When should I grade a raw card?',

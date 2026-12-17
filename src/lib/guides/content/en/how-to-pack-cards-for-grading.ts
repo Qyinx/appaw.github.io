@@ -33,7 +33,8 @@ const guide: GuideContent = {
       paragraphs: [
         'Layer one is the sleeve. Wash and dry your hands, work on a clean flat surface, and handle the card by its edges. Slide it into a new, clean penny sleeve — a reused sleeve can carry grit that scratches the surface. Never force a card into a tight sleeve; if it resists, change the sleeve, not your grip.',
         'Layer two is the rigid holder. Grading companies generally prefer semi-rigid holders for submissions because cards can be removed safely, while toploaders are common for shipping between collectors. Whichever you use, the card should not slide freely: a small piece of painter\'s tape across the holder opening (never touching the card, and never sticky tape that leaves residue) keeps it in place. Avoid screw-down cases and magnetic cases for submissions unless instructed otherwise — they add bulk and can pressure the card.',
-        'Layer three is the sandwich. Place the holders between two pieces of clean, rigid cardboard slightly larger than the holders, and secure the sandwich with rubber bands or tape around the cardboard — snug, not crushing. Layer four is the box: a sturdy small box with padding so the sandwich cannot move. Fill empty space with bubble wrap or packing paper. A padded envelope alone is not enough for valuable cards; envelopes bend, boxes resist.',
+        'Layer three is the sandwich. Place the holders between two pieces of clean, rigid cardboard slightly larger than the holders, and secure the sandwich with rubber bands or tape around the cardboard — snug, not crushing.',
+        'Layer four is the box: a sturdy small box with padding so the sandwich cannot move. Fill empty space with bubble wrap or packing paper. A padded envelope alone is not enough for valuable cards; envelopes bend, boxes resist.',
       ],
       table: {
         headers: ['Layer', 'Purpose', 'Common failure'],

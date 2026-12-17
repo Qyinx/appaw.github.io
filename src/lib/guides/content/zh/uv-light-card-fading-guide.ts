@@ -31,6 +31,7 @@ const guide: GuideContent = {
           title: '光線係慢性敵人',
           images: [
             { src: '/images-optimized/describe/sell%205.webp', caption: '近窗展示嘅鑑定卡需要防 UV 保護，擋住日光' },
+            { src: '/images-optimized/guides/base-set-blastoise-2.svg', caption: 'Base Set Blastoise 2/102，早期閃卡，顏色會隨光照褪色。圖片：PriceCharting' },
           ],
         },
       ],
@@ -91,7 +92,7 @@ const guide: GuideContent = {
   ],
   cta: {
     title: '在香港提交鑑定？',
-    body: 'Appaw Store 提供 PSA評級代送鑑定服務，於銅鑼灣 POKU 面交評估卡況及提交，包括在批次處理前初步檢視置中、邊角與表面狀況。POKU 負責場地與收款支援，Appaw 負責提交與後續跟進。',
+    body: 'Appaw Store 提供 PSA 代送評級服務，於銅鑼灣 POKU 面交評估卡況及提交，包括在批次處理前初步檢視置中、邊角與表面狀況。POKU 負責場地與收款支援，Appaw 負責提交與後續跟進。',
     primary: { label: 'PSA 鑑定提交服務', href: '/business/psa-grading/' },
     secondary: { label: '鑑定卡的 UV 保護', href: '/zh/guides/uv-protection-graded-cards/' },
   },

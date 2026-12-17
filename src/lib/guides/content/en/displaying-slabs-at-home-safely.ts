@@ -65,7 +65,7 @@ const guide: GuideContent = {
       id: 'myths',
       title: 'Three myths worth dropping',
       paragraphs: [
-        'Myth one: the slab protects the card from everything. It protects against handling, bending and dust; it does not stop light, heat, humidity or a fall onto tiles. Myth two: a north-facing or shaded room is automatically safe. Bright indirect light still fades, and sun patches move with the seasons, so check the spot at different hours before committing your best slabs. Myth three: display damage shows up immediately. Fading, label yellowing and humidity effects are slow and cumulative, which is why rotation and a safe spot beat inspecting for damage after the fact.',
+        'Myth one: the slab protects the card from everything. It protects against handling, bending and dust; it does not stop light, heat, humidity or a fall onto tiles. Myth two: a shaded room is automatically safe. Bright indirect light still fades, and sun patches move with the seasons, so check the spot at different hours before committing your best slabs. Myth three: display damage shows up immediately. Fading, label yellowing and humidity effects are slow and cumulative, which is why rotation and a safe spot beat inspecting for damage after the fact.',
         'None of this argues against displaying your collection — display is the point of owning slabs you love. It argues for treating placement as part of protection: an interior wall or cabinet, a stand that cannot wobble, modest LED light, and a rotation habit. Do those four things and home display becomes one of the safest places a slab can be, rather than the riskiest.',
       ],
     },
