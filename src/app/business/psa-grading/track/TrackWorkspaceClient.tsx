@@ -8,6 +8,8 @@ import { lookupGradingSubmission } from '@/lib/grading/grading-api';
 import type { AdminCustomerOrderDetail } from '@/lib/grading/admin-types';
 import type { GradingRelatedSubmission, GradingSubmission } from '@/lib/grading/types';
 import { useSubHeader } from '@/hooks/useSubHeader';
+import { WarningCircle } from 'iconoir-react';
+import { FlatCatsStage } from '@/components/flat-cats';
 import TrackLookupForm, { type TrackLookupFormHandle } from './TrackLookupForm';
 import TrackResultsPanel, { type ResultsTab } from './TrackResultsPanel';
 import { useLanguage } from '@/context/LanguageContext';
@@ -28,7 +30,11 @@ type LookupState = 'idle' | 'loading' | 'success' | 'not_found';
 
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? '';
 
-export default function TrackWorkspaceClient() {
+type Props = {
+  certNotes?: React.ReactNode;
+};
+
+export default function TrackWorkspaceClient({ certNotes }: Props) {
   const { t } = useLanguage();
   const copy = t.psaGradingTrack;
   const router = useRouter();
@@ -437,31 +443,68 @@ export default function TrackWorkspaceClient() {
       ) : (
         <>
           {state !== 'success' && (
-            <div ref={gridRef}>
-              <TrackLookupForm
-                ref={formHandleRef}
-                copy={copy.form}
-                panelLabel={copy.formPanelLabel}
-                panelPart={copy.formPanelPart}
-                formIntro={copy.formIntro}
-                phone={phone}
-                referenceCode={referenceCode}
-                onPhoneChange={setPhone}
-                onReferenceCodeChange={setReferenceCode}
-                onSubmit={handleSubmit}
-                onFillDemo={fillDemo}
-                state={state}
-                showDemoButton={showDemoButton}
-                initialFocus={initialFocus}
-                siteKey={SITE_KEY}
-                turnstileToken={turnstileToken}
-                onTurnstileToken={setTurnstileToken}
-                onTurnstileExpire={() => setTurnstileToken('')}
-                onTurnstileError={onTurnstileError}
-                resetSignal={resetSignal}
-                securityError={securityError}
-                requireTurnstile={requireTurnstile}
-              />
+            <div ref={gridRef} className="grading-track-entry-wrap">
+              <div className="flat-cats-auth-frame grading-track-entry">
+                <div className="flat-cats-auth-frame__stage grading-track-entry__stage">
+                  <FlatCatsStage
+                    locale={pathname.startsWith('/zh') ? 'zh' : 'en'}
+                    variant="login"
+                    svgAlign="mid"
+                    className="grading-track-entry__cats"
+                    isError={state === 'not_found'}
+                  />
+                </div>
+                {state === 'not_found' ? (
+                  <div
+                    id="grading-track-stage-not-found"
+                    role="alert"
+                    className="grading-track-stage-float"
+                  >
+                    <WarningCircle
+                      className="grading-track-stage-float__icon w-5 h-5 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <div className="grading-track-stage-float__body min-w-0">
+                      <p className="grading-track-stage-float__title font-medium text-sm">
+                        {copy.form.notFoundTitle}
+                      </p>
+                      <p className="grading-track-stage-float__text text-sm text-text-secondary mt-1 leading-snug">
+                        {copy.form.notFoundBody}
+                      </p>
+                    </div>
+                  </div>
+                ) : null}
+                <div className="flat-cats-auth-frame__form grading-track-entry__form min-w-0">
+                  <TrackLookupForm
+                    ref={formHandleRef}
+                    copy={copy.form}
+                    panelLabel={copy.formPanelLabel}
+                    panelPart={copy.formPanelPart}
+                    formIntro={copy.formIntro}
+                    phone={phone}
+                    referenceCode={referenceCode}
+                    onPhoneChange={setPhone}
+                    onReferenceCodeChange={setReferenceCode}
+                    onSubmit={handleSubmit}
+                    onFillDemo={fillDemo}
+                    state={state}
+                    showDemoButton={showDemoButton}
+                    initialFocus={initialFocus}
+                    siteKey={SITE_KEY}
+                    turnstileToken={turnstileToken}
+                    onTurnstileToken={setTurnstileToken}
+                    onTurnstileExpire={() => setTurnstileToken('')}
+                    onTurnstileError={onTurnstileError}
+                    resetSignal={resetSignal}
+                    securityError={securityError}
+                    requireTurnstile={requireTurnstile}
+                    showNotFoundAlert={false}
+                  />
+                </div>
+              </div>
+              {certNotes ? (
+                <div className="grading-track-entry__notes">{certNotes}</div>
+              ) : null}
             </div>
           )}
 

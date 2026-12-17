@@ -43,6 +43,8 @@ type Props = {
   resetSignal: number;
   securityError?: string;
   requireTurnstile: boolean;
+  /** When false, not-found alert is rendered outside (e.g. floating on cat stage). */
+  showNotFoundAlert?: boolean;
 };
 
 const TrackLookupForm = forwardRef<TrackLookupFormHandle, Props>(function TrackLookupForm(
@@ -69,6 +71,7 @@ const TrackLookupForm = forwardRef<TrackLookupFormHandle, Props>(function TrackL
     resetSignal,
     securityError,
     requireTurnstile,
+    showNotFoundAlert = true,
   },
   ref,
 ) {
@@ -149,9 +152,9 @@ const TrackLookupForm = forwardRef<TrackLookupFormHandle, Props>(function TrackL
         ) : null}
       </div>
 
-      <div className="grading-track-form__body space-y-5">
+      <div className="grading-track-form__body space-y-3">
         <div>
-          <label htmlFor="grading-phone" className="block text-sm font-medium text-text-primary mb-2">
+          <label htmlFor="grading-phone" className="block text-sm font-medium text-text-primary mb-1">
             {copy.phoneLabel}
             <span className="text-accent-danger ml-1" aria-hidden="true">
               *
@@ -167,10 +170,10 @@ const TrackLookupForm = forwardRef<TrackLookupFormHandle, Props>(function TrackL
             value={phone}
             onChange={(e) => onPhoneChange(e.target.value)}
             aria-invalid={state === 'not_found'}
-            className="grading-track-field w-full min-h-[44px] px-4 py-2.5 border border-border-default text-text-primary text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-secondary/50 transition-[box-shadow,border-color] duration-150"
+            className="grading-track-field w-full min-h-[40px] px-3 py-1.5 border border-border-default text-text-primary text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-secondary/50 transition-[box-shadow,border-color] duration-150"
             placeholder={copy.phonePlaceholder}
           />
-          <p className="mt-2 text-sm text-text-muted psa-grading-track-aeo-answer">{copy.phoneHelper}</p>
+          <p className="mt-1 text-xs text-text-muted psa-grading-track-aeo-answer">{copy.phoneHelper}</p>
         </div>
 
         <div ref={refFieldWrapRef}>
@@ -204,12 +207,12 @@ const TrackLookupForm = forwardRef<TrackLookupFormHandle, Props>(function TrackL
           </p>
         )}
 
-        <div className="flex flex-col gap-3 pt-2 w-full min-w-0">
+        <div className="flex flex-col gap-1.5 pt-0.5 w-full min-w-0">
           <button
             type="submit"
             disabled={submitDisabled}
             onClick={handleSubmitClick}
-            className="btn btn-primary w-full min-h-[44px] inline-flex items-center justify-center gap-2 !whitespace-normal normal-case tracking-normal font-sans text-sm text-center disabled:opacity-50 disabled:cursor-not-allowed"
+            className="btn btn-primary w-full min-h-[40px] inline-flex items-center justify-center gap-2 !whitespace-normal normal-case tracking-normal font-sans text-sm text-center disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {state === 'loading' ? (
               <Refresh className="w-4 h-4 shrink-0 animate-spin" aria-hidden="true" />
@@ -222,7 +225,7 @@ const TrackLookupForm = forwardRef<TrackLookupFormHandle, Props>(function TrackL
             <button
               type="button"
               onClick={handleFillDemo}
-              className="btn btn-secondary w-full min-h-[44px] inline-flex items-center justify-center !whitespace-normal normal-case tracking-normal font-sans text-sm text-center"
+              className="btn btn-secondary w-full min-h-[40px] inline-flex items-center justify-center !whitespace-normal normal-case tracking-normal font-sans text-sm text-center"
             >
               {compact ? (
                 <>
@@ -236,13 +239,13 @@ const TrackLookupForm = forwardRef<TrackLookupFormHandle, Props>(function TrackL
           )}
           <LocalLink
             href="/business/psa-grading#pricing"
-            className="text-sm text-accent-secondary hover:underline min-h-[44px] inline-flex items-center justify-center"
+            className="text-sm text-accent-secondary hover:underline min-h-[36px] inline-flex items-center justify-center"
           >
             {copy.pricingLink}
           </LocalLink>
         </div>
 
-        {state === 'not_found' && (
+        {showNotFoundAlert && state === 'not_found' && (
           <div
             ref={errorAlertRef}
             id={errorId}
@@ -253,13 +256,6 @@ const TrackLookupForm = forwardRef<TrackLookupFormHandle, Props>(function TrackL
             <div className="min-w-0 flex-1">
               <p className="font-medium text-sm">{copy.notFoundTitle}</p>
               <p className="text-sm text-text-secondary mt-1 leading-snug">{copy.notFoundBody}</p>
-              <button
-                type="submit"
-                disabled={submitDisabled}
-                className="btn btn-secondary mt-3 min-h-11 px-4 text-sm"
-              >
-                {copy.retryLookup ?? 'Try again'}
-              </button>
             </div>
           </div>
         )}

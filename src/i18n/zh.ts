@@ -1188,7 +1188,7 @@ export const zh: Translations = {
     subtitle: '輸入登記的電話號碼與參考編號。',
     formPanelLabel: '查找批次',
     formPanelPart: '01',
-    formIntro: '輸入電話號碼與參考編號。',
+    formIntro: '',
     resultsPanelPart: '02',
     resultsSubtitle: '{ref} · 第 {part} 部分',
     skeletonLabel: '查詢進度中',

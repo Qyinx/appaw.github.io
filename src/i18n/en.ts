@@ -1192,7 +1192,7 @@ export const en = {
     subtitle: 'Enter the registered phone number and reference number.',
     formPanelLabel: 'Locate batch',
     formPanelPart: '01',
-    formIntro: 'Use the phone number and reference code.',
+    formIntro: '',
     resultsPanelPart: '02',
     resultsSubtitle: '{ref} · Part {part}',
     skeletonLabel: 'Looking up progress',

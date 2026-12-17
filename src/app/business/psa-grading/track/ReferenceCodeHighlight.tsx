@@ -81,14 +81,14 @@ export default function ReferenceCodeHighlight({
 
   return (
     <div ref={wrapRef}>
-      <label htmlFor={id} className="block text-sm font-medium text-text-primary mb-2">
+      <label htmlFor={id} className="block text-sm font-medium text-text-primary mb-1">
         {label}
         <span className="text-accent-danger ml-1" aria-hidden="true">
           *
         </span>
       </label>
       <div className="grading-track-sigil-field group relative border border-border-default transition-[border-color,box-shadow] duration-150 focus-within:border-accent-brand focus-within:shadow-[inset_3px_0_0_0_var(--accent-brand)]">
-        <div className="relative flex items-center gap-2 px-4 py-2.5 min-h-[44px]">
+        <div className="relative flex items-center gap-2 px-3 py-1.5 min-h-[40px]">
           <Hashtag className="w-4 h-4 shrink-0 text-accent-brand" aria-hidden="true" />
           <span
             className="font-mono text-base md:text-lg text-accent-brand tracking-[0.12em] shrink-0 select-none"
@@ -117,7 +117,7 @@ export default function ReferenceCodeHighlight({
         </div>
       </div>
       {helper.trim() ? (
-        <p id={`${id}-helper`} className="mt-2 text-sm text-text-muted psa-grading-track-aeo-answer">
+        <p id={`${id}-helper`} className="mt-1 text-xs text-text-muted psa-grading-track-aeo-answer">
           {helper}
         </p>
       ) : null}

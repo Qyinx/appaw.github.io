@@ -99,11 +99,10 @@ export default function PsaGradingTrackPageShell({ locale = 'en' }: Props) {
                 />
               }
             >
-              <TrackWorkspaceClient />
+              <TrackWorkspaceClient
+                certNotes={<CertLookupNote locale={locale} />}
+              />
             </Suspense>
-            <aside className="grading-track-lookup__aside">
-              <CertLookupNote locale={locale} />
-            </aside>
           </div>
         </div>
       </div>
