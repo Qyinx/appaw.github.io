@@ -2,7 +2,7 @@ import type { GuideContent } from '../../types';
 
 const guide: GuideContent = {
   slug: 'one-piece-psa-grading-checklist',
-  title: 'One Piece 卡牌提交 PSA 鑑定前檢查清單',
+  title: 'One Piece 卡牌送交 PSA 評級前檢查清單',
   badge: 'One Piece',
   lead:
     '提交 One Piece 卡牌至 PSA 鑑定之前，請在強光下檢查四個項目：置中比例是否達到 Gem Mint 10 正面 55/45 的門檻、邊緣有否泛白、邊角是否銳利完整，以及表面有否印刷線與刮痕。絕大多數令人失望的分數，其實在卡牌離開家中之前已經有跡可尋。',
@@ -22,7 +22,7 @@ const guide: GuideContent = {
       id: 'check-centering',
       title: '第一步：量度置中比例',
       paragraphs: [
-        '置中比例是判斷卡牌是否值得提交鑑定的最快方法。PSA Gem Mint 10 要求正面置中 55/45 或更佳、背面 75/25 或更佳，而 One Piece 卡牌的邊框清晰，量度並不困難。量度時應以印刷邊框為準，左右與上下分別比較，而非以圖案位置作判斷。',
+        '置中比例是判斷卡牌是否值得送評的最快方法。PSA Gem Mint 10 要求正面置中 55/45 或更佳、背面 75/25 或更佳，而 One Piece 卡牌的邊框清晰，量度並不困難。量度時應以印刷邊框為準，左右與上下分別比較，而非以圖案位置作判斷。',
         '日文版與英文版屬於不同產品，價格亦不相同，因此應以相同語言版本的成交紀錄評估您的卡牌。日文版漫畫平行卡與英文版對應卡牌，即使外觀相近，亦不共享同一個市場。',
       ],
       bridge: '置中比例合格之後，下一步需要強光與耐性逐項檢視。',
@@ -47,8 +47,8 @@ const guide: GuideContent = {
       id: 'is-it-worth-it',
       title: '第四步：判斷鑑定費用是否值得',
       paragraphs: [
-        '把相同卡牌、相同語言版本、預期分數的近期成交價格，與提交鑑定的全部成本比較。若 PSA 9 的成交價只比裸卡高出少許，您實際上是把全部注碼押在 10 分之上，上述檢查清單的標準便必須格外嚴格。',
-        '有關計算方法，可參閱[哪些卡牌值得提交 PSA 鑑定](/zh/guides/which-cards-worth-psa-grading/)；各個分數的實際要求，則可參閱 [PSA 評級標準](/zh/guides/psa-grading-standards/)。',
+        '把相同卡牌、相同語言版本、預期分數的近期成交價格，與送評的全部成本比較。若 PSA 9 的成交價只比裸卡（raw card）高出少許，您實際上是把全部注碼押在 10 分之上，上述檢查清單的標準便必須格外嚴格。',
+        '有關計算方法，可參閱[哪些卡牌值得送交 PSA 評級](/zh/guides/which-cards-worth-psa-grading/)；各個分數的實際要求，則可參閱 [PSA 評級標準](/zh/guides/psa-grading-standards/)。',
       ],
     },
     {
@@ -57,7 +57,7 @@ const guide: GuideContent = {
       paragraphs: [
         '把卡牌放入乾淨的透明護套，再放入半硬質卡夾。鑑定公司偏好半硬質卡夾，因為取出卡牌時較為安全；過緊的硬質卡套或螺絲固定卡磚會增加取出難度，並可能造成新的損傷。',
         '請勿以膠紙封死卡夾開口，亦請勿在卡牌本體貼上任何便條。建議另備簡單清單，列明每張卡的系列、卡號與語言版本，方便核對。',
-        '香港藏家可於網上預約並前往銅鑼灣 POKU 面交評估卡況及提交：POKU 負責場地與收款支援，Appaw Store 負責 PSA評級代送鑑定，包括初步檢視置中、邊角與表面狀況，以及提交前的基本清潔保養。',
+        '香港藏家可於網上預約並前往銅鑼灣 POKU 面交評估卡況及提交：POKU 負責場地與收款支援，Appaw Store 負責 PSA 代送評級，包括初步檢視置中、邊角與表面狀況，以及提交前的基本清潔保養。',
       ],
     },
   ],
@@ -67,7 +67,7 @@ const guide: GuideContent = {
       a: 'PSA Gem Mint 10 要求正面置中 55/45 或更佳、背面 75/25 或更佳。提交之前，請以印刷邊框為準量度正反兩面。',
     },
     {
-      q: '日文版 One Piece 卡牌值得提交鑑定嗎？',
+      q: '日文版 One Piece 卡牌值得送評嗎？',
       a: '可以值得，但日文版與英文版屬於不同市場，價格並不相同。支付費用之前，請查閱相同語言版本與預期分數的近期成交價格。',
     },
     {
@@ -81,14 +81,14 @@ const guide: GuideContent = {
   ],
   cta: {
     title: '由香港提交 One Piece 卡牌鑑定',
-    body: '於網上預約並前往銅鑼灣 POKU 面交評估卡況及提交。Appaw Store 負責 PSA評級代送鑑定，包括初步卡況評估與基本清潔保養；POKU 負責場地與收款支援。',
-    primary: { label: 'PSA評級代送鑑定', href: '/business/psa-grading/' },
+    body: '於網上預約並前往銅鑼灣 POKU 面交評估卡況及提交。Appaw Store 負責 PSA 代送評級，包括初步卡況評估與基本清潔保養；POKU 負責場地與收款支援。',
+    primary: { label: 'PSA 代送評級', href: '/business/psa-grading/' },
     secondary: { label: '香港卡牌鑑定指南', href: '/zh/guides/hong-kong-tcg-grading-guide/' },
   },
   relatedSlugs: ['hong-kong-tcg-grading-guide', 'which-cards-worth-psa-grading', 'psa-10-centering-requirements', 'psa-grading-standards'],
   sources: [
     { label: 'PSA 評級標準', href: 'https://www.psacard.com/gradingstandards' },
-    { label: 'PSA 提交鑑定方法', href: 'https://www.psacard.com/submit' },
+    { label: 'PSA 送評方法', href: 'https://www.psacard.com/submit' },
   ],
 };
 

@@ -2,12 +2,12 @@ import type { GuideContent } from '../../types';
 
 const guide: GuideContent = {
   slug: 'how-to-pack-cards-for-grading',
-  title: '如何安全包裝卡牌以提交鑑定',
+  title: '如何安全包裝卡牌以送評',
   badge: '提交準備',
   lead:
     '因包裝疏忽而失去的分數，比收藏家想像的更多。一張在硬卡夾內滑動、沾上指紋、或在軟信封中彎曲的卡，送達時已不是您檢視過的那一張。請分層包裝：卡套、硬質卡夾、夾層、紙盒。',
   metaDescription:
-    '如何包裝交易卡以提交 PSA 鑑定：卡套、半硬質卡夾、夾層包裝、紙盒選擇、標籤，以及會令分數受損的錯誤。',
+    '如何包裝交易卡以送交 PSA 評級：卡套、半硬質卡夾、夾層包裝、紙盒選擇、標籤，以及會令分數受損的錯誤。',
   published: '2026-12-14',
   updated: '2026-12-14',
   readTime: '7 分鐘',
@@ -49,7 +49,7 @@ const guide: GuideContent = {
       id: 'labelling',
       title: '標籤、次序與紀錄',
       paragraphs: [
-        '保持卡牌次序與提交表格一致；若服務要求，為每個卡夾加上標籤——寫在卡夾或可移除的標籤上，切勿寫在任何接觸卡牌的東西上。包裝前拍攝每張卡的正面與背面；照片是日後有任何疑問時的紀錄，同時亦是最後的品相檢查。[為刊登拍攝鑑定卡](/zh/guides/photograph-graded-slabs-for-listings/)一文介紹的燈光技巧，同樣適用於裸卡。',
+        '保持卡牌次序與提交表格一致；若服務要求，為每個卡夾加上標籤——寫在卡夾或可移除的標籤上，切勿寫在任何接觸卡牌的東西上。包裝前拍攝每張卡的正面與背面；照片是日後有任何疑問時的紀錄，同時亦是最後的品相檢查。[為刊登拍攝鑑定卡](/zh/guides/photograph-graded-slabs-for-listings/)一文介紹的燈光技巧，同樣適用於裸卡（raw card）。',
         '按指示將提交文件副本放在指定位置，通常是盒內夾層之上；若有要求，在紙盒外寫上提交編號。然後選擇與內含價值相稱、可追蹤及有保險的寄送方式，並保留收據，直至卡牌回到您手中。',
       ],
     },
@@ -64,7 +64,7 @@ const guide: GuideContent = {
   ],
   faq: [
     {
-      q: '提交鑑定應使用硬卡夾還是半硬質卡夾？',
+      q: '送評應使用硬卡夾還是半硬質卡夾？',
       a: '先遵循鑑定公司或代送服務的指示；半硬質卡夾一般較受提交用途偏好，因為卡牌可以安全取出。硬卡夾在收藏家之間的寄送中保護良好，但要封好開口，令卡牌不能滑出。',
     },
     {
@@ -81,8 +81,8 @@ const guide: GuideContent = {
     },
   ],
   cta: {
-    title: '在香港提交鑑定？',
-    body: 'Appaw Store 提供 PSA評級代送鑑定服務，於銅鑼灣 POKU 面交評估卡況及提交，包括在批次處理前初步檢視置中、邊角與表面狀況。POKU 負責場地與收款支援，Appaw 負責提交與後續跟進。',
+    title: '在香港需要 PSA 代送評級？',
+    body: 'Appaw Store 提供 PSA 代送評級服務，於銅鑼灣 POKU 面交評估卡況及提交，包括在批次處理前初步檢視置中、邊角與表面狀況。POKU 負責場地與收款支援，Appaw 負責提交與後續跟進。',
     primary: { label: 'PSA 鑑定提交服務', href: '/business/psa-grading/' },
     secondary: { label: '哪些卡牌值得鑑定', href: '/zh/guides/which-cards-worth-psa-grading/' },
   },

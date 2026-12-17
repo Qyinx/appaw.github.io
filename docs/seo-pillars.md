@@ -120,7 +120,7 @@ Site OG image (used across the site): `/images/og-image.png` — recommended siz
 - Primary Keywords (EN): "PSA slab case", "graded card case", "PSA card protector"
 - Supporting long-tails (EN): "35PT PSA slab case", "magnetic graded card case", "PSA magnetic case", "magnetic PSA slab case", "graded card display case", "tempered glass slab case", "PSA UV glass case", "N52 magnetic card holder"
 - Primary Keywords (ZH): "PSA卡殼", "鑑定卡殼", "PSA卡保護殼"
-- Supporting long-tails (ZH): "35PT 鑑定卡", "磁吸鑑定卡殼", "防UV 鑑定卡殼", "防UV玻璃", "強化玻璃卡殼", "香港 PSA卡殼", "寵物小精靈(寶可夢)鑑定卡", "CGC 鑑定卡"
+- Supporting long-tails (ZH): "35PT 鑑定卡", "磁吸鑑定卡殼", "防UV 鑑定卡殼", "防UV玻璃", "強化玻璃卡殼", "香港 PSA卡殼", "寵物小精靈（寶可夢）鑑定卡", "CGC 鑑定卡"
 - Product display name (EN): **Graded Slab UV Glass Protector** (nav short: Graded Slab Protector) — broader than PSA-only, matches CGC compatibility; use **case/protector** terms in titles and H1; lead **tempered UV glass** in meta/H1
 - Product display name (ZH): **鑑定卡保護殼** (full: 磁吸防UV鑑定卡保護殼); search-facing titles use **PSA卡殼 / 鑑定卡殼 / PSA卡保護殼**; frame spec **金屬邊框** (avoid 鋁合金 / 金屬框架 in marketing copy)
 
@@ -148,11 +148,11 @@ Canonical source: `SEO_KEYWORD_MAP` in `src/lib/product-names.ts`. Use these pai
 | HK TCG grading | 香港 TCG 鑑定 | PSA grading hub |
 | Hong Kong TCG card grading | 香港卡牌鑑定 | PSA grading hub |
 | TCG grading submission HK | TCG 提交鑑定 | PSA grading hub |
-| POKU PSA grading submission | POKU PSA評級代送鑑定 | Top GSC query (31.2% CTR); local drop-off venue |
-| PSA grading submission process HK | 香港PSA評級代送鑑定流程 | GSC query; grading submission step-by-step guide |
+| POKU PSA grading submission | POKU PSA評級代送鑑定 | Historical GSC query under old service name (31.2% CTR); local drop-off venue |
+| PSA grading submission process HK | 香港PSA評級代送鑑定流程 | Historical GSC query under old service name; grading submission step-by-step guide |
 | PSA grading fees HK | PSA 鑑定費用 / PSA 收費 | GSC query; pricing & tier selection |
 | PSA grading standards | PSA 10 評級標準 | GSC query (2,000+ imp); guide `psa-grading-standards` |
-| Pokémon TCG grading HK | 寵物小精靈(寶可夢) TCG 提交鑑定 | PSA grading + centering |
+| Pokémon TCG grading HK | 寵物小精靈（寶可夢） TCG 提交鑑定 | PSA grading + centering |
 
 **Translation rules**
 
@@ -172,8 +172,10 @@ Canonical source: `SEO_KEYWORD_MAP` in `src/lib/product-names.ts`. Use these pai
 | Context | Preferred term | Avoid |
 |---------|----------------|-------|
 | Graded card / slab | 鑑定卡、鑑定卡牌、鑑定卡 | 評級卡、評級卡牌、評級卡磚 |
-| Submit to PSA (general) | 提交鑑定 | 送評、評級（動詞）、送鑑（正文缩略） |
-| Appaw HK PSA grading submission | PSA評級代送鑑定 | 代送鑑定（舊稱）、評級代送（舊稱）、送評服務、收件查詢（作標題） |
+| Submit for grading (action) | 送評 | 送鑑、提交鑑定（正式場合除外） |
+| Raw card | 裸卡（raw card） | 未鑑定卡、散卡 |
+| Grader casing | 鑑定公司封裝 | 原廠封裝、鑑定殼 |
+| Appaw HK PSA grading submission | PSA 代送評級 | PSA評級代送鑑定（舊稱）、代送鑑定（舊稱） |
 | Protector product | 鑑定卡保護殼、磁吸防UV鑑定卡保護殼、磁吸卡殼、PSA 保護殼 | 評級卡保護殼、保護卡磚、鋁合金、金屬框架 |
 | Frame (specs) | 金屬邊框 | 金屬框架、鋁合金框架 |
 | Grade score UI (PSA 10 etc.) | Keep 評級 for numeric grade labels only | — |
@@ -257,7 +259,7 @@ Notes: Include clear CTAs and screenshots; add structured data for `BreadcrumbLi
 
 - **Title / H1:** `Free Card Centering Tool & PSA 10 Analyzer` (EN); `免費卡牌置中工具 & PSA 10 分析器` (ZH) — do not retitle away from head term; regrade intent lives in description, H2s, FAQ, and guide.
 - **Meta description:** `CENTERING_SEO.*.description` — mentions raw + slab photos and regrade screening (≤160 chars EN).
-- **Voice (2026-07):** PG-style contrarian hooks aligned with `/guides/` (short sentences, numbers as proof, honest limits; no em dash in EN). ZH mirror uses 書面語 + glossary (置中、鑑定卡、送鑑). **AEO speakable:** `.centering-aeo-answer` on page lead, PSA requirements intro, and regrade block; FAQ accordion via shared `GuideFaq` (first item gets `.guide-aeo-answer`).
+- **Voice (2026-07):** PG-style contrarian hooks aligned with `/guides/` (short sentences, numbers as proof, honest limits; no em dash in EN). ZH mirror uses 書面語 + glossary (置中、鑑定卡、裸卡、送評、PSA 代送評級). **AEO speakable:** `.centering-aeo-answer` on page lead, PSA requirements intro, and regrade block; FAQ accordion via shared `GuideFaq` (first item gets `.guide-aeo-answer`).
 - **Keywords:** `centeringMetadata` — adds `PSA regrade`, `PSA reholder`, `regrade downgrade risk`, `graded slab centering`, ZH equivalents.
 
 **Keyword clusters**
@@ -480,7 +482,7 @@ Fallback without negotiation: `https://appaw.store/index.md` (`Content-Type: tex
 - **URLs:** `https://appaw.store/business/psa-grading/` (hub), `https://appaw.store/business/psa-grading/track/` (lookup); `/zh/...` mirrors
 - **Metadata:** `PSA_GRADING_SEO` in `src/lib/product-names.ts` → `psaGradingMetadata` / `zhPsaGradingMetadata` / track variants in `src/lib/seo/metadata.ts`
 - **EN title:** Hong Kong PSA Grading Submission | POKU Drop-off | Appaw Store
-- **ZH title:** 香港PSA評級代送鑑定｜POKU 門市面交・線上進度查詢 | Appaw Store
+- **ZH title:** 香港 PSA 代送評級｜POKU 門市面交・線上進度查詢 | Appaw Store
 - **Track EN title:** Track PSA Grading Submission | Appaw Store
 - **Track description:** Look up PSA batch with phone + BAT on POKU receipt (both required)
 - **Indexing:** `robots: { index: true, follow: true }` on hub + track (EN + ZH)
@@ -490,7 +492,7 @@ Fallback without negotiation: `https://appaw.store/index.md` (`Content-Type: tex
 - **Sitemap:** hub priority 0.85, track 0.70 (`sitemap-config.ts`)
 - **GEO:** `llms.txt` + `index.md` pillar rows; HKD tier snippet for agents
 - **Internal links:** Header nav, 4 guides (inbound), hub reciprocal links, `/business/` ItemList #3, BusinessClient section, homepage services panel
-- **Keyword map:** `PSA grading submission Hong Kong` ↔ `香港PSA評級代送鑑定`; `PSA card submission` ↔ `收藏卡送鑑` (see `SEO_KEYWORD_MAP`)
+- **Keyword map:** `PSA grading submission Hong Kong` ↔ `香港 PSA 代送評級`; `PSA card submission` ↔ `收藏卡代送評級` (see `SEO_KEYWORD_MAP`)
 
 **Post-deploy:** Request indexing for hub + track EN/ZH in GSC.
 

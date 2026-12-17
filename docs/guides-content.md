@@ -17,38 +17,24 @@ Static params, sitemap, public index, and `llms.txt` pick up every slug in `GUID
 
 ## Locale: zh-HK Traditional Chinese
 
-- UI/metadata language tag: `zh-HK`
-- Marketing terms: **鑑定卡 / 鑑定卡 / 鑑定卡保護殼** — not 評級卡
-- Action: **提交鑑定** for the general act of sending cards to PSA. Appaw's Hong Kong service name is **PSA評級代送鑑定** (EN: **PSA grading submission**) at `/business/psa-grading/` — not 代送鑑定 or 評級代送 (legacy names). Keep 評級 off product words (not 評級卡); 評級 is fine in the service name and for numeric grades.
-- Avoid legacy **送評** and abbreviated **送鑑** in new body copy (meta keywords may keep search variants)
-- Centering: **置中** — not 居中
-- Avoid Simplified variants (保护壳, 鉴定卡, 视频, etc.)
-- **Register:** formal written Chinese (書面語) — not Cantonese colloquial (口語). Avoid 唔、嘅、喺、俾、睇、揀、點樣、搞反、chip/dull 等口語或中英夾雜
-- **Full phrases:** do not shorten for brevity. Examples: 查看現有進度 (not 查進度); 面交評估卡況及提交 (not 面交交卡); 請勿等待 (not 勿等); 白白付出成本 (not 白付費用)
+詞彙表（2026-12-17 定版，全站照跟）：
 
-| Avoid (abbrev / vague) | Use (full 書面語) |
-|------------------------|-------------------|
-| 送評 | 提交鑑定 |
-| 查進度 / 查詢進度 (body) | 查看現有進度 |
-| 追溯進度 | 於網上查看批次現有進度 |
-| 面交交卡 | 面交評估卡況及提交 |
-| 送鑑 / 付送鑑費 (body) | 提交鑑定 / 支付鑑定費用 |
-| 勿等 / 勿假設 | 請勿等待 / 請勿假設 |
-| 勿用 / 勿平放 / 勿以 / 勿信任 / 勿單… | 請勿使用 / 請勿平放 / 請勿以 / 請勿信任 / 請勿單憑… |
-| 雖已 / 雖進步（省略「然」） | 雖然已 / 雖然進步 |
-| 定期再生（乾燥劑） | 定期再更換 |
-| 追卡 | 重點收藏的卡牌 / 重點單張（依語境） |
-| 白付費用 / 費用白付 | 白白付出成本 |
-| 盲目送鑑 | 未完成置中評估前提交鑑定 |
-| 不稀奇 | 並不罕見 |
-| 一併損失 | 一併蒙受損失 |
-| 置中 + 表面 + 邊角 | 置中、表面狀況與邊角完整度 |
-| 展示、攜帶、交易、寄送 | 用於展示、外出攜帶、交易轉售或郵寄運送時 |
-| 值得送 / 不宜送 | 值得支付鑑定費用的情況包括… / 不宜支付鑑定費用的情況包括… |
+| 用法 | 正名 | 避免 |
+|------|------|------|
+| 已評級封裝卡（泛指） | 鑑定卡 | 評級卡 |
+| PSA 評級卡（業務語境唔簡稱） | PSA 鑑定卡 | — |
+| 未鑑定卡（首次加 raw card） | 裸卡（raw card） | 未鑑定卡、散卡 |
+| Appaw UV 玻璃殼 | 保護殼／鑑定卡保護殼 | — |
+| 鑑定公司封嗰層 | 鑑定公司封裝 | 原廠封裝、鑑定殼 |
+| 送交評級公司嘅動作 | 送評 | 送鑑、提交鑑定（正式場合除外） |
+| Appaw 服務名（標題／CTA） | PSA 代送評級 | PSA評級代送鑑定、代送鑑定 |
+| 首次提及 Pokémon | 寵物小精靈（寶可夢） | — |
+| centering | 置中（英文保留 centering） | 居中 |
 
-**UI short labels** (nav/buttons only): `預約交卡`, `查詢進度`, service name `PSA評級代送鑑定` (EN: `PSA Grading Submission`).
-
-Full glossary: [`seo-pillars.md`](seo-pillars.md) § Terminology policy (ZH).
+- UI/metadata language tag: `zh-HK`；避免簡體字（保护壳、鉴定卡等）。
+- **Register:** 書面語，唔用廣東話口語（唔、嘅、喺、俾、睇、揀、點樣等）或中英夾雜。
+- **Full phrases:** 唔好為短而縮：查看現有進度（not 查進度）、面交評估卡況及提交（not 面交交卡）、請勿等待、白白付出成本、未完成置中評估前送評（not 未完成置中評估前送評）。
+- **UI short labels**（nav/buttons only）: `預約交卡`、`查詢進度`、`PSA 代送評級`。
 
 ### Length, density, and service-page scope
 
@@ -58,7 +44,7 @@ These rules apply to **collector guides and business/service i18n** (e.g. `/busi
 - **EN may stay punchier** (short hooks, numbers first). **ZH is not optimized for minimal word count.**
 - **Humanizer vs length:** strip AI filler (此外, 值得注意的是, crucial, landscape, 全面涵蓋, 賦能, etc.) and marketing fluff, but **never shorten ZH into fragments** to “sound more human.”
 - Anti-example (forbidden): 「顯微鏡驗屍。有圖有真相。風險自負。」
-- Prefer: 「我們以顯微鏡與強光檢測邊角、表面壓痕等瑕疵，並透過 WhatsApp 傳送微距照片供您判斷。若卡況不足以支持提交鑑定，我們會主動建議暫緩，以免徒增費用。」
+- Prefer: 「我們以顯微鏡與強光檢測邊角、表面壓痕等瑕疵，並透過 WhatsApp 傳送微距照片供您判斷。若卡況不足以支持送評，我們會主動建議暫緩，以免徒增費用。」
 
 ### FAQ freeze (hub / service pages)
 
@@ -96,7 +82,7 @@ Use the following real rewrite pairs as references when adjusting tone or genera
 | 「塑膠質感：真品堅硬、清澈、重量適中，邊緣焊接平整...」 | 「真品採用高清澈度的硬質壓克力，邊緣焊接超音波接縫極為平整且不含膠水痕跡；內部固定卡片的內槽四角應呈完美的 90 度直角，而非圓角。」 |
 | `{ label: '必對項目', value: '照片、年份、角色、等級、標記' }` | `{ label: '必須核對項目', value: '卡牌照片、年份、角色名稱、評級分數與特殊標記' }` |
 | `{ label: '通過意味', value: '過第一關，仍需後續檢查' }` | `{ label: '查證結果定義', value: '數據相符僅代表完成第一關，仍需進行實物細節檢測' }` |
-| `{ label: '完整流程', value: '裸卡 → 提交鑑定 → 鑑定卡 → 加裝鑑定卡保護殼' }` | `{ label: '完整流程', value: '由裸卡評估、提交鑑定到加裝外層保護殼的完整程序' }` |
+| `{ label: '完整流程', value: '裸卡 → 送評 → 鑑定卡 → 加裝鑑定卡保護殼' }` | `{ label: '完整流程', value: '由裸卡評估、送評到加裝外層保護殼的完整程序' }` |
 
 #### 2. Avoid Template-style AI Transitions (重寫生硬 AI 銜接句 `bridge`)
 
@@ -194,7 +180,7 @@ Use `midCta` after the pre-submit section when the centering tool is the natural
 | Situation | zh-HK | EN |
 |-----------|-------|-----|
 | Venue / hours | POKU、合作面交場地 | POKU, partner drop-off location |
-| Service provider | Appaw Store、Appaw PSA評級代送鑑定 | Appaw Store, Appaw PSA grading submission |
+| Service provider | Appaw Store、Appaw PSA 代送評級 | Appaw Store, Appaw PSA grading submission |
 | On-site payment | 於 POKU 現場支付服務費（收款支援） | pay the service fee on-site at POKU (payment collection support) |
 | Service operations | Appaw 核對清單、分配 BAT、轉送 PSA、發出取件通知 | Appaw verifies your list, assigns BAT references, forwards batches to PSA, sends pickup notices |
 | Avoid | 店員、未指明的「我們」、POKU 代送 | unattributed "staff", ambiguous "we", "POKU submits to PSA" |

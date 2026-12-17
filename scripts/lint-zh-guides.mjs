@@ -108,16 +108,15 @@ const REGISTER = [
 ];
 
 const ABBREV = [
-  { pattern: /送評/, label: '縮略：送評 → 提交鑑定' },
   { pattern: /(?<!查看現有|於網上查看批次現有)查進度/, label: '縮略：查進度 → 查看現有進度' },
   { pattern: /勿等(?!待)/, label: '縮略：勿等 → 請勿等待' },
   { pattern: /白付費用|費用白付/, label: '縮略：白付費用 → 白白付出成本' },
   { pattern: /面交交卡/, label: '縮略：面交交卡 → 面交評估卡況及提交' },
-  { pattern: /盲目送鑑/, label: '縮略：盲目送鑑 → 未完成置中評估前提交鑑定' },
+  { pattern: /盲目送鑑/, label: '縮略：盲目送鑑 → 未完成置中評估前送評' },
   { pattern: /不稀奇/, label: '口語：不稀奇 → 並不罕見' },
   { pattern: /一併損失/, label: '縮略：一併損失 → 一併蒙受損失' },
-  { pattern: /付送鑑費/, label: '縮略：付送鑑費 → 支付鑑定費用' },
-  { pattern: /(?<!代)送鑑(?!定)/, label: '縮略：送鑑 → 提交鑑定（服務名 代送鑑定 除外）' },
+  { pattern: /付送鑑費/, label: '縮略：付送鑑費 → 支付送評費用' },
+  { pattern: /(?<!運)送鑑/, label: '術語：送鑑 → 送評（服務名用 PSA 代送評級）' },
   { pattern: /值得送|不宜送/, label: '縮略：值得送/不宜送 → 值得/不宜支付鑑定費用的情況包括…' },
   { pattern: /置中\s*\+\s*表面\s*\+\s*邊角/, label: '碎片：置中 + 表面 + 邊角 → 置中、表面狀況與邊角完整度' },
 ];
@@ -127,6 +126,9 @@ const MARKETING = [
 ];
 
 const TERMINOLOGY = [
+  { pattern: /未鑑定卡|散卡/, label: '術語：未鑑定卡/散卡 → 裸卡（raw card）' },
+  { pattern: /原廠封裝|鑑定殼/, label: '術語：原廠封裝/鑑定殼 → 鑑定公司封裝' },
+  { pattern: /代送鑑定|PSA評級代送鑑定/, label: '術語：舊服務名 → PSA 代送評級' },
   { pattern: /評級卡/, label: '術語：評級卡 → 鑑定卡' },
   { pattern: /居中/, label: '術語：居中 → 置中' },
   { pattern: /——|—/, label: '標點：em dash' },

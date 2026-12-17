@@ -5,9 +5,9 @@ const guide: GuideContent = {
   title: 'PSA 10 評級標準拆解：置中 55/45 門檻與現場初步評估',
   badge: '鑑定規格',
   lead:
-    'PSA 10 的官方置中門檻為正面 55/45、背面 75/25。只要正面超出該比例，即使四角銳利，通常亦會降至 PSA 9。本文說明 1 至 10 分評分標準、Qualifier（OC、ST、PD）扣分代碼，以及 PSA 10 相對 PSA 9 的價格溢價。香港藏家如欲提交鑑定，可先於網站預約，再到銅鑼灣 POKU 當面辦理。',
+    'PSA 10 的官方置中門檻為正面 55/45、背面 75/25。只要正面超出該比例，即使四角銳利，通常亦會降至 PSA 9。本文說明 1 至 10 分評分標準、Qualifier（OC、ST、PD）扣分代碼，以及 PSA 10 相對 PSA 9 的價格溢價。香港藏家如欲送評，可先於網站預約，再到銅鑼灣 POKU 當面辦理。',
   metaDescription:
-    'PSA 評級標準拆解：1 至 10 分各級要求、Gem Mint 置中門檻正面 55/45 背面 75/25、Qualifier 扣分代碼（OC、ST、PD）詳解、PSA 10 與 PSA 9 的溢價差距，提交鑑定前必讀。香港藏家可預約到銅鑼灣 POKU 當面提交，附官方來源連結。',
+    'PSA 評級標準拆解：1 至 10 分各級要求、Gem Mint 置中門檻正面 55/45 背面 75/25、Qualifier 扣分代碼（OC、ST、PD）詳解、PSA 10 與 PSA 9 的溢價差距，送評前必讀。香港藏家可預約到銅鑼灣 POKU 當面提交，附官方來源連結。',
   published: '2026-06-18',
   updated: '2026-10-20',
   readTime: '14 分鐘',
@@ -181,13 +181,13 @@ const guide: GuideContent = {
         },
       ],
       callout:
-        '天價案例多為全球僅數張的 PSA 10。一般熱門卡 PSA 10 與 PSA 9 的溢價差距仍可能達數倍，提交鑑定前先用量度工具篩選，見 [裸卡到受保護鑑定卡：提交鑑定後加裝保護殼](/guides/grade-or-protect-first/)。',
+        '天價案例多為全球僅數張的 PSA 10。一般熱門卡 PSA 10 與 PSA 9 的溢價差距仍可能達數倍，送評前先用量度工具篩選，見 [裸卡（raw card）到受保護鑑定卡：送評後加裝保護殼](/guides/grade-or-protect-first/)。',
     },
     {
       id: 'bottom-line',
       title: '結語：先讀懂分數，再支付鑑定費用',
       paragraphs: [
-        'PSA 1–10 評分標準與 Qualifier 修飾標籤是全球 TCG 交易市場的共通語言。在正式提交鑑定前，對照官方等級表與置中門檻進行預先篩選，能有效避開不必要的鑑定開支。購入高價鑑定卡時，亦應於官方資料庫查驗編號，確保珍藏安全。',
+        'PSA 1–10 評分標準與 Qualifier 修飾標籤是全球 TCG 交易市場的共通語言。在正式送評前，對照官方等級表與置中門檻進行預先篩選，能有效避開不必要的鑑定開支。購入高價鑑定卡時，亦應於官方資料庫查驗編號，確保珍藏安全。',
       ],
       bulletGroups: [
         {
@@ -195,15 +195,15 @@ const guide: GuideContent = {
           items: [
             {
               label: '指南索引',
-              text: '參閱更多 [收藏指南索引](/guides/)，了解鑑定卡保護與提交鑑定的相關步驟。',
+              text: '參閱更多 [收藏指南索引](/guides/)，了解鑑定卡保護與送評的相關步驟。',
             },
             {
-              label: '香港評級代送鑑定',
-              text: '可親臨銅鑼灣合作場地 POKU 當面辦理提交鑑定。POKU 負責場務及收費；Appaw Store 負責點收、初步檢視及評級代送鑑定跟進。詳見 [PSA評級代送鑑定](/business/psa-grading/)。',
+              label: '香港代送評級',
+              text: '可親臨銅鑼灣合作場地 POKU 當面辦理送評。POKU 負責場務及收費；Appaw Store 負責點收、初步檢視及代送評級跟進。詳見 [PSA 代送評級](/business/psa-grading/)。',
             },
             {
               label: '置中篩選',
-              text: '提交鑑定前可使用 [免費置中計算器](/tools/card-centering/) 精確比對正背面邊距。',
+              text: '送評前可使用 [免費置中計算器](/tools/card-centering/) 精確比對正背面邊距。',
             },
           ],
         },
@@ -213,7 +213,7 @@ const guide: GuideContent = {
   faq: [
     {
       q: '拍賣前應該先送 PSA 評級嗎？',
-      a: '視品相與經濟性而定。若預期買家重視第三方品相證明，提交鑑定或有助成交；若裸卡明顯不足 PSA 8，或市值接近甚至低於鑑定費用，宜先核算再決定。',
+      a: '視品相與經濟性而定。若預期買家重視第三方品相證明，送評或有助成交；若裸卡明顯不足 PSA 8，或市值接近甚至低於鑑定費用，宜先核算再決定。',
     },
     {
       q: '低分稀有卡還有市場價值嗎？',
@@ -221,10 +221,10 @@ const guide: GuideContent = {
     },
     {
       q: 'PSA 鑑定費用如何計算？',
-      a: '香港PSA評級代送鑑定的公布方案為 Value、Standard、Priority、Express、Super Express、Premier 及 Reholder，收費及最高申報價值以預約當時價目表為準，詳見 PSA評級代送鑑定頁面。費用由 POKU 收取；若有調整，由 Appaw Store 確認最終金額。PSA 官方價目與週期亦可查 psacard.com/services。',
+      a: '香港PSA 代送評級的公布方案為 Value、Standard、Priority、Express、Super Express、Premier 及 Reholder，收費及最高申報價值以預約當時價目表為準，詳見 PSA 代送評級頁面。費用由 POKU 收取；若有調整，由 Appaw Store 確認最終金額。PSA 官方價目與週期亦可查 psacard.com/services。',
     },
     {
-      q: '收到評級後如何驗證鑑定殼真偽？',
+      q: '收到評級後如何驗證鑑定公司封裝真偽？',
       a: '每張 PSA 卡標籤印有認證編號。至 psacard.com/cert 輸入編號，核對照片、等級與卡片資訊是否與實物一致。建議搭配 UV 黑光燈、標籤世代與外殼觸感做多重交叉驗證。',
     },
     {
@@ -237,13 +237,13 @@ const guide: GuideContent = {
     title: '支付鑑定費用前：先測量置中，再查驗假殼',
     body: '上傳裸卡或賣家照片比對 PSA 10 門檻；購入鑑定卡則交叉驗證證書與外殼。',
     primary: { label: '免費置中計算器', href: '/tools/card-centering/' },
-    secondary: { label: 'PSA 鑑定殼真偽驗證指南', href: '/guides/identify-fake-psa-slabs/' },
+    secondary: { label: 'PSA 鑑定公司封裝真偽驗證指南', href: '/guides/identify-fake-psa-slabs/' },
   },
   cta: {
-    title: '提交鑑定前先測量邊距',
-    body: '上傳照片比對正背面置中是否符合 PSA 10 的 55/45 門檻，再決定是否支付鑑定費用。香港藏家如欲提交鑑定，可先於網站預約，再到銅鑼灣 POKU 當面辦理。POKU 負責場務及收費；Appaw Store 負責 PSA評級代送鑑定及跟進。現場初步檢視僅供參考，最終分數由 PSA 決定。',
+    title: '送評前先測量邊距',
+    body: '上傳照片比對正背面置中是否符合 PSA 10 的 55/45 門檻，再決定是否支付鑑定費用。香港藏家如欲送評，可先於網站預約，再到銅鑼灣 POKU 當面辦理。POKU 負責場務及收費；Appaw Store 負責 PSA 代送評級及跟進。現場初步檢視僅供參考，最終分數由 PSA 決定。',
     primary: { label: '免費置中計算器', href: '/tools/card-centering/' },
-    secondary: { label: 'PSA評級代送鑑定', href: '/business/psa-grading/' },
+    secondary: { label: 'PSA 代送評級', href: '/business/psa-grading/' },
   },
   relatedSlugs: [
     'which-cards-worth-psa-grading',

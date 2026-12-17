@@ -245,7 +245,7 @@ Kicker + one display line + one sentence + two buttons. Specimen right from `md`
 - Errors include a next step
 - Loading: "Loading…", "Saving…", "Uploading…"
 - Brand names and SKUs: `translate="no"`
-- ZH: `docs/seo-pillars.md` (鑑定卡 not 評級卡 for product context)
+- ZH terminology: `docs/guides-content.md` 詞彙表 (鑑定卡／裸卡／送評／PSA 代送評級)
 
 ---
 

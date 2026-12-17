@@ -11,7 +11,7 @@ Appaw is a high-value card grading advisor coordinating PSA grading submission a
 1. **現場卡況初步評估 (On-site Preliminary Check):** 現場協助檢查置中比例、表面壓痕、邊角完整度，評估 PSA 10 成功率，避免白白付出鑑定成本。
 2. **基本清潔保養 (Basic Cleaning & Prep):** 提交前進行基本表面除塵與清潔保養，有效降低鑑定過程中的扣分風險。
 3. **銅鑼灣當面交收與批次追蹤 (Causeway Bay Face-to-Face & Batch Tracking):**
-   - **ZH:** 預約後親臨銅鑼灣謝斐道 POKU 當面辦理提交鑑定與取件，不接受以郵寄方式提交裸卡。POKU 負責場務及收費；Appaw Store 負責 PSA評級代送鑑定與跟進。每批獲參考編號，可於 `/business/psa-grading/track/` 查看批次現有進度。
+   - **ZH:** 預約後親臨銅鑼灣謝斐道 POKU 當面辦理提交鑑定與取件，不接受以郵寄方式提交裸卡。POKU 負責場務及收費；Appaw Store 負責 PSA 代送評級與跟進。每批獲參考編號，可於 `/business/psa-grading/track/` 查看批次現有進度。
    - **EN:** Book online, then drop off and collect in person at POKU, 1/F, 522 Jaffe Road, Causeway Bay. Mailed raw cards are not accepted. POKU handles the floor and collects payment. Appaw Store runs PSA grading submission and follow-up. Each batch receives a reference code so status can be viewed at `/business/psa-grading/track/`.
 
 ---
@@ -27,9 +27,9 @@ Appaw is a high-value card grading advisor coordinating PSA grading submission a
 
 ### 2. POKU 交卡流程與現場評估 (Local Drop-off & Preliminary Assessment Walk-through)
 - **Target Queries:** `POKU`, `香港psa鑑定`, `psa 鑑定 香港 流程`, `psa 收費`
-- **Hook:** 「首次做 PSA評級代送鑑定害怕卡牌遺失？帶你直擊 POKU 交卡全流程！」
+- **Hook:** 「首次做 PSA 代送評級害怕卡牌遺失？帶你直擊 POKU 交卡全流程！」
   - **Core Concept:** 展示實體門市交卡（銅鑼灣 POKU）、現場卡況初步評估（微距顯微鏡 / 強光燈檢測）、基本清潔保養、發放 BAT 門市收據。
-- **Key Message:** 不必自己準備卡套、繁瑣申報或擔心國際郵寄風險。Appaw 團隊全程跟進，專人送鑑。
+- **Key Message:** 不必自己準備卡套、繁瑣申報或擔心國際郵寄風險。Appaw 團隊全程跟進，專人代送評級。
 - **CTA:** 「預約門市交卡或線上手續，輸入手機與參考編號實時追蹤：`appaw.store/business/psa-grading/track/`」
 
 ### 3. 香港高濕度環境與卡殼防護 (HK Climate & Slab Protection)
@@ -43,7 +43,7 @@ Appaw is a high-value card grading advisor coordinating PSA grading submission a
 - **Target Queries:** `卡牌鑑定工具`, `psa 10 standards`, `card centering tool`, `psa 10 要求`
 - **Hook:** 「送評 PSA 總是拿 9 分？可能是置中差了 1%！教你用免費工具自測 PSA 10 門檻。」
 - **Core Concept:** 介紹 PSA 10 的正面 55/45 置中標準。示範如何上傳裸卡照片到 Appaw 免費卡牌置中工具，自動計算左/右、上/下比例。
-- **Key Message:** 避免盲目送鑑白白付出成本，先用線上工具快速篩選 PSA 10 潛力卡。
+- **Key Message:** 避免未完成置中評估前送評白白付出成本，先用線上工具快速篩選 PSA 10 潛力卡。
 - **CTA:** 「免費體驗卡牌置中量度工具：`appaw.store/tools/card-centering/`」
 
 ---

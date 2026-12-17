@@ -17,19 +17,19 @@ export const SEO_KEYWORD_MAP = {
   'tempered glass card protector': '強化玻璃卡殼',
   'PSA magnetic case': '磁吸PSA卡殼',
   'magnetic PSA slab case': '磁吸PSA卡殼',
-  'PSA grading submission Hong Kong': '香港PSA評級代送鑑定',
-  'PSA grading submission HK': '香港PSA評級代送鑑定',
-  'Hong Kong PSA grading submission': '香港PSA評級代送鑑定',
-  'PSA card submission': '收藏卡送鑑',
+  'PSA grading submission Hong Kong': '香港PSA 代送評級',
+  'PSA grading submission HK': '香港PSA 代送評級',
+  'Hong Kong PSA grading submission': '香港PSA 代送評級',
+  'PSA card submission': '收藏卡送評',
   'HK TCG grading': '香港 TCG 鑑定',
   'Hong Kong TCG card grading': '香港卡牌鑑定',
-  'TCG grading submission HK': 'TCG 提交鑑定',
-  'POKU PSA grading submission': 'POKU PSA評級代送鑑定',
-  'PSA grading submission process HK': '香港PSA評級代送鑑定流程',
+  'TCG grading submission HK': 'TCG 送評',
+  'POKU PSA grading submission': 'POKU PSA 代送評級',
+  'PSA grading submission process HK': '香港PSA 代送評級流程',
   'PSA grading fees HK': 'PSA 鑑定費用',
   'PSA grading standards': 'PSA 10 評級標準',
   'PSA slab damage': 'PSA殼損',
-  'Pokémon TCG grading HK': '寵物小精靈(寶可夢) TCG 提交鑑定',
+  'Pokémon TCG grading HK': '寵物小精靈（寶可夢） TCG 送評',
 } as const;
 
 /** Canonical product names — keep in sync with i18n business.cardProtector.title / nav.psaProtector */
@@ -63,7 +63,7 @@ export const PRODUCT_NAME = {
 /** HK / TCG long-tail keywords for meta keywords arrays (use 鑑定卡, not 評級卡) */
 export const HK_SEO_KEYWORDS = [
   'PTCG',
-  '寵物小精靈(寶可夢)卡牌保護磚',
+  '寵物小精靈（寶可夢）卡牌保護磚',
   'Slab 保護殼',
   '磁吸鑑定卡夾',
   '香港卡牌用品',
@@ -81,15 +81,15 @@ export const HK_SEO_KEYWORDS = [
   '重新評級降級',
   '鑑定卡置中檢查',
   '磁吸PSA卡殼',
-  '香港PSA評級代送鑑定',
+  '香港PSA 代送評級',
   '香港PSA評級代送',
   '香港 PSA 評級代送',
-  'PSA評級代送鑑定',
+  'PSA 代送評級',
   'PSA 評級代送',
   '香港 TCG 鑑定',
-  'TCG 提交鑑定',
-  '香港卡牌提交鑑定',
-  '寵物小精靈(寶可夢) TCG 提交鑑定',
+  'TCG 送評',
+  '香港卡牌送評',
+  '寵物小精靈（寶可夢） TCG 送評',
   'HK TCG grading',
 ] as const;
 
@@ -103,7 +103,7 @@ export const HOME_SEO = {
   zh: {
     title: 'Appaw Store 香港｜PSA卡殼・鑑定卡殼・PSA卡保護殼',
     description:
-      '香港設計 PSA卡殼、鑑定卡殼及 PSA卡保護殼，以磁吸防UV鑑定卡保護殼守護 PSA 與 CGC 鑑定卡，採用抗UV強化玻璃與 N52 磁吸閉合。另提供免費卡牌置中工具與 PSA評級代送鑑定；香港藏家可於銅鑼灣 POKU（合作場地）交收。評級代送鑑定由 Appaw 負責服務及跟進，POKU 負責場務及收費。',
+      '香港設計 PSA卡殼、鑑定卡殼及 PSA卡保護殼，以磁吸防UV鑑定卡保護殼守護 PSA 與 CGC 鑑定卡，採用抗UV強化玻璃與 N52 磁吸閉合。另提供免費卡牌置中工具與 PSA 代送評級；香港藏家可於銅鑼灣 POKU（合作場地）交收。代送評級由 Appaw 負責服務及跟進，POKU 負責場務及收費。',
   },
 } as const;
 
@@ -167,8 +167,8 @@ export const PSA_GRADING_SEO = {
     description:
       '本頁價目列出各檔收費與預計時間。可到銅鑼灣 POKU 當面交卡，其後進度由 Appaw Store 跟進。POKU 負責場務及收費，最終分數由 PSA 決定。',
     h1Keyword: '香港PSA鑑定',
-    webAppName: 'PSA評級代送鑑定進度查詢',
-    trackTitle: '查詢 PSA評級代送鑑定進度｜線上追蹤 | Appaw Store',
+    webAppName: 'PSA 代送評級進度查詢',
+    trackTitle: '查詢 PSA 代送評級進度｜線上追蹤 | Appaw Store',
     trackDescription:
       '輸入登記的電話號碼及參考編號，查看批次狀態，以及由收件到 PSA 評級各階段的時間軸。',
     featureList: [
@@ -176,7 +176,7 @@ export const PSA_GRADING_SEO = {
       '由 POKU 收件至 PSA 評級各階段時間軸',
       '同一次交卡的其他批次',
     ],
-    breadcrumb: 'PSA評級代送鑑定',
+    breadcrumb: 'PSA 代送評級',
     trackBreadcrumb: '查詢進度',
     lastUpdated: '2026-10-01',
   },
@@ -193,9 +193,9 @@ export const PSA_GRADING_ADVISOR_SEO = {
     lastUpdated: '2026-08-05',
   },
   zh: {
-    title: '高價值鑑定顧問定位｜PSA評級代送鑑定 | Appaw Store',
+    title: '高價值鑑定顧問定位｜PSA 代送評級 | Appaw Store',
     description:
-      '說明 Appaw 如何以卡況為先協助判斷是否值得提交鑑定：暫緩建議、服務等級討論，以及透明進度追蹤。',
+      '說明 Appaw 如何以卡況為先協助判斷是否值得送評：暫緩建議、服務等級討論，以及透明進度追蹤。',
     h1Keyword: '高價值鑑定顧問，而非單純的物流中介',
     breadcrumb: '鑑定顧問',
     lastUpdated: '2026-08-05',
