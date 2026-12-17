@@ -1,10 +1,10 @@
 .wrapper {
   width: 100%;
-  max-width: min(1320px, 100%);
-  margin: 0 auto;
-  padding: var(--space-page-x, clamp(16px, 4vw, 24px));
-  padding-top: clamp(20px, 3vw, 28px);
-  padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  max-width: none;
+  margin: 0;
+  /* Full-bleed instrument — gutters live on content sections only */
+  padding: 0;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   box-sizing: border-box;
   color: var(--text-primary);
   overflow-x: hidden;
@@ -13,13 +13,15 @@
 
 /* ---------- Tool instrument shell (neo-brutalist + retro-tech) ---------- */
 .toolInstrument {
-  margin-bottom: clamp(20px, 3vw, 32px);
-  border: 2px solid var(--border-strong);
+  margin-bottom: clamp(12px, 2vw, 20px);
+  border: none;
+  border-bottom: 2px solid var(--border-strong);
   background: var(--tool-bg);
   border-radius: 0;
   overflow: hidden;
   box-sizing: border-box;
-  max-width: 100%;
+  max-width: none;
+  width: 100%;
   min-width: 0;
   box-shadow: none;
   color-scheme: dark;
@@ -65,10 +67,11 @@
   align-items: center;
   gap: 0.35em;
   padding: 0 14px;
-  font-size: 0.875rem;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.8125rem;
   line-height: 1.3;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--tool-text-muted);
   border-right: var(--border-width, 1px) solid var(--tool-border);
 }
@@ -327,19 +330,21 @@
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.625rem;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--accent-warn);
   line-height: 1.35;
 }
 
 .emptyUploadStepIndex {
-  font-size: 0.5625rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: none;
   color: var(--tool-text-muted);
 }
 
@@ -351,7 +356,7 @@
   width: 100%;
   min-height: 48px;
   padding: 10px 12px 10px 10px;
-  border-radius: var(--radius-control, 6px);
+  border-radius: var(--radius-control, 0);
   background: var(--accent-cta);
   color: var(--accent-cta-ink);
   border: var(--border-width, 1px) solid color-mix(in srgb, var(--accent-cta) 72%, #0F1419);
@@ -386,17 +391,18 @@
 }
 
 .emptyUploadCtaLabel {
-  font-size: 0.8125rem;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
 }
 
 .emptyUploadCtaMeta {
   font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.5625rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   opacity: 0.72;
 }
 
@@ -482,10 +488,10 @@
 .emptyBadge {
   margin: 0;
   font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-transform: none;
   color: var(--accent-warn);
 }
 
@@ -498,6 +504,7 @@
 
 .emptyTitle {
   margin: 0;
+  font-family: var(--font-sans, system-ui, sans-serif);
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.35;
@@ -507,7 +514,8 @@
 .emptyHint {
   margin: 0;
   max-width: 22rem;
-  font-size: 0.75rem;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.8125rem;
   line-height: 1.5;
   color: var(--tool-text-muted);
 }
@@ -541,7 +549,8 @@
 
 .uploadOverlayText {
   margin: 0;
-  font-size: 0.8125rem;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.875rem;
   line-height: 1.45;
   color: var(--tool-text);
 }
@@ -566,12 +575,15 @@
   justify-content: center;
   margin-top: 4px;
   padding: 8px 16px;
-  min-height: 40px;
-  border-radius: var(--radius-control, 6px);
+  min-height: 44px;
+  border-radius: var(--radius-control, 0);
   background: var(--accent-cta);
   color: var(--accent-cta-ink);
-  font-size: 0.8125rem;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.875rem;
   font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
   border: var(--border-width, 1px) solid color-mix(in srgb, var(--accent-cta) 72%, #0F1419);
   cursor: pointer;
   touch-action: manipulation;
@@ -679,11 +691,11 @@
   align-items: center;
   gap: 6px;
   padding-right: 4px;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.625rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .setupChipMode {
@@ -762,8 +774,8 @@
 }
 
 .actionBarAdjust .actionBarBtnLabel {
-  font-size: 0.625rem;
-  letter-spacing: 0.04em;
+  font-size: 0.75rem;
+  letter-spacing: 0;
   max-width: none;
 }
 
@@ -774,11 +786,11 @@
 }
 
 .actionBarBtnLabel {
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.5625rem;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   line-height: 1.2;
   max-width: 100%;
   overflow: hidden;
@@ -819,8 +831,8 @@
 }
 
 .actionBarUploadPrimary .actionBarBtnLabel {
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
+  font-size: 0.875rem;
+  letter-spacing: 0;
   max-width: none;
   text-overflow: clip;
 }
@@ -974,10 +986,10 @@
   border-right: 3px solid var(--accent-warn);
   background: color-mix(in srgb, var(--tool-panel) 92%, transparent);
   color: var(--tool-text-muted);
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.625rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0;
   line-height: 1.3;
   text-align: right;
   text-decoration: none;
@@ -1002,11 +1014,11 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--tool-text);
   min-width: 0;
 }
@@ -1072,17 +1084,18 @@
 
 .setupSectionLabel {
   margin: 0;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.625rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--tool-text-muted);
 }
 
 .setupSectionHint {
   margin: 0;
-  font-size: 0.75rem;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.8125rem;
   line-height: 1.45;
   color: var(--tool-text-muted);
 }
@@ -1101,11 +1114,11 @@
   border: var(--border-width, 1px) solid var(--tool-border);
   background: transparent;
   color: var(--tool-text-muted);
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
   cursor: pointer;
   touch-action: manipulation;
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -1150,7 +1163,7 @@
 }
 
 .adjustSheet .filterModeDockHint {
-  font-size: 0.625rem;
+  font-size: 0.8125rem;
   line-height: 1.35;
 }
 
@@ -1164,7 +1177,7 @@
 }
 
 .adjustSheet .controlHeader {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
 
 .adjustSheet .mapRow {
@@ -1179,17 +1192,17 @@
 
 .adjustSheet .mapLegend {
   gap: 4px;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
 }
 
 /* Desktop: setup as anchored popover near chip; adjust stays bottom sheet */
 @media (min-width: 960px) {
   .setupChipMeta {
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
   }
 
   .actionBarBtnLabel {
-    font-size: 0.625rem;
+    font-size: 0.75rem;
   }
 
   .setupSheet {
@@ -1279,16 +1292,16 @@
 .gradePillLabel {
   font-family: var(--font-mono, ui-monospace, monospace);
   font-weight: 700;
-  font-size: 0.9375rem;
+  font-size: 1rem; /* metric readout */
   line-height: 1;
   color: var(--zone-color);
   font-variant-numeric: tabular-nums;
 }
 .gradePillSub {
-  font-size: 0.6875rem;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--tool-text-muted);
   min-width: 0;
   overflow: hidden;
@@ -1302,7 +1315,7 @@
   margin-top: 0;
   padding: 0;
   border-left: none;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-family: var(--font-mono, ui-monospace, monospace);
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
@@ -1380,8 +1393,11 @@
   border: none;
   border-left: 3px solid var(--accent-secondary);
   color: var(--tool-text);
+  font-family: var(--font-sans, system-ui, sans-serif);
   font-weight: 600;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  text-transform: none;
   cursor: pointer;
   touch-action: manipulation;
 }
@@ -1400,10 +1416,10 @@
 
 .gradingCompanyToggleBadge {
   font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.6875rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: none;
   color: var(--tool-text);
   flex-shrink: 0;
 }
@@ -1413,11 +1429,11 @@
 }
 
 .gradingCompanyToggleLabel {
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.5625rem;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--tool-text-muted);
   max-width: 120px;
   overflow: hidden;
@@ -1492,11 +1508,11 @@
   border-bottom: var(--border-width, 1px) solid var(--tool-border);
   background: transparent;
   color: var(--tool-text-muted);
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
   cursor: pointer;
   touch-action: manipulation;
   transition: background-color 0.15s ease, color 0.15s ease;
@@ -1537,8 +1553,8 @@
   padding: 6px 10px;
   border-top: var(--border-width, 1px) solid var(--tool-border);
   background: var(--tool-panel);
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.6875rem;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.875rem;
   line-height: 1.35;
 }
 .verdictStrip[data-verdict='regradeCandidate'] { border-left: 3px solid var(--accent-success); }
@@ -1552,9 +1568,9 @@
   max-width: 100%;
 }
 .verdictLabel {
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--tool-text);
 }
 .verdictHint {
@@ -1566,10 +1582,10 @@
   padding: 6px 10px;
   border-top: var(--border-width, 1px) solid var(--tool-border);
   background: var(--tool-panel);
-  font-size: 0.625rem;
+  font-size: 0.875rem;
   line-height: 1.4;
   color: var(--tool-text-muted);
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--font-sans, system-ui, sans-serif);
 }
 
 .photoModeBar {
@@ -1590,11 +1606,11 @@
   border-right: var(--border-width, 1px) solid var(--tool-border);
   background: transparent;
   color: var(--tool-text-muted);
-  font-size: 0.6875rem;
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.8125rem;
+  font-family: var(--font-sans, system-ui, sans-serif);
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   cursor: pointer;
   touch-action: manipulation;
   white-space: nowrap;
@@ -1722,7 +1738,7 @@
   border: none;
   background: transparent;
   color: var(--tool-text);
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--font-sans, system-ui, sans-serif);
   font-size: 1.0625rem;
   font-weight: 700;
   line-height: 1;
@@ -1753,9 +1769,9 @@
   border-left: var(--border-width, 1px) solid var(--tool-border);
   border-right: var(--border-width, 1px) solid var(--tool-border);
   font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   color: var(--tool-text);
   font-variant-numeric: tabular-nums;
 }
@@ -1787,10 +1803,11 @@
   border-radius: 0;
   background: transparent;
   color: var(--tool-text-muted);
-  font-size: 0.75rem;
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.8125rem;
+  font-family: var(--font-sans, system-ui, sans-serif);
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
+  text-transform: none;
   cursor: pointer;
   touch-action: manipulation;
   transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
@@ -1849,17 +1866,18 @@
 
 .filterModeDockLabel {
   margin: 0;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.6875rem;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--tool-text-muted);
 }
 
 .filterModeDockHint {
   margin: 0;
-  font-size: 0.6875rem;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.8125rem;
   line-height: 1.45;
   color: var(--tool-text-muted);
 }
@@ -1895,7 +1913,7 @@
   border-right: var(--border-width, 1px) solid var(--tool-border);
   border-bottom: var(--border-width, 1px) solid var(--tool-border);
   border-radius: 0;
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   background: transparent;
 }
 
@@ -2074,6 +2092,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  font-family: var(--font-sans, system-ui, sans-serif);
   font-size: 0.8125rem;
   color: var(--tool-text);
 }
@@ -2090,7 +2109,7 @@
   border-radius: 0;
   border: var(--border-width, 1px) solid var(--tool-border);
   font-weight: 600;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-family: var(--font-mono, ui-monospace, monospace);
   font-variant-numeric: tabular-nums;
   color: var(--tool-text);
@@ -2149,7 +2168,8 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 0.75rem;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.8125rem;
   color: var(--tool-text-muted);
   line-height: 1.35;
 }
@@ -2222,8 +2242,8 @@
 @media (max-width: 989px) and (min-width: 769px) {
   .toolInstrumentLabel {
     padding: 0 10px;
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
+    font-size: 0.8125rem;
+    letter-spacing: 0;
     max-width: 34%;
   }
 
@@ -2232,16 +2252,16 @@
   }
 
   .gradePillLabel {
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
   }
 
   .gradePillSub {
-    font-size: 0.625rem;
-    letter-spacing: 0.06em;
+    font-size: 0.75rem;
+    letter-spacing: 0;
   }
 
   .gradePillRatios {
-    font-size: 0.6875rem;
+    font-size: 0.875rem;
   }
 
   .gradePillRatios span {
@@ -2250,10 +2270,6 @@
 }
 
 @media (max-width: 768px) {
-  .wrapper {
-    padding: 0;
-  }
-
   .toolInstrument {
     margin-bottom: 8px;
   }
@@ -2268,8 +2284,8 @@
     width: auto;
     max-width: min(42vw, 11rem);
     padding: 0 8px;
-    font-size: 0.6875rem;
-    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    letter-spacing: 0;
     border-right: var(--border-width, 1px) solid var(--tool-border);
     border-bottom: none;
     line-height: 1.2;
@@ -2304,16 +2320,16 @@
   }
 
   .gradePillLabel {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
 
   .gradePillSub {
-    font-size: 0.5625rem;
-    letter-spacing: 0.05em;
+    font-size: 0.75rem;
+    letter-spacing: 0;
   }
 
   .gradePillRatios {
-    font-size: 0.625rem;
+    font-size: 0.75rem;
   }
 
   .gradePillRatios span {
@@ -2358,8 +2374,8 @@
   }
 
   .setupChipMeta {
-    font-size: 0.5625rem;
-    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    letter-spacing: 0;
     gap: 4px;
     padding-right: 2px;
   }
@@ -2381,7 +2397,7 @@
     min-height: 44px;
     min-width: 44px;
     padding: 8px 10px;
-    font-size: 0.5625rem;
+    font-size: 0.75rem;
   }
 
   .chevron {
@@ -2415,7 +2431,7 @@
   .gradingCompanyBtn {
     min-height: 44px;
     padding: 10px 12px;
-    font-size: 0.625rem;
+    font-size: 0.875rem;
   }
 
   .gradingCompanyToggle .chevron {
@@ -2440,7 +2456,7 @@
     min-height: 44px;
     min-width: 44px;
     padding: 8px 10px;
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     gap: 4px;
   }
 
@@ -2480,7 +2496,7 @@
   }
 
   .controlHeader {
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
   }
 
   .controlLabel svg {
@@ -2490,7 +2506,7 @@
 
   .sliderValue {
     padding: 1px 6px;
-    font-size: 0.6875rem;
+    font-size: 0.875rem;
   }
 
   /* Compact thumbs — 44px made zoom/rotate/tilt rows feel oversized */
@@ -2534,7 +2550,7 @@
 
   .adjustSheet .filterModeBarLabeled .filterModeBtn,
   .adjustSheet .filterModeBarLabeled .guideModeBtn {
-    min-height: 40px;
+    min-height: 44px;
     padding: 6px 4px;
     flex-direction: column;
     justify-content: center;
@@ -2542,7 +2558,7 @@
     gap: 4px;
     border-right: var(--border-width, 1px) solid var(--tool-border);
     border-bottom: none;
-    font-size: 0.5625rem;
+    font-size: 0.75rem;
   }
 
   .adjustSheet .filterModeBarLabeled .filterModeBtn:nth-child(2n),
@@ -2571,7 +2587,7 @@
 
   .rateChipLink {
     padding: 7px 8px;
-    font-size: 0.5625rem;
+    font-size: 0.75rem;
   }
 
   .emptyState {
@@ -2589,11 +2605,11 @@
   }
 
   .emptyTitle {
-    font-size: 0.875rem;
+    font-size: 1rem;
   }
 
   .emptyHint {
-    font-size: 0.6875rem;
+    font-size: 0.875rem;
   }
 
   .emptyUploadCta {
@@ -2606,7 +2622,7 @@
   .toolInstrumentLabel {
     max-width: min(36vw, 8.5rem);
     padding: 0 6px;
-    font-size: 0.625rem;
+    font-size: 0.75rem; /* dense chrome; ellipsis */
   }
 
   .gradePillMain {
@@ -2622,12 +2638,12 @@
   }
 
   .gradePillLabel {
-    font-size: 0.6875rem;
+    font-size: 0.875rem;
   }
 
   .gradePillRatios span {
     padding: 2px 5px;
-    font-size: 0.5625rem;
+    font-size: 0.75rem;
   }
 
   .workspaceShell {
@@ -2659,8 +2675,8 @@
 
   .guideModeBtnLabel {
     display: inline;
-    font-size: 0.5625rem;
-    letter-spacing: 0.02em;
+    font-size: 0.75rem;
+    letter-spacing: 0;
   }
 }
 
@@ -2693,7 +2709,7 @@
   }
 
   .guideModeBtnLabel {
-    font-size: 0.5rem;
+    font-size: 0.75rem;
   }
 }
 
@@ -2702,6 +2718,8 @@
   width: 100%;
   box-sizing: border-box;
   color: var(--text-primary);
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 1.0625rem; /* 17px body */
   line-height: 1.65;
   min-width: 0;
   border-top: var(--border-width, 1px) solid var(--border-default);
@@ -2709,7 +2727,7 @@
 
 .contentInner {
   width: 100%;
-  max-width: 1320px;
+  max-width: 1080px; /* tools/docs max — style.md §2.4 */
   margin: 0 auto;
   padding: clamp(32px, 5vw, 48px) var(--space-page-x, clamp(16px, 4vw, 24px)) 80px;
   box-sizing: border-box;
@@ -2724,7 +2742,7 @@
 .contentTerminal {
   margin-top: 20px;
   max-width: 28rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 
 .contentSectionHeader {
@@ -2754,20 +2772,22 @@
 
 .contentH1 {
   font-family: var(--font-display, inherit);
-  font-size: clamp(1.6rem, 4vw, 2.35rem);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
   font-weight: 800;
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
   color: var(--text-primary);
   text-wrap: balance;
   margin: 0 0 14px;
 }
 
 .contentLead {
-  font-size: 1.05rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
   color: var(--text-secondary);
   text-wrap: pretty;
   margin: 0;
+  max-width: 65ch;
 }
 
 .contentSection {
@@ -2793,21 +2813,21 @@
 }
 .slabStepIndex {
   font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--accent-warn);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
   padding-top: 2px;
 }
 .slabStepTitle {
-  font-size: 1rem;
-  font-weight: 700;
+  font-size: 1.0625rem;
+  font-weight: 600;
   margin: 0 0 6px;
   color: var(--text-primary);
 }
 .slabStepItem .contentP {
   margin: 0;
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
 }
 
 .contentSpecSection {
@@ -2834,7 +2854,7 @@
 
 .contentH2 {
   font-family: var(--font-display, inherit);
-  font-size: clamp(1.3rem, 3vw, 1.6rem);
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
   font-weight: 700;
   color: var(--text-primary);
   text-wrap: balance;
@@ -2857,12 +2877,16 @@
 
 .contentP {
   margin: 0 0 16px;
+  font-size: 1.0625rem;
+  line-height: 1.65;
   color: var(--text-secondary);
+  max-width: 65ch;
 }
 
 .contentNote {
   margin: 14px 0 0;
   font-size: 0.875rem;
+  line-height: 1.5;
   color: var(--text-muted);
 }
 
@@ -2883,11 +2907,11 @@
 
 .referenceSubheading {
   margin: 24px 0 10px;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.6875rem;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--text-muted);
 }
 
@@ -2913,7 +2937,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 12px 14px;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.4;
   color: var(--text-secondary);
   text-decoration: none;
@@ -2946,8 +2970,8 @@
 /* ---------- Follow CTA (strip + panel) ---------- */
 .followStripWrap {
   width: 100%;
-  max-width: 1320px;
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
   padding: 0 var(--space-page-x, clamp(16px, 4vw, 24px));
   box-sizing: border-box;
 }
@@ -2973,18 +2997,18 @@
 }
 
 .followStripBadge {
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.6875rem;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--text-muted);
 }
 
 .followStripHandle {
   font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.8125rem;
-  letter-spacing: 0.04em;
+  font-size: 0.875rem;
+  letter-spacing: 0;
   color: var(--text-primary);
   white-space: nowrap;
 }
@@ -3010,11 +3034,11 @@
   background: var(--surface-raised);
   color: var(--text-primary);
   text-decoration: none;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.6875rem;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -3102,11 +3126,11 @@
   border: none;
   background: none;
   color: var(--accent-warn);
-  font-size: 0.75rem;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .howToBadge::before {
@@ -3133,10 +3157,10 @@
 
 .howToLiveStatus {
   margin: 8px 0 0;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.75rem;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   color: var(--accent-warn);
 }
 
@@ -3161,7 +3185,7 @@
   border: var(--border-width, 1px) solid color-mix(in srgb, var(--step-accent) 45%, var(--border-default));
   background: var(--surface-panel);
   color: var(--step-accent);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-family: var(--font-mono, ui-monospace, monospace);
   font-weight: 700;
   animation: stepFadeUp 0.55s ease both;
@@ -3299,15 +3323,15 @@
 
 .stepChip {
   padding: 4px 10px;
-  border-radius: 4px;
+  border-radius: 0;
   border: 1px solid var(--border-default);
   background: var(--surface-panel);
   color: var(--text-muted);
-  font-size: 0.75rem;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
   white-space: nowrap;
 }
 
@@ -3462,7 +3486,7 @@
   border-radius: 0;
   background: color-mix(in srgb, var(--accent-success) 12%, var(--tool-bg));
   border: var(--border-width, 1px) solid color-mix(in srgb, var(--accent-success) 28%, var(--tool-border));
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   font-family: var(--font-mono, ui-monospace, monospace);
   font-variant-numeric: tabular-nums;
@@ -3483,7 +3507,7 @@
 
 .stepTitle {
   margin: 0 0 8px;
-  font-size: 1.02rem;
+  font-size: 1.0625rem;
   font-weight: 600;
   line-height: 1.3;
   color: var(--text-primary);
@@ -3493,7 +3517,7 @@
 .stepBody {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 0.92rem;
+  font-size: 1.0625rem;
   line-height: 1.65;
 }
 
@@ -3606,7 +3630,7 @@
 .gradeTable {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.95rem;
+  font-size: 1rem;
   min-width: 420px;
 }
 
@@ -3620,11 +3644,11 @@
 .gradeTable thead th {
   background: var(--surface-raised);
   color: var(--text-muted);
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.75rem;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   white-space: nowrap;
 }
 
@@ -3679,11 +3703,11 @@
   border: none;
   background: none;
   color: var(--accent-warn);
-  font-size: 0.75rem;
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .faqBadge::before {
@@ -3732,11 +3756,11 @@
 
 .faqStatLabel {
   max-width: 110px;
-  font-size: 0.75rem;
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.875rem;
+  font-family: var(--font-sans, system-ui, sans-serif);
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--text-muted);
   line-height: 1.35;
 }
@@ -3826,9 +3850,9 @@
   width: 28px;
   margin-top: 2px;
   font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
   color: var(--text-muted);
   transition: color 0.35s ease, transform 0.35s ease;
 }
@@ -3841,7 +3865,7 @@
 .faqQuestion {
   flex: 1;
   min-width: 0;
-  font-size: 0.96rem;
+  font-size: 1.0625rem;
   font-weight: 600;
   line-height: 1.45;
   color: var(--text-primary);
@@ -3941,8 +3965,8 @@
   margin: 0;
   padding-bottom: 2px;
   color: var(--text-secondary);
-  font-size: 0.9375rem;
-  line-height: 1.7;
+  font-size: 1.0625rem;
+  line-height: 1.65;
 }
 
 @keyframes faqFadeUp {

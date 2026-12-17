@@ -1,22 +1,17 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { changeOwnOpsPassword, fetchGradingOpsMe, type GradingOpsUser } from '@/lib/grading/admin-api';
+import React, { useState } from 'react';
+import { changeOwnOpsPassword } from '@/lib/grading/admin-api';
+import { useOpsMe } from '../components/OpsMeContext';
 
 export default function AccountAdminClient() {
-  const [me, setMe] = useState<GradingOpsUser | null>(null);
+  const me = useOpsMe();
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    void fetchGradingOpsMe()
-      .then(setMe)
-      .catch((e) => setError(e instanceof Error ? e.message : String(e)));
-  }, []);
 
   const onSubmit = async () => {
     setError('');

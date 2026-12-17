@@ -105,8 +105,8 @@ function HowToSteps({
       aria-labelledby="how-to-use"
     >
       <div className={styles.howToInstrumentHeader}>
-        <span className="font-mono text-xs text-text-muted uppercase tracking-wider">{badge}</span>
-        <span className="font-mono text-xs text-text-secondary font-tabular tracking-widest">
+        <span className="font-sans text-sm font-semibold text-text-muted normal-case tracking-normal">{badge}</span>
+        <span className="font-mono text-sm text-text-secondary font-tabular tracking-normal">
           {String(steps.length).padStart(2, '0')} steps
         </span>
       </div>
@@ -210,8 +210,8 @@ function CenteringReferences({
       aria-labelledby="centering-references"
     >
       <div className={styles.contentSectionHeader}>
-        <span className="font-mono text-xs text-text-muted uppercase tracking-wider">Sources</span>
-        <span className="font-mono text-xs text-accent-link uppercase tracking-wider">Links</span>
+        <span className="font-sans text-sm font-semibold text-text-muted normal-case tracking-normal">Sources</span>
+        <span className="font-sans text-sm font-semibold text-accent-link normal-case tracking-normal">Links</span>
       </div>
       <div className={styles.contentSectionBody}>
         <h2 id="centering-references" className={styles.contentH2}>{title}</h2>
@@ -286,8 +286,8 @@ export default function CenteringContent() {
 
       <section className={`panel p-0 overflow-hidden border-l-[3px] border-l-accent-secondary ${styles.contentSpecSection}`} aria-labelledby="psa-requirements">
         <div className={styles.contentSectionHeader}>
-          <span className="font-mono text-xs text-text-muted uppercase tracking-wider">PSA Spec</span>
-          <span className="font-mono text-xs text-accent-warn uppercase tracking-wider">Reference</span>
+          <span className="font-sans text-sm font-semibold text-text-muted normal-case tracking-normal">PSA Spec</span>
+          <span className="font-sans text-sm font-semibold text-accent-warn normal-case tracking-normal">Reference</span>
         </div>
         <div className={styles.contentSectionBody}>
         <h2 id="psa-requirements" className={styles.contentH2}>{c.psaRequirementsTitle}</h2>
@@ -332,8 +332,8 @@ export default function CenteringContent() {
 
       <section className={`panel p-0 overflow-hidden border-l-[3px] border-l-accent-warn ${styles.contentSpecSection}`} aria-labelledby="slab-workflow">
         <div className={styles.contentSectionHeader}>
-          <span className="font-mono text-xs text-text-muted uppercase tracking-wider">Slab Photo</span>
-          <span className="font-mono text-xs text-accent-warn uppercase tracking-wider">Workflow</span>
+          <span className="font-sans text-sm font-semibold text-text-muted normal-case tracking-normal">Slab Photo</span>
+          <span className="font-sans text-sm font-semibold text-accent-warn normal-case tracking-normal">Workflow</span>
         </div>
         <div className={styles.contentSectionBody}>
           <h2 id="slab-workflow" className={styles.contentH2}>{c.slabWorkflowTitle}</h2>

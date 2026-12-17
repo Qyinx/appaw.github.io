@@ -75,8 +75,8 @@ export default function CenteringFollowCta({ variant }: CenteringFollowCtaProps)
       aria-labelledby="centering-follow"
     >
       <div className={styles.contentSectionHeader}>
-        <span className="font-mono text-xs text-text-muted uppercase tracking-wider">{f.panelBadge}</span>
-        <span className="font-mono text-xs text-accent-secondary uppercase tracking-wider">{f.panelMeta}</span>
+        <span className="font-sans text-sm font-semibold text-text-muted normal-case tracking-normal">{f.panelBadge}</span>
+        <span className="font-sans text-sm font-semibold text-accent-secondary normal-case tracking-normal">{f.panelMeta}</span>
       </div>
       <div className={styles.contentSectionBody}>
         <h2 id="centering-follow" className={styles.contentH2}>

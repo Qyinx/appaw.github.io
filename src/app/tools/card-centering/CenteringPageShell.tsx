@@ -25,7 +25,8 @@ function CenteringWorkspaceChrome() {
   const fmt = (n?: number) => (typeof n === 'number' ? n.toFixed(1) : '—');
 
   useSubHeader({
-    contentWidth: 'page',
+    contentWidth: 'full',
+    variant: 'tool',
     content: (
       <div className="centering-subheader">
         <p className="centering-subheader__title">{tool.workspaceHeading}</p>

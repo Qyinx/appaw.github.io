@@ -4208,6 +4208,11 @@ main {
   scrollbar-width: thin;
 }
 
+/* Centering tool: sheet full-bleed; gutters only on inner content */
+.site-subheader:has(.centering-subheader) {
+  padding-inline: 0;
+}
+
 .site-subheader:has(.centering-subheader) .site-subheader__content {
   padding-block: 0.2rem;
 }
@@ -4225,11 +4230,11 @@ main {
   flex: 1 1 auto;
   min-width: 0;
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--accent-primary);
   line-height: 1.2;
   white-space: nowrap;
@@ -4262,20 +4267,20 @@ main {
 }
 
 .centering-subheader__kicker {
-  font-family: var(--font-mono);
-  font-size: 0.5625rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--text-muted);
   line-height: 1;
 }
 
 .centering-subheader__grade-value {
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--accent-primary);
   line-height: 1.15;
   white-space: nowrap;
@@ -4326,19 +4331,19 @@ main {
 }
 
 .centering-subheader__axis-key {
-  font-family: var(--font-mono);
-  font-size: 0.5625rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--text-muted);
   line-height: 1.2;
 }
 
 .centering-subheader__axis-val {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
   color: var(--text-primary);
   line-height: 1.2;
   white-space: nowrap;
@@ -4351,9 +4356,9 @@ main {
 
 .centering-subheader__hint {
   max-width: 22rem;
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.06em;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
   color: var(--text-secondary);
   line-height: 1.3;
 }
@@ -4367,11 +4372,18 @@ main {
 .site-subheader--tool {
   color: var(--tool-text);
   box-shadow: none;
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--font-sans, system-ui, sans-serif);
   color-scheme: dark;
   /* Grade pill portals here — forest --accent-success (#1F7A45) vanishes on charcoal. */
   --accent-success: var(--tool-success, #5FD68A);
   --accent-secondary: var(--tool-text);
+  /* Remap light sheet text tokens so centering readout stays legible on charcoal */
+  --text-primary: var(--tool-text);
+  --text-secondary: var(--tool-text-muted);
+  --text-muted: var(--tool-text-muted);
+  --color-text-primary: var(--tool-text);
+  --color-text-secondary: var(--tool-text-muted);
+  --color-text-muted: var(--tool-text-muted);
 }
 
 .site-subheader--tool > * {

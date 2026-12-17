@@ -26,15 +26,18 @@ export default function UsersAdminClient() {
     assignedPartnerIds: [] as string[],
   });
 
-  const reload = useCallback(async () => {
-    const [u, p] = await Promise.all([listOpsUsersAdmin(), listOpsPartnersAdmin()]);
-    setUsers(u);
-    setPartners(p.filter((x) => x.isActive));
+  const reloadUsers = useCallback(async () => {
+    setUsers(await listOpsUsersAdmin());
   }, []);
 
   useEffect(() => {
-    void reload().catch((e) => setError(e instanceof Error ? e.message : String(e)));
-  }, [reload]);
+    void Promise.all([listOpsUsersAdmin(), listOpsPartnersAdmin()])
+      .then(([u, p]) => {
+        setUsers(u);
+        setPartners(p.filter((x) => x.isActive));
+      })
+      .catch((e) => setError(e instanceof Error ? e.message : String(e)));
+  }, []);
 
   const togglePartner = (id: string) => {
     setForm((f) => ({
@@ -63,7 +66,7 @@ export default function UsersAdminClient() {
         password: '',
         assignedPartnerIds: [],
       });
-      await reload();
+      await reloadUsers();
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -76,7 +79,7 @@ export default function UsersAdminClient() {
     setError('');
     try {
       await updateOpsUser(user.id, { isActive: !user.isActive });
-      await reload();
+      await reloadUsers();
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -89,7 +92,7 @@ export default function UsersAdminClient() {
     setError('');
     try {
       await updateOpsUser(user.id, { role });
-      await reload();
+      await reloadUsers();
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -105,7 +108,7 @@ export default function UsersAdminClient() {
     setError('');
     try {
       await updateOpsUser(user.id, { assignedPartnerIds: next });
-      await reload();
+      await reloadUsers();
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {

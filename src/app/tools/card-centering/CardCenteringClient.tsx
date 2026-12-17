@@ -1517,13 +1517,13 @@ export default function CardCenteringClient() {
 
     function drawLabel(x: number, y: number, text: string, color: string) {
       ctx.save();
-      ctx.font = '600 12px var(--font-sans, ui-sans-serif, system-ui, sans-serif)';
+      ctx.font = '600 14px var(--font-sans, ui-sans-serif, system-ui, sans-serif)';
       const dotR = 3;
       const gap = 6;
       const padX = 8;
       const tw = ctx.measureText(text).width;
       const w = tw + padX * 2 + dotR * 2 + gap;
-      const h = 18;
+      const h = 22;
       const ly = y - h - 7;
 
       roundRectPath(x, ly, w, h, 9);
@@ -2221,7 +2221,7 @@ export default function CardCenteringClient() {
           lctx.restore();
         } else {
           lctx.fillStyle = 'rgba(255,255,255,0.25)';
-          lctx.font = '600 12px var(--font-sans, ui-sans-serif, system-ui, sans-serif)';
+          lctx.font = '600 14px var(--font-sans, ui-sans-serif, system-ui, sans-serif)';
           lctx.textAlign = 'center';
           lctx.textBaseline = 'middle';
           lctx.fillText(toolLabelsRef.current.noImage, R, R);

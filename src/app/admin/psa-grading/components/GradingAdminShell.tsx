@@ -10,6 +10,7 @@ import {
   type GradingOpsUser,
   logoutGradingOps,
 } from '@/lib/grading/admin-api';
+import { OpsMeProvider } from './OpsMeContext';
 
 type Props = {
   children: React.ReactNode;
@@ -167,15 +168,17 @@ export default function GradingAdminShell({ children }: Props) {
   }
 
   return (
-    <div className="min-h-dvh bg-surface-bg text-text-primary overflow-x-hidden">
-      <div className="w-full max-w-none min-w-0 px-[var(--space-page-x)] py-6">
-        {loadError && (
-          <p className="text-accent-danger text-sm mb-4" role="alert">
-            {loadError}
-          </p>
-        )}
-        {body}
+    <OpsMeProvider me={me}>
+      <div className="min-h-dvh bg-surface-bg text-text-primary overflow-x-hidden">
+        <div className="w-full max-w-none min-w-0 px-[var(--space-page-x)] py-6">
+          {loadError && (
+            <p className="text-accent-danger text-sm mb-4" role="alert">
+              {loadError}
+            </p>
+          )}
+          {body}
+        </div>
       </div>
-    </div>
+    </OpsMeProvider>
   );
 }
