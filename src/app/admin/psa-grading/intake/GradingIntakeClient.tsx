@@ -13,7 +13,7 @@ import {
 } from '@/lib/grading/admin-api';
 import type { AdminBatch, AdminGradingCustomer, AdminIntakeItemDraft } from '@/lib/grading/admin-types';
 import { parseServicePlanLabel } from '@/lib/grading/admin-types';
-import { parseCostInput, sortBatchesByStage } from '@/lib/grading/admin-utils';
+import { paidToggleFields, parseCostInput, sortBatchesByStage } from '@/lib/grading/admin-utils';
 import { isValidBatchReferenceCode } from '@/lib/grading/batch-reference-code';
 import { formatHkd } from '@/lib/grading/admin-format';
 import { getPsaDefaultTotalCost } from '@/lib/grading/psa-pricing';
@@ -21,6 +21,8 @@ import { isReholderPlan } from '@/lib/grading/plan-accent';
 import { compressImage } from '@/lib/compress-image';
 import BatchReferencePicker from '../components/BatchReferencePicker';
 import OpsChip from '../components/OpsChip';
+import { useOpsMe } from '../components/OpsMeContext';
+import { filterIntakeItemDraft, opsCapabilities } from '@/lib/grading/ops-capabilities';
 
 const CUSTOMER_SEARCH_DEBOUNCE_MS = 350;
 const FLASH_MS = 650;
@@ -92,6 +94,8 @@ function namedDraftCard(
 
 export default function GradingIntakeClient() {
   const router = useRouter();
+  const me = useOpsMe();
+  const caps = useMemo(() => opsCapabilities(me), [me]);
   const searchParams = useSearchParams();
   const batchFromQuery = (searchParams.get('batch') ?? '').trim().toUpperCase();
   const [batchReferenceCode, setBatchReferenceCode] = useState(batchFromQuery);
@@ -425,15 +429,20 @@ export default function GradingIntakeClient() {
         batchReferenceCode: batchReferenceCode.trim().toUpperCase(),
         customerName: customerName.trim(),
         phoneNumber: phoneNumber.trim(),
-        items: cardsToSubmit.map((card) => ({
-          cardName: card.cardName.trim(),
-          certNumber: card.certNumber?.trim() || null,
-          grade: card.grade?.trim() || null,
-          isPaid: card.isPaid,
-          totalCost: card.totalCost,
-          receivedCost: card.receivedCost,
-          psaUpgraded: card.psaUpgraded,
-        })),
+        items: cardsToSubmit.map((card) =>
+          filterIntakeItemDraft(
+            {
+              cardName: card.cardName.trim(),
+              certNumber: card.certNumber?.trim() || null,
+              grade: card.grade?.trim() || null,
+              isPaid: card.isPaid,
+              totalCost: card.totalCost,
+              receivedCost: card.receivedCost,
+              psaUpgraded: card.psaUpgraded,
+            },
+            caps,
+          ),
+        ),
       });
       const photoFailures: string[] = [];
       const createdItems = result.items ?? [];
@@ -729,7 +738,7 @@ export default function GradingIntakeClient() {
               id={totalId}
               type="number"
               min={0}
-              disabled={loading}
+              disabled={loading || !caps.canWritePrice}
               value={draft.totalCost ?? ''}
               onChange={(e) => {
                 totalTouchedRef.current = true;
@@ -746,7 +755,7 @@ export default function GradingIntakeClient() {
               id={receivedId}
               type="number"
               min={0}
-              disabled={loading}
+              disabled={loading || !caps.canWritePayment}
               value={draft.receivedCost ?? ''}
               onChange={(e) =>
                 setDraft((prev) => ({ ...prev, receivedCost: parseCostInput(e.target.value) }))
@@ -763,13 +772,12 @@ export default function GradingIntakeClient() {
               mode="toggle"
               size="md"
               pressed={draft.isPaid}
-              disabled={loading}
+              disabled={loading || !caps.canWritePayment}
               label="Paid"
               onToggle={(next) =>
                 setDraft((prev) => ({
                   ...prev,
-                  isPaid: next,
-                  receivedCost: next && prev.totalCost != null ? prev.totalCost : prev.receivedCost,
+                  ...paidToggleFields(next, prev.totalCost, prev.receivedCost),
                 }))
               }
             />

@@ -17,6 +17,7 @@ import type { AdminBatch, AdminCustomerOrder, AdminPaymentSummary } from '@/lib/
 import {
   approximateThroughputMonths,
   stageHistogram,
+  unsettledCountSplit,
   unsettledMoneySplit,
 } from '@/lib/grading/admin-dashboard-stats';
 
@@ -24,6 +25,8 @@ type Props = {
   batches: AdminBatch[];
   orders: AdminCustomerOrder[];
   paymentMap: Record<string, AdminPaymentSummary>;
+  /** false = grader: unpaid order/card counts instead of HKD. */
+  showMoneyAmounts?: boolean;
 };
 
 const AXIS = { fill: 'var(--color-text-muted)', fontSize: 11 };
@@ -58,10 +61,19 @@ function ChartPanel({
   );
 }
 
-export default function DashboardCharts({ batches, orders, paymentMap }: Props) {
+export default function DashboardCharts({
+  batches,
+  orders,
+  paymentMap,
+  showMoneyAmounts = true,
+}: Props) {
   const stageData = useMemo(() => stageHistogram(batches), [batches]);
   const money = useMemo(
     () => unsettledMoneySplit(orders, batches, paymentMap),
+    [orders, batches, paymentMap],
+  );
+  const counts = useMemo(
+    () => unsettledCountSplit(orders, batches, paymentMap),
     [orders, batches, paymentMap],
   );
   const moneyData = useMemo(
@@ -70,6 +82,21 @@ export default function DashboardCharts({ batches, orders, paymentMap }: Props) 
       { key: 'At pickup', amount: money.unsettledAtPickupHkd },
     ],
     [money],
+  );
+  const unpaidCountData = useMemo(
+    () => [
+      {
+        key: 'Pre-pickup',
+        orders: counts.unpaidPrePickupOrders,
+        cards: counts.unpaidPrePickupCards,
+      },
+      {
+        key: 'At pickup',
+        orders: counts.unsettledAtPickupOrders,
+        cards: counts.unsettledAtPickupCards,
+      },
+    ],
+    [counts],
   );
   const throughput = useMemo(() => approximateThroughputMonths(orders), [orders]);
 
@@ -94,23 +121,42 @@ export default function DashboardCharts({ batches, orders, paymentMap }: Props) 
         </ResponsiveContainer>
       </ChartPanel>
 
-      <ChartPanel
-        title="Unsettled money"
-        subtitle="Outstanding HKD by unpaid-queue rules"
-      >
-        <ResponsiveContainer width="100%" height="100%" debounce={50}>
-          <BarChart data={moneyData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-            <CartesianGrid {...GRID} vertical={false} />
-            <XAxis dataKey="key" tick={AXIS} axisLine={false} tickLine={false} />
-            <YAxis tick={AXIS} axisLine={false} tickLine={false} width={44} />
-            <Tooltip
-              contentStyle={TOOLTIP_STYLE}
-              formatter={(value) => [`HKD ${Number(value ?? 0).toLocaleString()}`, 'Outstanding']}
-            />
-            <Bar dataKey="amount" fill="var(--color-accent-warn)" radius={[2, 2, 0, 0]} />
-          </BarChart>
-        </ResponsiveContainer>
-      </ChartPanel>
+      {showMoneyAmounts ? (
+        <ChartPanel
+          title="Unsettled money"
+          subtitle="Outstanding HKD by unpaid-queue rules"
+        >
+          <ResponsiveContainer width="100%" height="100%" debounce={50}>
+            <BarChart data={moneyData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+              <CartesianGrid {...GRID} vertical={false} />
+              <XAxis dataKey="key" tick={AXIS} axisLine={false} tickLine={false} />
+              <YAxis tick={AXIS} axisLine={false} tickLine={false} width={44} />
+              <Tooltip
+                contentStyle={TOOLTIP_STYLE}
+                formatter={(value) => [`HKD ${Number(value ?? 0).toLocaleString()}`, 'Outstanding']}
+              />
+              <Bar dataKey="amount" fill="var(--color-accent-warn)" radius={[2, 2, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </ChartPanel>
+      ) : (
+        <ChartPanel
+          title="Still unpaid"
+          subtitle="Orders / cards in unpaid queue (not HKD)"
+        >
+          <ResponsiveContainer width="100%" height="100%" debounce={50}>
+            <BarChart data={unpaidCountData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+              <CartesianGrid {...GRID} vertical={false} />
+              <XAxis dataKey="key" tick={AXIS} axisLine={false} tickLine={false} />
+              <YAxis allowDecimals={false} tick={AXIS} axisLine={false} tickLine={false} width={28} />
+              <Tooltip contentStyle={TOOLTIP_STYLE} />
+              <Legend wrapperStyle={{ fontSize: 12 }} />
+              <Bar dataKey="orders" name="Orders" fill="var(--color-accent-warn)" radius={[2, 2, 0, 0]} />
+              <Bar dataKey="cards" name="Cards" fill="var(--color-accent-brand)" radius={[2, 2, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </ChartPanel>
+      )}
 
       <ChartPanel
         title="Throughput (~6 mo)"

@@ -64,7 +64,7 @@
 | **檢視 Batch 列表與詳情** | ✅ 全部 | ✅ 授權範圍內 | ✅ 僅限所屬店鋪 | ❌ |
 | **入卡與調整卡片順序** | ✅ 全部 | ✅ 授權範圍內 | 👁️ 唯讀（視需求開放） | ❌ |
 | **錄入／修改卡片價錢** | ✅ 全部 | ✅ 授權範圍內 | 👁️ 唯讀（依第 3 節設定） | ❌ |
-| **檢視與更新客戶繳費狀態** | ✅ 全部 | ❌ | ✅ 僅限所屬店鋪 | 依第 3 節設定 |
+| **檢視與更新客戶繳費狀態** | ✅ 全部 | ✅ 授權範圍內（卡 paid／received；儀表板仍以未繳清單為主） | ✅ 僅限所屬店鋪 | 依第 3 節設定 |
 | **追蹤卡片鑑定進度** | ✅ 全部 | ✅ 授權範圍內 | ✅ 僅限所屬店鋪 | ✅ 僅限本人單號 |
 | **檢視操作日誌 (Audit Log)** | ✅ 全部 | ❌ | 👁️ 僅限所屬店鋪繳費紀錄 | ❌ |
 
@@ -158,7 +158,7 @@
   * 被停用（`is_active = false`）的帳號在下次請求時立即回傳 `403 Forbidden`。
 * **驗收標準**：
   * 未登入用戶呼叫任何後台 API 回傳 `401`。
-  * `grader` 呼叫「建立 Batch」或「更新繳費狀態」API 時，後端必須回傳 `403`。
+  * `grader` 呼叫「建立 Batch」API 時，後端必須回傳 `403`（繳費欄位 `isPaid`／`receivedCost` 允許 grader）。
   * `store_manager` 嘗試存取非自己所屬店鋪的 Batch 或客戶繳費資料時，後端必須回傳 `403` 或 `404`。
 
 ### 6.2 全權管理者模組 (`super_admin`)
@@ -218,16 +218,52 @@
 - [x] 實作全域總覽與關鍵 Audit Log 檢視頁面。
 
 ### Phase 4：鑑定者作業介面 (`grader`)
-- [ ] 實作授權範圍內的 Batch 切換與卡片列表 API。
-- [ ] 在現有入卡與卡片順序功能中整合 `price` 欄位與價錢驗證邏輯。
-- [ ] 實作「卡片價錢異動 -> 自動重算 `batch_customer_payments.total_amount`」的交易式更新（Database Transaction），並寫入 Audit Log。
+- [x] 實作授權範圍內的 Batch 切換與卡片列表 API。
+- [x] 在現有入卡與卡片順序功能中整合 `price` 欄位與價錢驗證邏輯。
+- [x] 實作「卡片價錢異動 -> 自動重算 `batch_customer_payments.total_amount`」的交易式更新（Database Transaction），並寫入 Audit Log。
+  - 註：無獨立 `batch_customer_payments` 表；應繳／已收由 order 下 `grading_submission_items` 加總推導；價錢異動寫入 `grading_audit_logs`。前端僅隱藏／唯讀非授權欄位，權限由後端 `PRICE_WRITE_ROLES` 強制。
 
 ### Phase 5：店鋪管理者作業介面 (`store_manager`)
-- [ ] 更新建立 Batch 表單與 API，強制校驗並綁定所屬 `store_id`。
-- [ ] 實作 Batch 內的「客戶繳費管理列表」API 與前端頁面（含狀態篩選、搜尋、彙總統計：總應收／已收／未收）。
-- [ ] 實作標記繳費狀態、實收金額、付款方式與備註功能，並寫入 Audit Log。
+- [x] 更新建立 Batch 表單與 API，強制校驗並綁定所屬 `store_id`。
+- [x] 實作 Batch 內的「客戶繳費管理列表」API 與前端頁面（含狀態篩選、搜尋、彙總統計：總應收／已收／未收）。
+- [x] 實作標記繳費狀態、實收金額、付款方式與備註功能，並寫入 Audit Log。
+  - 註：繳費狀態由卡片 rollup 推導（`unpaid|partial|paid`）；order 層可寫 `payment_method` / `payment_note` / `paid_at`（`PAYMENT_WRITE_ROLES`）。單店 manager 建立 Batch 時鎖定 partner。
 
 ### Phase 6：安全性與回歸測試 (Regression & Security Checklist)
-- [ ] **權限越權測試**：驗證 `grader` 無法呼叫建立 Batch / 改繳費 API；驗證 `store_manager` 無法讀取或修改其他店鋪資料。
-- [ ] **對帳一致性測試**：驗證鑑定者新增／修改／刪除卡片價錢後，店鋪管理者看到的客戶應繳總金額即時一致；且若客戶原本「已繳費」但鑑定者事後加價，介面能標示差額提醒補款。
+- [x] **權限越權測試**：驗證 `grader` 無法呼叫建立 Batch / 改繳費 API；驗證 `store_manager` 無法讀取或修改其他店鋪資料。
+- [x] **對帳一致性測試**：驗證鑑定者新增／修改／刪除卡片價錢後，店鋪管理者看到的客戶應繳總金額即時一致；且若客戶原本「已繳費」但鑑定者事後加價，介面能標示差額提醒補款。
 - [ ] **回歸測試**：驗證原有「每月建立 Batch」、「卡片順序錄入」與「客戶追蹤進度」三大核心流程無任何破壞。
+  - 自動化：`appaw.store.backend` → `tests/unit/gradingRbac.test.mjs`；前端 UI flags → `src/lib/grading/ops-capabilities.test.ts`。手動回歸仍建議跑一次。
+
+
+  ---
+
+## 8. 進階維護規格：Audit Log 180 天保留機制
+
+### Phase 7：Audit Log 自動清理與保留政策 (Retention Policy)
+
+#### 7.1 保留規則與設定
+* **保留天數**：最長保留 **180 天**（建議抽成環境變數 `AUDIT_LOG_RETENTION_DAYS`，預設值 `180`，方便日後調整）。
+* **清理基準**：以 `audit_logs.created_at` 為準，每日自動刪除早於「當前時間減去 180 天」的紀錄。
+* **資料影響範圍**：僅清理 `audit_logs` 操作歷史表，**嚴禁連動刪除** `batches`、`cards` 或 `batch_customer_payments` 等業務與財務紀錄。
+
+#### 7.2 資料庫效能優化
+- [x] 檢查 `audit_logs` 資料表，確保 `created_at` 欄位已建立索引（`idx_audit_logs_created_at`），避免資料量成長後每日刪除造成全表掃描與鎖表。
+  - 實作：`grading_audit_logs` + `idx_grading_audit_logs_created_at`（已存在於 schema／RBAC migration）。
+- [x] 若單次過期資料量較大，刪除邏輯應採**分批刪除**（例如每次刪除 1,000 筆直至清完），避免長時間佔用資料庫連線。
+
+#### 7.3 排程實作（請依專案目前架構擇一最適方案）
+- [x] 採 **方案 C 對應**：Cloudflare Workers Cron（`0 19 * * *` UTC = 03:00 HKT）+ `POST /grading/ops/cleanup-audit-logs`（`Authorization: Bearer <CRON_SECRET>`）。
+  - 不採 A（非 Postgres）／B（API 不在 Next／Vercel）。
+  - 變數：`AUDIT_LOG_RETENTION_DAYS`（預設 180）、`CRON_SECRET`（手動觸發）。
+  - 另擴 audit 寫入：`BATCH_CREATED`／`BATCH_UPDATED`／`BATCH_DELETED`／`CARD_CREATED`／`CARD_DELETED`。
+
+#### 7.4 後台介面與監控提示
+- [x] 在全權管理者（`super_admin`）的 Audit Log 檢視頁面頂部加上提示文案：「系統僅保留最近 180 天內的操作日誌，逾期紀錄將於每日自動清理。」
+- [x] 清理任務執行完成後，於伺服器日誌（Server Log）輸出執行時間、刪除筆數與執行耗時，方便追蹤排程是否正常運作。
+
+#### 7.5 驗收測試清單
+- [x] **邊界測試**：手動插入兩筆測試日誌（一筆 `created_at` 為 181 天前，一筆為 179 天前），觸發清理邏輯後，確認 181 天前的紀錄已被刪除，179 天前的紀錄完整保留。
+  - 自動化：`tests/unit/cleanupAuditLogs.test.mjs`
+- [x] **安全性測試**：不帶 `CRON_SECRET` 或帶錯誤密鑰呼叫清理 API，必須回傳 `401`。
+- [x] **冪等性測試**：連續觸發兩次清理任務，系統應正常回傳刪除 `0` 筆而不報錯。

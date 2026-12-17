@@ -74,6 +74,8 @@ export function filterUnpaidQueueOrders(
 
 export type DashboardKpis = {
   unpaidOrderCount: number;
+  /** Unpaid card lines across unpaid-queue orders (totalCount − paidCount). */
+  unpaidCardCount: number;
   outstandingHkd: number;
   recordingBatchCount: number;
   inPsaBatchCount: number;
@@ -88,8 +90,11 @@ export function computeDashboardKpis(
 ): DashboardKpis {
   const unpaidOrders = filterUnpaidQueueOrders(orders, batches, paymentMap);
   let outstanding = 0;
+  let unpaidCardCount = 0;
   for (const order of unpaidOrders) {
-    outstanding += outstandingHkd(paymentSummaryForOrder(order, paymentMap));
+    const summary = paymentSummaryForOrder(order, paymentMap);
+    outstanding += outstandingHkd(summary);
+    unpaidCardCount += Math.max(0, summary.totalCount - summary.paidCount);
   }
 
   let recordingBatchCount = 0;
@@ -108,6 +113,7 @@ export function computeDashboardKpis(
 
   return {
     unpaidOrderCount: unpaidOrders.length,
+    unpaidCardCount,
     outstandingHkd: outstanding,
     recordingBatchCount,
     inPsaBatchCount,
@@ -157,6 +163,13 @@ export type UnsettledMoneySplit = {
   unsettledAtPickupHkd: number;
 };
 
+export type UnsettledCountSplit = {
+  unpaidPrePickupOrders: number;
+  unpaidPrePickupCards: number;
+  unsettledAtPickupOrders: number;
+  unsettledAtPickupCards: number;
+};
+
 /** Outstanding HKD: unpaid (steps 1–8) vs unpaid+partial at pickup (9–10). */
 export function unsettledMoneySplit(
   orders: AdminCustomerOrder[],
@@ -184,6 +197,44 @@ export function unsettledMoneySplit(
   }
 
   return { unpaidPrePickupHkd, unsettledAtPickupHkd };
+}
+
+/** Same queue rules as unsettledMoneySplit, but order/card counts (grader UI). */
+export function unsettledCountSplit(
+  orders: AdminCustomerOrder[],
+  batches: AdminBatch[],
+  paymentMap?: Record<string, AdminPaymentSummary>,
+): UnsettledCountSplit {
+  const batchByRef = new Map(batches.map((b) => [b.referenceCode, b]));
+  let unpaidPrePickupOrders = 0;
+  let unpaidPrePickupCards = 0;
+  let unsettledAtPickupOrders = 0;
+  let unsettledAtPickupCards = 0;
+
+  for (const order of orders) {
+    const batch = batchByRef.get(order.batchReferenceCode);
+    if (!batch || batch.completedStepIndex < 1) continue;
+    const summary = paymentSummaryForOrder(order, paymentMap);
+    const bucket = orderPaymentBucket(summary);
+    if (bucket === 'full') continue;
+    const unpaidCards = Math.max(0, summary.totalCount - summary.paidCount);
+    if (batch.completedStepIndex >= PICKUP_STAGE_MIN) {
+      if (bucket === 'unpaid' || bucket === 'partial') {
+        unsettledAtPickupOrders += 1;
+        unsettledAtPickupCards += unpaidCards;
+      }
+    } else if (bucket === 'unpaid') {
+      unpaidPrePickupOrders += 1;
+      unpaidPrePickupCards += unpaidCards;
+    }
+  }
+
+  return {
+    unpaidPrePickupOrders,
+    unpaidPrePickupCards,
+    unsettledAtPickupOrders,
+    unsettledAtPickupCards,
+  };
 }
 
 /** ~half year — monthly buckets keep the chart readable. */

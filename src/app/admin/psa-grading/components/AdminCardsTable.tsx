@@ -9,8 +9,8 @@ import ServicePlanBadge from './ServicePlanBadge';
 import { formatHkd } from '@/lib/grading/admin-format';
 import { getOpsToken, resolveOpsImageUrl } from '@/lib/grading/admin-api';
 import type { AdminItem, AdminItemImage } from '@/lib/grading/admin-types';
-import { parseServicePlanLabel } from '@/lib/grading/admin-types';
-import { parseCostInput } from '@/lib/grading/admin-utils';
+import { isItemFullyPaid, parseServicePlanLabel } from '@/lib/grading/admin-types';
+import { paidToggleFields, parseCostInput } from '@/lib/grading/admin-utils';
 
 type Density = 'batch' | 'order' | 'default';
 
@@ -18,6 +18,10 @@ type Props = {
   items: AdminItem[];
   editable?: boolean;
   editableCardName?: boolean;
+  /** UI only — backend still rejects forbidden writes. Default true. */
+  canWritePrice?: boolean;
+  /** UI only — backend still rejects forbidden writes. Default true. */
+  canWritePayment?: boolean;
   onUpdateItem?: (itemId: string, patch: Partial<AdminItem>) => void;
   showFooter?: boolean;
   showOrderColumns?: boolean;
@@ -242,6 +246,8 @@ export default function AdminCardsTable({
   items,
   editable,
   editableCardName,
+  canWritePrice = true,
+  canWritePayment = true,
   onUpdateItem,
   showFooter,
   showOrderColumns = true,
@@ -404,13 +410,15 @@ export default function AdminCardsTable({
           mode="toggle"
           size="sm"
           pressed={item.isPaid}
-          disabled={!editable || !onUpdateItem}
+          disabled={!editable || !canWritePayment || !onUpdateItem}
           label={`Paid: ${item.cardName || 'card'}`}
-          onToggle={(next) => onUpdateItem?.(item.id, { isPaid: next })}
+          onToggle={(next) =>
+            onUpdateItem?.(item.id, paidToggleFields(next, item.totalCost, item.receivedCost))
+          }
         />
       </td>
       <td className={`py-2 px-2 ${MONEY_CELL}`}>
-        {editable && onUpdateItem ? (
+        {editable && canWritePrice && onUpdateItem ? (
           <input
             type="number"
             min={0}
@@ -425,7 +433,7 @@ export default function AdminCardsTable({
         )}
       </td>
       <td className={`py-2 px-2 ${MONEY_CELL}`}>
-        {editable && onUpdateItem ? (
+        {editable && canWritePayment && onUpdateItem ? (
           <input
             type="number"
             min={0}
@@ -642,16 +650,43 @@ export default function AdminCardsTable({
         {showFooter && items.length > 0 && (
           <tfoot>
             <tr className="bg-surface-raised border-t-2 border-border-strong font-semibold text-text-primary text-sm">
-              <td colSpan={leadingColsBeforeMoney} className="py-2 px-2 text-text-secondary text-right">
-                Totals
-              </td>
-              <td className={`py-2 px-2 ${MONEY_CELL}`}>
-                {formatHkd(sumCosts(items, 'totalCost'))}
-              </td>
-              <td className={`py-2 px-2 ${MONEY_CELL}`}>
-                {formatHkd(sumCosts(items, 'receivedCost'))}
-              </td>
-              <td colSpan={removable ? 2 : 1} />
+              {canWritePayment ? (
+                <>
+                  <td
+                    colSpan={leadingColsBeforeMoney}
+                    className="py-2 px-2 text-text-secondary text-right"
+                  >
+                    Totals
+                  </td>
+                  <td className={`py-2 px-2 ${MONEY_CELL}`}>
+                    {formatHkd(sumCosts(items, 'totalCost'))}
+                  </td>
+                  <td className={`py-2 px-2 ${MONEY_CELL}`}>
+                    {formatHkd(sumCosts(items, 'receivedCost'))}
+                  </td>
+                  <td colSpan={removable ? 2 : 1} />
+                </>
+              ) : (
+                <>
+                  <td
+                    colSpan={leadingColsBeforeMoney}
+                    className="py-2 px-2 text-text-secondary text-right"
+                  >
+                    Unpaid
+                  </td>
+                  <td colSpan={2} className="py-2 px-2 text-sm tabular-nums">
+                    {(() => {
+                      const unpaid = items.filter((item) => !isItemFullyPaid(item)).length;
+                      return unpaid === 0 ? (
+                        <span className="text-accent-success font-medium">All paid</span>
+                      ) : (
+                        <span className="text-accent-warn font-medium">{unpaid} unpaid</span>
+                      );
+                    })()}
+                  </td>
+                  <td colSpan={removable ? 2 : 1} />
+                </>
+              )}
             </tr>
           </tfoot>
         )}

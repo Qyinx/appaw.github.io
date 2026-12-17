@@ -23,9 +23,11 @@ import AdminCustomerOrdersTable from './components/AdminCustomerOrdersTable';
 import BatchReferenceLink from './components/BatchReferenceLink';
 import DashboardCharts from './components/DashboardCharts';
 import DashboardKpiStrip from './components/DashboardKpiStrip';
+import { useOpsMe } from './components/OpsMeContext';
 import PipelineStatusBoard from './components/PipelineStatusBoard';
 import PsaSyncPanel from './components/PsaSyncPanel';
 import ServicePlanBadge from './components/ServicePlanBadge';
+import { opsCapabilities } from '@/lib/grading/ops-capabilities';
 
 /** Primary dashboard views — overview board + stage queues + full filtered list. */
 type DashboardTab = 'overview' | 'unpaid' | 'recording' | 'pickup' | 'all';
@@ -161,6 +163,9 @@ function BatchTable({
 export default function GradingDashboardClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const me = useOpsMe();
+  const caps = useMemo(() => opsCapabilities(me), [me]);
+  const paymentDisplay = caps.canViewPaymentMoney ? 'amounts' : 'unpaid';
 
   const [batches, setBatches] = useState<AdminBatch[]>([]);
   const [customerOrders, setCustomerOrders] = useState<AdminCustomerOrder[]>([]);
@@ -642,6 +647,7 @@ export default function GradingDashboardClient() {
         <div className="space-y-4 min-w-0 max-w-full">
           <DashboardKpiStrip
             kpis={kpis}
+            showMoneyAmounts={caps.canViewPaymentMoney}
             onSelectTab={(tab) => setTab(tab)}
           />
           <PipelineStatusBoard
@@ -654,7 +660,30 @@ export default function GradingDashboardClient() {
             batches={batches}
             orders={customerOrders}
             paymentMap={paymentMap}
+            showMoneyAmounts={caps.canViewPaymentMoney}
           />
+          {!caps.canViewPaymentMoney && (
+            <section className="panel p-4 space-y-3 min-w-0 max-w-full">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="text-sm font-semibold text-text-primary">Orders still unpaid</h3>
+                <button
+                  type="button"
+                  className="text-xs text-accent-link hover:underline"
+                  onClick={() => setTab('unpaid')}
+                >
+                  Open unpaid tab
+                </button>
+              </div>
+              <AdminCustomerOrdersTable
+                orders={unpaidOrders}
+                paymentMap={paymentMap}
+                loading={loading}
+                paymentDisplay="unpaid"
+                emptyMessage="No unsettled orders after submit."
+                onTogglePickedUp={handleTogglePickedUp}
+              />
+            </section>
+          )}
         </div>
       )}
 
@@ -665,9 +694,10 @@ export default function GradingDashboardClient() {
             orders={unpaidOrders}
             paymentMap={paymentMap}
             loading={loading}
+            paymentDisplay={paymentDisplay}
             emptyMessage="No unsettled orders after submit."
             onTogglePickedUp={handleTogglePickedUp}
-            onMarkAllPaid={handleMarkAllPaid}
+            onMarkAllPaid={caps.canWritePayment ? handleMarkAllPaid : undefined}
           />
         </section>
       )}
@@ -693,6 +723,7 @@ export default function GradingDashboardClient() {
               orders={pickupOrders}
               paymentMap={paymentMap}
               loading={loading}
+              paymentDisplay={paymentDisplay}
               emptyMessage="No customer orders in pickup-stage batches."
               onTogglePickedUp={handleTogglePickedUp}
             />
@@ -714,6 +745,7 @@ export default function GradingDashboardClient() {
             orders={filteredOrders}
             paymentMap={paymentMap}
             loading={loading}
+            paymentDisplay={paymentDisplay}
             onTogglePickedUp={handleTogglePickedUp}
           />
         </section>

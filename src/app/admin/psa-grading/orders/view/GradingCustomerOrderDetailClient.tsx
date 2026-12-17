@@ -6,8 +6,10 @@ import AdminCardComposer, { type CardComposerValue } from '../../components/Admi
 import AdminCardsTable from '../../components/AdminCardsTable';
 import AdminPendingCards from '../../components/AdminPendingCards';
 import BatchReferenceLink from '../../components/BatchReferenceLink';
+import OrderPaymentMetaForm from '../../components/OrderPaymentMetaForm';
 import OrderPickedUpButton from '../../components/OrderPickedUpButton';
 import ServicePlanBadge from '../../components/ServicePlanBadge';
+import { useOpsMe } from '../../components/OpsMeContext';
 import {
   createCustomerOrderItem,
   deleteCustomerOrderItem,
@@ -34,6 +36,7 @@ import { BATCH_CARD_EDIT_STEP, parseServicePlanLabel, summarizePayment } from '@
 import { completedStepLabel } from '@/lib/grading/admin-utils';
 import { formatHkd } from '@/lib/grading/admin-format';
 import { exportCustomerOrderInvoicePdf } from '@/lib/grading/invoice-pdf';
+import { filterItemWritePayload, opsCapabilities } from '@/lib/grading/ops-capabilities';
 import { getPsaDefaultTotalCost } from '@/lib/grading/psa-pricing';
 import { isReholderPlan } from '@/lib/grading/plan-accent';
 
@@ -42,6 +45,8 @@ type Props = {
 };
 
 export default function GradingCustomerOrderDetailClient({ orderId }: Props) {
+  const me = useOpsMe();
+  const caps = useMemo(() => opsCapabilities(me), [me]);
   const [detail, setDetail] = useState<AdminCustomerOrderDetail | null>(null);
   const [draftItems, setDraftItems] = useState<AdminItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -83,7 +88,8 @@ export default function GradingCustomerOrderDetailClient({ orderId }: Props) {
     listBottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [draftItems]);
 
-  const cardsEditable = detail?.batchCompletedStepIndex === BATCH_CARD_EDIT_STEP;
+  const cardsEditable =
+    Boolean(detail?.batchCompletedStepIndex === BATCH_CARD_EDIT_STEP) && caps.canWriteStructural;
 
   const { pending: pendingItems, filled: filledItems } = useMemo(
     () => splitItemsByCardNameFill(draftItems),
@@ -247,7 +253,10 @@ export default function GradingCustomerOrderDetailClient({ orderId }: Props) {
         }
 
         for (const draft of namedDrafts.filter((item) => isDraftItemId(item.id))) {
-          const created = await createCustomerOrderItem(orderId, createOrderItemPayload(draft));
+          const created = await createCustomerOrderItem(
+            orderId,
+            filterItemWritePayload(createOrderItemPayload(draft), caps),
+          );
           idMap.set(draft.id, created.id);
         }
 
@@ -258,7 +267,8 @@ export default function GradingCustomerOrderDetailClient({ orderId }: Props) {
           const id = resolvedIds[i];
           const original = detail.items.find((item) => item.id === id);
           if (!original || itemFieldsDirty(original, draft)) {
-            await updateItem(id, itemUpdatePayload(draft, original));
+            const patch = filterItemWritePayload(itemUpdatePayload(draft, original), caps);
+            if (Object.keys(patch).length > 0) await updateItem(id, patch);
           }
         }
 
@@ -278,7 +288,8 @@ export default function GradingCustomerOrderDetailClient({ orderId }: Props) {
 
         for (const draft of changedItems) {
           const saved = savedById.get(draft.id);
-          await updateItem(draft.id, itemUpdatePayload(draft, saved));
+          const patch = filterItemWritePayload(itemUpdatePayload(draft, saved), caps);
+          if (Object.keys(patch).length > 0) await updateItem(draft.id, patch);
         }
       }
 
@@ -427,22 +438,45 @@ export default function GradingCustomerOrderDetailClient({ orderId }: Props) {
       </section>
 
       <section className="panel p-4 space-y-3">
-        <div className="panel-raised p-3 max-w-md">
-          <div className="spec-row px-0">
-            <span className="spec-row__label">Total</span>
-            <span className="spec-row__value font-tabular">{formatHkd(paymentSummary.totalCostSum)}</span>
-          </div>
-          <div className="spec-row px-0">
-            <span className="spec-row__label">Received</span>
-            <span className="spec-row__value font-tabular">{formatHkd(paymentSummary.receivedCostSum)}</span>
-          </div>
-          <div className="spec-row px-0">
-            <span className="spec-row__label">Paid</span>
-            <span className="spec-row__value font-tabular">
-              {paymentSummary.paidCount}/{paymentSummary.totalCount}
-            </span>
-          </div>
-        </div>
+        {caps.canWritePayment && (
+          <>
+            <div className="panel-raised p-3 max-w-md">
+              <div className="spec-row px-0">
+                <span className="spec-row__label">Total</span>
+                <span className="spec-row__value font-tabular">{formatHkd(paymentSummary.totalCostSum)}</span>
+              </div>
+              <div className="spec-row px-0">
+                <span className="spec-row__label">Received</span>
+                <span className="spec-row__value font-tabular">
+                  {formatHkd(paymentSummary.receivedCostSum)}
+                </span>
+              </div>
+              <div className="spec-row px-0">
+                <span className="spec-row__label">Paid</span>
+                <span className="spec-row__value font-tabular">
+                  {paymentSummary.paidCount}/{paymentSummary.totalCount}
+                </span>
+              </div>
+              {paymentSummary.totalCostSum > paymentSummary.receivedCostSum &&
+                paymentSummary.paidCount >= paymentSummary.totalCount &&
+                paymentSummary.totalCount > 0 && (
+                  <p className="text-xs text-accent-warn mt-2">
+                    Cards marked paid but received is short of total — collect balance.
+                  </p>
+                )}
+            </div>
+            <OrderPaymentMetaForm
+              order={customerOrder}
+              disabled={saving || exporting}
+              onSaved={(updated) => {
+                setDetail((prev) =>
+                  prev ? { ...prev, customerOrder: { ...prev.customerOrder, ...updated } } : prev,
+                );
+                setMessage('Payment meta saved.');
+              }}
+            />
+          </>
+        )}
 
         {cardsEditable && (
           <AdminPendingCards
@@ -457,6 +491,8 @@ export default function GradingCustomerOrderDetailClient({ orderId }: Props) {
               psaUpgraded: item.psaUpgraded,
             }))}
             disabled={saving || exporting}
+            canWritePrice={caps.canWritePrice}
+            canWritePayment={caps.canWritePayment}
             showCertFields={showCertFields}
             onUpdate={(id, patch) => handleDraftItemUpdate(id, patch)}
             onRemove={handleRemoveCard}
@@ -473,6 +509,8 @@ export default function GradingCustomerOrderDetailClient({ orderId }: Props) {
             density="order"
             editable
             editableCardName={cardsEditable}
+            canWritePrice={caps.canWritePrice}
+            canWritePayment={caps.canWritePayment}
             showFooter
             showOrderColumns={false}
             showGradeColumns
@@ -492,6 +530,8 @@ export default function GradingCustomerOrderDetailClient({ orderId }: Props) {
         <AdminCardComposer
           defaultTotalCost={planDefaultTotal}
           disabled={saving || exporting}
+          canWritePrice={caps.canWritePrice}
+          canWritePayment={caps.canWritePayment}
           showCertFields={showCertFields}
           onCommit={handleCommitComposer}
         />

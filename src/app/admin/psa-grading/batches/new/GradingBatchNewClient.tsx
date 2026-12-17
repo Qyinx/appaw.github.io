@@ -24,6 +24,8 @@ import {
 } from '@/lib/grading/public-board';
 import AdminCutoffPicker, { cutoffLocalToIso } from '../../components/AdminCutoffPicker';
 import AdminPartnerPicker from '../../components/AdminPartnerPicker';
+import { useOpsMe } from '../../components/OpsMeContext';
+import { opsCapabilities } from '@/lib/grading/ops-capabilities';
 
 /** Default 138 Arena — matches backend DEFAULT_GRADING_PARTNER_ID. */
 const DEFAULT_PARTNER_ID = '00000000-0000-4000-8000-000000000138';
@@ -42,6 +44,8 @@ function currentDateParts() {
 
 export default function GradingBatchNewClient() {
   const router = useRouter();
+  const me = useOpsMe();
+  const caps = useMemo(() => opsCapabilities(me), [me]);
   const initialDate = currentDateParts();
   const [year, setYear] = useState(String(initialDate.year));
   const [month, setMonth] = useState(String(initialDate.month).padStart(2, '0'));
@@ -60,6 +64,10 @@ export default function GradingBatchNewClient() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
+  const assignedIds = me?.assignedPartnerIds ?? [];
+  const assignedKey = assignedIds.join(',');
+  const partnerLocked = caps.canCreateBatch && me?.role === 'store_manager' && assignedIds.length === 1;
+
   useEffect(() => {
     void listBatches()
       .then((batches) => setExistingBatchRefs(batches.map((batch) => batch.referenceCode)))
@@ -72,10 +80,15 @@ export default function GradingBatchNewClient() {
     void listPartners()
       .then((rows) => {
         if (cancelled) return;
-        setPartners(rows);
+        const scoped =
+          me?.role === 'store_manager' && assignedIds.length > 0
+            ? rows.filter((p) => assignedIds.includes(p.id))
+            : rows;
+        setPartners(scoped);
         setPartnerId((current) => {
-          if (rows.some((p) => p.id === current)) return current;
-          return rows[0]?.id ?? current;
+          if (partnerLocked) return assignedIds[0];
+          if (scoped.some((p) => p.id === current)) return current;
+          return scoped[0]?.id ?? current;
         });
       })
       .catch(() => {
@@ -87,7 +100,7 @@ export default function GradingBatchNewClient() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [me?.role, assignedKey, partnerLocked, assignedIds]);
 
   const parsedYear = parseInt(year, 10);
   const parsedMonth = parseInt(month, 10);
@@ -145,6 +158,19 @@ export default function GradingBatchNewClient() {
       setSaving(false);
     }
   };
+
+  if (!caps.canCreateBatch) {
+    return (
+      <div className="space-y-3 max-w-xl">
+        <Link href="/admin/psa-grading" className="text-sm text-accent-link hover:underline">
+          ← Dashboard
+        </Link>
+        <p className="text-sm text-text-secondary">
+          Your role cannot create batches. Ask a store manager or super admin.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6 max-w-3xl">
@@ -292,7 +318,12 @@ export default function GradingBatchNewClient() {
           value={partnerId}
           onChange={setPartnerId}
           loading={partnersLoading}
-          disabled={saving}
+          disabled={saving || partnerLocked}
+          hint={
+            partnerLocked
+              ? 'Store locked to your assigned venue.'
+              : 'Drop-off and pick-up venue for this batch.'
+          }
         />
 
         <div className="grid gap-3 sm:grid-cols-2 border-t border-border-default pt-4">

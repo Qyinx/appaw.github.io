@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { parseCostInput } from '@/lib/grading/admin-utils';
+import { paidToggleFields, parseCostInput } from '@/lib/grading/admin-utils';
 import OpsChip from './OpsChip';
 
 export type PendingCardFields = {
@@ -21,6 +21,10 @@ type PendingCardRow = PendingCardFields & {
 type Props = {
   items: PendingCardRow[];
   disabled?: boolean;
+  /** UI only — backend still rejects forbidden writes. */
+  canWritePrice?: boolean;
+  /** UI only — backend still rejects forbidden writes. */
+  canWritePayment?: boolean;
   showCertFields?: boolean;
   onUpdate: (id: string, patch: Partial<PendingCardFields>) => void;
   onRemove: (id: string) => void;
@@ -34,6 +38,8 @@ type Props = {
 export default function AdminPendingCards({
   items,
   disabled = false,
+  canWritePrice = true,
+  canWritePayment = true,
   showCertFields = false,
   onUpdate,
   onRemove,
@@ -127,9 +133,11 @@ export default function AdminPendingCards({
                   mode="toggle"
                   size="md"
                   pressed={card.isPaid}
-                  disabled={disabled}
+                  disabled={disabled || !canWritePayment}
                   label="Paid"
-                  onToggle={(next) => onUpdate(card.id, { isPaid: next })}
+                  onToggle={(next) =>
+                    onUpdate(card.id, paidToggleFields(next, card.totalCost, card.receivedCost))
+                  }
                 />
                 <span className="text-text-secondary">Paid</span>
               </div>
@@ -140,7 +148,7 @@ export default function AdminPendingCards({
                 <input
                   type="number"
                   min={0}
-                  disabled={disabled}
+                  disabled={disabled || !canWritePrice}
                   value={card.totalCost ?? ''}
                   onChange={(e) =>
                     onUpdate(card.id, { totalCost: parseCostInput(e.target.value) })
@@ -155,7 +163,7 @@ export default function AdminPendingCards({
                 <input
                   type="number"
                   min={0}
-                  disabled={disabled}
+                  disabled={disabled || !canWritePayment}
                   value={card.receivedCost ?? ''}
                   onChange={(e) =>
                     onUpdate(card.id, { receivedCost: parseCostInput(e.target.value) })

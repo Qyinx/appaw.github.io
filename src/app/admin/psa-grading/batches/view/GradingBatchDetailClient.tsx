@@ -13,6 +13,7 @@ import AdminCutoffPicker, {
   isoToDatetimeLocal,
 } from '../../components/AdminCutoffPicker';
 import AdminPartnerPicker from '../../components/AdminPartnerPicker';
+import { useOpsMe } from '../../components/OpsMeContext';
 import { replaceBrowserSearchParams, useBrowserSearch } from '@/hooks/useBrowserSearch';
 import {
   deleteBatch,
@@ -39,19 +40,20 @@ import type {
   AdminPartner,
   AdminPaymentSummary,
 } from '@/lib/grading/admin-types';
-
-const DEFAULT_PARTNER_ID = '00000000-0000-4000-8000-000000000138';
 import {
   BATCH_CARD_EDIT_STEP,
   EMPTY_PAYMENT_SUMMARY,
   parseServicePlanLabel,
 } from '@/lib/grading/admin-types';
 import { completedStepLabel, stepSelectOptions } from '@/lib/grading/admin-utils';
+import { filterItemWritePayload, opsCapabilities } from '@/lib/grading/ops-capabilities';
 import {
   normalizePublicBoardStatus,
   PUBLIC_BOARD_STATUS_OPTIONS,
   type PublicBoardStatus,
 } from '@/lib/grading/public-board';
+
+const DEFAULT_PARTNER_ID = '00000000-0000-4000-8000-000000000138';
 
 const GRADES_READY_STEP = 8;
 
@@ -91,6 +93,8 @@ function applyBatchFields(
 
 export default function GradingBatchDetailClient({ referenceCode }: Props) {
   const router = useRouter();
+  const me = useOpsMe();
+  const caps = useMemo(() => opsCapabilities(me), [me]);
   const search = useBrowserSearch();
   const activeTab = batchDetailTabFromSearch(search);
 
@@ -405,7 +409,9 @@ export default function GradingBatchDetailClient({ referenceCode }: Props) {
         const updatedItems = [...savedItems];
         for (const draft of changedItems) {
           const saved = savedById.get(draft.id);
-          const updated = await updateItem(draft.id, itemUpdatePayload(draft, saved));
+          const patch = filterItemWritePayload(itemUpdatePayload(draft, saved), caps);
+          if (Object.keys(patch).length === 0) continue;
+          const updated = await updateItem(draft.id, patch);
           const index = updatedItems.findIndex((item) => item.id === draft.id);
           if (index >= 0) updatedItems[index] = updated;
         }
@@ -802,6 +808,7 @@ export default function GradingBatchDetailClient({ referenceCode }: Props) {
               orders={ordersByCardIntake}
               paymentMap={paymentMap}
               showBatchColumn={false}
+              paymentDisplay={caps.canViewPaymentMoney ? 'amounts' : 'unpaid'}
               emptyMessage="No customer orders yet."
               onTogglePickedUp={handleTogglePickedUp}
             />
@@ -851,6 +858,9 @@ export default function GradingBatchDetailClient({ referenceCode }: Props) {
               <BatchCardsPanel
                 items={draftItems}
                 disabled={saving}
+                canWritePrice={caps.canWritePrice}
+                canWritePayment={caps.canWritePayment}
+                canWriteStructural={caps.canWriteStructural}
                 onUpdateItem={handleDraftItemUpdate}
                 onImagesSaved={(itemId, images) => {
                   const merge = (list: AdminItem[]) =>

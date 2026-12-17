@@ -1092,19 +1092,39 @@ export async function changeOwnOpsPassword(
   await parseJsonResponse(res);
 }
 
+export type OpsAuditLogPage = {
+  logs: OpsAuditLog[];
+  page: { limit: number; offset: number; hasMore: boolean };
+};
+
 export async function listOpsAuditLogs(opts?: {
   action?: string;
   targetType?: string;
   limit?: number;
-}): Promise<OpsAuditLog[]> {
+  offset?: number;
+}): Promise<OpsAuditLogPage> {
   const params = new URLSearchParams();
   if (opts?.action) params.set('action', opts.action);
   if (opts?.targetType) params.set('targetType', opts.targetType);
-  if (opts?.limit) params.set('limit', String(opts.limit));
+  if (opts?.limit != null) params.set('limit', String(opts.limit));
+  if (opts?.offset != null) params.set('offset', String(opts.offset));
   const qs = params.toString();
   const res = await gradingOpsFetch(`/grading/ops/audit-logs${qs ? `?${qs}` : ''}`);
-  const payload = (await parseJsonResponse(res)) as { logs?: OpsAuditLog[] };
-  return payload.logs ?? [];
+  const payload = (await parseJsonResponse(res)) as {
+    logs?: OpsAuditLog[];
+    page?: OpsAuditLogPage['page'];
+  };
+  const logs = payload.logs ?? [];
+  const limit = opts?.limit ?? 20;
+  const offset = opts?.offset ?? 0;
+  return {
+    logs,
+    page: payload.page ?? {
+      limit,
+      offset,
+      hasMore: false,
+    },
+  };
 }
 
 export async function fetchOpsOverview(opts?: {

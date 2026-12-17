@@ -7,6 +7,8 @@ import { formatHkd } from '@/lib/grading/admin-format';
 type Props = {
   kpis: DashboardKpis;
   onSelectTab?: (tab: 'unpaid' | 'recording' | 'pickup') => void;
+  /** false = grader: show unpaid card count, not outstanding HKD. */
+  showMoneyAmounts?: boolean;
 };
 
 function KpiCard({
@@ -54,23 +56,37 @@ function KpiCard({
   return <div className={className}>{body}</div>;
 }
 
-export default function DashboardKpiStrip({ kpis, onSelectTab }: Props) {
+export default function DashboardKpiStrip({
+  kpis,
+  onSelectTab,
+  showMoneyAmounts = true,
+}: Props) {
   return (
     <div className="grid gap-2 grid-cols-2 md:grid-cols-3 xl:grid-cols-6 min-w-0">
       <KpiCard
         label="Unpaid queue"
         value={String(kpis.unpaidOrderCount)}
-        hint="After submit"
+        hint="Orders after submit"
         warn={kpis.unpaidOrderCount > 0}
         onClick={onSelectTab ? () => onSelectTab('unpaid') : undefined}
       />
-      <KpiCard
-        label="Outstanding"
-        value={formatHkd(kpis.outstandingHkd)}
-        hint="Queue HKD"
-        warn={kpis.outstandingHkd > 0}
-        onClick={onSelectTab ? () => onSelectTab('unpaid') : undefined}
-      />
+      {showMoneyAmounts ? (
+        <KpiCard
+          label="Outstanding"
+          value={formatHkd(kpis.outstandingHkd)}
+          hint="Queue HKD"
+          warn={kpis.outstandingHkd > 0}
+          onClick={onSelectTab ? () => onSelectTab('unpaid') : undefined}
+        />
+      ) : (
+        <KpiCard
+          label="Unpaid cards"
+          value={String(kpis.unpaidCardCount)}
+          hint="In unpaid queue"
+          warn={kpis.unpaidCardCount > 0}
+          onClick={onSelectTab ? () => onSelectTab('unpaid') : undefined}
+        />
+      )}
       <KpiCard
         label="Recording"
         value={String(kpis.recordingBatchCount)}

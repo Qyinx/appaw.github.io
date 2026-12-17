@@ -6,12 +6,19 @@ import OpsChip from './OpsChip';
 import { formatHkd } from '@/lib/grading/admin-format';
 import { uploadIntakeItemImages, getOpsToken, resolveOpsImageUrl } from '@/lib/grading/admin-api';
 import type { AdminItem, AdminItemImage } from '@/lib/grading/admin-types';
-import { parseCostInput } from '@/lib/grading/admin-utils';
+import { isItemFullyPaid } from '@/lib/grading/admin-types';
+import { paidToggleFields, parseCostInput } from '@/lib/grading/admin-utils';
 import { compressImage } from '@/lib/compress-image';
 
 type Props = {
   items: AdminItem[];
   disabled?: boolean;
+  /** UI only — backend still rejects forbidden writes. */
+  canWritePrice?: boolean;
+  /** UI only — backend still rejects forbidden writes. */
+  canWritePayment?: boolean;
+  /** UI only — cert/grade/images. Backend still enforces. */
+  canWriteStructural?: boolean;
   onUpdateItem: (itemId: string, patch: Partial<AdminItem>) => void;
   onImagesSaved: (itemId: string, images: AdminItemImage[]) => void;
 };
@@ -95,7 +102,18 @@ function groupByOrder(items: AdminItem[]) {
   return groups;
 }
 
-export default function BatchCardsPanel({ items, disabled = false, onUpdateItem, onImagesSaved }: Props) {
+export default function BatchCardsPanel({
+  items,
+  disabled = false,
+  canWritePrice = true,
+  canWritePayment = true,
+  canWriteStructural = true,
+  onUpdateItem,
+  onImagesSaved,
+}: Props) {
+  const structuralDisabled = disabled || !canWriteStructural;
+  const priceDisabled = disabled || !canWritePrice;
+  const paymentDisabled = disabled || !canWritePayment;
   const [busyKey, setBusyKey] = useState<string | null>(null);
   const [photoError, setPhotoError] = useState('');
   const groups = groupByOrder(items);
@@ -178,7 +196,7 @@ export default function BatchCardsPanel({ items, disabled = false, onUpdateItem,
                         <input
                           type="text"
                           value={item.cardName}
-                          disabled={disabled}
+                          disabled={structuralDisabled}
                           onChange={(e) => onUpdateItem(item.id, { cardName: e.target.value })}
                           aria-label={`Card name ${seq}`}
                           className={fieldClass}
@@ -189,7 +207,7 @@ export default function BatchCardsPanel({ items, disabled = false, onUpdateItem,
                           type="text"
                           inputMode="numeric"
                           value={item.certNumber ?? ''}
-                          disabled={disabled}
+                          disabled={structuralDisabled}
                           onChange={(e) => onUpdateItem(item.id, { certNumber: e.target.value || null })}
                           aria-label={`Cert ${name}`}
                           className={`${fieldClass} font-mono`}
@@ -199,33 +217,43 @@ export default function BatchCardsPanel({ items, disabled = false, onUpdateItem,
                         <input
                           type="text"
                           value={item.grade ?? ''}
-                          disabled={disabled}
+                          disabled={structuralDisabled}
                           onChange={(e) => onUpdateItem(item.id, { grade: e.target.value || null })}
                           aria-label={`Grade ${name}`}
                           className={`${fieldClass} font-mono`}
                         />
                       </td>
                       <td className="px-2 py-1">
-                        <input
-                          type="number"
-                          min={0}
-                          value={item.totalCost ?? ''}
-                          disabled={disabled}
-                          onChange={(e) => onUpdateItem(item.id, { totalCost: parseCostInput(e.target.value) })}
-                          aria-label={`Total ${name}`}
-                          className={`${fieldClass} text-right font-mono`}
-                        />
+                        {priceDisabled ? (
+                          <span className="block h-8 px-2 leading-8 text-right font-mono text-sm">
+                            {item.totalCost ?? '—'}
+                          </span>
+                        ) : (
+                          <input
+                            type="number"
+                            min={0}
+                            value={item.totalCost ?? ''}
+                            onChange={(e) => onUpdateItem(item.id, { totalCost: parseCostInput(e.target.value) })}
+                            aria-label={`Total ${name}`}
+                            className={`${fieldClass} text-right font-mono`}
+                          />
+                        )}
                       </td>
                       <td className="px-2 py-1">
-                        <input
-                          type="number"
-                          min={0}
-                          value={item.receivedCost ?? ''}
-                          disabled={disabled}
-                          onChange={(e) => onUpdateItem(item.id, { receivedCost: parseCostInput(e.target.value) })}
-                          aria-label={`Received ${name}`}
-                          className={`${fieldClass} text-right font-mono`}
-                        />
+                        {paymentDisabled ? (
+                          <span className="block h-8 px-2 leading-8 text-right font-mono text-sm">
+                            {item.receivedCost ?? '—'}
+                          </span>
+                        ) : (
+                          <input
+                            type="number"
+                            min={0}
+                            value={item.receivedCost ?? ''}
+                            onChange={(e) => onUpdateItem(item.id, { receivedCost: parseCostInput(e.target.value) })}
+                            aria-label={`Received ${name}`}
+                            className={`${fieldClass} text-right font-mono`}
+                          />
+                        )}
                       </td>
                       <td className="px-2 py-1 text-center">
                         <OpsChip
@@ -233,9 +261,11 @@ export default function BatchCardsPanel({ items, disabled = false, onUpdateItem,
                           mode="toggle"
                           size="sm"
                           pressed={item.isPaid}
-                          disabled={disabled}
+                          disabled={paymentDisabled}
                           label={`Paid: ${name}`}
-                          onToggle={(next) => onUpdateItem(item.id, { isPaid: next })}
+                          onToggle={(next) =>
+                            onUpdateItem(item.id, paidToggleFields(next, item.totalCost, item.receivedCost))
+                          }
                         />
                       </td>
                       <td className="px-2 py-1 text-center">
@@ -244,7 +274,7 @@ export default function BatchCardsPanel({ items, disabled = false, onUpdateItem,
                           mode="toggle"
                           size="sm"
                           pressed={item.psaUpgraded}
-                          disabled={disabled}
+                          disabled={structuralDisabled}
                           label={`PSA upgraded: ${name}`}
                           onToggle={(next) => onUpdateItem(item.id, { psaUpgraded: next })}
                         />
@@ -255,14 +285,14 @@ export default function BatchCardsPanel({ items, disabled = false, onUpdateItem,
                             side="front"
                             image={imageForSeq(images, 1)}
                             busy={busyKey === `${item.id}:front`}
-                            disabled={disabled || busyKey !== null}
+                            disabled={structuralDisabled || busyKey !== null}
                             onFile={(file) => void addPhoto(item, 'front', file)}
                           />
                           <PhotoSide
                             side="back"
                             image={imageForSeq(images, 0)}
                             busy={busyKey === `${item.id}:back`}
-                            disabled={disabled || busyKey !== null}
+                            disabled={structuralDisabled || busyKey !== null}
                             onFile={(file) => void addPhoto(item, 'back', file)}
                           />
                         </div>
@@ -281,16 +311,46 @@ export default function BatchCardsPanel({ items, disabled = false, onUpdateItem,
           </tbody>
           <tfoot>
             <tr className="border-t border-border-default">
-              <td colSpan={4} className="sticky bottom-0 bg-surface-panel px-2 py-1.5 text-right text-xs text-text-secondary">
-                Batch
-              </td>
-              <td className="sticky bottom-0 bg-surface-panel px-2 py-1.5 text-right font-mono text-sm tabular-nums text-text-primary">
-                {formatHkd(total)}
-              </td>
-              <td className="sticky bottom-0 bg-surface-panel px-2 py-1.5 text-right font-mono text-sm tabular-nums text-text-primary">
-                {formatHkd(received)}
-              </td>
-              <td colSpan={4} className="sticky bottom-0 bg-surface-panel" />
+              {canWritePayment ? (
+                <>
+                  <td
+                    colSpan={4}
+                    className="sticky bottom-0 bg-surface-panel px-2 py-1.5 text-right text-xs text-text-secondary"
+                  >
+                    Batch
+                  </td>
+                  <td className="sticky bottom-0 bg-surface-panel px-2 py-1.5 text-right font-mono text-sm tabular-nums text-text-primary">
+                    {formatHkd(total)}
+                  </td>
+                  <td className="sticky bottom-0 bg-surface-panel px-2 py-1.5 text-right font-mono text-sm tabular-nums text-text-primary">
+                    {formatHkd(received)}
+                  </td>
+                  <td colSpan={4} className="sticky bottom-0 bg-surface-panel" />
+                </>
+              ) : (
+                <>
+                  <td
+                    colSpan={4}
+                    className="sticky bottom-0 bg-surface-panel px-2 py-1.5 text-right text-xs text-text-secondary"
+                  >
+                    Unpaid
+                  </td>
+                  <td
+                    colSpan={2}
+                    className="sticky bottom-0 bg-surface-panel px-2 py-1.5 text-sm tabular-nums"
+                  >
+                    {(() => {
+                      const unpaid = items.filter((item) => !isItemFullyPaid(item)).length;
+                      return unpaid === 0 ? (
+                        <span className="text-accent-success">All paid</span>
+                      ) : (
+                        <span className="text-accent-warn">{unpaid} unpaid</span>
+                      );
+                    })()}
+                  </td>
+                  <td colSpan={4} className="sticky bottom-0 bg-surface-panel" />
+                </>
+              )}
             </tr>
           </tfoot>
         </table>

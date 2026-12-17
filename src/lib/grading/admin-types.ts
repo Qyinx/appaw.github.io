@@ -56,6 +56,13 @@ export interface AdminCustomerOrder {
   pickedUp?: boolean;
   /** ISO datetime when marked picked up; null when not. */
   pickedUpAt?: string | null;
+  /** Order-level payment meta (store_manager). Derived status still from items. */
+  paymentMethod?: string | null;
+  paymentNote?: string | null;
+  paidAt?: string | null;
+  paymentUpdatedBy?: string | null;
+  /** unpaid | partial | paid — derived from item rollup. */
+  paymentStatus?: 'unpaid' | 'partial' | 'paid';
   createdAt?: string;
   updatedAt: string;
   paymentSummary?: AdminPaymentSummary;
@@ -201,6 +208,10 @@ export const BATCH_CARD_EDIT_STEP = 0;
 
 export interface AdminUpdateCustomerOrderPayload {
   pickedUp?: boolean;
+  paymentMethod?: string | null;
+  paymentNote?: string | null;
+  /** ISO datetime or null to clear. */
+  paidAt?: string | null;
 }
 
 export interface AdminUpdateBatchPayload {

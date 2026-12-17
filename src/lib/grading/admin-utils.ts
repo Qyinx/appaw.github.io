@@ -31,6 +31,18 @@ export function parseCostInput(value: string): number | null {
   return Math.round(n);
 }
 
+/** Paid on → fill Received from Total when Total is set. Unpaid → leave Received. */
+export function paidToggleFields(
+  nextPaid: boolean,
+  totalCost: number | null | undefined,
+  receivedCost: number | null | undefined,
+): { isPaid: boolean; receivedCost: number | null } {
+  if (nextPaid && totalCost != null) {
+    return { isPaid: true, receivedCost: totalCost };
+  }
+  return { isPaid: nextPaid, receivedCost: receivedCost ?? null };
+}
+
 export function formatCost(value: number | null): string {
   if (value === null) return '—';
   return `HKD ${value}`;

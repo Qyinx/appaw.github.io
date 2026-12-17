@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useId, useRef, useState } from 'react';
-import { parseCostInput } from '@/lib/grading/admin-utils';
+import { paidToggleFields, parseCostInput } from '@/lib/grading/admin-utils';
 import OpsChip from './OpsChip';
 
 export type CardComposerValue = {
@@ -18,6 +18,10 @@ type Props = {
   /** Plan promo fee prefilled into Total. */
   defaultTotalCost: number | null;
   disabled?: boolean;
+  /** UI only — backend still rejects forbidden writes. */
+  canWritePrice?: boolean;
+  /** UI only — backend still rejects forbidden writes. */
+  canWritePayment?: boolean;
   /** Show cert + grade inputs (Reholder). */
   showCertFields?: boolean;
   /** Commit a named card into the settled (bottom) list. */
@@ -41,6 +45,8 @@ const emptyComposer = (defaultTotalCost: number | null): CardComposerValue => ({
 export default function AdminCardComposer({
   defaultTotalCost,
   disabled = false,
+  canWritePrice = true,
+  canWritePayment = true,
   showCertFields = false,
   onCommit,
 }: Props) {
@@ -183,9 +189,9 @@ export default function AdminCardComposer({
               mode="toggle"
               size="md"
               pressed={draft.isPaid}
-              disabled={disabled}
+              disabled={disabled || !canWritePayment}
               label="Paid"
-              onToggle={(next) => patch({ isPaid: next })}
+              onToggle={(next) => patch(paidToggleFields(next, draft.totalCost, draft.receivedCost))}
             />
             <span className="text-text-secondary">Paid</span>
           </div>
@@ -198,7 +204,7 @@ export default function AdminCardComposer({
               id={totalId}
               type="number"
               min={0}
-              disabled={disabled}
+              disabled={disabled || !canWritePrice}
               value={draft.totalCost ?? ''}
               onChange={(e) => patch({ totalCost: parseCostInput(e.target.value) })}
               className="w-[6.5rem] border border-border-strong bg-surface-bg px-2.5 py-2 text-sm font-mono font-tabular text-right min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-link"
@@ -213,7 +219,7 @@ export default function AdminCardComposer({
               id={receivedId}
               type="number"
               min={0}
-              disabled={disabled}
+              disabled={disabled || !canWritePayment}
               value={draft.receivedCost ?? ''}
               onChange={(e) => patch({ receivedCost: parseCostInput(e.target.value) })}
               className="w-[6.5rem] border border-border-strong bg-surface-bg px-2.5 py-2 text-sm font-mono font-tabular text-right min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-link"

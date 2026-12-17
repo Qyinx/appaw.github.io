@@ -1,0 +1,50 @@
+/**
+ * PATCH customer-order — pickup + payment meta.
+ * Own module so Turbopack HMR cannot stick to a missing named export on admin-api.
+ */
+import { joinBackendUrl } from '@/lib/collection/backendUrl';
+import type { AdminCustomerOrder, AdminUpdateCustomerOrderPayload } from './admin-types';
+import { clearOpsSession, getOpsToken, invalidateGradingListCache } from './admin-api';
+
+async function parseOpsJson(res: Response): Promise<unknown> {
+  const payload = await res.json().catch(() => ({}));
+  if (res.status === 401) {
+    clearOpsSession();
+    throw new Error('Session expired — log in again');
+  }
+  if (!res.ok) {
+    const message =
+      typeof payload === 'object' &&
+      payload &&
+      'error' in payload &&
+      (payload as { error: unknown }).error != null
+        ? String((payload as { error: unknown }).error)
+        : `Request failed (${res.status})`;
+    throw new Error(message);
+  }
+  return payload;
+}
+
+/** PATCH /grading/customer-orders/:id — pickup and/or payment meta. */
+export async function updateCustomerOrder(
+  orderId: number,
+  patch: AdminUpdateCustomerOrderPayload,
+): Promise<AdminCustomerOrder> {
+  const token = getOpsToken();
+  if (!token) throw new Error('Ops session required');
+
+  const res = await fetch(joinBackendUrl(`/grading/customer-orders/${orderId}`), {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Ops-Key': token,
+    },
+    body: JSON.stringify(patch),
+  });
+
+  const payload = (await parseOpsJson(res)) as { customerOrder?: AdminCustomerOrder };
+  if (!payload.customerOrder) throw new Error('Customer order update failed');
+
+  invalidateGradingListCache();
+  return payload.customerOrder;
+}

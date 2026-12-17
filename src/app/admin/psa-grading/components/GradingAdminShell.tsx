@@ -10,6 +10,7 @@ import {
   type GradingOpsUser,
   logoutGradingOps,
 } from '@/lib/grading/admin-api';
+import { opsCapabilities } from '@/lib/grading/ops-capabilities';
 import { OpsMeProvider } from './OpsMeContext';
 
 type Props = {
@@ -95,7 +96,7 @@ export default function GradingAdminShell({ children }: Props) {
     });
   }, [me]);
 
-  const canCreateBatch = !me || me.role === 'super_admin' || me.role === 'store_manager';
+  const canCreateBatch = !me || opsCapabilities(me).canCreateBatch;
 
   useSubHeader({
     content: (

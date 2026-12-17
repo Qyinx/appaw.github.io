@@ -18,6 +18,11 @@ type Props = {
   showBatchColumn?: boolean;
   showPaymentColumn?: boolean;
   showPickedUpColumn?: boolean;
+  /**
+   * `amounts` — HKD received/total (store_manager).
+   * `unpaid` — which orders still owe (grader).
+   */
+  paymentDisplay?: 'amounts' | 'unpaid';
   /** Persist via setOrderPickedUp — parent owns state update. */
   onTogglePickedUp?: (orderId: number, pickedUp: boolean) => Promise<void> | void;
   /** One-click settle all cards on the order (unpaid queue). */
@@ -37,9 +42,26 @@ function isFullyPaid(summary: AdminPaymentSummary | undefined): boolean {
   return summary.paidCount >= summary.totalCount;
 }
 
-function PaymentCell({ summary }: { summary: AdminPaymentSummary | undefined }) {
+function PaymentCell({
+  summary,
+  display,
+}: {
+  summary: AdminPaymentSummary | undefined;
+  display: 'amounts' | 'unpaid';
+}) {
   if (!summary || summary.totalCount === 0) {
     return <span className="text-text-muted text-sm">—</span>;
+  }
+  const unpaid = summary.totalCount - summary.paidCount;
+  if (display === 'unpaid') {
+    if (unpaid <= 0) {
+      return <span className="text-sm text-accent-success">All paid</span>;
+    }
+    return (
+      <span className="text-sm text-accent-warn tabular-nums">
+        {unpaid} unpaid
+      </span>
+    );
   }
   return (
     <div className="flex flex-col gap-0.5 min-w-0">
@@ -61,6 +83,7 @@ export default function AdminCustomerOrdersTable({
   showBatchColumn = true,
   showPaymentColumn = true,
   showPickedUpColumn = true,
+  paymentDisplay = 'amounts',
   onTogglePickedUp,
   onMarkAllPaid,
 }: Props) {
@@ -89,7 +112,7 @@ export default function AdminCustomerOrdersTable({
             <th className="sticky top-0 z-[1] py-2 pr-3 bg-surface-panel">Cards</th>
             {showPaymentColumn && (
               <th className="sticky top-0 z-[1] py-2 pr-3 bg-surface-panel whitespace-nowrap">
-                Payment
+                {paymentDisplay === 'unpaid' ? 'Unpaid' : 'Payment'}
               </th>
             )}
             {showPickedUpColumn && (
@@ -125,8 +148,8 @@ export default function AdminCustomerOrdersTable({
                 {showPaymentColumn && (
                   <td className="py-2.5 pr-3">
                     <div className="flex items-start gap-2 min-w-0">
-                      <PaymentCell summary={summary} />
-                      {onMarkAllPaid && !fullyPaid ? (
+                      <PaymentCell summary={summary} display={paymentDisplay} />
+                      {paymentDisplay === 'amounts' && onMarkAllPaid && !fullyPaid ? (
                         <OpsChip
                           tone="settle"
                           mode="action"
@@ -135,7 +158,7 @@ export default function AdminCustomerOrdersTable({
                           onAction={() => onMarkAllPaid(order.id)}
                         />
                       ) : null}
-                      {onMarkAllPaid && fullyPaid ? (
+                      {paymentDisplay === 'amounts' && onMarkAllPaid && fullyPaid ? (
                         <OpsChip
                           tone="paid"
                           mode="toggle"
