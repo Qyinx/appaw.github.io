@@ -15,6 +15,49 @@ Registry-driven evergreen articles at `/guides/` (EN) and `/zh/guides/` (zh-HK T
 
 Static params, sitemap, public index, and `llms.txt` pick up every slug in `GUIDE_SLUGS`. **Do not hardcode guide counts** in copy or docs.
 
+## Writing spec v2（2026-12-17 定版）
+
+先揀文章類型，再套骨架。唔好五種溝埋一篇。
+
+### 通用骨架
+
+1. **標題 H1**：核心關鍵字＋具體利益或痛點，數字只喺真係有數字時用。直接定標題，重要文章先畀選項。
+2. **引言 lead（約 150 字內）**：情境共鳴或直接答問題 → 點出問題 → 講明睇完解決到乜。頭 100 字自然入核心關鍵字，唔好鋪陳廢話。
+3. **主體 H2/H3**：跟下面類型骨架；H2 之間要有時間順序、重要性遞減或由淺入深嘅脈絡，唔好跳躍。
+4. **總結（約 100 字內）**：收尾講判斷，唔重複正文。
+5. **CTA**：跟文章語境自然帶下一步，唔硬銷。
+6. **FAQ 4 條**：真人會搜嘅問題，完整句子作答。
+
+### 五種文章類型
+
+| 類型 | 骨架 |
+|------|------|
+| 教學指南 How-To | 目標確認 → 事前準備／工具清單 → 步驟拆解（每步標題以動詞開頭）→ 常見地雷與避坑 → FAQ |
+| 懶人包清單 Listicle | 痛點與篩選標準（先講點揀，建立公信力）→ 核心項目比較表 → 逐項解析（特色、優點、適合誰）→ 情境式推薦（預算有限選 A、追求效率選 B）→ FAQ |
+| 問題解決 PAS（改良版） | 精準描述痛點 → 講清唔解決嘅實際後果（**唔放大焦慮、唔恐嚇**）→ 系統化方案（分階段或分維度）→ 執行後預期成效 → FAQ |
+| 開箱評測 Review | 一句話總評與推薦對象 → 規格表 → 優點與客觀限制（**冇真用過唔扮實測**，整理規格與用戶常見回饋並標明來源）→ 適合與不適合族群 → FAQ |
+| 觀點故事 Storytelling | 反常識或具體場景開場 → 背景與衝突轉折 → 核心觀點拆解（PREP）→ 行動啟發 → 總結 |
+
+### 段落邏輯：PREP＋滑梯銜接
+
+- 每節跟 **PREP**：先講結論（Point）→ 解釋原因（Reason）→ 具體例子或數據（Example）→ 重申重點（Point）。
+- 任何建議都要講「點解」同「點做」，唔好空泛口號；冇根據嘅斷言唔寫。
+- **滑梯銜接**：每節最後一句自然引出下一節主題（用 `bridge` 欄位），讀者順住讀落去。
+- 段落約 **90 字**（手機 3–4 行），一段一個論點；枚舉唔好兩項擠一段；長短句交錯，唔好連續排比。
+- 一節正文最多兩條內部連結；關鍵結論可粗體，唔好成段粗體。
+
+### 語氣：去 AI 腔
+
+- **禁用**：總而言之、綜上所述、隨著科技的發展、在當今社會、不僅如此而且、值得注意的是、此外、全面涵蓋、賦能、delve、tapestry、testament、in today's fast-paced digital landscape、unlock the power of。
+- **轉折口語化**：繁中用香港書面語自然講法（「不過要注意」「換個角度看」「講到這裡，你可能會問」），唔用國語味（說白了、老實說）亦唔用廣東話口語；英文用自然口語轉折（That said、In practice、Here's the catch）。
+- 英文版 British English，`centering` 保留做行業術語。
+
+### 出文前自查
+
+1. 讀起嚟似唔似一個識行嘅真人同朋友講嘢？
+2. 每段論點有冇理由同例子支撐，前後有冇矛盾？
+3. AI 過渡詞清晒未？圖片係咪直接對應段落（唔對應寧願冇圖）？
+
 ## Locale: zh-HK Traditional Chinese
 
 詞彙表（2026-12-17 定版，全站照跟）：
@@ -80,9 +123,6 @@ Use the following real rewrite pairs as references when adjusting tone or genera
 |--------------------------------|--------------------------|
 | 「黑光燈便宜，桌上放一支。常摸鑑定卡的話，值得備。」 | 「手持式波長 365nm 或 395nm 的 UV 黑光燈，是辨識假殼與偽造標籤成本最低且極為有效的物理檢測工具。對於經常進行二手交易或收藏高價鑑定卡的藏家而言，隨身配備一支黑光燈能即時過濾絕大多數低劣高仿。」 |
 | 「塑膠質感：真品堅硬、清澈、重量適中，邊緣焊接平整...」 | 「真品採用高清澈度的硬質壓克力，邊緣焊接超音波接縫極為平整且不含膠水痕跡；內部固定卡片的內槽四角應呈完美的 90 度直角，而非圓角。」 |
-| `{ label: '必對項目', value: '照片、年份、角色、等級、標記' }` | `{ label: '必須核對項目', value: '卡牌照片、年份、角色名稱、評級分數與特殊標記' }` |
-| `{ label: '通過意味', value: '過第一關，仍需後續檢查' }` | `{ label: '查證結果定義', value: '數據相符僅代表完成第一關，仍需進行實物細節檢測' }` |
-| `{ label: '完整流程', value: '裸卡 → 送評 → 鑑定卡 → 加裝鑑定卡保護殼' }` | `{ label: '完整流程', value: '由裸卡評估、送評到加裝外層保護殼的完整程序' }` |
 
 #### 2. Avoid Template-style AI Transitions (重寫生硬 AI 銜接句 `bridge`)
 
@@ -90,8 +130,6 @@ Use the following real rewrite pairs as references when adjusting tone or genera
 |---------------------|----------------------------|
 | `'門檻清楚了。接下來看置中如何影響市場溢價。'` | `'釐清官方的置中比例門檻後，下一步是瞭解置中表現如何直接塑造卡牌的二手市場溢價。'` |
 | `'量表讀完，再看市場如何為完美品相定價。'` | `'熟悉量表等級與扣分標籤後，以下透過國際公開拍賣的指標紀錄，直觀呈現頂級品相在二次市場所引發的溢價效益。'` |
-| `'查詢能過，不代表實物對。第二步：十餘元的 UV 黑光燈，多數賣家不願讓買家測試。'` | `'官方數據庫記錄相符僅代表完成第一關；要確認實物外殼與標籤未被替換，下一步需運用 UV 黑光燈檢測防偽墨水反應。'` |
-| `'了解換殼的處理範圍與限制，有助於判斷您的情況是否只需更新外殼外觀。'` | `'釐清兩者的分野後，以下詳細說明換殼（Reholder）的服務範疇、作業細節與潛在限制。'` |
 
 #### 3. Natural Context & HK Environmental Nuances (融合自然語境與香港環境語感)
 
@@ -129,7 +167,7 @@ With 73% of site traffic originating from mobile devices, guide metadata and con
 2. **CTR Retargeting for Low-CTR High-Impression Pages:**
    - High impression pages (e.g. `psa-grading-standards` with 2,000+ impressions) must include local decision value in the title: `PSA 10 評級標準拆解：置中 55/45 門市初步評估 | Appaw Store`.
 3. **Structured Data Rich Snippets:**
-   - Every guide must include `faq[]` with 3–5 Q&As formatted for `FAQPage` JSON-LD to trigger mobile accordion snippets on SERPs.
+   - Every guide must include `faq[]` with 4 Q&As formatted for `FAQPage` JSON-LD to trigger mobile accordion snippets on SERPs.
 
 ### Mobile guide layout (on-page UX)
 
@@ -150,7 +188,7 @@ CTR rules above cover SERP; these cover the article chrome once the reader lands
 | `heroSpecs` | Highest-stakes stat first; each `value` must be a complete phrase, not a fragment or shorthand list |
 | `sections[]` | H2 blocks; **first paragraph directly answers the section title** and gets `.guide-aeo-answer` |
 | `sections[].bridge` | Optional one-sentence logical transition to the next section (起承轉合) |
-| `faq[]` | 3–5 natural-language Qs with **full-sentence answers**; rendered by `GuideFaq` (accordion UI) + `FAQPage` JSON-LD — single source; do not duplicate in `sections` |
+| `faq[]` | 4 natural-language Qs with **full-sentence answers**; rendered by `GuideFaq` (accordion UI) + `FAQPage` JSON-LD — single source; do not duplicate in `sections` |
 | `midCta?` | Optional inline CTA after `afterSectionId` (P0 retention guides) |
 | `sources[]` | Cited outbound links |
 | `cta` | End-of-article primary product/tool link |
@@ -200,7 +238,7 @@ Add a `service-roles` section after audience fit when the guide explains the Hon
 ## SEO checklist (per guide)
 
 - [ ] `lead` works as meta description (via `guideMetadata`)
-- [ ] `faq[]` present (3–5 natural-language Qs, EN + zh-HK)
+- [ ] `faq[]` present (4 natural-language Qs, EN + zh-HK)
 - [ ] Step guides: consider `HowTo` JSON-LD (see [`page.tsx`](../src/app/guides/[slug]/page.tsx) for identify-fake + psa-10-centering pattern)
 - [ ] Internal links to product, centering tool, related guides
 - [ ] `updated` date bumped when content changes materially
