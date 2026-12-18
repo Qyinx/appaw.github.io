@@ -55,6 +55,9 @@ const guide: GuideContent = {
           ['Mega Rayquaza ex', '141/103'],
         ],
       },
+      subsections: [{ title: 'What the gold surface looks like', paragraphs: ['The card below is the English Mega Charizard X ex 130/094 from Phantasmal Flames, one of the nine affected cards. The whole front is gold foil, which is why spotting or fading there is the first thing to check. Card image source: [Mega Charizard X ex 130 on PriceCharting](https://www.pricecharting.com/game/pokemon-phantasmal-flames/mega-charizard-x-ex-130).'], images: [
+        { src: '/images-optimized/guides/mega-charizard-x-ex-130-gold.svg', caption: 'Mega Charizard X ex 130/094, Mega Hyper Rare gold card, Phantasmal Flames. Image: PriceCharting' },
+      ] }],
     },
     {
       id: 'what-owners-should-do',

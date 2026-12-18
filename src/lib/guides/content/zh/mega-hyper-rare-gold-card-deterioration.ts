@@ -55,6 +55,9 @@ const guide: GuideContent = {
           ['Mega Rayquaza ex', '141/103'],
         ],
       },
+      subsections: [{ title: '金面是甚麼樣子', paragraphs: ['下圖是英文版 Mega Charizard X ex 130/094，出自 Phantasmal Flames，是受影響九張卡之一。整張卡面都是金箔，所以檢查時先看金面有沒有斑塊或褪色。卡圖來源：[PriceCharting 的 Mega Charizard X ex 130](https://www.pricecharting.com/game/pokemon-phantasmal-flames/mega-charizard-x-ex-130)。'], images: [
+        { src: '/images-optimized/guides/mega-charizard-x-ex-130-gold.svg', caption: 'Mega Charizard X ex 130/094，Mega Hyper Rare 金卡，Phantasmal Flames。圖片：PriceCharting' },
+      ] }],
     },
     {
       id: 'what-owners-should-do',
