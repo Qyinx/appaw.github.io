@@ -1,6 +1,11 @@
 /** Canonical brand assets for metadata, JSON-LD, and web manifests. */
 export const SITE_ORIGIN = 'https://appaw.store';
 
+/** Apple App Store numeric ID for Card Centering Tools (Safari Smart App Banner). */
+export const IOS_APP_STORE_ID = '6830255665';
+export const IOS_APP_STORE_URL =
+  'https://apps.apple.com/hk/app/card-centering-tools/id6830255665';
+
 export const SOCIAL_HANDLE = '@appaw.store';
 export const SOCIAL_INSTAGRAM_URL = 'https://www.instagram.com/appaw.store/';
 export const SOCIAL_THREADS_URL = 'https://www.threads.net/@appaw.store';

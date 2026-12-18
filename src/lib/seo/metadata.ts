@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { CENTERING_OG_IMAGE, CENTERING_SEO, HK_SEO_KEYWORDS, HOME_SEO, PRODUCT_NAME, PSA_GRADING_ADVISOR_SEO, PSA_GRADING_SEO } from '@/lib/product-names';
-import { SITE_ICONS } from '@/lib/seo/brand';
+import { IOS_APP_STORE_ID, SITE_ICONS } from '@/lib/seo/brand';
 import { withLocaleAlternates, zhRouteMetadata } from '@/lib/seo/locale-metadata';
 
 const homeHreflang = { en: '/', 'zh-HK': '/zh/', 'x-default': '/' } as const;
@@ -160,6 +160,7 @@ export const rootMetadata: Metadata = {
   creator: 'Appaw Store',
   publisher: 'Appaw Store',
   icons: SITE_ICONS,
+  itunes: { appId: IOS_APP_STORE_ID },
   manifest: '/site.webmanifest',
   metadataBase: new URL('https://appaw.store'),
   alternates: { canonical: '/', languages: homeHreflang },
