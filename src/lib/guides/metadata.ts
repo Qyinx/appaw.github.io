@@ -305,6 +305,22 @@ const GUIDE_KEYWORDS: Partial<Record<GuideSlug, string[]>> = {
     '日版卡鑑定',
     '寶可夢卡語言版本比較',
   ],
+  'mega-hyper-rare-gold-card-deterioration': [
+    'Mega Hyper Rare gold card deterioration',
+    'PSA stops grading Mega Hyper Rare',
+    'Pokemon gold card fading',
+    'Mega Hyper Rare 金卡劣化',
+    'PSA 停收金卡',
+    '寶可夢金卡褪色',
+  ],
+  'one-piece-card-rarity-guide': [
+    'One Piece card rarity guide',
+    'One Piece SEC SR parallel rarity',
+    'One Piece manga rare parallel',
+    'One Piece 卡稀有度',
+    '海賊王卡稀有度',
+    'One Piece 異圖版',
+  ],
 };
 
 function guideOgImage(guide: GuideContent): string {

@@ -65,6 +65,10 @@ const TOPICS = {
     'Christmas gifts for graded card collectors — seasonal snowflake-stamp cards, UV protectors, display and storage, grading as a gift, and what not to buy',
   'japanese-vs-english-pokemon-cards-grading':
     'Japanese vs English Pokémon cards for grading — print quality, exclusives, liquidity, sold-price comparison and choosing by exact card',
+  'mega-hyper-rare-gold-card-deterioration':
+    'Mega Hyper Rare gold card deterioration — why PSA paused English grading, what storage can and cannot do, checking gold surfaces before buying or selling',
+  'one-piece-card-rarity-guide':
+    'One Piece card rarity guide — C, UC, R, SR, SEC and Leader codes, parallels, SP and Treasure Rare cards, and why rarity alone does not set value',
 };
 
 const registry = readFileSync(registryPath, 'utf8');

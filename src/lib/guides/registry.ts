@@ -26,6 +26,8 @@ import displayHomeEn from './content/en/displaying-slabs-at-home-safely';
 import pokemonCenteringEn from './content/en/pokemon-card-centering-guide';
 import christmasGiftsEn from './content/en/christmas-gifts-for-graded-card-collectors';
 import jpVsEnPokemonEn from './content/en/japanese-vs-english-pokemon-cards-grading';
+import megaHyperRareGoldEn from './content/en/mega-hyper-rare-gold-card-deterioration';
+import onePieceRarityEn from './content/en/one-piece-card-rarity-guide';
 import choose35ptZh from './content/zh/choose-35pt-slab-protector';
 import uvProtectionZh from './content/zh/uv-protection-graded-cards';
 import psa10CenteringZh from './content/zh/psa-10-centering-requirements';
@@ -54,6 +56,8 @@ import displayHomeZh from './content/zh/displaying-slabs-at-home-safely';
 import pokemonCenteringZh from './content/zh/pokemon-card-centering-guide';
 import christmasGiftsZh from './content/zh/christmas-gifts-for-graded-card-collectors';
 import jpVsEnPokemonZh from './content/zh/japanese-vs-english-pokemon-cards-grading';
+import megaHyperRareGoldZh from './content/zh/mega-hyper-rare-gold-card-deterioration';
+import onePieceRarityZh from './content/zh/one-piece-card-rarity-guide';
 
 export const GUIDE_SLUGS = [
   'choose-35pt-slab-protector',
@@ -83,6 +87,8 @@ export const GUIDE_SLUGS = [
   'pokemon-card-centering-guide',
   'christmas-gifts-for-graded-card-collectors',
   'japanese-vs-english-pokemon-cards-grading',
+  'mega-hyper-rare-gold-card-deterioration',
+  'one-piece-card-rarity-guide',
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
@@ -148,6 +154,8 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'pokemon-card-centering-guide': pokemonCenteringEn,
     'christmas-gifts-for-graded-card-collectors': christmasGiftsEn,
     'japanese-vs-english-pokemon-cards-grading': jpVsEnPokemonEn,
+    'mega-hyper-rare-gold-card-deterioration': megaHyperRareGoldEn,
+    'one-piece-card-rarity-guide': onePieceRarityEn,
   },
   zh: {
     'choose-35pt-slab-protector': choose35ptZh,
@@ -177,6 +185,8 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'pokemon-card-centering-guide': pokemonCenteringZh,
     'christmas-gifts-for-graded-card-collectors': christmasGiftsZh,
     'japanese-vs-english-pokemon-cards-grading': jpVsEnPokemonZh,
+    'mega-hyper-rare-gold-card-deterioration': megaHyperRareGoldZh,
+    'one-piece-card-rarity-guide': onePieceRarityZh,
   },
 };
 
