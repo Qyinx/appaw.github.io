@@ -825,6 +825,12 @@ export const en = {
       ctaBook: 'Book drop-off',
       ctaTrack: 'Track progress',
       ctaAdvisor: 'Condition advice',
+      facts: [
+        { label: 'Service fee', value: 'From HKD 320 per card' },
+        { label: 'Value turnaround', value: 'Approx. 75–85 business days' },
+        { label: 'Drop-off', value: 'In person at POKU, Causeway Bay' },
+        { label: 'Next intake cutoff', value: 'See current batches below' },
+      ],
     },
     chapters: {
       pricing: 'Pricing',
@@ -948,6 +954,11 @@ export const en = {
       ctaBook: 'Book appointment',
       questionsPrefix: 'Questions?',
       questionsWhatsApp: 'WhatsApp us',
+      bookingNotes: [
+        'Bring your cards (sleeved for travel) and a contact number.',
+        'Fees are collected at POKU on the day; the pricing table on your booking date applies.',
+        'Need a different time? Message us on WhatsApp and we will help you move the slot.',
+      ],
     },
     mobileSticky: {
       label: 'Quick actions',
@@ -1159,7 +1170,7 @@ export const en = {
       tabThroughOct3: 'Through 3 Oct 2026',
       tabFromOct4: 'From 4 Oct 2026',
       colService: 'Service',
-      colFee: 'Fee (HKD)',
+      colFee: 'Fee (HKD per card)',
       colMaxValue: 'Max declared value',
       colTurnaround: 'Turnaround',
       ctaBook: 'Book appointment',
@@ -1181,6 +1192,27 @@ export const en = {
         'If graded value exceeds the max declared value for your tier, PSA may upgrade the service level and charge the difference.',
       footnoteValueBulk:
         'Value Bulk: due to PSA quota limits, 50 monthly slots are reserved for returning clients.',
+      totalCostTitle: 'What you pay in total',
+      totalCostBody:
+        'The table fee is per card and includes initial inspection, required submission supplies, and round-trip shipping to POKU. Fees are collected at POKU. Each tier has a maximum declared value (shown in the table); choose the tier that covers your card. If PSA grades the card above that limit, an upcharge applies — see below. The table on your booking date applies.',
+      upchargeTitle: 'Upcharge, in plain terms',
+      upchargeBody:
+        'If the graded value exceeds the maximum declared value for your tier, PSA upgrades the service level and charges the difference between the original tier fee and the higher tier. We contact you first: you can pay the difference at pickup, or waive the card within the pickup window.',
+      riskTitle: 'Read before you submit',
+      riskItems: [
+        {
+          title: 'Loss or damage',
+          body: 'Drop-off and pickup are face-to-face only at POKU; mailed raw cards are not accepted, so cards are not left to open-mail loss or damage risk. Before booking a high-value card, ask us on WhatsApp how loss or damage is handled for your declared value.',
+        },
+        {
+          title: 'Upcharge',
+          body: 'A high grade can push your card above its tier limit. PSA then charges the difference to the higher tier; you choose whether to pay it at pickup or waive the card.',
+        },
+        {
+          title: 'Overdue pickup',
+          body: 'The fourteen-day collection window starts when we notify you that slabs are ready at POKU. Cards still uncollected after those fourteen days are treated as abandoned, we send a written abandonment notice, and fees already paid are not refunded.',
+        },
+      ],
       turnaroundFootnote:
         'Estimated turnaround times are estimates only and are not guaranteed. The clock does not start until PSA enters the order into its grading system. Times depend on PSA submission volume, capacity, and other circumstances beyond our control, and may change without notice as conditions change. As demand for PSA services grows, PSA may adjust pricing, service offerings, and processing times. All terms and conditions are subject to change.',
     },
@@ -1194,7 +1226,7 @@ export const en = {
     formPanelPart: '01',
     formIntro: '',
     resultsPanelPart: '02',
-    resultsSubtitle: '{ref} · Part {part}',
+    resultsSubtitle: '{ref}',
     skeletonLabel: 'Looking up progress',
     backToHub: 'Back to PSA grading submission',
     certNote: {
@@ -1218,6 +1250,8 @@ export const en = {
       refLabel: 'Reference code',
       refPlaceholder: 'BAT-XXXX-XX-XXX-N',
       refHelper: 'BAT- is fixed. Type or paste the rest (e.g. 2026-07-EXP-99), or paste the full code.',
+      refReceiptHint: 'Your reference code is on the receipt from your POKU drop-off.',
+      verifying: 'Security check running — usually a few seconds…',
       submit: 'Look up submission',
       submitting: 'Looking up…',
       fillDemo: 'Fill demo credentials',
@@ -1231,6 +1265,15 @@ export const en = {
       turnstileFailed: 'Security check failed. Try again.',
       turnstileLoadError: 'Security check failed to load. Refresh and try again.',
       lookupError: 'Lookup failed. Try again.',
+    },
+    legend: {
+      title: 'What the statuses mean',
+      items: [
+        'Card recorded at POKU — we have your cards locally.',
+        'Submitted to PSA — your batch has left for PSA.',
+        'PSA grading — research, grading, assembly and QA at PSA.',
+        'Ready for pickup at POKU — slabs are back; collect within fourteen days of our notice.',
+      ],
     },
     summaryBar: {
       phoneLabel: 'Phone',

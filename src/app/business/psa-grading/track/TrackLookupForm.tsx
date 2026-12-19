@@ -51,7 +51,6 @@ const TrackLookupForm = forwardRef<TrackLookupFormHandle, Props>(function TrackL
   {
     copy,
     panelLabel,
-    panelPart,
     formIntro,
     phone,
     referenceCode,
@@ -139,9 +138,6 @@ const TrackLookupForm = forwardRef<TrackLookupFormHandle, Props>(function TrackL
       }
     >
       <div className="grading-track-form__header">
-        <p className="chapter-label mb-2" data-part={panelPart}>
-          <span className="sr-only">Part {panelPart}</span>
-        </p>
         <h2 className="grading-track-form__title font-display text-lg font-semibold text-text-primary">
           {panelLabel}
         </h2>
@@ -186,8 +182,15 @@ const TrackLookupForm = forwardRef<TrackLookupFormHandle, Props>(function TrackL
             inputRef={refInputRef}
             onChange={onReferenceCodeChange}
           />
+          <p className="mt-1 text-xs text-text-muted">{copy.refReceiptHint}</p>
         </div>
 
+        {requireTurnstile && siteKey && !turnstileToken ? (
+          <p className="flex items-center gap-2 text-xs text-text-muted" role="status">
+            <Refresh className="w-3.5 h-3.5 shrink-0 animate-spin" aria-hidden="true" />
+            {copy.verifying}
+          </p>
+        ) : null}
         {requireTurnstile &&
           (siteKey ? (
             <TurnstileWidget

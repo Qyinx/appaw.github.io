@@ -10,7 +10,6 @@ import { PSA_SUBMISSION_APPOINTMENT_URL } from '@/lib/grading/psa-booking';
 import type { Translations } from '@/i18n/en';
 import PsaGradingHowToScrollBackground from './PsaGradingHowToScrollBackground';
 import PsaGradingWorkflowTimeline from './PsaGradingWorkflowTimeline';
-import PsaBatchProgressBoard from './PsaBatchProgressBoard';
 
 type HowToCopy = Translations['psaGradingPage']['howTo'];
 type HeroCopy = Translations['psaGradingPage']['hero'];
@@ -43,16 +42,21 @@ export default function PsaGradingHowToSection({ badge, hero, howTo, aeo }: Prop
       <p className="how-to-scroll-section__hero-definition text-text-secondary leading-relaxed max-w-xl psa-grading-aeo-answer">
         {hero.definition}
       </p>
-      {aeo ? (
-        <div className="mt-5 max-w-xl">
-          <h2 className="text-base md:text-lg font-display font-semibold text-text-primary mb-2">
-            {aeo.title}
-          </h2>
-          <p className="text-sm md:text-base text-text-secondary leading-relaxed psa-grading-aeo-answer">
-            {renderGuideParagraph(aeo.answer)}
-          </p>
-        </div>
-      ) : null}
+      <dl className="mt-6 grid grid-cols-2 lg:grid-cols-4 border border-border-default bg-surface-panel max-w-3xl">
+        {hero.facts.map((fact) => (
+          <div
+            key={fact.label}
+            className="px-4 py-3 border-border-default odd:border-r lg:border-r lg:last:border-r-0 [&:nth-child(-n+2)]:border-b lg:[&:nth-child(-n+2)]:border-b-0"
+          >
+            <dt className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-text-muted">
+              {fact.label}
+            </dt>
+            <dd className="mt-1 text-sm font-semibold text-text-primary leading-snug">
+              {fact.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
       <div className="flex flex-wrap gap-3 mt-4">
         <a
           href={PSA_SUBMISSION_APPOINTMENT_URL}
@@ -69,6 +73,16 @@ export default function PsaGradingHowToSection({ badge, hero, howTo, aeo }: Prop
           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-150" aria-hidden="true" />
         </LocalLink>
       </div>
+      {aeo ? (
+        <details className="mt-5 max-w-xl">
+          <summary className="cursor-pointer text-sm font-semibold text-text-primary min-h-[44px] flex items-center">
+            {aeo.title}
+          </summary>
+          <p className="text-sm md:text-base text-text-secondary leading-relaxed psa-grading-aeo-answer pb-2">
+            {renderGuideParagraph(aeo.answer)}
+          </p>
+        </details>
+      ) : null}
     </header>
   );
 
@@ -85,8 +99,6 @@ export default function PsaGradingHowToSection({ badge, hero, howTo, aeo }: Prop
       <div className="how-to-scroll-section__hero-band bg-surface-bg border-b border-border-default">
         <div className="container-custom">{heroBlock}</div>
       </div>
-
-      <PsaBatchProgressBoard />
 
       <div className="how-to-scroll-section__stage">
         <div className="how-to-scroll-section__bg" aria-hidden="true">

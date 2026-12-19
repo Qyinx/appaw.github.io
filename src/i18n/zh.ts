@@ -826,6 +826,12 @@ export const zh: Translations = {
       ctaBook: '預約面交時段',
       ctaTrack: '查詢進度',
       ctaAdvisor: '了解 Appaw 卡況顧問服務',
+      facts: [
+        { label: '服務費', value: '每張 HKD 320 起' },
+        { label: 'Value 預估時間', value: '約 75–85 個工作天' },
+        { label: '交卡方式', value: '銅鑼灣 POKU 當面交收' },
+        { label: '下一輪截單', value: '見下方進行中批次' },
+      ],
     },
     chapters: {
       pricing: '服務收費',
@@ -949,6 +955,11 @@ export const zh: Translations = {
       ctaBook: '預約交卡',
       questionsPrefix: '還有其他疑問嗎？',
       questionsWhatsApp: 'WhatsApp 查詢',
+      bookingNotes: [
+        '請攜帶卡牌（運送途中請先用卡套保護）與聯絡電話。',
+        '費用於交卡當日在 POKU 收取，以預約當日價目表為準。',
+        '需要改時間？經 WhatsApp 聯絡我們，我們會協助更改時段。',
+      ],
     },
     mobileSticky: {
       label: '快速導航',
@@ -1160,7 +1171,7 @@ export const zh: Translations = {
       tabThroughOct3: '至 2026 年 10 月 3 日',
       tabFromOct4: '2026 年 10 月 4 日起',
       colService: '服務方案',
-      colFee: 'PSA 代送評級費（HKD）',
+      colFee: '費用（HKD／每張）',
       colMaxValue: '最高申報價值限制',
       colTurnaround: '預估等待時間',
       ctaBook: '預約交卡',
@@ -1177,6 +1188,27 @@ export const zh: Translations = {
       footnote2: '※ 請注意：若卡片評估後市值飆升，超過了您選擇方案的上限，PSA 有權強制升級方案並向您收取差額 (Upcharge)。',
       footnoteValueBulk:
         '※ Value Bulk：因 PSA 配額限制，每月 50 個名額優先保留予回購客戶，以感謝長期支持。',
+      totalCostTitle: '總共要畀幾多',
+      totalCostBody:
+        '價目表費用以每張卡計算，已包括初步檢驗、送評所需耗材及來回運費（至 POKU），費用於 POKU 收取。每個方案設有最高申報價值上限（見價目表），請按卡片價值選取合適方案；若評級後價值超出上限，PSA 會收取差額（upcharge），詳見下文。以預約當日價目表為準。',
+      upchargeTitle: 'Upcharge 講清楚',
+      upchargeBody:
+        '若鑑定後價值超出所選方案的最高申報價值上限，PSA 會將方案升級，並收取原方案與較高方案之間的差額。Appaw Store 會先聯絡您：可於取件時補回差額，或於取件期限內選擇放棄該卡。',
+      riskTitle: '送評前必讀',
+      riskItems: [
+        {
+          title: '遺失或損壞',
+          body: '送評與取件一律於銅鑼灣 POKU 當面辦理，不接受郵寄裸卡，以降低運送途中遺失或損毀的風險。高價值卡牌預約前，請先經 WhatsApp 查詢按您的申報價值，遺失或損壞如何處理。',
+        },
+        {
+          title: 'Upcharge 差額',
+          body: '高分可能令卡片價值超出方案上限，PSA 會收取升級差額；您可以選擇取件時補回，或放棄該卡。',
+        },
+        {
+          title: '逾期取件',
+          body: '十四日取件期限由 Appaw Store 通知鑑定卡已返回 POKU 當日起計。逾期未取的卡牌會被視作放棄，Appaw Store 會發出書面通知，已繳費用不予退還。',
+        },
+      ],
       turnaroundFootnote:
         '免責聲明：預估時間僅供參考，並非保證。計時起點為 PSA 總部將訂單正式登錄系統之日。實際等候時間受 PSA 當時收件量、假期與突發狀況影響，PSA 亦可能調整收費與工期。以上條款由 Appaw Store 保留最終解釋權。',
     },
@@ -1190,7 +1222,7 @@ export const zh: Translations = {
     formPanelPart: '01',
     formIntro: '',
     resultsPanelPart: '02',
-    resultsSubtitle: '{ref} · 第 {part} 部分',
+    resultsSubtitle: '{ref}',
     skeletonLabel: '查詢進度中',
     backToHub: '返回 PSA 代送評級',
     certNote: {
@@ -1214,6 +1246,8 @@ export const zh: Translations = {
       refLabel: '參考編號',
       refPlaceholder: 'BAT-XXXX-XX-XXX-N',
       refHelper: 'BAT- 已固定。可輸入或整段貼上其餘部分（例如 2026-07-EXP-99），亦可貼上完整編號。',
+      refReceiptHint: '參考編號印在 POKU 交卡收據上，請妥善保管。',
+      verifying: '安全驗證進行中，通常只需數秒…',
       submit: '立即查詢',
       submitting: '連線中…',
       fillDemo: '使用示範帳號',
@@ -1227,6 +1261,15 @@ export const zh: Translations = {
       turnstileFailed: '機器人驗證失敗，請再試一次。',
       turnstileLoadError: '驗證模組載入失敗，請重新整理網頁。',
       lookupError: '伺服器繁忙，查詢失敗，請再試一次。',
+    },
+    legend: {
+      title: '各狀態代表甚麼',
+      items: [
+        '已於 POKU 收件 — 卡牌已在香港收妥。',
+        '已送交 PSA — 批次已寄往 PSA。',
+        'PSA 鑑定中 — PSA 進行研究、給分、裝殼與品管。',
+        '可於 POKU 取件 — 鑑定卡已返回，請於通知後十四日內取件。',
+      ],
     },
     summaryBar: {
       phoneLabel: '登錄電話',

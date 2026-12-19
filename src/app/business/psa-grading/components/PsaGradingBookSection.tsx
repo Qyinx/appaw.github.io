@@ -71,6 +71,12 @@ export default function PsaGradingBookSection({ copy, dropOffAddress, hoursNote 
                   <OpenNewWindow className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
 
+                <ul className="space-y-1.5 text-sm text-text-secondary leading-relaxed list-disc list-inside">
+                  {copy.bookingNotes.map((note) => (
+                    <li key={note}>{note}</li>
+                  ))}
+                </ul>
+
                 <a
                   href={PSA_SUBMISSION_APPOINTMENT_URL}
                   target="_blank"

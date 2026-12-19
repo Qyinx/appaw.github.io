@@ -2233,9 +2233,9 @@ textarea,
   text-transform: none;
 }
 
-/* Keep open-sky half art-only — inactive label hidden so motifs stay clear */
+/* Both labels stay visible so the toggle reads as EN | 中文 at a glance */
 .header-lang-toggle__label:not(.is-active) {
-  opacity: 0;
+  opacity: 0.55;
   pointer-events: none;
 }
 
@@ -4630,7 +4630,7 @@ main {
 @media (min-width: 768px) {
   .grading-track-entry.flat-cats-auth-frame {
     display: grid;
-    grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
     grid-template-rows: minmax(240px, auto);
     min-height: 240px;
   }
@@ -4661,9 +4661,9 @@ main {
     order: unset;
     position: absolute;
     z-index: 6;
-    left: calc(1.16 / 2 / (1.16 + 0.84) * 100%);
+    left: calc(0.72 / 2 / (0.72 + 1.28) * 100%);
     top: 0.65rem;
-    width: min(18.5rem, calc(58% - 1.5rem));
+    width: min(18.5rem, calc(36% - 1.5rem));
     transform: translateX(-50%);
     border: 2px solid var(--border-strong);
     box-shadow: 4px 4px 0 var(--border-strong);

@@ -1,7 +1,7 @@
 'use client';
 
 import { Calendar } from 'iconoir-react';
-import React, { useState } from 'react';
+import React from 'react';
 
 import { formatHkd } from '@/lib/grading/admin-format';
 import { planPricingAccent } from '@/lib/grading/plan-accent';
@@ -9,7 +9,6 @@ import {
   getActivePsaPricingSchedule,
   getPsaPricingRows,
   type PsaPricingRow,
-  type PsaPricingSchedule,
 } from '@/lib/grading/psa-pricing';
 import { PSA_SUBMISSION_APPOINTMENT_URL } from '@/lib/grading/psa-booking';
 import { GRADING_SERVICE_PLAN_LABELS } from '@/lib/grading/reference-code';
@@ -113,41 +112,11 @@ function PsaPricingFeeCell({
   );
 }
 
-const SCHEDULE_TABS: PsaPricingSchedule[] = ['through-2026-10-03', 'from-2026-10-04'];
-
 export default function PsaPricingTable({ copy }: Props) {
-  const [schedule, setSchedule] = useState<PsaPricingSchedule>(() => getActivePsaPricingSchedule());
-  const rows = getPsaPricingRows(schedule);
+  const rows = getPsaPricingRows(getActivePsaPricingSchedule());
 
   return (
     <div className="space-y-3">
-      <div
-        className="collection-filter-pills collection-filter-pills--scroll w-fit max-w-full overflow-x-auto"
-        role="tablist"
-        aria-label={pricingText(copy, 'scheduleTabsLabel')}
-      >
-        {SCHEDULE_TABS.map((id) => {
-          const selected = schedule === id;
-          const label =
-            id === 'through-2026-10-03'
-              ? pricingText(copy, 'tabThroughOct3')
-              : pricingText(copy, 'tabFromOct4');
-          return (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              className="collection-filter-pill"
-              aria-selected={selected}
-              aria-pressed={selected}
-              onClick={() => setSchedule(id)}
-            >
-              {label}
-            </button>
-          );
-        })}
-      </div>
-
       <div
         className="panel overflow-x-auto"
         role="region"
@@ -230,9 +199,37 @@ export default function PsaPricingTable({ copy }: Props) {
       <p className="text-xs text-text-muted leading-relaxed max-w-3xl">
         {pricingText(copy, 'footnote1')}
       </p>
-      <p className="text-xs text-text-muted leading-relaxed max-w-3xl">
-        {pricingText(copy, 'footnote2')}
-      </p>
+      <div className="grid md:grid-cols-2 gap-3">
+        <div className="panel p-5">
+          <p className="text-sm font-medium text-text-primary">
+            {pricingText(copy, 'totalCostTitle')}
+          </p>
+          <p className="mt-2 text-sm text-text-secondary leading-relaxed">
+            {pricingText(copy, 'totalCostBody')}
+          </p>
+        </div>
+        <div className="panel p-5 border-l-[3px] border-l-accent-brand">
+          <p className="text-sm font-medium text-text-primary">
+            {pricingText(copy, 'upchargeTitle')}
+          </p>
+          <p className="mt-2 text-sm text-text-secondary leading-relaxed">
+            {pricingText(copy, 'upchargeBody')}
+          </p>
+        </div>
+      </div>
+      <div className="panel p-5">
+        <p className="text-sm font-medium text-text-primary">
+          {pricingText(copy, 'riskTitle')}
+        </p>
+        <div className="mt-3 grid md:grid-cols-3 gap-4">
+          {(copy.riskItems ?? en.psaGradingPage.pricing.riskItems).map((item) => (
+            <div key={item.title}>
+              <p className="text-sm font-semibold text-text-primary">{item.title}</p>
+              <p className="mt-1 text-sm text-text-secondary leading-relaxed">{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
       <p className="text-xs text-text-muted leading-relaxed max-w-3xl">
         {pricingText(copy, 'footnoteValueBulk')}
       </p>

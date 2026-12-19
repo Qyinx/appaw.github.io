@@ -39,13 +39,13 @@ export function planPricingAccent(plan: GradingServicePlan): {
 } {
   if (isReholderPlan(plan)) {
     return {
-      row: 'bg-accent-link/10',
+      row: '',
       edge: 'border-l-[3px] border-l-accent-link',
       chip: 'text-accent-link border-accent-link/40 bg-accent-link/15',
     };
   }
   return {
-    row: 'bg-accent-brand/5',
+    row: '',
     edge: 'border-l-[3px] border-l-accent-brand',
     chip: 'text-accent-brand border-accent-brand/40 bg-accent-brand/15',
   };

@@ -15,6 +15,7 @@ import PsaGradingHowToSection from './components/PsaGradingHowToSection';
 import PsaGradingBookSection from './components/PsaGradingBookSection';
 import PsaGradingFaqSection from './components/PsaGradingFaqSection';
 import PsaAdvisorTeaser from './components/PsaAdvisorTeaser';
+import PsaBatchProgressBoard from './components/PsaBatchProgressBoard';
 import { PSA_HOW_TO_SCENES } from '@/lib/grading/how-to-scenes';
 import { PSA_SUBMISSION_APPOINTMENT_URL } from '@/lib/grading/psa-booking';
 import { useSubHeader } from '@/hooks/useSubHeader';
@@ -29,11 +30,11 @@ export default function PsaGradingHubClient() {
 
   const chapterNavItems = React.useMemo(
     () => [
+      { id: 'pricing', label: copy.chapters.pricing },
       { id: 'how-to', label: copy.chapters.howTo },
       { id: 'batches', label: copy.chapters.batches },
       { id: 'advisor', label: copy.chapters.advisor },
       { id: 'book', label: copy.chapters.book },
-      { id: 'pricing', label: copy.chapters.pricing },
       { id: 'faq', label: copy.chapters.faq },
     ],
     [copy.chapters],
@@ -50,12 +51,6 @@ export default function PsaGradingHubClient() {
 
       <PsaAdvisorTeaser copy={copy.advisorTeaser} />
 
-      <PsaGradingBookSection
-        copy={copy.bookSection}
-        dropOffAddress={copy.dropOffAddress}
-        hoursNote={copy.dropOff.hoursNote}
-      />
-
       <ScrollChapter
         id="pricing"
         title={copy.pricing.title}
@@ -67,6 +62,14 @@ export default function PsaGradingHubClient() {
           </Reveal>
         </div>
       </ScrollChapter>
+
+      <PsaBatchProgressBoard />
+
+      <PsaGradingBookSection
+        copy={copy.bookSection}
+        dropOffAddress={copy.dropOffAddress}
+        hoursNote={copy.dropOff.hoursNote}
+      />
 
       <section id="faq" className="scroll-mt-20 border-t border-border-default bg-surface-bg">
         <div className="container-custom py-10 md:py-14">
