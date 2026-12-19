@@ -21,7 +21,7 @@ const guide: GuideContent = {
   sections: [
     {
       id: 'why-uv-matters',
-      title: 'Your slab is sealed. UV still gets in.',
+      title: 'A sealed slab and ultraviolet light',
       paragraphs: [
         'PSA and CGC cases use clear plastic that passes most visible light. That is good for display but it does not stop ultraviolet. UV in the 300–400 nm band breaks down inks and foil layers on Pokémon holos, sports chrome, and vintage borders inside the slab.',
         'Damage is cumulative. A slab on a shelf near a south-facing window can show colour shift before you notice edge wear on the outer case. Display-grade acrylic or glass rated above 95% below 400 nm cuts exposure sharply compared with off-the-shelf clear acrylic.',
@@ -29,26 +29,26 @@ const guide: GuideContent = {
       ],
       specs: [
         { label: 'Risk band', value: '300–400 nm (UVA / near-UV)' },
-        { label: 'Museum-grade target', value: '>95% below 400 nm' },
+        { label: 'Outer-case target', value: '>95% below 400 nm' },
         { label: 'Plain acrylic UVA', value: 'Blocks little above ~345 nm' },
       ],
-      bridge: 'Blocking UV is only half the job. Hong Kong humidity attacks the slab from another direction.',
+      bridge: 'Ultraviolet light is one consideration; in Hong Kong, humidity is another.',
     },
     {
       id: 'case-vs-room',
       title: 'Case glass vs room lighting',
       paragraphs: [
-        'Putting a slab inside a UV-rated outer case adds a second filter. The outer panel takes the hit so the inner grader label and card face see less radiation. That matters when you rotate slabs on a desk or at a show table under mixed LED and daylight.',
-        'LED room lights emit less UV than direct sun, but they still push heat. Keep slabs out of continuous direct sun even inside a rated case, because no plastic blocks 100% forever under daily exposure on the same spot.',
+        'Putting a slab inside a UV-rated outer case adds a second filter. The outer panel receives the exposure first, so the inner grader label and card face see less radiation. That matters when you rotate slabs on a desk or at a show table under mixed LED and daylight.',
+        'LED room lights emit less UV than direct sun, but they still push heat. We recommend keeping slabs out of continuous direct sun even inside a rated case, as no plastic blocks 100% indefinitely under daily exposure on the same spot.',
       ],
     },
     {
       id: 'humidity-hk',
-      title: 'Humidity in Hong Kong and Coastal Climates',
+      title: 'Humidity in Hong Kong and coastal climates',
       paragraphs: [
         'A grader case seals the card but is not a humidity vault. Over years, moisture still migrates through the holder. Hong Kong averages roughly 70–80% relative humidity indoors for much of the year. Above 60% RH, slabs stored on open shelves can show label fog or inner surface ripple on holos.',
-        'Collectors in humid cities often run electronic dry cabinets at 45–55% RH for their slab stacks. That range keeps paper stable without drying it so much that corners curl the other way. Stability beats chasing a perfect number: swings from 40% to 75% in a week hurt more than holding 52% steady.',
-        'Silica gel in a closed box helps for a few slabs, but it needs recharging. For a growing stack of PSA bricks, a small dry cabinet (20–40 L for dozens of slabs) is the usual upgrade path.',
+        'Collectors in humid cities often run electronic dry cabinets at 45–55% RH for their slab stacks. That range keeps paper stable without drying it so much that corners curl the other way. Stability matters more than a single exact figure: swings from 40% to 75% in a week are harder on paper than holding 52% steady.',
+        'Silica gel in a closed box helps for a few slabs, but it needs recharging. For a growing collection of graded slabs, a small dry cabinet (20–40 L for dozens of slabs) is the usual upgrade path.',
       ],
       specs: [
         { label: 'Ideal RH', value: '45–55%' },
@@ -58,11 +58,11 @@ const guide: GuideContent = {
     },
     {
       id: 'daily-habits',
-      title: 'Daily Habits That Actually Help',
+      title: 'Daily habits that help',
       paragraphs: [
-        'Store slabs upright on a padded shelf, not stacked flat ten high. Weight plus humidity creep stresses lower cases.',
-        'Wipe outer cases with a microfiber cloth, not paper towels that micro-scratch acrylic.',
-        'If you ship slabs, wrap the outer protector in bubble plus a rigid mailer. UV and humidity control do not matter if the package arrives with a cracked inner case.',
+        'We recommend storing slabs upright on a padded shelf, rather than stacking them flat ten high, as weight and humidity can stress lower cases.',
+        'Please wipe outer cases with a microfibre cloth rather than paper towels, which can micro-scratch acrylic.',
+        'If you ship slabs, we recommend wrapping the outer protector in bubble wrap and using a rigid mailer. UV and humidity control do not matter if the package arrives with a cracked inner case.',
       ],
     },
   ],
@@ -82,15 +82,15 @@ const guide: GuideContent = {
   ],
   midCta: {
     afterSectionId: 'why-uv-matters',
-    title: 'Displaying by a window? Add >95% UV glass',
+    title: 'Displaying by a window: UV glass above 95%',
     body: 'The outer case filters ultraviolet first, so the inner label and holo receive less radiation. Collectors who still hold raw cards can book online and complete intake at [POKU](/business/psa-grading/): POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up.',
-    primary: { label: 'Shop UV glass protector', href: '/products/psa-protectors/' },
+    primary: { label: 'View UV glass protector', href: '/products/psa-protectors/' },
     secondary: { label: 'Display graded cards', href: '/guides/display-graded-cards/' },
   },
   cta: {
     title: 'Display without sun damage',
-    body: 'The graded slab UV glass protector blocks more than 95% of ultraviolet below 400 nm and fits standard 35PT PSA and CGC holders. Once a slab is collected at POKU after PSA returns it, fit the outer case before display. Collectors who still hold raw cards book online, then complete intake face to face at POKU: POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. If any problem arises within fourteen days after you receive the protector, you may return it; return shipping is paid by the buyer.',
-    primary: { label: 'Shop UV glass protector', href: '/products/psa-protectors/' },
+    body: 'The graded slab UV glass protector blocks more than 95% of ultraviolet below 400 nm and fits standard 35PT PSA and CGC holders. Once a slab is collected at POKU after PSA returns it, we recommend fitting the outer case before display. Collectors who still hold raw cards book online, then complete intake face to face at POKU: POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. If any problem arises within fourteen days after you receive the protector, you may return it; return shipping is paid by the buyer.',
+    primary: { label: 'View UV glass protector', href: '/products/psa-protectors/' },
     secondary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
   },
   relatedSlugs: ['choose-35pt-slab-protector', 'grade-or-protect-first', 'display-graded-cards'],

@@ -233,6 +233,7 @@ Add a `service-roles` section after audience fit when the guide explains the Hon
 - **Service hubs:** follow Locale § Length/density and FAQ freeze above when editing `psaGradingPage` / related business strings
 - **Hooks:** cost / contrarian / proof — second sentence must carry a number or concrete check
 - **Avoid:** LinkedIn bait ("The brutal truth?"), fake urgency, "Complete Guide" title suffix
+- **Tone:** maison register sitewide — see `docs/style.md` §5. ZH 書面語 with 敬請／建議／歡迎， no Cantonese colloquialisms; EN calm British English, invitation over instruction. Soften expression, never substance.
 - **Arrow chains:** replace `A → B → C` step lists in prose with full sequential sentences (tables may keep compact rows)
 
 ## SEO checklist (per guide)

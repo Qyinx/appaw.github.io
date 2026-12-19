@@ -31,8 +31,8 @@ const guide: GuideContent = {
       id: 'edges-corners',
       title: 'Step 2: edges and corners under bright light',
       paragraphs: [
-        'Tilt the card under a bright lamp and run your eye along all four edges. One Piece cards show whitening quickly where the printed edge has chipped, especially on darker borders, and even small white nicks are exactly what separates a 10 from a 9.',
-        'Check each corner for softness, dings or a slight lift. Corners that look fine in a sleeve often tell a different story at an angle. If two or more corners are touched, be honest about the likely grade before paying a fee.',
+        'Tilting the card under a bright lamp and inspecting all four edges in turn is the surest approach. One Piece cards show whitening quickly where the printed edge has chipped, especially on darker borders, and even small white nicks are exactly what separates a 10 from a 9.',
+        'Check each corner for softness, dings or a slight lift. Corners that look fine in a sleeve often tell a different story at an angle. If two or more corners are touched, an honest assessment of the likely grade is worthwhile before paying a fee.',
       ],
     },
     {
@@ -40,14 +40,14 @@ const guide: GuideContent = {
       title: 'Step 3: surface, print lines and texture',
       paragraphs: [
         'Angle the card so light rakes across the surface and look for print lines, scratches, dents and holo wear. Textured parallels and manga art cards hide some flaws in their finish and exaggerate others, so move slowly and check the flat areas around the artwork as well as the art itself.',
-        'Handle the card by its edges only, over a clean soft surface. Fingerprints and fresh scratches added during inspection are unforced errors, and wiping a card aggressively can create the very surface marks you were checking for.',
+        'We recommend handling the card by its edges only, over a clean soft surface. Fingerprints and fresh scratches added during inspection are unforced errors, and wiping a card aggressively can create the very surface marks you were checking for.',
       ],
     },
     {
       id: 'is-it-worth-it',
       title: 'Step 4: decide whether the fee makes sense',
       paragraphs: [
-        'Compare recent sold prices for your exact card, language and likely grade against the all-in cost of grading. If a PSA 9 sells for little more than the raw card, you are betting entirely on a 10, and the checklist above should be ruthless before you take that bet.',
+        'Compare recent sold prices for your exact card, language and likely grade against the all-in cost of grading. If a PSA 9 sells for little more than the raw card, the outcome depends entirely on a 10, and the checks above merit particular care before proceeding.',
         'Our guide on [which cards are worth submitting to PSA](/guides/which-cards-worth-psa-grading/) walks through the maths, and the [PSA grading standards](/guides/psa-grading-standards/) explain what each grade actually requires.',
       ],
     },
@@ -56,7 +56,7 @@ const guide: GuideContent = {
       title: 'Step 5: prepare the card properly',
       paragraphs: [
         'Slide the card into a clean penny sleeve, then into a semi-rigid holder. Semi-rigid holders are what grading companies prefer for intake, because the card can be removed safely; a tight toploader or a screw-down case makes removal harder and risks fresh damage.',
-        'Do not tape the holder shut across the opening, and do not add sticky notes to the card itself. Keep a simple list of what you are submitting, with the set, card number and language version for each copy.',
+        'Please avoid taping the holder shut across the opening, or adding sticky notes to the card itself. Keeping a simple list of what you are submitting is helpful, with the set, card number and language version for each copy.',
         'Hong Kong collectors can book online and complete intake face to face at POKU in Causeway Bay: POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission, including a preliminary check of centering, corners and surface, plus basic cleaning before batching.',
       ],
     },
@@ -64,11 +64,11 @@ const guide: GuideContent = {
   faq: [
     {
       q: 'What centering does a One Piece card need for PSA 10?',
-      a: 'PSA Gem Mint 10 requires 55/45 or better centering on the front and 75/25 or better on the back. Measure against the printed frame on both sides before submitting.',
+      a: 'PSA Gem Mint 10 requires 55/45 or better centering on the front and 75/25 or better on the back. Measuring against the printed frame on both sides before submitting is recommended.',
     },
     {
       q: 'Are Japanese One Piece cards worth grading?',
-      a: 'They can be, but Japanese and English printings are separate markets with different prices. Check recent sold prices for your exact language version and likely grade before paying the fee.',
+      a: 'They can be, but Japanese and English printings are separate markets with different prices. Recent sold prices for your exact language version and likely grade are worth checking before paying the fee.',
     },
     {
       q: 'What holder should I submit One Piece cards in?',
@@ -80,8 +80,8 @@ const guide: GuideContent = {
     },
   ],
   cta: {
-    title: 'Submit One Piece cards from Hong Kong',
-    body: 'Book online and complete intake face to face at POKU in Causeway Bay. Appaw Store runs PSA grading submission with a preliminary condition check and basic cleaning; POKU handles the venue and collects payment.',
+    title: 'Submitting One Piece cards from Hong Kong?',
+    body: 'You are welcome to book online and complete intake face to face at POKU in Causeway Bay. Appaw Store runs PSA grading submission with a preliminary condition check and basic cleaning; POKU handles the venue and collects payment.',
     primary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
     secondary: { label: 'Hong Kong TCG grading guide', href: '/guides/hong-kong-tcg-grading-guide/' },
   },

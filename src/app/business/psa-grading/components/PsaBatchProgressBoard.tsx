@@ -57,6 +57,11 @@ function formatCountdownLabel(
   return copy.closesInMinutes.replace('{minutes}', String(Math.max(1, parts.minutes)));
 }
 
+function batchStatusLabel(item: PublicBatchBoardItem, copy: BatchBoardCopy): string {
+  if (item.status === 'intake' && !item.intakeOpen) return copy.intakeClosed;
+  return copy.phases[item.status];
+}
+
 function BatchStrip({
   item,
   copy,
@@ -91,32 +96,30 @@ function BatchStrip({
             <p className="font-display font-bold text-text-primary text-base md:text-lg leading-snug">
               {planLabel}
             </p>
-            <p className="font-display font-semibold text-text-secondary text-sm md:text-base leading-snug">
-              {copy.phases[item.status]}
-            </p>
+            <span
+              className={`font-mono text-[0.65rem] uppercase tracking-[0.12em] border px-2 py-0.5 ${
+                item.intakeOpen
+                  ? 'text-accent-brand border-accent-brand/40'
+                  : 'text-text-muted border-border-default'
+              }`}
+            >
+              {batchStatusLabel(item, copy)}
+            </span>
             {urgency === 'soon' ? (
               <span className="font-mono text-[0.65rem] uppercase tracking-wide text-accent-warn">
                 {copy.closingSoon}
               </span>
             ) : null}
-            {urgency === 'closed' && item.status === 'intake' ? (
-              <span className="font-mono text-[0.65rem] uppercase tracking-wide text-text-muted">
-                {copy.intakeClosed}
-              </span>
-            ) : null}
           </div>
-          <p className="text-sm text-text-secondary">{copy.phaseHints[item.status]}</p>
-          <p
-            className={`font-mono text-lg md:text-xl font-semibold tabular-nums ${
-              urgency === 'soon'
-                ? 'text-accent-warn'
-                : urgency === 'closed'
-                  ? 'text-text-muted'
-                  : 'text-text-primary'
-            }`}
-          >
-            {countdown}
-          </p>
+          {item.intakeOpen ? (
+            <p
+              className={`font-mono text-lg md:text-xl font-semibold tabular-nums ${
+                urgency === 'soon' ? 'text-accent-warn' : 'text-text-primary'
+              }`}
+            >
+              {countdown}
+            </p>
+          ) : null}
           <p className="font-mono text-xs text-text-muted tracking-wide">{item.referenceCode}</p>
         </div>
 
@@ -164,15 +167,12 @@ function BatchStrip({
               }`}
             >
               <span
-                className={`block h-1 mb-1.5 ${done ? accent.bar : 'bg-border-default'}`}
+                className={`block h-1 ${done ? accent.bar : 'bg-border-default'}`}
                 aria-hidden="true"
               />
-              <span
-                className={`font-mono text-[0.55rem] uppercase tracking-wide ${
-                  current ? 'text-text-primary font-semibold' : 'text-text-muted'
-                }`}
-              >
+              <span className="sr-only">
                 {copy.phases[phase]}
+                {current ? ' (current)' : ''}
               </span>
             </div>
           );
@@ -209,15 +209,17 @@ function BatchCompactRow({
         </span>
         <span className="font-display font-semibold text-sm text-text-primary">{planLabel}</span>
         <span className="font-display font-medium text-sm text-text-secondary">
-          {copy.phases[item.status]}
+          {batchStatusLabel(item, copy)}
         </span>
-        <span
-          className={`font-mono text-xs tabular-nums ${
-            urgency === 'soon' ? 'text-accent-warn' : 'text-text-muted'
-          }`}
-        >
-          {countdown}
-        </span>
+        {item.intakeOpen ? (
+          <span
+            className={`font-mono text-xs tabular-nums ${
+              urgency === 'soon' ? 'text-accent-warn' : 'text-text-muted'
+            }`}
+          >
+            {countdown}
+          </span>
+        ) : null}
         <span className="font-mono text-[0.65rem] text-text-muted w-full sm:w-auto">
           {item.referenceCode}
         </span>
@@ -372,7 +374,8 @@ function splitBoardBatches(batches: PublicBatchBoardItem[]): {
 } {
   const open = batches.filter((b) => b.intakeOpen);
   if (open.length === 0) {
-    return { spotlight: batches, others: [] };
+    // No open intake: spotlight only the most recent round, collapse the rest.
+    return { spotlight: batches.slice(0, 1), others: batches.slice(1) };
   }
   const openRefs = new Set(open.map((b) => b.referenceCode));
   return {

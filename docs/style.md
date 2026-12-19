@@ -247,6 +247,15 @@ Kicker + one display line + one sentence + two buttons. Specimen right from `md`
 - Brand names and SKUs: `translate="no"`
 - ZH terminology: `docs/guides-content.md` 詞彙表 (鑑定卡／裸卡／送評／PSA 代送評級)
 
+### Tone: maison register (sitewide, 2026-12-20)
+
+Customer-facing copy follows the register of a fine store's service pages: quiet confidence, invitation over instruction, service over warning. Terms, prices and risks are stated completely and calmly; expression is softened, substance never is.
+
+- ZH: Hong Kong written Chinese （書面語） only. No Cantonese colloquialisms in customer copy （畀／點樣／咁／嘅／唔／嚟／睇／冇／喺／我哋）. Prefer 敬請／建議／歡迎 over 必讀／記得／唔好／立即.
+- EN: natural British English, calm and refined. Prefer "Please note", "We recommend", "You are welcome to" over must / never / don't / "Read before…". CTAs invite rather than urge ("Shop the Collection", not "Shop Now").
+- Avoid sales pressure and superlatives （頂級／強效／紛紛／必備， Premium / Ultimate / grail / liquidate) and fear framing; state the fact and the next step instead.
+- Exceptions: SEO-frozen H1s, AEO answers, FAQ questions mirroring search queries, legal text, and admin/internal messages keep their exact wording.
+
 ---
 
 ## 6. Accessibility & Interaction (WIG baseline)

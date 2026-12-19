@@ -12,10 +12,10 @@ const guide: GuideContent = {
   updated: '2026-12-17',
   readTime: '8 min',
   heroSpecs: [
-    { label: 'Best starting point', value: 'What they already collect' },
-    { label: 'Safest practical gift', value: 'UV protection, display or storage' },
+    { label: 'A good starting point', value: 'What they already collect' },
+    { label: 'A reliable practical gift', value: 'UV protection, display or storage' },
     { label: 'Seasonal theme', value: 'Winter and Christmas artwork cards' },
-    { label: 'Biggest trap', value: 'Random slabs and overpriced seasonal cards' },
+    { label: 'A common pitfall', value: 'Random slabs and overpriced seasonal cards' },
   ],
   sections: [
     {
@@ -23,10 +23,10 @@ const guide: GuideContent = {
       title: 'Start with the collector, not the catalogue',
       paragraphs: [
         'Before you look at any product, work out three things: which characters, sets or games they collect; whether they mainly own graded slabs, raw cards, or a mix; and whether they display their collection or keep it stored. A display-minded Pokémon slab collector, a binder collector who rarely grades, and someone building a single-character collection need quite different gifts. If you are not sure, a practical accessory that suits their format is safer than guessing at a card, and it avoids the awkward outcome of buying a duplicate or a character they have no interest in.',
-        'Budget thinking works the same way. Decide what you are comfortable spending first, then choose the best-fitting gift inside that amount, rather than stretching for a headline card because a listing calls it an investment. Graded prices move, condition and grade matter enormously, and a cheaper gift that is clearly chosen for them will land better than an expensive slab bought at random. If you do buy a card, check recent sold listings for that exact card, language and grade — asking prices alone tell you very little, a point covered in [raw vs graded cards](/guides/raw-vs-graded-cards/).',
+        'Budget thinking works the same way. Decide what you are comfortable spending first, then choose the best-fitting gift inside that amount, rather than stretching for a headline card because a listing calls it an investment. Graded prices move, condition and grade matter enormously, and a cheaper gift that is clearly chosen for them will land better than an expensive slab bought at random. If you do buy a card, check recent sold listings for that exact card, language and grade, as asking prices alone tell you very little, a point covered in [raw vs graded cards](/guides/raw-vs-graded-cards/).',
       ],
       table: {
-        headers: ['Recipient type', 'Gifts that usually fit', 'Think twice about'],
+        headers: ['Recipient type', 'Gifts that usually fit', 'Approach with care'],
         rows: [
           ['Displays graded slabs', 'UV slab protector, stand or frame', 'More storage boxes they will not use'],
           ['Stores slabs carefully', 'Storage, humidity control, protectors', 'Display pieces with nowhere to go'],
@@ -40,9 +40,9 @@ const guide: GuideContent = {
       id: 'seasonal-cards',
       title: 'Seasonal cards make a thoughtful theme',
       paragraphs: [
-        'A winter or Christmas-themed card is one of the few card gifts that works even when you do not know their exact want list, because the artwork carries the occasion. The best-known example is the snowflake-stamp Holiday Calendar Pikachu, SWSH153, from the Pokémon Holiday Calendar. Japanese winter and Christmas-themed cards are worth browsing for the same reason: festive artwork, a clear story to tell when they open it, and a card that feels chosen for December rather than picked off a generic bestseller list. Match the character to their collection where you can — a festive card of a Pokémon they already collect beats a more famous card of one they do not.',
+        'A winter or Christmas-themed card is one of the few card gifts that works even when you do not know their exact want list, because the artwork carries the occasion. The best-known example is the snowflake-stamp Holiday Calendar Pikachu, SWSH153, from the Pokémon Holiday Calendar. Japanese winter and Christmas-themed cards are worth browsing for the same reason: festive artwork, a clear story to tell when they open it, and a card that feels chosen for December rather than picked off a generic bestseller list. Match the character to their collection where you can: a festive card of a Pokémon they already collect will usually mean more than a more famous card of one they do not.',
         'Other seasonal examples worth knowing include the snowflake-stamp Pikachu from the 151 Holiday Calendar and the snowflake-stamp Pikachu ex, the Japanese Delibird art rare from Mega Symphonia dressed for winter, and Sapporo\'s Pikachu from the Sapporo Snow Festival promotion. They sit at very different price points, which is exactly why the theme works: you can match the card to the budget instead of forcing the budget to match one famous card. Card images below are shown for identification; sources: [Pikachu SWSH153](https://www.pricecharting.com/game/pokemon-promo/pikachu-snowflake-stamp-swsh153), [Pikachu Holiday Calendar 25](https://www.pricecharting.com/game/pokemon-scarlet-&-violet-151/pikachu-holiday-calendar-25), [Pikachu ex snowflake stamp](https://www.pricecharting.com/game/pokemon-paldea-evolved/pikachu-ex-snowflake-stamp-63), [Delibird 74](https://www.pricecharting.com/game/pokemon-japanese-mega-symphonia/delibird-74) and [Sapporo\'s Pikachu](https://www.pricecharting.com/game/pokemon-japanese-promo/sapporo%27s-pikachu-5sm-p) on PriceCharting.',
-        'One honest warning on price. Headline PSA 10 prices for SWSH153 rest on very thin sales, so a single eye-catching figure does not mean the card reliably sells for that amount, and it certainly does not mean you should pay it in a hurry before Christmas. Check recent sold listings, look at how many sales actually sit behind any quoted price, and be willing to choose a lower grade, a raw copy in good condition, or a different seasonal card altogether if the top grade looks frothy. The same caution applies to any festive card whose price seems to have jumped because it is December: seasonal demand is real, but it is not a reason to overpay.',
+        'A brief note on price. Headline PSA 10 prices for SWSH153 rest on very thin sales, so a single eye-catching figure does not mean the card reliably sells for that amount, and it certainly does not mean you should pay it in a hurry before Christmas. Check recent sold listings, look at how many sales actually sit behind any quoted price, and be willing to choose a lower grade, a raw copy in good condition, or a different seasonal card altogether if the top grade looks unusually highly priced. The same caution applies to any festive card whose price seems to have jumped because it is December: seasonal demand is real, but it is not a reason to overpay.',
       ],
       subsections: [{ title: 'Seasonal cards to look for', images: [
         { src: '/images-optimized/guides/christmas-pikachu-swsh153.svg', caption: 'Pikachu [Snowflake Stamp] SWSH153, Holiday Calendar. Image: PriceCharting' },
@@ -56,16 +56,16 @@ const guide: GuideContent = {
       id: 'practical-gifts',
       title: 'Practical gifts collectors actually use',
       paragraphs: [
-        'Protection and display are the reliable core of this list. A UV slab protector suits almost anyone who keeps graded cards out on a shelf or desk, and it addresses a real risk rather than adding clutter; [UV protection for graded cards](/guides/uv-protection-graded-cards/) explains what it does and does not do, and [choosing a 35pt slab protector](/guides/choose-35pt-slab-protector/) helps you match the size. A good stand or frame turns a favourite slab into something they see every day, provided you follow the common-sense rules in [displaying graded cards](/guides/display-graded-cards/) and [displaying slabs at home safely](/guides/displaying-slabs-at-home-safely/) — away from direct sunlight, heat and anywhere it can be knocked over.',
-        'Storage and humidity control are less glamorous and often more appreciated, particularly in Hong Kong, where damp air is a year-round problem for collections; [storing slabs in Hong Kong humidity](/guides/storing-slabs-hong-kong-humidity/) sets out what actually helps. For raw collectors, quality sleeves and toploaders are a genuinely useful stocking filler rather than a token gesture, as [card sleeves and toploaders](/guides/card-sleeves-and-toploaders-guide/) explains. And if they photograph cards to sell or share, anything that improves honest listing photos is welcome — [photographing graded slabs for listings](/guides/photograph-graded-slabs-for-listings/) shows why glare-free, straight-on photos matter.',
+        'Protection and display are the reliable core of this list. A UV slab protector suits almost anyone who keeps graded cards out on a shelf or desk, and it addresses a real risk rather than adding clutter; [UV protection for graded cards](/guides/uv-protection-graded-cards/) explains what it does and does not do, and [choosing a 35pt slab protector](/guides/choose-35pt-slab-protector/) helps you match the size. A good stand or frame turns a favourite slab into something they see every day, provided the common-sense guidance in [displaying graded cards](/guides/display-graded-cards/) and [displaying slabs at home safely](/guides/displaying-slabs-at-home-safely/) is followed, keeping it away from direct sunlight, heat and anywhere it can be knocked over.',
+        'Storage and humidity control are less glamorous and often more appreciated, particularly in Hong Kong, where damp air is a year-round problem for collections; [storing slabs in Hong Kong humidity](/guides/storing-slabs-hong-kong-humidity/) sets out what actually helps. For raw collectors, quality sleeves and toploaders are a genuinely useful stocking filler rather than a token gesture, as [card sleeves and toploaders](/guides/card-sleeves-and-toploaders-guide/) explains. And if they photograph cards to sell or share, anything that improves honest listing photos is welcome, and [photographing graded slabs for listings](/guides/photograph-graded-slabs-for-listings/) shows why glare-free, straight-on photos matter.',
       ],
     },
     {
       id: 'grading-as-a-gift',
-      title: 'Grading as a gift, and what not to buy',
+      title: 'Grading as a gift, and gifts to approach with care',
       paragraphs: [
-        'Paying for a grading submission can be a lovely gift for someone with a raw card they have always meant to grade, but timing matters: a card submitted late in December will not come back graded by Christmas. Present it honestly as the submission itself — a card, a note, or a voucher-style promise to cover the submission — rather than implying the slab will be under the tree. That framing also lets them choose which card to send, which matters, because they know their collection better than you do. If they are new to grading, [which cards are worth PSA grading](/guides/which-cards-worth-psa-grading/) is a useful read to include with the gift.',
-        'Finally, the avoid list. Do not buy a random slab of a character they do not collect just because the grade is high; do not buy resealed or tampered packs dressed up as vintage bargains; and be wary of overpriced investment bundles and mystery boxes whose contents you cannot verify before paying. None of these become better gifts because the wrapping paper is festive. A modest, well-chosen gift that fits their collection will be remembered fondly; a costly guess usually ends up quietly resold in January.',
+        'Paying for a grading submission can be a lovely gift for someone with a raw card they have always meant to grade, but timing matters: a card submitted late in December will not come back graded by Christmas. Present it honestly as the submission itself, whether as a card, a note, or a voucher-style promise to cover the submission, rather than implying the slab will be under the tree. That framing also lets them choose which card to send, which matters, because they know their collection better than you do. If they are new to grading, [which cards are worth PSA grading](/guides/which-cards-worth-psa-grading/) is a useful read to include with the gift.',
+        'Finally, a few gifts to approach with care. We would not recommend a random slab of a character they do not collect simply because the grade is high, nor resealed or tampered packs presented as vintage bargains; overpriced investment bundles and mystery boxes whose contents cannot be verified before paying also call for particular care. None of these become better gifts because the wrapping paper is festive. A modest, well-chosen gift that fits their collection will be remembered fondly; a costly guess usually ends up quietly resold in January.',
       ],
     },
   ],
@@ -84,7 +84,7 @@ const guide: GuideContent = {
     },
     {
       q: 'What should I avoid buying a card collector?',
-      a: 'Random slabs of characters they do not collect, resealed packs, and overpriced investment or mystery bundles whose contents cannot be verified. If you cannot check what it is and what it has recently sold for, choose a practical gift instead.',
+      a: 'Random slabs of characters they do not collect, resealed packs, and overpriced investment or mystery bundles whose contents cannot be verified. If you cannot check what it is and what it has recently sold for, we recommend choosing a practical gift instead.',
     },
   ],
   cta: {

@@ -15,7 +15,7 @@ const guide: GuideContent = {
   heroSpecs: [
     {
       label: 'Review (In Slab)',
-      value: 'Zero downgrade risk, but success rate is extremely low due to anchoring bias',
+      value: 'No downgrade risk, but the success rate is very low due to anchoring bias',
     },
     {
       label: 'Crack & Resubmit',
@@ -36,28 +36,28 @@ const guide: GuideContent = {
       title: 'Why PSA Reviews rarely work',
       paragraphs: [
         'PSA offers a "Review" service, which allows you to submit a graded card in its current holder to be evaluated for a higher grade. The main appeal of this route is safety: if the grader decides the card does not warrant a bump, they leave it in its original slab and return it with the grade intact.',
-        'Despite the safety net, experienced collectors rarely use this service, and the reason is anchoring bias. When a grader looks at a card already labeled a PSA 9, human nature prompts them to hunt for the flaw that kept it from a 10, rather than evaluating the card with a blank slate.',
-        'Overcoming the decision of the previous grader requires overwhelming evidence of a mistake. As a result, in-slab Reviews often end in paying full grading fees just to have the card returned exactly as it was. For collectors who truly believe their card is underscored, cracking the slab has become the default strategy.',
+        'Despite the safety net, experienced collectors rarely use this service, and the reason is anchoring bias. When a grader looks at a card already labelled a PSA 9, human nature prompts them to hunt for the flaw that kept it from a 10, rather than evaluating the card with a blank slate.',
+        'Overcoming the decision of the previous grader requires overwhelming evidence of a mistake. As a result, in-slab Reviews often end in paying full grading fees just to have the card returned exactly as it was. For collectors who have good reason to believe their card is underscored, cracking the slab has become a common approach.',
       ],
-      bridge: 'If a Review is too heavily biased, cracking the slab offers a fresh start, but the cost of being wrong is severe.',
+      bridge: 'If a Review is too heavily influenced by the existing label, cracking the slab offers a fresh start, although the cost of an unfavourable outcome should be considered carefully.',
     },
     {
       id: 'crack-and-resubmit',
       title: 'The risks of Crack & Resubmit',
       paragraphs: [
         'Cracking and resubmitting means physically breaking the PSA slab, removing the card, and submitting it as a raw, unassessed item. This entirely removes the anchoring bias, forcing the grader to evaluate the card strictly on its current merits without any historical context.',
-        'The upside is a fresh PSA 10, but two risks travel with it. First is the physical danger: cracking a sonic-welded slab requires precision, and one slip of a tool can dent a corner or scratch the surface, destroying the card\'s value instantly. Second is the downgrade risk. PSA tightened its Gem Mint 10 centering standard to 55/45 in 2025, so a card that squeaked by as a 9 years ago might legitimately be an 8 under today\'s standards.',
+        'The upside is a fresh PSA 10, but two risks travel with it. First is the physical risk: cracking a sonic-welded slab requires precision, and one slip of a tool can dent a corner or scratch the surface, which can reduce the card\'s value significantly. Second is the downgrade risk. PSA tightened its Gem Mint 10 centering standard to 55/45 in 2025, so a card that squeaked by as a 9 years ago might legitimately be an 8 under today\'s standards.',
         'Once cracked, there is no going back. You risk damaging the card while opening the holder, you lose the PSA 9 label as a price floor, and if the new grade comes back lower you will have paid grading fees twice while the card\'s market value falls.',
       ],
-      bridge: 'Decisions this expensive should not run on gut feeling. The next section turns them into arithmetic.',
+      bridge: 'A decision of this kind is best made on evidence rather than intuition alone. The next section sets out the calculation.',
     },
     {
       id: 'expected-value-math',
       title: 'The Expected Value (EV) framework',
       paragraphs: [
-        'Never crack a slab based on intuition. Run an Expected Value (EV) check first to see whether the upside covers the downside and the fees.',
+        'We recommend deciding on evidence rather than intuition before cracking a slab. An Expected Value (EV) check will show whether the upside covers the downside and the fees.',
         'Consider a card worth $200 in a PSA 9, $800 in a PSA 10, and $50 in a PSA 8. If you are highly confident (60% chance of a 10, 40% chance of an 8), and grading costs $50, your EV is ($800 × 0.6) + ($50 × 0.4) − $50 = $450. Because $450 is significantly higher than your current $200 baseline, cracking makes mathematical sense.',
-        'Rule of thumb: only attempt a crack and resubmit if the calculated EV is at least 1.5x to 2x the value of your current slab, and only after screening the card against current PSA centering and surface standards. Hong Kong collectors can drop off at [POKU](/business/psa-grading/) before cracking: Appaw Store completes a preliminary inspection of centering, surface dents, and corners as a decision aid (a reference only; PSA sets the final grade), while POKU handles the venue and collects payment.',
+        'As a guide, we recommend attempting a crack and resubmit only if the calculated EV is at least 1.5x to 2x the value of your current slab, and only after screening the card against current PSA centering and surface standards. Hong Kong collectors can drop off at [POKU](/business/psa-grading/) before cracking: Appaw Store completes a preliminary inspection of centering, surface dents, and corners as a decision aid (a reference only; PSA sets the final grade), while POKU handles the venue and collects payment.',
       ],
       table: {
         headers: ['Factor', 'Review (In Slab)', 'Crack & Resubmit'],
@@ -71,14 +71,14 @@ const guide: GuideContent = {
       },
       formula: {
         result: 'Expected Value (EV)',
-        eyebrow: 'Crack decision math',
+        eyebrow: 'Crack decision calculation',
         terms: [
           { text: 'PSA 10 value × upgrade probability', hint: 'Payoff if it lands a 10' },
           { op: '+', text: 'PSA 8 value × downgrade probability', hint: 'Payoff if it falls to an 8' },
           { op: '−', text: 'Submission & shipping fees', hint: 'Costs subtracted once' },
         ],
       },
-      bridge: 'If you are dealing with slabs from competitors like BGS or CGC, the math shifts slightly because of the Crossover service.',
+      bridge: 'If you are dealing with slabs from competitors like BGS or CGC, the calculation changes slightly because of the Crossover service.',
     },
     {
       id: 'crossover-minimum-grade',
@@ -93,11 +93,11 @@ const guide: GuideContent = {
   faq: [
     {
       q: 'Will my card get downgraded if a PSA Review fails?',
-      a: 'No. If the grader determines your card does not meet the higher grade, it will be returned to you in its original holder with the original grade intact. There is no downgrade risk, though you still lose the grading fee.',
+      a: 'No. If the grader determines your card does not meet the higher grade, it will be returned to you in its original holder with the original grade intact. There is no downgrade risk, although the grading fee still applies.',
     },
     {
       q: 'Why do collectors crack slabs instead of using Review?',
-      a: 'Cracking a slab removes anchoring bias. When a grader sees a card already graded a 9, they instinctively look for the flaw. Submitting it raw forces a completely fresh, unbiased evaluation.',
+      a: 'Cracking a slab removes anchoring bias. When a grader sees a card already graded a 9, they may look first for the flaw. Submitting it raw forces a completely fresh, unbiased evaluation.',
     },
     {
       q: 'What are the risks of cracking a slab?',
@@ -110,14 +110,14 @@ const guide: GuideContent = {
   ],
   midCta: {
     afterSectionId: 'expected-value-math',
-    title: 'Screen on-site before you crack',
+    title: 'On-site assessment before cracking',
     body: 'Hong Kong collectors can visit POKU for Appaw\'s centering, surface, and corner check, then decide whether crack-and-resubmit is still worth it. POKU handles the venue and collects payment; Appaw Store runs the service and follow-up.',
     primary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
     secondary: { label: 'Free Centering Tool', href: '/tools/card-centering/' },
   },
   cta: {
-    title: 'Screen first, then submit in Hong Kong',
-    body: 'PSA 10 now requires a 55/45 front centering ratio, so run the free centering tool before you destroy a slab. Hong Kong collectors who want to submit for grading book online, then complete intake face to face at POKU. POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. The preliminary inspection on arrival is a reference only; PSA sets the final grade.',
+    title: 'Assessment first, then submission in Hong Kong',
+    body: 'PSA 10 now requires a 55/45 front centering ratio, so you are welcome to use the free centering tool before cracking a slab. Hong Kong collectors who want to submit for grading book online, then complete intake face to face at POKU. POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. The preliminary inspection on arrival is a reference only; PSA sets the final grade.',
     primary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
     secondary: { label: 'Free Centering Tool', href: '/tools/card-centering/' },
   },

@@ -502,6 +502,16 @@ export default function TrackWorkspaceClient({ certNotes }: Props) {
                   />
                 </div>
               </div>
+              <div className="panel p-5">
+                <h2 className="font-display font-semibold text-text-primary text-sm">
+                  {copy.legend.title}
+                </h2>
+                <ol className="mt-2 space-y-1 text-sm text-text-secondary leading-relaxed list-decimal list-inside">
+                  {copy.legend.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ol>
+              </div>
               {certNotes ? (
                 <div className="grading-track-entry__notes">{certNotes}</div>
               ) : null}

@@ -36,7 +36,7 @@ const guide: GuideContent = {
       id: 'worth-value-and-condition',
       title: 'A card is worth submitting only if both the numbers and the condition hold up, not because you like it',
       paragraphs: [
-        'Whether a card is worth submitting to PSA cannot be decided by affection or rarity alone; you also need to look at market value and condition. A more reliable approach is to confirm the exact version first, then check recent sold prices for the grades you might actually receive (including PSA 9, not only the PSA 10 you hope for), and estimate whether the post-grading market can still cover the grading fee and a possible upcharge if the result exceeds the declared-value cap of the chosen service level. Fees and upcharge rules follow the [PSA grading submission](/business/psa-grading/) page on the day you book; do not rely on old figures in an article. On condition, inspect centering, surface, corners, and edges in advance. If visible damage is already obvious, or if a realistic grade is unlikely to cover the cost, it is usually unwise to submit for resale. Grading does not create demand out of thin air: popular cards with steady sold history often remain easier to trade once slabbed, while an obscure card may be hard to sell even with a high grade. Vintage cards can still be worth authenticating and circulating at grades below a perfect 10; for many modern cards, most of the premium sits in PSA 10. PSA sets the final grade, and no score is guaranteed. If you are submitting only as a keepsake, treat the fee as an expense. Hong Kong collectors who decide to submit can book an in-person drop-off at POKU in Causeway Bay. Appaw is not a PSA Authorized Dealer and provides PSA grading submission only.',
+        'Whether a card is worth submitting to PSA cannot be decided by affection or rarity alone; you also need to look at market value and condition. A more reliable approach is to confirm the exact version first, then check recent sold prices for the grades you might actually receive (including PSA 9, not only the PSA 10 you hope for), and estimate whether the post-grading market can still cover the grading fee and a possible upcharge if the result exceeds the declared-value cap of the chosen service level. Fees and upcharge rules follow the [PSA grading submission](/business/psa-grading/) page on the day you book; please refer to those current figures rather than older figures in an article. On condition, inspect centering, surface, corners, and edges in advance. If visible damage is already obvious, or if a realistic grade is unlikely to cover the cost, submitting for resale is usually not recommended. Grading does not create demand out of thin air: popular cards with steady sold history often remain easier to trade once slabbed, while an obscure card may be hard to sell even with a high grade. Vintage cards can still be worth authenticating and circulating at grades below a perfect 10; for many modern cards, most of the premium sits in PSA 10. PSA sets the final grade, and no score is guaranteed. If you are submitting only as a keepsake, treat the fee as an expense. Hong Kong collectors who decide to submit can book an in-person drop-off at POKU in Causeway Bay. Appaw is not a PSA Authorized Dealer and provides PSA grading submission only.',
         'This page answers only whether this card itself is worth submitting. Fees, service levels, and booking always follow the service page on the day you book; this guide does not copy a price table or tell you which tier to choose. Grading and adding an outer protector are later, sequential steps; see [raw card to protected slab](/guides/grade-or-protect-first/). Grade definitions and centering measurements are covered in [PSA grading standards](/guides/psa-grading-standards/), [PSA 10 centering requirements](/guides/psa-10-centering-requirements/), and the free [card centering tool](/tools/card-centering/). Search queries sometimes ask about PSA together with BGS or CGC, but Appaw provides PSA grading submission only.',
       ],
       bridge: 'Start by holding three questions together: market value, condition, and liquidity.',
@@ -52,7 +52,7 @@ const guide: GuideContent = {
           title: 'Can the market value cover the grading fee and a possible upcharge?',
           paragraphs: [
             'Confirm the version first: year, set, card number, language, and whether it is a parallel or promotional card. If the version is wrong, the sold prices you find will not apply. Then look up recent sold prices for that exact version at your target grade and at the grade below, not the prices sellers are asking. Asking prices only show what someone hopes to get; sold comps are closer to what buyers have actually paid. [PSA\'s getting-started guide](https://www.psacard.com/info/get-started) suggests using sold records from the past three to six months to estimate Declared Value or Max Insured Value. This page cites that method to explain what to look up and over what window. It does not make any price guide an Appaw data source, and it does not tell you which service level to pick here.',
-            'A fuller approach is to weight the recent sold prices of the grades you might receive, subtract the cost of submitting, and compare the result with selling the card raw. A more conservative check is simpler: if recent PSA 9 sales already struggle to cover the raw market plus the full cost, the submission is often a bet on PSA 10. Full cost includes the grading fee listed on the service page, and a possible upcharge if the post-grade market value or grade exceeds the declared-value cap of the chosen service level. An upcharge makes the final outlay uncertain at the moment you submit, so "is it worth it?" cannot be answered from the lowest sticker price alone. Fees, declared-value caps, and upcharge rules always follow the [PSA grading submission](/business/psa-grading/) page on the day you book. The next section shows how to plug in the figures you look up that day, using a formula and a blank table with no market prices or fee amounts.',
+            'A fuller approach is to weight the recent sold prices of the grades you might receive, subtract the cost of submitting, and compare the result with selling the card raw. A more conservative check is simpler: if recent PSA 9 sales already struggle to cover the raw market plus the full cost, the outcome depends on achieving a PSA 10. Full cost includes the grading fee listed on the service page, and a possible upcharge if the post-grade market value or grade exceeds the declared-value cap of the chosen service level. An upcharge makes the final outlay uncertain at the moment you submit, so "is it worth it?" cannot be answered from the lowest headline fee alone. Fees, declared-value caps, and upcharge rules always follow the [PSA grading submission](/business/psa-grading/) page on the day you book. The next section shows how to plug in the figures you look up that day, using a formula and a blank table with no market prices or fee amounts.',
           ],
         },
         {
@@ -95,16 +95,16 @@ const guide: GuideContent = {
         headers: ['Item', 'Enter figures from the day you check'],
         rows: [
           ['Recent raw sold price', 'Fill this in yourself, and note the date and source'],
-          ['Recent PSA 9 sold price', 'Fill this in yourself; do not substitute an asking price'],
-          ['Recent PSA 10 sold price', 'Fill this in yourself; do not invent a sale if none exists'],
-          ['Grading fee and possible upcharge', 'Use the service page that day; do not reuse old article figures'],
+          ['Recent PSA 9 sold price', 'Fill this in yourself, using a sold price rather than an asking price'],
+          ['Recent PSA 10 sold price', 'Fill this in yourself; if no sale exists, leave this blank'],
+          ['Grading fee and possible upcharge', 'Use the service page that day, rather than figures from an older article'],
           [
             'More conservative check',
-            'If PSA 9 already struggles to cover the raw market plus full cost, the submission is often a bet on PSA 10. Then compare the result with selling the card raw',
+            'If PSA 9 already struggles to cover the raw market plus full cost, the outcome depends on achieving a PSA 10. Then compare the result with selling the card raw',
           ],
         ],
       },
-      bridge: 'With these principles in hand, it is easier to see when a submission is usually unwise.',
+      bridge: 'With these principles in hand, it is easier to see when a submission is usually not recommended.',
     },
     {
       id: 'when-not-to-submit',
@@ -117,15 +117,15 @@ const guide: GuideContent = {
         rows: [
           [
             'Visible damage already limits the grade, and the aim is resale',
-            'Usually do not submit. Obvious creases, indents, deep scratches, or severe miscuts already undermine a high-grade target',
+            'Usually not recommended for resale. Obvious creases, indents, deep scratches, or severe miscuts already undermine a high-grade target',
           ],
           [
             'Sold comps from an up-to-date source, at a realistic grade, already struggle to cover the fee and upcharge risk',
-            'Usually do not submit for resale. Fees and upcharges follow the service page on the day you book',
+            'Usually not recommended for resale. Fees and upcharges follow the service page on the day you book',
           ],
           [
             'The numbers work only with a PSA 10, and the condition is not close to that level',
-            'The submission is often a bet on a perfect 10; weigh that carefully',
+            'The outcome depends on achieving a perfect 10, so please weigh that carefully',
           ],
           [
             'The version is still unconfirmed',
@@ -151,7 +151,7 @@ const guide: GuideContent = {
       id: 'vintage-vs-modern',
       title: 'Vintage and modern cards: the emphasis often differs',
       paragraphs: [
-        'The same principles of market value, condition, and liquidity often point to different questions on vintage and modern cards. An older card can still be worth submitting below a 10, because scarcity and authentication may matter even at mid grades. For many modern cards, most of the premium sits in PSA 10, and the gap between PSA 9 and raw can be limited. So when you hold a vintage card, do not ask only whether it can gem. When you hold many modern Pokémon, One Piece, Magic: The Gathering, or sports cards, be honest about whether the submission still makes sense if the result is only a PSA 9.',
+        'The same principles of market value, condition, and liquidity often point to different questions on vintage and modern cards. An older card can still be worth submitting below a 10, because scarcity and authentication may matter even at mid grades. For many modern cards, most of the premium sits in PSA 10, and the gap between PSA 9 and raw can be limited. So when you hold a vintage card, the question is not only whether it can achieve a PSA 10. When you hold many modern Pokémon, One Piece, Magic: The Gathering, or sports cards, consider carefully whether the submission still makes sense if the result is only a PSA 9.',
         'According to [PSA\'s getting-started guide](https://www.psacard.com/info/get-started), retrieved on 2 December 2026, PSA has published approximate grade distributions since 2018: about 90% of ultra-modern sports cards (2017 to present) and modern TCG cards (2003 to present) have graded PSA 8 or higher; about 80% of modern sports cards (1986 to 2016) have graded PSA 8 or higher; and about 80% of vintage TCG cards (pre-2003) have graded PSA 7 or higher. PSA also states that these percentages are approximate, and that each card is graded individually, so the figures should not be used as a prediction for one card. This page repeats those approximations only to show that vintage and modern grade curves can differ. They are not gem rates, and they do not guarantee the result of any card.',
       ],
       bridge: 'Market prices can change every day. The sound approach is to look up fresh sold comps yourself, rather than treating figures in an article as facts.',
@@ -160,7 +160,7 @@ const guide: GuideContent = {
       id: 'how-to-research-prices',
       title: 'How to look up current prices without freezing numbers in this article as facts',
       paragraphs: [
-        'Match the exact version, and look at raw, PSA 9, and PSA 10 sold records where those sales exist. Use sold comps only; do not treat asking prices as the market. Note the date and source so you can check again later. PSA\'s getting-started guide uses eBay sold filters as an example. Other public sold-price sources you already use are fine, but do not treat any third-party price site as an Appaw data source, and this page will not name a Hong Kong platform as an official basis.',
+        'Match the exact version, and look at raw, PSA 9, and PSA 10 sold records where those sales exist. Please base the comparison on sold comps, as asking prices do not represent the market. Note the date and source so you can check again later. PSA\'s getting-started guide uses eBay sold filters as an example. Other public sold-price sources you already use are fine, while noting that no third-party price site is an Appaw data source, and this page will not name a Hong Kong platform as an official basis.',
         'This page deliberately does not include a "cards worth submitting right now" list with names and prices. Any such list goes stale, and it is easy to mistake someone else\'s example for a conclusion about the card in your hand. Plug the figures you find that day into the method above. Those figures belong to your research notes; they are not factual claims made by this article.',
       ],
       bridge: 'If you have already decided to submit, the next step is to check that day\'s fees and book an in-person drop-off, not to choose a service level on this page.',
@@ -169,7 +169,7 @@ const guide: GuideContent = {
       id: 'next-steps',
       title: 'If you decide to submit, here is how to proceed',
       paragraphs: [
-        'Once you decide to submit, fees, service levels, declared-value caps, upcharge notes, and booking always follow the [PSA grading submission](/business/psa-grading/) page on the day you book. The drop-off steps are in the [Hong Kong TCG grading submission guide](/guides/hong-kong-tcg-grading-guide/). In Hong Kong you can also go to the official submission center yourself, or use a local in-person drop-off; the comparison is in [PSA Hong Kong Submission Center vs local proxy](/guides/psa-hk-submission-center-vs-proxy/).',
+        'Once you decide to submit, fees, service levels, declared-value caps, upcharge notes, and booking always follow the [PSA grading submission](/business/psa-grading/) page on the day you book. The drop-off steps are in the [Hong Kong TCG grading submission guide](/guides/hong-kong-tcg-grading-guide/). In Hong Kong you can also go to the official submission centre yourself, or use a local in-person drop-off; the comparison is in [PSA Hong Kong Submission Center vs local proxy](/guides/psa-hk-submission-center-vs-proxy/).',
         'If you choose Appaw\'s local drop-off, book online and then complete intake in person at POKU, 1/F, 522 Jaffe Road, Causeway Bay (formerly 138 Arena). Raw cards are not accepted by mail. POKU handles the venue and payment collection; Appaw Store handles the service and follow-up. Appaw is not a PSA Authorized Dealer and is not an official PSA partner; PSA sets the final grade, and no score is guaranteed. Responsibilities are set out in the [terms](/terms/). The main action is to book drop-off on the service page. After pickup, an outer protector or certificate check belongs to the existing [protection workflow guide](/guides/grade-or-protect-first/) and the [slab protector product page](/products/psa-protectors/); that is not the conversion goal of this page. For more on the preliminary in-person check, see the [condition advisor page](/business/psa-grading/advisor/); that check is for reference only.',
       ],
     },
@@ -215,7 +215,7 @@ const guide: GuideContent = {
     },
     {
       q: 'Is it still worth submitting if the result is only a PSA 9?',
-      a: 'Judge that from recent PSA 9 sold prices, not from an assumption that the card will be a PSA 10. If PSA 9 already struggles to cover the raw market plus full cost, the submission is often a bet on a perfect 10. Vintage cards can still have authentication and liquidity value below a 10; for many modern cards, most of the premium sits in PSA 10.',
+      a: 'Judge that from recent PSA 9 sold prices, not from an assumption that the card will be a PSA 10. If PSA 9 already struggles to cover the raw market plus full cost, the outcome depends on achieving a perfect 10. Vintage cards can still have authentication and liquidity value below a 10; for many modern cards, most of the premium sits in PSA 10.',
     },
     {
       q: 'Should I check centering before I submit?',
@@ -247,7 +247,7 @@ const guide: GuideContent = {
     },
     {
       q: 'If I decide to submit, where do I go?',
-      a: 'Check that day\'s fees and book on the PSA grading submission page, then complete intake in person at POKU in Causeway Bay. Raw cards are not accepted by mail. The drop-off steps are in the Hong Kong TCG grading submission guide. To compare going to the official submission center yourself with a local drop-off, see the official-center comparison guide.',
+      a: 'Check that day\'s fees and book on the PSA grading submission page, then complete intake in person at POKU in Causeway Bay. Raw cards are not accepted by mail. The drop-off steps are in the Hong Kong TCG grading submission guide. To compare going to the official submission centre yourself with a local drop-off, see the official-centre comparison guide.',
     },
   ],
 };

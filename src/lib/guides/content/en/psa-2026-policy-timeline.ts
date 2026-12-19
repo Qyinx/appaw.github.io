@@ -45,7 +45,7 @@ const guide: GuideContent = {
           [
             '2026-02-10',
             'PSA price update: Regular raised from US$74.99 to US$79.99',
-            'Proxy submission fees follow official cost increases; old price lists become void',
+            'Proxy submission fees follow official cost increases; earlier price lists no longer apply',
           ],
           [
             '2026-02-18',
@@ -60,12 +60,12 @@ const guide: GuideContent = {
           [
             '2026-10-04',
             'Pricing and service-level restructure: Standard/Priority tiers updated with new estimates',
-            'Standard estimated turnaround shortened; proxy price tables switch to the new schedule',
+            'Standard estimated turnaround shortened; Appaw published tiers and fees are shown on the PSA grading submission page',
           ],
           [
             '2026-10-28/29',
             'Value tier reopens for submissions',
-            'Lower-value cards (declared value up to USD 500) have a budget option again; Appaw Store service fee from HKD 390',
+            'Lower-value cards (declared value up to USD 500) have a budget option again; Appaw Store Value service fee HKD 390',
           ],
           [
             '2026-11-11',
@@ -99,13 +99,13 @@ const guide: GuideContent = {
       callout:
         'Submitting directly through the official center and using a local proxy are not mutually exclusive: the direct route means handling the account, forms, packaging, and tracking yourself, while a proxy consolidates batches and follows up for you. The grading work itself is identical; the difference is who runs the process.',
       bridge:
-        'With the channel change covered, the mid-year development that hit budgets hardest was the Value pause.',
+        'With the channel change covered, the mid-year development with the greatest effect on budgets was the Value pause.',
     },
     {
       id: 'value-pause',
       title: '2026-06-02: Value tier paused',
       paragraphs: [
-        'The Value tier was originally PSA’s lowest entry point: declared value capped at USD 500, the longest turnaround but the lowest per-card price, suited to submitting large batches of lower-value cards at once. From 2 June 2026, PSA marked the Value tier as temporarily unavailable for new orders (Currently Unavailable), leaving Regular at US$79.99 (declared value up to USD 1,500, estimated 70–80 business days) as the cheapest open tier. For collectors running volume batches, the per-card cost jumped immediately, and many paused submissions altogether.',
+        'The Value tier was originally PSA’s lowest entry point: declared value capped at USD 500, the longest turnaround but the lowest per-card price, suited to submitting large batches of lower-value cards at once. From 2 June 2026, PSA marked the Value tier as temporarily unavailable for new orders (Currently Unavailable), leaving Regular at US$79.99 (declared value up to USD 1,500, estimated 70–80 business days) as the cheapest open tier. For collectors running volume batches, the per-card cost jumped immediately, and many collectors paused submissions altogether.',
         'During the pause, some shops kept advertising the old Value price list even though the tier could no longer be submitted, so the Currently Unavailable marker on psacard.com became the source of truth before placing any order. Budget demand shifted to other grading companies (such as CGC), or collectors shelved their submission plans until the tier returned.',
       ],
       bridge:
@@ -115,7 +115,7 @@ const guide: GuideContent = {
       id: 'oct-fee-restructure',
       title: '2026-10-04: pricing and turnaround restructure',
       paragraphs: [
-        'From 4 October 2026, PSA updated tier pricing and estimated turnaround times. The main tiers are Standard, Priority, Express, Super Express, and Premier; compared with the previous schedule, the Standard and Priority estimates were shortened. The Appaw Store pricing table switched to the new schedule on the same day and keeps the previous schedule visible for comparison.',
+        'From 4 October 2026, PSA updated tier pricing and estimated turnaround times. The main tiers are Standard, Priority, Express, Super Express, and Premier; compared with the previous schedule, the Standard and Priority estimates were shortened. Appaw Store’s published tiers follow the current PSA plan names: Value Bulk, Value, Standard, Priority, Express, Super Express, Premier, and Reholder. Current Appaw fees and turnaround estimates are shown on the [PSA grading submission page](/business/psa-grading/).',
         'Estimated turnaround before and after the change (as published by PSA; the clock starts when PSA enters the order into its system):',
       ],
       table: {
@@ -137,9 +137,9 @@ const guide: GuideContent = {
       id: 'value-reopen',
       title: '2026-10-28/29: Value tier reopens',
       paragraphs: [
-        'Between 28 and 29 October 2026, PSA reopened the Value tier for submissions, ending a pause of nearly five months that began on 2 June. The terms are unchanged: declared value capped at USD 500, estimated turnaround around 90–100 business days. At the time of reopening, Value was again the lowest-priced tier on the official list; the Collectors Club-only Bulk tier later reopened on 1 December, as covered below. Appaw Store’s Value service fee starts at HKD 390; PSA’s official USD pricing is published on the psacard.com services page.',
+        'Between 28 and 29 October 2026, PSA reopened the Value tier for submissions, ending a pause of nearly five months that began on 2 June. The terms are unchanged: declared value capped at USD 500, with a current estimated turnaround of around 75–85 business days for Value (Value Bulk around 90–110). At the time of reopening, Value was again the lowest-priced tier on the official list; the Collectors Club-only Bulk tier later reopened on 1 December, as covered below. Appaw Store’s Value service fee is HKD 390; PSA’s official USD pricing is published on the psacard.com services page.',
         'The immediate effect is that budget batches are viable again: during the pause the cheapest option was Regular at US$79.99, and lower-value cards can now go back to Value. At the same time, the 4 October estimates are already in effect, so Standard and Priority are faster than they were before the pause and the budget-versus-speed trade-off needs recalculating. One thing worth watching: months of pent-up Value demand may push short-term submission volume up, and actual turnaround can drift from the official estimate.',
-        'Practical advice: the Value reopening does not suit every card. If the graded value exceeds the USD 500 cap, PSA may upgrade the service level and charge the difference (an upcharge), which can push the total cost above what Standard would have cost in the first place. Check recent sold prices before submitting, and confirm the card’s post-grade market value stays well under the cap. For deciding which cards are worth grading and which should stay raw, see the cost analysis in [grade or protect first](/guides/grade-or-protect-first/).',
+        'A practical note: the Value reopening does not suit every card. If the graded value exceeds the USD 500 cap, PSA may upgrade the service level and charge the difference (an upcharge), which can push the total cost above what Standard would have cost in the first place. We recommend checking recent sold prices before submitting and confirming that the card’s post-grade market value stays well under the cap. For deciding which cards are worth grading and which should stay raw, see the cost analysis in [grade or protect first](/guides/grade-or-protect-first/).',
       ],
       bridge:
         'After Value reopened, PSA announced Crossover pricing changes, a stop on certain Pokémon cards, and the return of Bulk in November and December.',
@@ -184,12 +184,12 @@ const guide: GuideContent = {
       title: '2026-12-01: Bulk grading reopens for Collectors Club members',
       paragraphs: [
         'From 1 December 2026, PSA reopened the Bulk tier for active Collectors Club members. The official price is US$31.99 per card (US$24.99 before the pause), the submission minimum drops from 20 cards to 15, each member may submit up to 50 Bulk cards per month (the limit resets on the first of each month), the maximum insured value is USD 500 per card, and the estimated turnaround is 90–110 business days (PSA says that is 50 business days shorter than the pre-pause estimate). PSA also states that, with Bulk’s return, its full range of grading services is once again available.',
-        'PSA says Bulk is about 20% less than Value, or US$8 less per card—US$400 on a 50-card submission. From 1 December, eligible members who can use Bulk therefore have a lower per-card official price than Value. The monthly cap is a reopening measure; PSA says it is not a long-term goal and will be reviewed as capacity grows. Appaw Store lists Value Bulk at HKD 320 on the [PSA grading submission](/business/psa-grading/) page (quota-limited); confirm availability when you book.',
+        'PSA says Bulk is about 20% less than Value, or US$8 less per card, which is US$400 on a 50-card submission. From 1 December, eligible members who can use Bulk therefore have a lower per-card official price than Value. The monthly cap is a reopening measure; PSA says it is not a long-term goal and will be reviewed as capacity grows. Appaw Store lists Value Bulk at HKD 320 on the [PSA grading submission](/business/psa-grading/) page (quota-limited); please confirm availability when booking.',
       ],
       callout:
         'Estimated turnaround times are PSA estimates only and start when the order is entered into PSA’s system. Bulk is limited to active Collectors Club members and is subject to the per-order minimum and monthly cap.',
       bridge:
-        'With changes this frequent, verifying them yourself beats relying on second-hand summaries.',
+        'With changes this frequent, verifying them yourself is more reliable than relying on second-hand summaries.',
     },
     {
       id: 'how-to-verify',
@@ -197,7 +197,7 @@ const guide: GuideContent = {
       paragraphs: [
         'The psacard.com services page is the only source that reflects changes immediately: tier availability (Currently Unavailable markers), USD pricing, and estimated turnaround all follow that page. Every proxy price list, including Appaw Store’s, adds a service fee on top of the official pricing and becomes void the day the official list changes.',
         'Structural changes show up in PSA’s official announcements (Articles/News), such as the Hong Kong Submission Center opening, the APAC routing change, Crossover pricing updates, or a stop on a specific card type. These announcements usually precede price-list updates, and the stated scope matters when a change involves submission channels or accepted items.',
-        'On the shop side, the Appaw Store [PSA grading submission](/business/psa-grading/) page shows the current and previous fee schedules side by side and updates service fees after official changes. The actual status of each batch can be verified with the registered phone number and reference code on the [tracking page](/business/psa-grading/track/).',
+        'On the shop side, the Appaw Store [PSA grading submission](/business/psa-grading/) page shows the current published tiers — Value Bulk, Value, Standard, Priority, Express, Super Express, Premier, and Reholder — with their fees and turnaround estimates. The actual status of each batch can be verified with the registered phone number and reference code on the [tracking page](/business/psa-grading/track/).',
       ],
     },
   ],
@@ -237,14 +237,14 @@ const guide: GuideContent = {
   ],
   midCta: {
     afterSectionId: 'value-reopen',
-    title: 'Value is back. Deciding whether to submit?',
-    body: 'Check whether the card’s post-grade value stays under the declared-value cap, and pre-screen centering with the free tool. Once you have picked a tier, book a drop-off at POKU.',
+    title: 'Value has reopened. Deciding whether to submit?',
+    body: 'Check whether the card’s post-grade value stays under the declared-value cap, and pre-screen centering with the free tool. Once you have picked a tier, you are welcome to book a drop-off at POKU.',
     primary: { label: 'PSA grading pricing', href: '/business/psa-grading/' },
     secondary: { label: 'Free centering tool', href: '/tools/card-centering/' },
   },
   cta: {
-    title: 'Book a drop-off with the latest pricing',
-    body: 'The Appaw Store pricing table shows current and previous schedules and stays in sync with official PSA changes. Book online, hand cards in at POKU in Causeway Bay, and track every batch with your registered phone number and reference code.',
+    title: 'Arranging a drop-off at the latest pricing',
+    body: 'The Appaw Store pricing table shows the current published tiers and fees. You are welcome to book online, hand cards in at POKU in Causeway Bay, and track every batch with your registered phone number and reference code.',
     primary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
     secondary: { label: 'Track a batch', href: '/business/psa-grading/track/' },
   },
@@ -269,7 +269,7 @@ const guide: GuideContent = {
       href: 'https://www.psacard.com/articles/articleview/15624/psa-expands-global-footprint-with-new-hong-kong-submission-center',
     },
     {
-      label: 'Appaw Store PSA grading pricing (current and previous schedules)',
+      label: 'Appaw Store PSA grading pricing',
       href: 'https://appaw.store/business/psa-grading/',
     },
     {

@@ -14,7 +14,7 @@ const guide: GuideContent = {
   heroSpecs: [
     { label: 'Standard setup', value: 'Penny sleeve inside a 35pt toploader' },
     { label: 'Grading submissions', value: 'Semi-rigid holder, sleeved first' },
-    { label: 'Thick cards', value: 'Match the point size; never force the fit' },
+    { label: 'Thick cards', value: 'Match the point size, without forcing the fit' },
     { label: 'Archival material', value: 'Polypropylene, not cheap PVC' },
   ],
   sections: [
@@ -32,15 +32,15 @@ const guide: GuideContent = {
       title: 'Toploaders, semi-rigids, binders and magnetic cases',
       paragraphs: [
         'A toploader is the rigid plastic holder with an open top that most collectors picture first. Standard trading cards are about 35pt thick, and a 35pt toploader is the default for ordinary Pokémon, sports and trading card game cards. Thicker cards need thicker holders: memorabilia, patch and relic cards, booklet cards and some premium inserts can run from 55pt to well over 100pt. The point number describes the thickness the holder is made for, so match it to the card rather than guessing. A card that is too thick for its toploader bows under pressure, and that bow can become a permanent bend; a card in a holder that is far too thick slides around and knocks its edges against the plastic.',
-        'For grading submissions, grading companies generally prefer a semi-rigid holder — the flexible, slightly larger holder often sold for submissions — because the card can be removed without anyone squeezing or prising at the edges. Always sleeve the card first, then slide it in; our guide on [how to pack cards for grading](/guides/how-to-pack-cards-for-grading/) covers the full packing sequence.',
-        'Binder pages suit sets and lower-value cards you want to flip through, provided the pages are side-loading or otherwise designed so cards cannot slip out, and provided you sleeve first. Magnetic one-touch cases give the best display view and suit a favourite raw card on a shelf, but the card sits against hard plastic, so the case must be the correct thickness and the card should still be sleeved or handled with extra care when the case is opened. Once a card is graded, the same thickness logic applies to the outer protector; see [choosing a 35pt slab protector](/guides/choose-35pt-slab-protector/).',
+        'For grading submissions, grading companies generally prefer a semi-rigid holder (the flexible, slightly larger holder often sold for submissions), because the card can be removed without anyone squeezing or prising at the edges. We recommend sleeving the card first, then sliding it in; our guide on [how to pack cards for grading](/guides/how-to-pack-cards-for-grading/) covers the full packing sequence.',
+        'Binder pages suit sets and lower-value cards you want to flip through, provided the pages are side-loading or otherwise designed so cards cannot slip out, and provided you sleeve first. Magnetic one-touch cases give a particularly clear display view and suit a favourite raw card on a shelf, but the card sits against hard plastic, so the case must be the correct thickness and the card should still be sleeved or handled with extra care when the case is opened. Once a card is graded, the outer protector is sized to the slab\'s outer dimensions rather than the card\'s thickness; see [choosing a 35pt slab protector](/guides/choose-35pt-slab-protector/).',
       ],
       table: {
-        headers: ['Option', 'Best for', 'Watch out for'],
+        headers: ['Option', 'Best for', 'Points to note'],
         rows: [
           ['Penny sleeve', 'Everyday storage, submissions, toploaders', 'Loose fit lets the card shift if handled roughly'],
           ['Perfect-fit sleeve', 'Binders and magnetic cases, neat display', 'Tight insertion can catch edges or foil'],
-          ['35pt toploader', 'Standard raw cards in storage or transit', 'Only for standard thickness; sleeve first, always'],
+          ['35pt toploader', 'Standard raw cards in storage or transit', 'Standard thickness only; sleeving first is recommended'],
           ['Thick toploader (55pt+)', 'Patch, relic and memorabilia cards', 'Oversizing lets the card slide and knock edges'],
           ['Semi-rigid holder', 'Grading submissions and posting cards', 'Less rigid; not long-term display protection'],
           ['Binder pages', 'Sets and cards you browse often', 'Cheap PVC pages can damage surfaces over time'],
@@ -52,7 +52,7 @@ const guide: GuideContent = {
       id: 'fit-checks',
       title: 'The fit checks that prevent damage',
       paragraphs: [
-        'A correct fit passes three simple checks. First, the card should not slide freely: tilt the holder and the card should stay broadly where it sits, not rattle from side to side. Second, the card should not bow: look along the holder from the side and the card should lie flat, with no curve forced by tight plastic. Third, insertion and removal should take no real force. If you have to push, wiggle or bend anything, stop and change the sleeve or holder size. Most corner dings blamed on bad luck are really fit problems that were forced once too often.',
+        'A correct fit passes three simple checks. First, the card should not slide freely: tilt the holder and the card should stay broadly where it sits, not rattle from side to side. Second, the card should not bow: look along the holder from the side and the card should lie flat, with no curve forced by tight plastic. Third, insertion and removal should take no real force. If you find yourself pushing, wiggling or bending anything, please pause and change the sleeve or holder size. Most corner dings blamed on bad luck are really fit problems that were forced once too often.',
         'Material matters as much as size. Look for polypropylene sleeves and pages described as archival-safe and acid-free. Cheap PVC, especially soft or strongly smelling PVC, can release plasticisers over time that cloud surfaces, stick to foil and leave a residue that is difficult or impossible to remove. This is most common in bargain binder pages and novelty holders. In a humid climate the risk compounds, because moisture trapped against a surface accelerates sticking and spotting; the same thinking behind [storing slabs in Hong Kong humidity](/guides/storing-slabs-hong-kong-humidity/) applies to raw cards in binders and boxes.',
       ],
     },
@@ -60,8 +60,8 @@ const guide: GuideContent = {
       id: 'common-mistakes',
       title: 'Common mistakes',
       paragraphs: [
-        'The classic mistake is putting a bare card straight into a toploader. The inside of a toploader is hard, slightly rough plastic, and every insertion drags the surface and edges across it. A sleeve costs very little and removes that contact almost entirely. The second mistake is forcing a thick card into a standard holder because it nearly fits. Nearly is not good enough: sustained pressure on a patch window or a thick stock card can crack, crease or bow it. Buy the thicker holder, or use a semi-rigid in the meantime.',
-        'Third, collectors often over-protect low-value cards and under-protect the ones that matter, or they seal a card away and never check it. A sensible system is tiered: bulk in boxes, keepers sleeved in binders or toploaders, and anything you may grade or sell sleeved in a semi-rigid or toploader with a clean, unscratched sleeve. If you are deciding whether a card should stay raw at all, [raw vs graded cards](/guides/raw-vs-graded-cards/) and [grade or protect first](/guides/grade-or-protect-first/) help you sequence the decision. Protection is cheap compared with condition; spend the small money first.',
+        'The classic mistake is putting a bare card straight into a toploader. The inside of a toploader is hard, slightly rough plastic, and every insertion drags the surface and edges across it. A sleeve costs very little and removes that contact almost entirely. The second mistake is forcing a thick card into a standard holder because it nearly fits. Nearly fitting is not quite enough: sustained pressure on a patch window or a thick stock card can crack, crease or bow it. A thicker holder is the better choice, or a semi-rigid can be used in the meantime.',
+        'Third, collectors often over-protect low-value cards and under-protect the ones that matter, or they seal a card away and never check it. A sensible system is tiered: bulk in boxes, keepers sleeved in binders or toploaders, and anything you may grade or sell sleeved in a semi-rigid or toploader with a clean, unscratched sleeve. If you are deciding whether a card should stay raw at all, [raw vs graded cards](/guides/raw-vs-graded-cards/) and [grade or protect first](/guides/grade-or-protect-first/) help you sequence the decision. Protection is inexpensive compared with condition, and the small outlay is worth making first.',
       ],
     },
   ],
@@ -80,7 +80,7 @@ const guide: GuideContent = {
     },
     {
       q: 'What holder should I use for a grading submission?',
-      a: 'A sleeved card in a semi-rigid holder is the usual preference, because graders can remove the card without squeezing its edges. Avoid tight toploaders and anything that forces the card to bend on the way out. If you tape the opening, use painter\'s tape on the holder only, folded into a pull tab.',
+      a: 'A sleeved card in a semi-rigid holder is the usual preference, because graders can remove the card without squeezing its edges. Please avoid tight toploaders and anything that forces the card to bend on the way out. If you seal the opening, painter\'s tape on the holder only, folded into a pull tab, is acceptable. Please keep strong adhesive tape away from the card and sleeve, and remove any tape gently so it does not catch an edge.',
     },
   ],
   cta: {

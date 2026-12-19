@@ -15,7 +15,7 @@ const guide: GuideContent = {
     { label: 'Layer 1', value: 'Clean penny sleeve, handled by the edges' },
     { label: 'Layer 2', value: 'Semi-rigid holder or toploader, opening secured' },
     { label: 'Layer 3', value: 'Cardboard sandwich, no movement inside the box' },
-    { label: 'Biggest trap', value: 'Tape touching the holder opening or the card' },
+    { label: 'Point to note', value: 'Ordinary tape or adhesive touching the card' },
   ],
   sections: [
     {
@@ -23,7 +23,7 @@ const guide: GuideContent = {
       title: 'The short answer: stop movement, pressure and fingerprints',
       paragraphs: [
         'Safe packing prevents three things: the card moving, the card bending, and anything touching the card surface. Every layer you add should serve one of those goals. If the finished parcel can be shaken without anything shifting, and the cards sit flat between rigid boards inside a sturdy box, you have done the job.',
-        'Always check the current submission instructions from the grading company or your submission service before packing, because holder preferences and labelling requirements can change. The method below follows the widely used standard; where instructions differ, follow theirs.',
+        'We recommend checking the current submission instructions from the grading company or your submission service before packing, because holder preferences and labelling requirements can change. The method below follows the widely used standard; where instructions differ, follow theirs.',
       ],
       bridge: 'Work through the layers in order.',
     },
@@ -31,9 +31,9 @@ const guide: GuideContent = {
       id: 'layers',
       title: 'The four layers, step by step',
       paragraphs: [
-        'Layer one is the sleeve. Wash and dry your hands, work on a clean flat surface, and handle the card by its edges. Slide it into a new, clean penny sleeve — a reused sleeve can carry grit that scratches the surface. Never force a card into a tight sleeve; if it resists, change the sleeve, not your grip.',
-        'Layer two is the rigid holder. Grading companies generally prefer semi-rigid holders for submissions because cards can be removed safely, while toploaders are common for shipping between collectors. Whichever you use, the card should not slide freely: a small piece of painter\'s tape across the holder opening (never touching the card, and never sticky tape that leaves residue) keeps it in place. Avoid screw-down cases and magnetic cases for submissions unless instructed otherwise — they add bulk and can pressure the card.',
-        'Layer three is the sandwich. Place the holders between two pieces of clean, rigid cardboard slightly larger than the holders, and secure the sandwich with rubber bands or tape around the cardboard — snug, not crushing.',
+        'Layer one is the sleeve. Please wash and dry your hands, work on a clean flat surface, and handle the card by its edges. Slide it into a new, clean penny sleeve: a reused sleeve can carry grit that scratches the surface. We recommend avoiding forcing a card into a tight sleeve; if it resists, please change the sleeve rather than your grip.',
+        'Layer two is the rigid holder. Grading companies generally prefer semi-rigid holders for submissions because cards can be removed safely, while toploaders are common for shipping between collectors. Whichever you use, the card should not slide freely: a small piece of painter\'s tape across the holder opening (taking care that tape does not touch the card, and avoiding tape that leaves residue) keeps it in place. We recommend avoiding screw-down cases and magnetic cases for submissions unless instructed otherwise, as they add bulk and can pressure the card.',
+        'Layer three is the sandwich. Place the holders between two pieces of clean, rigid cardboard slightly larger than the holders, and secure the sandwich with rubber bands or tape around the cardboard, snug rather than crushing.',
         'Layer four is the box: a sturdy small box with padding so the sandwich cannot move. Fill empty space with bubble wrap or packing paper. A padded envelope alone is not enough for valuable cards; envelopes bend, boxes resist.',
       ],
       table: {
@@ -50,7 +50,7 @@ const guide: GuideContent = {
       id: 'labelling',
       title: 'Labelling, order and records',
       paragraphs: [
-        'Keep the cards in the same order as your submission form, and label each holder if your service asks for it — write on the holder or a removable tab, never on anything touching the card. Photograph the front and back of every card before packing; the photos are your record if anything is questioned later, and they double as a final condition check. Our guide to [photographing graded slabs for listings](/guides/photograph-graded-slabs-for-listings/) covers lighting that also works well for raw cards.',
+        'Keep the cards in the same order as your submission form, and label each holder if your service asks for it: write on the holder or a removable tab, rather than on anything touching the card. Photograph the front and back of every card before packing; the photos are your record if anything is questioned later, and they double as a final condition check. Our guide to [photographing graded slabs for listings](/guides/photograph-graded-slabs-for-listings/) covers lighting that also works well for raw cards.',
         'Put a copy of the submission paperwork where the instructions tell you, usually inside the box on top of the sandwich, and write the submission reference on the outside of the box if required. Then choose a tracked, insured shipping method proportionate to the value inside, and keep the receipt until the cards are back in your hands.',
       ],
     },
@@ -58,19 +58,19 @@ const guide: GuideContent = {
       id: 'common-mistakes',
       title: 'Mistakes that cost grades',
       paragraphs: [
-        'Tape is the classic culprit: sticky tape across a toploader opening can grab the card edge on removal, and tape residue attracts dirt. Use painter\'s tape, folded into a pull tab, on the holder only. Second is over-packing: rubber bands wound too tight can bow holders and stress corners over a long journey. Third is the soft envelope — fine for a low-value single, a false economy for anything you would be upset to lose.',
-        'Finally, do not pack in a rush the night before a deadline. Most packing damage happens when a card is forced into a sleeve or holder at an angle. If a card does not slide in smoothly, stop, realign, and try again. The thirty seconds you save are not worth a corner ding on a card you hoped would grade 10 — see how much that gap can matter in our [PSA 9 vs PSA 10 price gap](/guides/psa-9-vs-psa-10-price-gap/) guide.',
+        'Tape is a common cause: sticky tape across a toploader opening can grab the card edge on removal, and tape residue attracts dirt. Painter\'s tape, folded into a pull tab and applied to the holder only, works well. Second is over-packing: rubber bands wound too tight can bow holders and stress corners over a long journey. Third is the soft envelope: suitable for a low-value single, but rarely worthwhile for anything you would be sorry to lose.',
+        'Finally, we recommend allowing ample time, rather than packing in haste the night before a deadline. Most packing damage happens when a card is forced into a sleeve or holder at an angle. If a card does not slide in smoothly, please pause, realign, and try again. The thirty seconds you save are not worth a corner ding on a card you hoped would grade 10; see how much that gap can matter in our [PSA 9 vs PSA 10 price gap](/guides/psa-9-vs-psa-10-price-gap/) guide.',
       ],
     },
   ],
   faq: [
     {
       q: 'Should I use a toploader or a semi-rigid holder for grading submission?',
-      a: 'Follow the grading company or submission service instructions first; semi-rigid holders are generally preferred for submissions because cards can be removed safely. Toploaders protect well in transit between collectors, but secure the opening so the card cannot slide out.',
+      a: 'Follow the grading company or submission service instructions first; semi-rigid holders are generally preferred for submissions because cards can be removed safely. Toploaders protect well in transit between collectors, but please secure the opening so the card cannot slide out.',
     },
     {
       q: 'Can I put tape over the holder opening?',
-      a: 'Yes, but use painter\'s tape on the holder only, folded into a pull tab, and make sure no adhesive can touch the card. Avoid ordinary sticky tape, which leaves residue and can grab the card edge when removed.',
+      a: 'Yes, but use painter\'s tape on the holder only, folded into a pull tab, and make sure no adhesive can touch the card. Ordinary sticky tape is best avoided, as it leaves residue and can grab the card edge when removed.',
     },
     {
       q: 'Is a padded envelope enough for sending cards for grading?',

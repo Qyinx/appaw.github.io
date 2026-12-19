@@ -21,7 +21,7 @@ const guide: GuideContent = {
         'Both routes send cards to PSA headquarters in the United States; PSA sets the final grade, and no score is guaranteed',
     },
     {
-      label: 'Official center',
+      label: 'Official centre',
       value:
         'Suite 11A-14, 11/F, Tower 3, China Hong Kong City, 33 Canton Road, Tsim Sha Tsui; in-person drop-off is by appointment, and details follow official PSA notices',
     },
@@ -40,8 +40,8 @@ const guide: GuideContent = {
       id: 'same-grading-process',
       title: 'Both routes use the same grading process; the difference is who handles the workflow',
       paragraphs: [
-        'In Hong Kong, you can book an appointment and submit cards yourself at the official PSA Hong Kong Submission Center in China Hong Kong City, Tsim Sha Tsui, or you can hand them to a local shop to submit for you. The grading process is the same on both routes: cards go to PSA headquarters in the United States, PSA sets the final grade, and no score is guaranteed. Direct submission means requesting IP whitelisting, opening the order yourself, and packing to official rules. Even if you drop off or pick up in person, PSA may still charge shipping, and it states that it will not send regular progress updates. The center also does not currently accept Reholder, Crossover, oversized cards, or PSA Vault submissions. If you want the shop to handle forms, packing, batching, and status updates, or you need an item the official center does not currently accept, in-person local drop-off may fit better. At Appaw, intake is face to face at POKU in Causeway Bay. Appaw is not a PSA Authorized Dealer; fees and booking follow the service page on the day you book.',
-        'The Tsim Sha Tsui center is an intake and transit point. It does not mean cards are now graded in Hong Kong. The official route and local drop-off are not mutually exclusive, and the official center has not replaced local proxy submission; it is an extra path on which you handle the account, packing, and enquiries yourself. This page compares process, limits, status updates, and handover. It does not compare which route produces a higher grade, and it does not disparage the official center.',
+        'In Hong Kong, you can book an appointment and submit cards yourself at the official PSA Hong Kong Submission Center in China Hong Kong City, Tsim Sha Tsui, or you can hand them to a local shop to submit for you. The grading process is the same on both routes: cards go to PSA headquarters in the United States, PSA sets the final grade, and no score is guaranteed. Direct submission means requesting IP whitelisting, opening the order yourself, and packing to official rules. Even if you drop off or pick up in person, PSA may still charge shipping, and it states that it will not send regular progress updates. The centre also does not currently accept Reholder, Crossover, oversized cards, or PSA Vault submissions. If you want the shop to handle forms, packing, batching, and status updates, or you need an item the official centre does not currently accept, in-person local drop-off may fit better. At Appaw, intake is face to face at POKU in Causeway Bay. Appaw is not a PSA Authorized Dealer; fees and booking follow the service page on the day you book.',
+        'The Tsim Sha Tsui centre is an intake and transit point. It does not mean cards are now graded in Hong Kong. The official route and local drop-off are not mutually exclusive, and the official centre has not replaced local proxy submission; it is an extra path on which you handle the account, packing, and enquiries yourself. This page compares process, limits, status updates, and handover. It does not compare which route produces a higher grade, and ',
         'Search queries sometimes ask about PSA and BGS together, but Appaw provides PSA grading submission only. It does not submit to BGS, CGC, or other grading companies. If you need another company, this page and Appaw\'s service do not apply.',
       ],
       bridge: 'Decide which route fits you first, then look at accounts, packing, and timing in more detail.',
@@ -50,9 +50,9 @@ const guide: GuideContent = {
       id: 'who-should-choose',
       title: 'Who is better suited to submit directly, and who is better suited to local drop-off',
       paragraphs: [
-        'No single route fits everyone. Start with whether you can handle the account and packing, whether you can keep a weekday daytime appointment in Tsim Sha Tsui, and whether your cards are items the official center currently accepts. Direct submission usually fits collectors who already know their Collectors account, are willing to pack each card in a Card Saver to official rules, only need to submit standard-size cards the center currently accepts, and want the order to sit under their own official account.',
-        'Local drop-off usually fits collectors who do not want to handle IP whitelisting and submission forms themselves, want to discuss card condition on site (that assessment is a reference only and is not a grade promise), need to submit items the official center does not currently accept, such as Reholder, find it hard to keep a weekday daytime appointment in Tsim Sha Tsui, or want the shop to update batch status.',
-        'Do not treat unpublished batch frequency, minimum quantities, or insurance amounts as decision factors. Choose according to whether the process fits you, and whether the official center currently accepts the item.',
+        'No single route fits everyone. Start with whether you can handle the account and packing, whether you can keep a weekday daytime appointment in Tsim Sha Tsui, and whether your cards are items the official centre currently accepts. Direct submission usually fits collectors who already know their Collectors account, are willing to pack each card in a Card Saver to official rules, only need to submit standard-size cards the centre currently accepts, and want the order to sit under their own official account.',
+        'Local drop-off usually fits collectors who do not want to handle IP whitelisting and submission forms themselves, want to discuss card condition on site (that assessment is a reference only and is not a grade promise), need to submit items the official centre does not currently accept, such as Reholder, find it hard to keep a weekday daytime appointment in Tsim Sha Tsui, or want the shop to update batch status.',
+        'We recommend not basing the decision on unpublished batch frequency, minimum quantities, or insurance amounts. Choose according to whether the process fits you, and whether the official centre currently accepts the item.',
       ],
       bridge: 'The comparison table below sets out how the two routes differ on accounts, packing, hours, shipping, and status updates.',
     },
@@ -63,7 +63,7 @@ const guide: GuideContent = {
         'The table lists the main differences first. The short sections after it add the account steps, packing rules, how addresses are written, fee structure, and status lookup, with links to official notices and the service page, so details that may change are not locked into this guide.',
       ],
       table: {
-        headers: ['Item', 'Official submission center', 'Local proxy drop-off'],
+        headers: ['Item', 'Official submission centre', 'Local proxy drop-off'],
         rows: [
           [
             'Account and forms',
@@ -112,14 +112,14 @@ const guide: GuideContent = {
         {
           title: 'Packing and handover',
           paragraphs: [
-            'PSA requires each card to go into a sleeve, then a Card Saver, stacked in the order listed on the submission form. Toploaders and screw-downs are not accepted. You may mail cards to the center, or book an in-person drop-off or pickup, and you must bring a printed submission form.',
+            'PSA requires each card to go into a sleeve, then a Card Saver, stacked in the order listed on the submission form. Toploaders and screw-downs are not accepted. You may mail cards to the centre, or book an in-person drop-off or pickup, and you must bring a printed submission form.',
             'The Appaw route accepts face-to-face intake only at POKU in Causeway Bay, and does not accept mailed raw cards. You may protect cards in sleeves or hard cases while travelling there; the shop then prepares the packing required for submission. That is a local intake rule, not a criticism of the official mailing option.',
           ],
         },
         {
           title: 'Location and opening hours',
           paragraphs: [
-            'The official center is at Suite 11A-14, 11/F, Tower 3, China Hong Kong City, 33 Canton Road, Tsim Sha Tsui, Kowloon, Hong Kong. In-person drop-off and pickup require an appointment, and PSA currently states Monday to Friday, 10:00 to 16:00. Recheck the doorway on the latest PSA notice or official correspondence before you ship or attend an appointment. Hours and booking arrangements follow the [Hong Kong Submission Center announcement](https://www.psacard.com/articles/articleview/15624/psa-expands-global-footprint-with-new-hong-kong-submission-center) and the APAC process article above.',
+            'The official centre is at Suite 11A-14, 11/F, Tower 3, China Hong Kong City, 33 Canton Road, Tsim Sha Tsui, Kowloon, Hong Kong. In-person drop-off and pickup require an appointment, and PSA currently states Monday to Friday, 10:00 to 16:00. Please check the address against the latest PSA notice or official correspondence before you ship or attend an appointment. Hours and booking arrangements follow the [Hong Kong Submission Center announcement](https://www.psacard.com/articles/articleview/15624/psa-expands-global-footprint-with-new-hong-kong-submission-center) and the APAC process article above.',
             'Appaw intake is at POKU, 1/F, 522 Jaffe Road, Causeway Bay. Opening hours follow Instagram [@poku.hk](https://www.instagram.com/poku.hk).',
           ],
         },
@@ -138,14 +138,14 @@ const guide: GuideContent = {
           ],
         },
       ],
-      bridge: 'Besides process and timing, what the official center currently accepts can decide which door you should use.',
+      bridge: 'Besides process and timing, what the official centre currently accepts may also help you decide which route suits you.',
     },
     {
       id: 'accepted-services',
-      title: 'What the official submission center currently accepts, and what it does not',
+      title: 'What the official submission centre currently accepts, and what it does not',
       paragraphs: [
-        'According to the [Hong Kong Submission Center announcement](https://www.psacard.com/articles/articleview/15624/psa-expands-global-footprint-with-new-hong-kong-submission-center), the center currently accepts standard-size cards, modern cards (1980 onwards), vintage cards (1979 or earlier), soccer stickers, and Dual Service. It does not currently accept packs, tickets, comic books, magazines, Reholder, Crossover, oversized cards, or PSA Vault. The word "currently" matters; the live accepted range follows official notices on the day.',
-        'If you need a Reholder, the official center does not currently accept that service. Hong Kong collectors can instead read the [PSA Reholder guide](/guides/psa-reholder-guide/) and check the service page for a local drop-off Reholder option. A Reholder price on the service page only means a local proxy may still be able to submit the item; it does not guarantee the result or a completion time. Crossover does not appear on Appaw\'s current price list, and this page does not describe it as a service Appaw can file.',
+        'According to the [Hong Kong Submission Center announcement](https://www.psacard.com/articles/articleview/15624/psa-expands-global-footprint-with-new-hong-kong-submission-center), the centre currently accepts standard-size cards, modern cards (1980 onwards), vintage cards (1979 or earlier), soccer stickers, and Dual Service. It does not currently accept packs, tickets, comic books, magazines, Reholder, Crossover, oversized cards, or PSA Vault. The word "currently" matters; the live accepted range follows official notices on the day.',
+        'If you need a Reholder, the official centre does not currently accept that service. Hong Kong collectors can instead read the [PSA Reholder guide](/guides/psa-reholder-guide/) and check the service page for a local drop-off Reholder option. A Reholder price on the service page only means a local proxy may still be able to submit the item; it does not guarantee the result or a completion time. Crossover does not appear on Appaw\'s current price list, and this page does not describe it as a service Appaw can file.',
       ],
       bridge: 'Once those conditions are gathered into a decision table, you can choose a route against your own constraints.',
     },
@@ -156,7 +156,7 @@ const guide: GuideContent = {
         'The table only restates conditions already explained above. It does not introduce new operating figures. Because the grading process is the same on both routes, the grade itself is not the basis for the choice. The basis is whether the account work, packing, accepted items, handover hours, shipping, and status updates are ones you can handle.',
       ],
       table: {
-        headers: ['Condition', 'Official submission center', 'Local proxy drop-off'],
+        headers: ['Condition', 'Official submission centre', 'Local proxy drop-off'],
         rows: [
           [
             'Account and forms',
@@ -201,20 +201,20 @@ const guide: GuideContent = {
       id: 'next-steps',
       title: 'If you choose Causeway Bay drop-off, here is how to proceed',
       paragraphs: [
-        'If you decide to use Appaw, first book a face-to-face slot on the [PSA grading submission](/business/psa-grading/) page, then bring your cards to POKU, 1/F, 522 Jaffe Road, Causeway Bay. After the service tier is confirmed and intake is complete, you receive a reference code and can then view batch status online. After the slabs return, the fourteen-day pickup window starts on the day the pickup notice is issued. For the full drop-off walkthrough, see the [Hong Kong TCG grading guide](/guides/hong-kong-tcg-grading-guide/). For the center opening and later policy changes, see the [2026 PSA policy timeline](/guides/psa-2026-policy-timeline/).',
+        'If you decide to use Appaw, you are welcome to book a face-to-face slot on the [PSA grading submission](/business/psa-grading/) page, then bring your cards to POKU, 1/F, 522 Jaffe Road, Causeway Bay. After the service tier is confirmed and intake is complete, you receive a reference code and can then view batch status online. After the slabs return, the fourteen-day pickup window starts on the day the pickup notice is issued. For the full drop-off walkthrough, see the [Hong Kong TCG grading guide](/guides/hong-kong-tcg-grading-guide/). For the centre opening and later policy changes, see the [2026 PSA policy timeline](/guides/psa-2026-policy-timeline/).',
         'POKU handles venue operations and payment collection; Appaw Store handles the service and follow-up. Appaw Store is not a PSA Authorized Dealer and is not an official PSA partner; PSA sets the final grade. Roles, the rule against mailing raw cards, and the pickup window are also set out in the [terms of service](/terms/).',
-        'If you want to check centering yourself before submission, use the free [card centering tool](/tools/card-centering/). For more on on-site condition notes, see the [advisor page](/business/psa-grading/advisor/). Cert verification and an outer protector after pickup are later steps; they are not the question this page is here to answer.',
+        'If you would like to check centering yourself before submission, you are welcome to use the free [card centering tool](/tools/card-centering/). For more on on-site condition notes, see the [advisor page](/business/psa-grading/advisor/). Cert verification and an outer protector after pickup are later steps; they are not the question this page is here to answer.',
       ],
     },
   ],
   faq: [
     {
       q: 'Will the two routes produce different grades?',
-      a: 'Choosing the official submission center or local drop-off does not change the grading process. Both routes send cards to PSA headquarters in the United States. PSA sets the final grade, and nobody can guarantee a score.',
+      a: 'Choosing the official submission centre or local drop-off does not change the grading process. Both routes send cards to PSA headquarters in the United States. PSA sets the final grade, and nobody can guarantee a score.',
     },
     {
       q: 'Are cards graded in Hong Kong at the official center?',
-      a: 'No. The PSA Hong Kong Submission Center at China Hong Kong City, Tsim Sha Tsui, handles intake and transit. Cards are still graded at headquarters in the United States, returned to the Hong Kong center, and then passed to the customer.',
+      a: 'The PSA Hong Kong Submission Center at China Hong Kong City, Tsim Sha Tsui, handles intake and transit. Cards are still graded at headquarters in the United States, returned to the Hong Kong centre, and then passed to the customer.',
     },
     {
       q: 'Is in-person drop-off at the official center free of shipping fees?',
@@ -222,19 +222,19 @@ const guide: GuideContent = {
     },
     {
       q: 'Does the official center accept Reholder submissions?',
-      a: 'According to the opening announcement, the official center does not currently accept Reholder, and also does not accept Crossover, oversized cards, or PSA Vault, subject to official notices on the day. If you need a Reholder, see the Reholder guide and check the local drop-off option on the service page; that does not guarantee the result or a timeline.',
+      a: 'According to the opening announcement, the official centre does not currently accept Reholder, and also does not accept Crossover, oversized cards, or PSA Vault, subject to official notices on the day. If you need a Reholder, see the Reholder guide and check the local drop-off option on the service page; that does not guarantee the result or a timeline.',
     },
     {
       q: 'Can I mail raw cards to Appaw?',
-      a: 'No. Appaw accepts face-to-face intake only at POKU in Causeway Bay and does not accept mailed raw cards. You may protect cards in sleeves or hard cases in transit; the shop then prepares the packing required for submission.',
+      a: 'Appaw accepts face-to-face intake only at POKU in Causeway Bay and does not accept mailed raw cards. You may protect cards in sleeves or hard cases in transit; the shop then prepares the packing required for submission.',
     },
     {
       q: 'Is Appaw a PSA Authorized Dealer?',
-      a: 'No. Appaw Store is not a PSA Authorized Dealer and is not an official PSA partner. POKU handles venue operations and payment collection; Appaw Store handles PSA grading submission and follow-up. PSA sets the final grade.',
+      a: 'Appaw Store is not a PSA Authorized Dealer and is not an official PSA partner. POKU handles venue operations and payment collection; Appaw Store handles PSA grading submission and follow-up. PSA sets the final grade.',
     },
     {
       q: 'Do you guarantee a PSA 10?',
-      a: 'No. Any on-site discussion of card condition is a reference only and is not a promise of a PSA 10 or of any other grade. PSA sets the final grade.',
+      a: 'A grade is not guaranteed. Any on-site discussion of card condition is a reference only and is not a promise of a PSA 10 or of any other grade. PSA sets the final grade.',
     },
     {
       q: 'How do I check progress?',
@@ -249,13 +249,13 @@ const guide: GuideContent = {
     afterSectionId: 'decision-table',
     title: 'If you choose local drop-off, book Causeway Bay intake',
     body: 'Booking, live prices, declared-value limits, and upcharges follow the PSA grading submission page. Appaw Store is not a PSA Authorized Dealer and cannot guarantee a score.',
-    primary: { label: 'Book drop-off', href: '/business/psa-grading/' },
+    primary: { label: 'Book an appointment', href: '/business/psa-grading/' },
     secondary: { label: 'View batch status', href: '/business/psa-grading/track/' },
   },
   cta: {
     title: 'Book PSA grading submission in Hong Kong',
     body: 'Book online, then complete intake face to face at POKU in Causeway Bay. POKU handles the venue and payment collection; Appaw Store handles the service and follow-up. Appaw Store is not a PSA Authorized Dealer, and PSA sets the final grade. View batch status online with the registered phone number and reference code.',
-    primary: { label: 'Book drop-off', href: '/business/psa-grading/' },
+    primary: { label: 'Book an appointment', href: '/business/psa-grading/' },
     secondary: { label: 'Drop-off walkthrough', href: '/guides/hong-kong-tcg-grading-guide/' },
   },
   relatedSlugs: [
