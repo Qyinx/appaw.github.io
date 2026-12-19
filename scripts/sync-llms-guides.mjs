@@ -69,6 +69,10 @@ const TOPICS = {
     'Mega Hyper Rare gold card deterioration — why PSA paused English grading, what storage can and cannot do, checking gold surfaces before buying or selling',
   'one-piece-card-rarity-guide':
     'One Piece card rarity guide — C, UC, R, SR, SEC and Leader codes, parallels, SP and Treasure Rare cards, and why rarity alone does not set value',
+  'how-to-spot-resealed-packs':
+    'How to spot resealed packs and boxes — wrap and seal checks, weak signals like weight, seller checks, and what to do if you suspect resealing',
+  'grading-sports-cards-vs-tcg':
+    'Grading sports cards vs TCG — thickness and patch/autograph cards, condition sensitivities, rookie and parallel markets, and when grading makes sense',
 };
 
 const registry = readFileSync(registryPath, 'utf8');

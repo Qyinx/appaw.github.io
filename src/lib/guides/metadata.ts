@@ -321,6 +321,22 @@ const GUIDE_KEYWORDS: Partial<Record<GuideSlug, string[]>> = {
     '海賊王卡稀有度',
     'One Piece 異圖版',
   ],
+  'how-to-spot-resealed-packs': [
+    'how to spot resealed packs',
+    'resealed Pokemon packs signs',
+    'resealed booster box check',
+    '重封卡包點分辨',
+    '密封卡盒真偽檢查',
+    '買密封產品注意事項',
+  ],
+  'grading-sports-cards-vs-tcg': [
+    'grading sports cards vs TCG',
+    'sports card grading guide',
+    'thick patch autograph card grading',
+    '運動卡鑑定',
+    '球星卡送評',
+    'TCG 與運動卡評級分別',
+  ],
 };
 
 function guideOgImage(guide: GuideContent): string {

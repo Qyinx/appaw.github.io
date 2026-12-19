@@ -28,6 +28,8 @@ import christmasGiftsEn from './content/en/christmas-gifts-for-graded-card-colle
 import jpVsEnPokemonEn from './content/en/japanese-vs-english-pokemon-cards-grading';
 import megaHyperRareGoldEn from './content/en/mega-hyper-rare-gold-card-deterioration';
 import onePieceRarityEn from './content/en/one-piece-card-rarity-guide';
+import resealedPacksEn from './content/en/how-to-spot-resealed-packs';
+import sportsVsTcgEn from './content/en/grading-sports-cards-vs-tcg';
 import choose35ptZh from './content/zh/choose-35pt-slab-protector';
 import uvProtectionZh from './content/zh/uv-protection-graded-cards';
 import psa10CenteringZh from './content/zh/psa-10-centering-requirements';
@@ -58,6 +60,8 @@ import christmasGiftsZh from './content/zh/christmas-gifts-for-graded-card-colle
 import jpVsEnPokemonZh from './content/zh/japanese-vs-english-pokemon-cards-grading';
 import megaHyperRareGoldZh from './content/zh/mega-hyper-rare-gold-card-deterioration';
 import onePieceRarityZh from './content/zh/one-piece-card-rarity-guide';
+import resealedPacksZh from './content/zh/how-to-spot-resealed-packs';
+import sportsVsTcgZh from './content/zh/grading-sports-cards-vs-tcg';
 
 export const GUIDE_SLUGS = [
   'choose-35pt-slab-protector',
@@ -89,6 +93,8 @@ export const GUIDE_SLUGS = [
   'japanese-vs-english-pokemon-cards-grading',
   'mega-hyper-rare-gold-card-deterioration',
   'one-piece-card-rarity-guide',
+  'how-to-spot-resealed-packs',
+  'grading-sports-cards-vs-tcg',
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
@@ -123,6 +129,12 @@ export const GUIDE_REGISTRY: GuideRegistryEntry[] = [
   { slug: 'uv-light-card-fading-guide', published: '2026-12-15', updated: '2026-12-15' },
   { slug: 'displaying-slabs-at-home-safely', published: '2026-12-16', updated: '2026-12-16' },
   { slug: 'pokemon-card-centering-guide', published: '2026-12-16', updated: '2026-12-16' },
+  { slug: 'christmas-gifts-for-graded-card-collectors', published: '2026-12-17', updated: '2026-12-17' },
+  { slug: 'japanese-vs-english-pokemon-cards-grading', published: '2026-12-17', updated: '2026-12-17' },
+  { slug: 'mega-hyper-rare-gold-card-deterioration', published: '2026-12-18', updated: '2026-12-18' },
+  { slug: 'one-piece-card-rarity-guide', published: '2026-12-18', updated: '2026-12-18' },
+  { slug: 'how-to-spot-resealed-packs', published: '2026-12-19', updated: '2026-12-19' },
+  { slug: 'grading-sports-cards-vs-tcg', published: '2026-12-19', updated: '2026-12-19' },
 ];
 
 const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
@@ -156,6 +168,8 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'japanese-vs-english-pokemon-cards-grading': jpVsEnPokemonEn,
     'mega-hyper-rare-gold-card-deterioration': megaHyperRareGoldEn,
     'one-piece-card-rarity-guide': onePieceRarityEn,
+    'how-to-spot-resealed-packs': resealedPacksEn,
+    'grading-sports-cards-vs-tcg': sportsVsTcgEn,
   },
   zh: {
     'choose-35pt-slab-protector': choose35ptZh,
@@ -187,6 +201,8 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'japanese-vs-english-pokemon-cards-grading': jpVsEnPokemonZh,
     'mega-hyper-rare-gold-card-deterioration': megaHyperRareGoldZh,
     'one-piece-card-rarity-guide': onePieceRarityZh,
+    'how-to-spot-resealed-packs': resealedPacksZh,
+    'grading-sports-cards-vs-tcg': sportsVsTcgZh,
   },
 };
 
