@@ -15,16 +15,16 @@ const guide: GuideContent = {
   heroSpecs: [
     { label: 'Stolen certs', value: 'Pass lookup, fail physical checks' },
     { label: 'UV milestone', value: 'Hidden front text after cert #43' },
-    { label: 'Core rule', value: 'Cross-check: never one test alone' },
+    { label: 'Core rule', value: 'Cross-check: no single test on its own' },
     { label: 'Step 1', value: '[psacard.com/cert](https://www.psacard.com/cert) lookup' },
   ],
   sections: [
     {
       id: 'why-cross-check',
-      title: 'Why one check is never enough',
+      title: 'Why one check is not enough',
       paragraphs: [
         'PSA slabs carry grade and resale value. That premium draws fake labels, stolen cert numbers, and spoof lookup pages. High-end fakes still hit the market in 2025–2026.',
-        'No single test is 100% reliable. A clean cert lookup only clears the first gate. Forgers often steal legitimate numbers. The five steps below stack from quick digital checks to close physical inspection. Use them together.',
+        'No single test is 100% reliable. A clean cert lookup only clears the first gate. Forgers often steal legitimate numbers. The five steps below progress from quick digital checks to close physical inspection. We recommend using them together.',
       ],
     },
     {
@@ -32,14 +32,14 @@ const guide: GuideContent = {
       title: 'Step 1: Online cert lookup',
       paragraphs: [
         'Every PSA slab label prints a Certification Number, and the lookup is the mandatory first step rather than an optional one.',
-        'Go to PSA\'s official lookup: [psacard.com/cert](https://www.psacard.com/cert). Type the URL yourself. Do not trust QR codes or links in seller screenshots or chat.',
-        'After entering the number, confirm the registry matches the slab in your hand: card photo (including corner wear and flaw placement), year, player or character name, grade, and special marks (1st Edition, Rookie, etc.).',
-        'If the site returns "certification number not found," stop. If the registry shows a 1986 Fleer Jordan but you hold a 2023 Pokémon chase, the number was stolen. Screenshot the result before you pay.',
+        'Please go to PSA\'s official lookup: [psacard.com/cert](https://www.psacard.com/cert). We recommend typing the URL yourself, rather than relying on QR codes or links in seller screenshots or chat.',
+        'After entering the number, please confirm the registry matches the slab in your hand: card photo (including corner wear and flaw placement), year, player or character name, grade, and special marks (1st Edition, Rookie, etc.).',
+        'If the site returns "certification number not found," we recommend pausing the purchase. If the registry shows a 1986 Fleer Jordan but you hold a 2023 Pokémon chase, the number was stolen. It is worth screenshotting the result before you pay.',
       ],
       specs: [
         { label: 'Lookup URL', value: '[www.psacard.com/cert](https://www.psacard.com/cert) only' },
         { label: 'Must match', value: 'Photo, year, subject, grade, marks' },
-        { label: 'Pass means', value: 'Gate one cleared. Keep checking.' },
+        { label: 'Pass means', value: 'Gate one cleared; please continue with the physical checks' },
       ],
       bridge: 'A matching record only clears the first gate. Confirming the holder and label in your hand requires a UV blacklight, which exposes the security ink that forgers skip.',
     },
@@ -47,7 +47,7 @@ const guide: GuideContent = {
       id: 'uv-blacklight',
       title: 'Step 2: UV blacklight test',
       paragraphs: [
-        'A UV blacklight is one of the most practical tools for spotting fake PSA slabs: it costs little and lives easily on a desk. If you handle graded cards regularly, own one.',
+        'A UV blacklight is one of the most practical tools for spotting fake PSA slabs: it costs little and lives easily on a desk. If you handle graded cards regularly, it is worth keeping one to hand.',
         'Every card in the videos below is genuine. The side with no reaction is a real slab from an earlier generation, not a fake.',
       ],
       subsections: [
@@ -98,12 +98,12 @@ const guide: GuideContent = {
         },
       ],
       callout:
-        'Fake tells: glow in the wrong place, uneven brightness, blurry patterns, or no reaction at all.',
+        'Signs to note: glow in the wrong place, uneven brightness, blurry patterns, or no reaction at all.',
       specs: [
         { label: 'Front (pre-#43)', value: 'No hidden text under UV' },
         { label: 'Front (post-#43)', value: 'Hidden PSA mark, even glow' },
         { label: 'Back (all eras)', value: '6 small logos around main logo' },
-        { label: 'Fake tells', value: 'Wrong zone, too bright/dim, blur, none' },
+        { label: 'Signs to note', value: 'Wrong zone, too bright/dim, blur, none' },
       ],
     },
     {
@@ -114,7 +114,7 @@ const guide: GuideContent = {
         'The PSA logo should be raised. It sits on the bottom right, or on the back, depending on the generation. A logo on the back is normal. Flat print, or a logo that feels flat, is the problem.',
         '"21" stamp: most modern slabs carry a clear "21" imprint on the bottom-left.',
         'Plastic quality: rigid, clear, moderate weight. Welded edges stay flat, no wide haze bands, gaps, or glue lines. The inner card well should show sharp 90° corners, not rounded pockets.',
-        'Profile and seal: genuine edges run thinner with a solid, settled feel. Holders that flex easily or show repack/open marks need serious doubt.',
+        'Profile and seal: genuine edges run thinner with a solid, settled feel. Holders that flex easily or show repack or opening marks call for particular caution.',
       ],
       specs: [
         { label: 'Logo', value: 'Raised. Bottom right or the back, by generation. Flat is the fail' },
@@ -127,7 +127,7 @@ const guide: GuideContent = {
       id: 'label-magnification',
       title: 'Step 4: Label Under Magnification',
       paragraphs: [
-        'Labels expose fakes fastest. PSA has revised label design and security features several times across its history. Use a loupe (10× minimum) or phone macro mode to study these era-specific traits, you can filter out low-grade counterfeits quickly.',
+        'Labels often reveal inconsistencies most clearly. PSA has revised label design and security features several times across its history. Use a loupe (10× minimum) or phone macro mode to study these era-specific traits; this can help identify lower-quality counterfeits.',
         'Every card in the videos below is genuine. CLCT and PSA are both real label stock, not a real-versus-fake pair.',
       ],
       subsections: [
@@ -165,7 +165,7 @@ const guide: GuideContent = {
         {
           title: 'Milestone 2: Cert #4xxxxxxx–5xxxxxxx (NASDAQ : CLCT to PSA microtext transition)',
           paragraphs: [
-            'From #27xxxxxx onward, labels share LightHouse™ two-tone shift under tilted light. After PSA\'s parent company went private and delisted from NASDAQ in early 2021, hologram microtext gradually switched from "NASDAQ : CLCT" to "PSA" across cert #4xxxxxxx through #5xxxxxxx, the #4xxxxxxx–5xxxxxxx transition window. Both microtext variants have been confirmed in each band. Magnify and tilt the label; do not infer microtext from the cert number alone.',
+            'From #27xxxxxx onward, labels share LightHouse™ two-tone shift under tilted light. After PSA\'s parent company went private and delisted from NASDAQ in early 2021, hologram microtext gradually switched from "NASDAQ : CLCT" to "PSA" across cert #4xxxxxxx through #5xxxxxxx, the #4xxxxxxx–5xxxxxxx transition window. Both microtext variants have been confirmed in each band. We recommend magnifying and tilting the label, as microtext should not be inferred from the cert number alone.',
           ],
         },
         {
@@ -193,14 +193,14 @@ const guide: GuideContent = {
           title: 'Cert #4xxxxxxx–5xxxxxxx (transition window)',
           level: 4,
           paragraphs: [
-            'During the delisting reorg, PSA phased in new label stock. Both CLCT and PSA microtext have been confirmed in the #4xxxxxxx and #5xxxxxxx bands, earlier numbers are more likely CLCT, later ones more likely PSA, but there is no fixed cutoff. Always tilt and magnify before buying slabs in this range.',
+            'During the delisting reorg, PSA phased in new label stock. Both CLCT and PSA microtext have been confirmed in the #4xxxxxxx and #5xxxxxxx bands, earlier numbers are more likely CLCT, later ones more likely PSA, but there is no fixed cutoff. We recommend tilting and magnifying before buying slabs in this range.',
           ],
         },
         {
           title: 'After cert #6xxxxxxx (post-transition)',
           level: 4,
           paragraphs: [
-            'Once the transition ended, hologram microtext reads "PSA" across the board. Late #5xxxxxxx copies may still show CLCT, so always verify under magnification.',
+            'Once the transition ended, hologram microtext reads "PSA" across the board. Late #5xxxxxxx copies may still show CLCT, so please verify under magnification.',
           ],
           videos: [
             {
@@ -219,25 +219,25 @@ const guide: GuideContent = {
         { label: 'Tilt test', value: 'Two-tone LightHouse™ shift under tilt' },
         { label: '#27 milestone', value: 'Hologram sticker added after' },
         { label: '#4xxxxxxx–5xxxxxxx transition', value: 'CLCT and PSA in both bands, verify' },
-        { label: 'Fake tells', value: 'Cert band vs measured microtext mismatch' },
+        { label: 'Signs to note', value: 'Cert band vs measured microtext mismatch' },
       ],
     },
     {
       id: 'advanced-buying',
       title: 'Step 5: Card, Seller, and Purchase Checks',
       paragraphs: [
-        'Even when the holder looks fine, check the card inside: print sharpness, colour accuracy, and whether a claimed PSA 10 actually looks gem-worthy.',
-        'Seller behaviour carries its own red flags: no multi-angle video, refusing UV testing, declining PSA re-authentication, a price far below market with no story behind it, a cert number withheld until after payment, or pressure to wire money or pay crypto today with zero buyer protection.',
-        'Safer buying means preferring platforms with PSA-backed authentication or established dealers, or submitting high-value raw cards for fresh grading instead. Hong Kong collectors can drop off at [POKU](/business/psa-grading/), where POKU handles the venue and collects payment while Appaw Store completes a preliminary inspection and may apply basic surface cleaning on request. That check is a reference only; PSA sets the final grade. First-time counterparties deserve marketplaces with dispute windows.',
-        'If you already suspect a fake, photograph the label, cert, seams, and defects, save the chat logs, and screenshot any cert mismatches on psacard.com. Open a marketplace case immediately on eBay, COMC, or similar platforms, and contact PSA with documentation when needed.',
+        'Even when the holder looks fine, check the card inside: print sharpness, colour accuracy, and whether a claimed PSA 10 looks consistent with a Gem Mint grade.',
+        'Seller behaviour can also carry signs that call for caution: no multi-angle video, refusing UV testing, declining PSA re-authentication, a price far below market with no story behind it, a cert number withheld until after payment, or pressure to pay immediately by wire or cryptocurrency, without buyer protection.',
+        'Safer buying means preferring platforms with PSA-backed authentication or established dealers, or submitting high-value raw cards for fresh grading instead. Hong Kong collectors can drop off at [POKU](/business/psa-grading/), where POKU handles the venue and collects payment while Appaw Store completes a preliminary inspection and may apply basic surface cleaning on request. That check is a reference only; PSA sets the final grade. Transactions with first-time counterparties are best handled through marketplaces with dispute windows.',
+        'If you already suspect a fake, we recommend photographing the label, cert, seams, and defects, saving the chat logs, and screenshotting any cert mismatches on psacard.com. Please open a marketplace case promptly on eBay, COMC, or similar platforms, and contact PSA with documentation when needed.',
       ],
     },
     {
       id: 'practice-habit',
       title: 'Check this before you pay',
       paragraphs: [
-        'Every item below has to match. If one misses, do not pay.',
-        'Practice these five steps on an ordinary slab before you touch an expensive one.',
+        'Every item below should match. If any item does not, we recommend not proceeding with payment.',
+        'You are welcome to practise these five steps on an ordinary slab before considering an expensive one.',
       ],
       bulletGroups: [
         {
@@ -245,23 +245,23 @@ const guide: GuideContent = {
           items: [
             {
               label: 'Cert:',
-              text: 'Open psacard.com/cert yourself. The photo, year, name, and grade have to match. A seller link or QR code does not count.',
+              text: 'Open psacard.com/cert yourself. The photo, year, name, and grade have to match. A seller link or QR code is not a substitute for the official lookup.',
             },
             {
               label: 'Blacklight:',
-              text: 'Hidden PSA on the front only after certs starting with 43. The back, in every era, shows 6 small logos around the main logo. Wrong place, too bright, blurry, or no reaction: do not pay.',
+              text: 'Hidden PSA on the front only after certs starting with 43. The back, in every era, shows 6 small logos around the main logo. Wrong place, too bright, blurry, or no reaction: we recommend not proceeding with payment.',
             },
             {
               label: 'Shell:',
-              text: 'The logo has to be raised. Bottom right or the back are both normal, depending on the generation. Flat is a fail. Inner corners are square. A wide frosted seam is a fail.',
+              text: 'The logo has to be raised. Bottom right or the back are both normal, depending on the generation. A flat logo calls for caution. Inner corners are square. A wide frosted seam also calls for caution.',
             },
             {
               label: 'Label:',
-              text: 'Tilt and magnify the microtext. Certs starting with 4 or 5 have no fixed cutoff. Both CLCT and PSA show up. Read the slab in your hand. Do not guess from the number.',
+              text: 'Tilt and magnify the microtext. Certs starting with 4 or 5 have no fixed cutoff. Both CLCT and PSA show up. Please read the slab in your hand, rather than inferring the microtext from the number.',
             },
             {
               label: 'After it matches:',
-              text: 'Then add a [protective case](/products/psa-protectors/). Check first, case second.',
+              text: 'Then you may wish to add a [protective case](/products/psa-protectors/). Verification first, protection afterwards.',
             },
           ],
         },
@@ -279,17 +279,17 @@ const guide: GuideContent = {
     },
     {
       q: 'Can I trust a QR code on a seller listing?',
-      a: 'No. Type psacard.com/cert yourself. QR codes and screenshot links can route to spoof pages.',
+      a: 'We recommend typing psacard.com/cert yourself, as QR codes and screenshot links can route to spoof pages.',
     },
     {
       q: 'What magnification do I need for label microtext?',
-      a: '10× loupe minimum. Tilt the label under normal light to read CLCT or PSA microtext by cert era.',
+      a: 'A 10× loupe at minimum. Tilting the label under normal light helps you read CLCT or PSA microtext by cert era.',
     },
   ],
   midCta: {
     afterSectionId: 'advanced-buying',
     title: 'All five steps match? Then add a case',
-    body: 'Only after all five steps match should you list it or carry it. The acrylic still scratches. A rigid case cuts that down.',
+    body: 'Once all five steps match, the card is ready to list or carry. The acrylic can still scratch in everyday handling; a rigid protective case helps reduce that risk.',
     primary: { label: 'Graded Slab Protector', href: '/products/psa-protectors/' },
     secondary: { label: 'UV storage guide', href: '/guides/uv-protection-graded-cards/' },
   },

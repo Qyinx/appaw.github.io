@@ -44,7 +44,7 @@ const guide: GuideContent = {
           [
             '2026-02-10',
             'PSA 調整官方價目：Regular 由 US$74.99 加至 US$79.99',
-            '代送服務費隨官方成本上調；舊價目表即時失效',
+            '代送服務費隨官方成本上調；舊價目表不再適用',
           ],
           [
             '2026-02-18',
@@ -102,8 +102,8 @@ const guide: GuideContent = {
       id: 'value-pause',
       title: '2026-06-02：Value 系列停收',
       paragraphs: [
-        'Value 系列原本是 PSA 門檻最低的方案：申報價值上限 USD 500，工期最長但單價最低，適合一次過提交大量低價值卡。2026 年 6 月 2 日起，PSA 將 Value 系列標示為暫停接收新訂單（Currently Unavailable），官方仍然開放的最低方案變成 Regular US$79.99（申報價值上限 USD 1,500，預計 70–80 個工作天）。對慣常以量取勝的批次而言，每張卡的送評成本即時跳升一截，不少藏家索性暫停送件。',
-        '停收期間，部分店方仍沿用 Value 舊價目表招攬，方案其實已無法提交，下單前應以 PSA 官網的 Currently Unavailable 標示為準。預算型需求則流向其他評級公司（如 CGC），或者乾脆擱置送評計劃，等方案重開再算。',
+        'Value 系列原本是 PSA 門檻最低的方案：申報價值上限 USD 500，工期最長但單價最低，適合一次過提交大量低價值卡。2026 年 6 月 2 日起，PSA 將 Value 系列標示為暫停接收新訂單（Currently Unavailable），官方仍然開放的最低方案變成 Regular US$79.99（申報價值上限 USD 1,500，預計 70–80 個工作天）。對慣常以量取勝的批次而言，每張卡的送評成本即時跳升一截，不少藏家選擇暫停送件。',
+        '停收期間，部分店方仍沿用 Value 舊價目表宣傳，方案其實已無法提交，預約前建議以 PSA 官網的 Currently Unavailable 標示為準。預算型需求則流向其他評級公司（如 CGC），或者暫緩送評計劃，待方案重開再作考慮。',
       ],
       bridge: 'Value 停收四個多月後，PSA 先在 10 月初調整整體價目，再在月底重開 Value。',
     },
@@ -134,7 +134,7 @@ const guide: GuideContent = {
       paragraphs: [
         '2026 年 10 月 28 日至 29 日，PSA 重開 Value 方案收件，結束自 6 月 2 日起近五個月的停收期。重開後條款維持：申報價值上限 USD 500，預計工期約 90–100 個工作天。重開當時，Value 是官方價目中單價最低的方案；其後 Collectors Club 會員專用的 Bulk 已於 12 月 1 日重開，詳見下文。Appaw Store 對應的 Value 服務費為 HKD 390 起；PSA 官方美元定價以官網價目頁為準。',
         '最直接的影響是低價值卡批次恢復可行：停收期間最低只能選 Regular US$79.99，現在預算型批次可以回到 Value。同一時間，10 月 4 日的新工期已經生效，Standard 及 Priority 的預計工期較停收前縮短，預算與速度之間的取捨要重新計算。還有一點值得留意：積壓數月的 Value 需求可能在短期內推高該方案的收件量，實際工期有機會偏離官方估計。',
-        '實務建議：Value 重開不代表適合所有卡。申報價值一旦超出 USD 500 上限，PSA 有權強制升級方案並收取差額（Upcharge），補價後總成本可能高於直接選用 Standard。送件前應先參考近期成交價，確認卡片評級後市值不會接近上限。判斷哪些卡值得送評、哪些應留作裸卡（raw card）買賣，可參考 [裸卡到受保護鑑定卡](/guides/grade-or-protect-first/) 的成本效益分析。',
+        '實務上，Value 重開不代表適合所有卡。申報價值一旦超出 USD 500 上限，PSA 或會升級方案並收取差額（Upcharge），補價後總成本可能高於直接選用 Standard。送件前建議先參考近期成交價，確認卡片評級後市值不會接近上限。判斷哪些卡值得送評、哪些應留作裸卡（raw card）買賣，可參考 [裸卡到受保護鑑定卡](/guides/grade-or-protect-first/) 的成本效益分析。',
       ],
       bridge: 'Value 重開之後，PSA 在 11 月至 12 月再公布 Crossover 收費、部分寶可夢卡停收，以及 Bulk 重開。',
     },
@@ -180,13 +180,13 @@ const guide: GuideContent = {
       ],
       callout:
         '預計工期僅為官方估計，由訂單正式登錄系統之日起計。Bulk 只限有效 Collectors Club 會員，並受最低張數與每月上限約束。',
-      bridge: '政策變動如此頻密，與其依賴二手消息，不如學會自行核實。',
+      bridge: '政策變動如此頻密，自行核實較依賴二手消息更為可靠。',
     },
     {
       id: 'how-to-verify',
       title: '如何自行核實 PSA 最新政策',
       paragraphs: [
-        'PSA 官網價目頁是唯一即時反映變動的來源：方案開停（Currently Unavailable 標示）、美元定價及預計工期均以該頁為準。任何店方價目表（包括 Appaw Store）都是以官方價目為基礎加服務費，官方改價當日即時失效。',
+        'PSA 官網價目頁是唯一即時反映變動的來源：方案開停（Currently Unavailable 標示）、美元定價及預計工期均以該頁為準。任何店方價目表（包括 Appaw Store）都是以官方價目為基礎加服務費，官方改價當日起不再適用。',
         '結構性變動則要看 PSA 官方公告（Articles／News），例如香港收件中心成立、亞太區收件安排、Crossover 收費變更，或特定卡種停收。此類公告通常先於價目頁更新，涉及收件渠道或可提交項目時須特別留意適用範圍。',
         '店方層面，Appaw Store [PSA 代送評級](/business/psa-grading/) 頁面的價目表設有新舊時段對照，會在官方調整後同步更新服務費。每批訂單的實際狀態，可憑登記的電話號碼及參考編號在 [進度查詢](/business/psa-grading/track/) 頁面核實。',
       ],
@@ -207,7 +207,7 @@ const guide: GuideContent = {
     },
     {
       q: 'Value 重開後，什麼卡適合用 Value 方案？',
-      a: '申報價值上限 USD 500；PSA 現時 Value 預計工期約 75–85 個工作天（Value Bulk 約 90–110）。適合評級後市值明顯低於上限、不急於取回的卡。若評級後市值超出上限，PSA 有權強制升級方案並收取差額；送件前應先參考近期成交價。',
+      a: '申報價值上限 USD 500；PSA 現時 Value 預計工期約 75–85 個工作天（Value Bulk 約 90–110）。適合評級後市值明顯低於上限、不急於取回的卡。若評級後市值超出上限，PSA 或會升級方案並收取差額；送件前建議先參考近期成交價。',
     },
     {
       q: '本頁多久更新一次？',
@@ -229,13 +229,13 @@ const guide: GuideContent = {
   midCta: {
     afterSectionId: 'value-reopen',
     title: 'Value 重開，考慮是否送評？',
-    body: '送件前先核實卡片評級後市值會否超出申報上限，並可使用免費置中工具自行篩選。確認方案後可預約 POKU 面交。',
+    body: '送件前先核實卡片評級後市值會否超出申報上限，並可使用免費置中工具自行篩選。確認方案後，歡迎預約 POKU 面交。',
     primary: { label: 'PSA 代送評級價目', href: '/business/psa-grading/' },
     secondary: { label: '免費置中工具', href: '/tools/card-centering/' },
   },
   cta: {
-    title: '以最新價目預約送件',
-    body: 'Appaw Store 價目表設新舊時段對照，與 PSA 官方調整同步。預約後到銅鑼灣 POKU 當面交卡，憑登記的電話號碼及參考編號可查閱每批進度。',
+    title: '歡迎以最新價目預約送件',
+    body: 'Appaw Store 價目表設新舊時段對照，與 PSA 官方調整同步。歡迎預約後到銅鑼灣 POKU 當面交卡，憑登記的電話號碼及參考編號可查閱每批進度。',
     primary: { label: 'PSA 代送評級', href: '/business/psa-grading/' },
     secondary: { label: '查詢批次進度', href: '/business/psa-grading/track/' },
   },

@@ -12,9 +12,9 @@ const guide: GuideContent = {
   updated: '2026-12-13',
   readTime: '8 min',
   heroSpecs: [
-    { label: 'Best resale liquidity', value: 'PSA for most modern trading cards' },
+    { label: 'Resale liquidity', value: 'PSA for most modern trading cards' },
     { label: 'Subgrades on the label', value: 'BGS is the best known for them' },
-    { label: 'Top label to chase', value: 'BGS Black Label needs perfect subgrades' },
+    { label: 'Highest label', value: 'BGS Black Label requires subgrades of 10 throughout' },
     { label: 'Before you pay any fee', value: 'Check centering, corners, edges and surface' },
   ],
   sections: [
@@ -23,7 +23,7 @@ const guide: GuideContent = {
       title: 'The short answer: match the grader to the exit plan',
       paragraphs: [
         'Choose the grader your likely buyer already trusts. If the card is a mainstream Pokémon, One Piece or sports card and resale value matters most, PSA usually gives you the widest audience and the easiest price comparison, because far more completed sales are quoted in PSA grades.',
-        'That does not make PSA right for every card. A card kept for your own collection can go to whichever holder and label you prefer looking at. A card with exceptional centering and clean subgrades may tell a stronger story in a BGS slab. A card where presentation matters more than squeezing out the last resale dollar may suit CGC.',
+        'That does not make PSA right for every card. A card kept for your own collection can go to whichever holder and label you prefer looking at. A card with exceptional centering and clean subgrades may be documented more fully in a BGS slab. A card where presentation matters more than maximising the resale price may suit CGC.',
       ],
       bridge: 'The differences become clearer once you compare what each label actually tells a buyer.',
     },
@@ -38,9 +38,9 @@ const guide: GuideContent = {
         rows: [
           ['Resale liquidity', 'Deepest buyer pool for most TCG and sports cards', 'Smaller but growing collector base', 'Strong for selected sports and high-end cards'],
           ['Label detail', 'Grade, card details and certification number', 'Detailed label with grade and card information', 'Subgrades for centering, corners, edges and surface on many tiers'],
-          ['Top grade', 'Gem Mint 10', 'Pristine 10 sits above Gem Mint 10', 'Pristine 10, with Black Label for perfect subgrades'],
-          ['Holder', 'Standard slab, widely supported by accessories', 'Clear holder with a modern label layout', 'Thicker, heavier slab with a premium feel'],
-          ['Best fit', 'Cards you may sell into the broadest market', 'Personal collection and display-first copies', 'Near-perfect cards where subgrades add proof'],
+          ['Top grade', 'Gem Mint 10', 'Pristine 10 sits above Gem Mint 10', 'Pristine 10, with Black Label for subgrades of 10 throughout'],
+          ['Holder', 'Standard slab, widely supported by accessories', 'Clear holder with a modern label layout', 'Thicker, heavier slab with a substantial feel'],
+          ['Best fit', 'Cards you may sell into the broadest market', 'Personal collection and display-first copies', 'Very strong cards where subgrades add supporting detail'],
         ],
       },
     },
@@ -56,17 +56,17 @@ const guide: GuideContent = {
       id: 'when-cgc-bgs',
       title: 'When CGC or BGS makes more sense',
       paragraphs: [
-        'CGC makes sense when the card is staying with you. Many collectors prefer the clear holder and tidy label for display, and a Pristine 10 gives a stricter top grade to chase than a standard Gem Mint 10. Just accept that resale comparisons may be thinner, so a CGC copy can take longer to price with confidence.',
-        'BGS makes sense when the card itself is the argument. Subgrades show exactly where a card lost marks, which helps when centering is superb but one corner keeps it from perfection. The Black Label, awarded when every subgrade is a 10, is genuinely rare and can command a large premium, but planning a submission around it is a gamble: most strong cards still miss.',
-        'Whichever holder you choose, protect it afterwards. A scuffed slab undermines the grade you paid for, so fit a [magnetic graded slab protector](/products/psa-protectors/) sized for your holder and keep it out of direct sun.',
+        'CGC makes sense when the card is staying with you. Many collectors prefer the clear holder and tidy label for display, and a Pristine 10 provides a stricter highest grade than a standard Gem Mint 10. Just accept that resale comparisons may be thinner, so a CGC copy can take longer to price with confidence.',
+        'BGS makes sense when the card itself is the argument. Subgrades show exactly where a card lost marks, which helps when centering is excellent but one corner keeps it from a 10. The Black Label, awarded when every subgrade is a 10, is genuinely rare and can command a large premium, but planning a submission around it involves considerable uncertainty: most strong cards still fall short.',
+        'Whichever holder you choose, we recommend protecting it afterwards. A scuffed slab can detract from the grade, so a [magnetic graded slab protector](/products/psa-protectors/) sized for your holder is worth considering, together with storage away from direct sun.',
       ],
     },
     {
       id: 'decide-with-numbers',
       title: 'Decide with sold prices, not opinions',
       paragraphs: [
-        'Before submitting, look up recent completed sales of the same card in PSA, CGC and BGS holders at the grade you realistically expect, not the grade you hope for. If PSA copies sell often and the others rarely appear, that liquidity gap is real data. If BGS copies with strong subgrades clearly outprice PSA copies of your card, that is data too.',
-        'Then check the card honestly. Measure centering against the [PSA 10 centering requirements](/guides/psa-10-centering-requirements/), inspect corners and edges under bright light, and look for print lines or surface marks. The grader cannot fix a card that was never a 10.',
+        'Before submitting, we recommend looking up recent completed sales of the same card in PSA, CGC and BGS holders at the grade you realistically expect, not the grade you hope for. If PSA copies sell often and the others rarely appear, that liquidity gap is real data. If BGS copies with strong subgrades clearly outprice PSA copies of your card, that is data too.',
+        'Then assess the card carefully. Measure centering against the [PSA 10 centering requirements](/guides/psa-10-centering-requirements/), inspect corners and edges under bright light, and look for print lines or surface marks. The grader cannot change the underlying condition of a card that does not meet the standard for a 10.',
         'Hong Kong collectors submitting to PSA can book online and complete intake face to face at POKU in Causeway Bay: POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission, preliminary condition checks and follow-up.',
       ],
     },
@@ -78,15 +78,15 @@ const guide: GuideContent = {
     },
     {
       q: 'What is a BGS Black Label?',
-      a: 'It is Beckett Grading Services top label, given to a Pristine 10 where all four subgrades, centering, corners, edges and surface, also score 10. It is rare, which is why it carries a premium.',
+      a: 'It is the top label from Beckett Grading Services, given to a Pristine 10 where all four subgrades, centering, corners, edges and surface, also score 10. It is rare, which is why it carries a premium.',
     },
     {
       q: 'Which grader is best for a personal collection?',
-      a: 'The one whose holder and label you enjoy most, provided you accept the resale trade-off. Many collectors choose CGC for display clarity or BGS for subgrade detail when the card is not bought to flip.',
+      a: 'The one whose holder and label you enjoy most, provided you accept the resale trade-off. Many collectors choose CGC for display clarity or BGS for subgrade detail when the card is not bought for resale.',
     },
     {
       q: 'Can I cross a card from CGC or BGS to PSA later?',
-      a: 'Yes, crossover and crack-and-resubmit routes exist, but the new grade is never guaranteed and you pay fees and shipping again. Choosing the right grader first is usually cheaper than converting later.',
+      a: 'Yes, crossover and crack-and-resubmit routes exist, but the new grade is not guaranteed and you pay fees and shipping again. Choosing the right grader first is usually cheaper than converting later.',
     },
   ],
   cta: {

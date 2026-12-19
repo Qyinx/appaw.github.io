@@ -58,7 +58,7 @@ const guide: GuideContent = {
       id: 'drop-off-flow',
       title: 'Face-to-face drop-off flow',
       paragraphs: [
-        'First, book a face-to-face slot at POKU, Causeway Bay, through the Appaw website. Bring the cards and a contact phone number. Sleeve or hard-case the cards for travel so they do not pick up scratches on the way. On arrival, Appaw completes intake and a preliminary inspection, checking centering, corners, and surface, and may apply basic surface cleaning. That inspection is a reference only. PSA still sets the grade.',
+        'To begin, you are welcome to book a face-to-face slot at POKU, Causeway Bay, through the Appaw website. Please bring the cards and a contact phone number. We recommend sleeving or hard-casing the cards for travel so they do not pick up scratches on the way. On arrival, Appaw completes intake and a preliminary inspection, checking centering, corners, and surface, and may apply basic surface cleaning. That inspection is a reference only. PSA still sets the grade.',
         'After intake, Appaw helps confirm the PSA service tier and declared value, prepares sleeving and a written list, assigns a reference code per service level, and issues a receipt. Service tiers follow only the pricing table published on the PSA grading submission page: Value, Standard, Priority, Express, Super Express, Premier, and Reholder. Money is collected at POKU. If an adjustment applies, Appaw Store confirms the final amount. Fees and declared-value limits are those shown on the table at the time of booking; see the [PSA grading submission page](/business/psa-grading/).',
         'After intake, Appaw consolidates batches by PSA tier and forwards them for research, grading, encapsulation, and quality control. Timeline steps sync to the Appaw [PSA grading submission tracker](/business/psa-grading/track/). You need both the registered phone number and reference number to view batch status. Appaw does not expose submissions by phone number alone.',
       ],
@@ -81,7 +81,7 @@ const guide: GuideContent = {
       id: 'tracking-and-pickup',
       title: 'Track batch status and pick up in Hong Kong',
       paragraphs: [
-        'While PSA grades your cards, use the Appaw [PSA grading submission tracker](/business/psa-grading/track/) with your registered phone number and reference number. On the timeline, "Card Recorded at POKU" means local intake is complete; "Submitted to PSA" means Appaw forwarded the batch; middle steps sync from PSA; "Ready for Pickup at POKU" means the slabs have been returned.',
+        'While PSA grades your cards, you are welcome to use the Appaw [PSA grading submission tracker](/business/psa-grading/track/) with your registered phone number and reference number. On the timeline, "Card Recorded at POKU" means local intake is complete; "Submitted to PSA" means Appaw forwarded the batch; middle steps sync from PSA; "Ready for Pickup at POKU" means the slabs have been returned.',
         'Returned PSA slabs are stored by Appaw Store. The fourteen-day pickup window starts when Appaw Store begins notifying you by WhatsApp or email that the cards are ready, not from the PSA return date alone.',
         'Handover takes place at POKU within fourteen days of that notice. At pickup, Appaw verifies the reference code, card list, and grades against your receipt before handover. Cards not collected within those fourteen days are treated as abandoned: Appaw Store sends an abandonment notice, and fees already paid are not refunded.',
         'If PSA issues an upcharge because a card grades above the declared-value limit of the chosen tier, two options are available. You may pay the difference between the original tier fee and the higher tier at pickup. That difference is paid to POKU; if an adjustment is involved, Appaw Store confirms the final amount. Alternatively, within the pickup window you may waive the card. Full terms are on the [PSA grading submission page](/business/psa-grading/) and in the terms of service.',
@@ -93,9 +93,9 @@ const guide: GuideContent = {
       id: 'after-grading',
       title: 'Verify cert and add outer protection',
       paragraphs: [
-        'After slabs return, verify the cert number and label details at [PSA cert lookup](https://www.psacard.com/cert) before display, resale, or shipping. For carry or long-term display, add an outer [magnetic UV graded slab protector](/products/psa-protectors/) soon. Factory slabs scratch easily, and an outer case protects the label and the card face.',
+        'After slabs return, we recommend verifying the cert number and label details at [PSA cert lookup](https://www.psacard.com/cert) before display, resale, or shipping. For carry or long-term display, you may wish to add an outer [magnetic UV graded slab protector](/products/psa-protectors/). The original holder can scratch in everyday handling, and an outer case protects the label and the card face.',
         'Hong Kong indoor humidity often runs 70–80%. Open-shelf display raises fogging and aging risk over time. For display, travel, resale, or shipping, pair an outer protector with stable storage. See [UV protection for graded cards](/guides/uv-protection-graded-cards/) and [how to choose a 35PT slab protector](/guides/choose-35pt-slab-protector/).',
-        'For high-value PSA 9s you may consider chasing a 10, read [PSA regrade strategy](/guides/psa-review-vs-crack/) for risk and fit. For most collectors, a cert check plus outer protection covers typical display and resale needs.',
+        'For high-value PSA 9s where you may consider pursuing a 10, you may wish to read [PSA regrade strategy](/guides/psa-review-vs-crack/) for risk and fit. For most collectors, a cert check plus outer protection covers typical display and resale needs.',
       ],
     },
   ],
@@ -123,13 +123,13 @@ const guide: GuideContent = {
   ],
   midCta: {
     afterSectionId: 'before-you-submit',
-    title: 'Have time? Check centering first',
+    title: 'You are welcome to check centering first',
     body: 'The free centering tool compares your margins to PSA 10 thresholds. A self-check helps you decide whether the grading fee is worth paying. If slabs are already back, add an outer graded protector.',
     primary: { label: 'Free centering tool', href: '/tools/card-centering/' },
     secondary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
   },
   cta: {
-    title: 'Book PSA grading submission in Hong Kong',
+    title: 'PSA grading submission in Hong Kong',
     body: 'Book online, then complete intake face to face at POKU: POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. Track every batch on Appaw with the registered phone number and reference number. After PSA returns the slabs, Appaw Store stores them, and the fourteen-day pickup window starts when the WhatsApp or email notice is issued. Collect at POKU.',
     primary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
     secondary: { label: 'Free centering tool', href: '/tools/card-centering/' },

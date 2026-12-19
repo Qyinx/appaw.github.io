@@ -161,11 +161,11 @@ const guide: GuideContent = {
           ],
         },
       ],
-      bridge: '熟悉量表等級與扣分標籤後，以下透過國際公開拍賣的指標紀錄，直觀呈現頂級品相在二次市場所引發的溢價效益。',
+      bridge: '熟悉量表等級與扣分標籤後，以下透過國際公開拍賣的指標紀錄，呈現最高等級品相在二手市場的溢價。',
     },
     {
       id: 'record-sales',
-      title: 'PSA 10 天價成交紀錄',
+      title: 'PSA 10 高價成交紀錄',
       paragraphs: [
         'PSA 10 Gem Mint 在拍賣市場偶見極高成交。以下僅摘要說明高稀缺標本的溢價現象，細節見文末來源。',
       ],
@@ -181,13 +181,13 @@ const guide: GuideContent = {
         },
       ],
       callout:
-        '天價案例多為全球僅數張的 PSA 10。一般熱門卡 PSA 10 與 PSA 9 的溢價差距仍可能達數倍，送評前先用量度工具篩選，見 [裸卡（raw card）到受保護鑑定卡：送評後加裝保護殼](/guides/grade-or-protect-first/)。',
+        '高價案例多為全球僅數張的 PSA 10。一般熱門卡 PSA 10 與 PSA 9 的溢價差距仍可能達數倍，送評前建議先用量度工具篩選，見 [裸卡（raw card）到受保護鑑定卡：送評後加裝保護殼](/guides/grade-or-protect-first/)。',
     },
     {
       id: 'bottom-line',
-      title: '結語：先讀懂分數，再支付鑑定費用',
+      title: '結語：分數與鑑定費用',
       paragraphs: [
-        'PSA 1–10 評分標準與 Qualifier 修飾標籤是全球 TCG 交易市場的共通語言。在正式送評前，對照官方等級表與置中門檻進行預先篩選，能有效避開不必要的鑑定開支。購入高價鑑定卡時，亦應於官方資料庫查驗編號，確保珍藏安全。',
+        'PSA 1–10 評分標準與 Qualifier 修飾標籤是全球 TCG 交易市場的共通語言。在正式送評前，對照官方等級表與置中門檻進行預先篩選，有助減少不必要的鑑定開支。購入高價鑑定卡時，亦建議於官方資料庫查驗編號，核對紀錄與實物是否一致。',
       ],
       bulletGroups: [
         {
@@ -203,7 +203,7 @@ const guide: GuideContent = {
             },
             {
               label: '置中篩選',
-              text: '送評前可使用 [免費置中計算器](/tools/card-centering/) 精確比對正背面邊距。',
+              text: '送評前歡迎使用 [免費置中計算器](/tools/card-centering/) 比對正背面邊距。',
             },
           ],
         },
@@ -221,27 +221,27 @@ const guide: GuideContent = {
     },
     {
       q: 'PSA 鑑定費用如何計算？',
-      a: '香港PSA 代送評級的公布方案為 Value、Standard、Priority、Express、Super Express、Premier 及 Reholder，收費及最高申報價值以預約當時價目表為準，詳見 PSA 代送評級頁面。費用由 POKU 收取；若有調整，由 Appaw Store 確認最終金額。PSA 官方價目與週期亦可查 psacard.com/services。',
+      a: '香港 PSA 代送評級的公布方案為 Value、Standard、Priority、Express、Super Express、Premier 及 Reholder，收費及最高申報價值以預約當時價目表為準，詳見 PSA 代送評級頁面。費用由 POKU 收取；若有調整，由 Appaw Store 確認最終金額。PSA 官方價目與週期亦可查 psacard.com/services。',
     },
     {
       q: '收到評級後如何驗證鑑定公司封裝真偽？',
-      a: '每張 PSA 卡標籤印有認證編號。至 psacard.com/cert 輸入編號，核對照片、等級與卡片資訊是否與實物一致。建議搭配 UV 黑光燈、標籤世代與外殼觸感做多重交叉驗證。',
+      a: '每張 PSA 卡標籤印有認證編號。至 psacard.com/cert 輸入編號，核對照片、等級與卡片資訊是否與實物一致。亦可配合 UV 黑光燈、標籤世代與外殼觸感一併核對。',
     },
     {
       q: '覺得分數被評低，可以重新鑑定嗎？',
-      a: '可以提交 Regrade（重新評級），卡片再次進入評級流程。需注意可能升分、維持或降分。',
+      a: '可以提交 Regrade（重新評級），卡片再次進入評級流程。請留意結果可能升分、維持或降分。',
     },
   ],
   midCta: {
     afterSectionId: 'qualifiers',
-    title: '支付鑑定費用前：先測量置中，再查驗假殼',
-    body: '上傳裸卡或賣家照片比對 PSA 10 門檻；購入鑑定卡則交叉驗證證書與外殼。',
+    title: '支付鑑定費用前：先測量置中，再查驗封裝',
+    body: '歡迎上傳裸卡或賣家照片，比對 PSA 10 門檻；購入鑑定卡時，亦可核對證書與外殼。',
     primary: { label: '免費置中計算器', href: '/tools/card-centering/' },
     secondary: { label: 'PSA 鑑定公司封裝真偽驗證指南', href: '/guides/identify-fake-psa-slabs/' },
   },
   cta: {
     title: '送評前先測量邊距',
-    body: '上傳照片比對正背面置中是否符合 PSA 10 的 55/45 門檻，再決定是否支付鑑定費用。香港藏家如欲送評，可先於網站預約，再到銅鑼灣 POKU 當面辦理。POKU 負責場務及收費；Appaw Store 負責 PSA 代送評級及跟進。現場初步檢視僅供參考，最終分數由 PSA 決定。',
+    body: '歡迎上傳照片，比對正背面置中是否符合 PSA 10 的 55/45 門檻，再決定是否支付鑑定費用。香港藏家如欲送評，可先於網站預約，再到銅鑼灣 POKU 當面辦理。POKU 負責場務及收費；Appaw Store 負責 PSA 代送評級及跟進。現場初步檢視僅供參考，最終分數由 PSA 決定。',
     primary: { label: '免費置中計算器', href: '/tools/card-centering/' },
     secondary: { label: 'PSA 代送評級', href: '/business/psa-grading/' },
   },

@@ -38,7 +38,7 @@ const guide: GuideContent = {
       title: '兩條途徑的評級工序相同，分別在於誰處理流程',
       paragraphs: [
         '在香港向 PSA 送評，可以自行預約前往尖沙咀中港城的 PSA 香港收件中心，也可以交給本地店舖代為提交。兩條途徑的評級工序相同：卡片都送往美國總部評級，最終分數由 PSA 決定，並無保證。自行提交須先申請 IP 白名單、自行開立訂單並按官方要求包裝；即使親身交件或取件，官方仍可能收取運費，且表明不會定期通知進度。收件中心現時亦不接受換殼（Reholder）、Crossover、超大卡及 PSA Vault 等項目。若希望由店方處理表格、包裝、批次與進度，或須提交官方中心暫不接受的項目，可選擇本地面交。以 Appaw 為例，交收於銅鑼灣 POKU 當面辦理；Appaw 並非 PSA Authorized Dealer，費用與預約以服務頁當日公布為準。',
-        '尖沙咀的收件中心是收件與轉運點，並不是把評級改在香港完成。官方路線與本地面交並不互相否定，官方中心也沒有取代本地代送，只是多了一條須自行處理開戶、包裝與查詢的路。藏家可以按自己是否願意處理這些手續，選擇其中一條途徑。本頁只比較手續、限制、進度與交收，而不比較哪一邊能夠取得較高分數，亦不以貶低官方中心作為寫作前提。',
+        '尖沙咀的收件中心是收件與轉運點，並不是把評級改在香港完成。官方路線與本地面交並不互相否定，官方中心也沒有取代本地代送，只是多了一條須自行處理開戶、包裝與查詢的路。藏家可以按自己是否願意處理這些手續，選擇其中一條途徑。本頁只比較手續、限制、進度與交收，而不比較哪一邊能夠取得較高分數，',
         '搜尋時偶爾會把 PSA 與 BGS 一併提問，但 Appaw 只提供 PSA 代送評級，並不代為提交 BGS、CGC 或其他鑑定公司的訂單。若需求屬於其他鑑定公司，本頁與 Appaw 的服務均不適用。',
       ],
       bridge: '先判斷自己較適合哪一條途徑，再查看帳戶、包裝與時間等細節。',
@@ -47,9 +47,9 @@ const guide: GuideContent = {
       id: 'who-should-choose',
       title: '誰較適合自行提交，誰較適合本地面交',
       paragraphs: [
-        '沒有一條途徑適合所有人。先問自己能否處理開戶與包裝、能否在平日白天到尖沙咀赴約，以及卡片是否屬於官方中心現時接受的項目，再決定該走哪一扇門。較適合自行前往官方收件中心的情況，通常是已經熟悉 Collectors 帳戶、願意自行按官方要求把卡片裝入 Card Saver、只需提交中心現時接受的標準尺寸卡，以及希望訂單記在自己的官方帳戶名下。',
+        '沒有一條途徑適合所有人。先問自己能否處理開戶與包裝、能否在平日白天到尖沙咀赴約，以及卡片是否屬於官方中心現時接受的項目，再作選擇。較適合自行前往官方收件中心的情況，通常是已經熟悉 Collectors 帳戶、願意自行按官方要求把卡片裝入 Card Saver、只需提交中心現時接受的標準尺寸卡，以及希望訂單記在自己的官方帳戶名下。',
         '較適合本地面交的情況，通常是不想自行處理 IP 白名單與提交表格、希望在現場討論卡況（該評估僅供參考，並不構成分數承諾）、需要提交官方中心暫不接受的換殼（Reholder）等項目、較難在平日白天到尖沙咀赴約，或希望由店方更新批次進度。',
-        '請勿以尚未公開的出團頻率、最低張數或保額作為決定依據。選擇時應以流程是否適合自己，以及官方中心現時是否接受該項目為準。',
+        '不建議以尚未公開的批次頻率、最低張數或保額作為決定依據。選擇時應以流程是否適合自己，以及官方中心現時是否接受該項目為準。',
       ],
       bridge: '以下用對照表說明兩條途徑在帳戶、包裝、時間、運費與進度上的分別。',
     },
@@ -116,7 +116,7 @@ const guide: GuideContent = {
         {
           title: '地點與辦公時間',
           paragraphs: [
-            '官方中心地址為尖沙咀廣東道 33 號中港城第 3 座 11 樓 11A-14 室。親身交收須預約，官方現時寫明星期一至五 10:00 至 16:00。寄件或赴約前，請再核對 PSA 最新公告或官方來信上的門牌。辦公時間與預約安排，以 [PSA 香港收件中心成立公告](https://www.psacard.com/articles/articleview/15624/psa-expands-global-footprint-with-new-hong-kong-submission-center) 及上述亞太區提交流程為準。',
+            '官方中心地址為尖沙咀廣東道 33 號中港城第 3 座 11 樓 11A-14 室。親身交收須預約，官方現時寫明星期一至五 10:00 至 16:00。寄件或赴約前，建議再核對 PSA 最新公告或官方來信上的門牌。辦公時間與預約安排，以 [PSA 香港收件中心成立公告](https://www.psacard.com/articles/articleview/15624/psa-expands-global-footprint-with-new-hong-kong-submission-center) 及上述亞太區提交流程為準。',
             'Appaw 交收在銅鑼灣謝斐道 522 號 1 樓 POKU。營業時間以 Instagram [@poku.hk](https://www.instagram.com/poku.hk) 公布為準。',
           ],
         },
@@ -198,7 +198,7 @@ const guide: GuideContent = {
       id: 'next-steps',
       title: '若選擇銅鑼灣面交代送，下一步如何辦理',
       paragraphs: [
-        '若決定交給 Appaw 辦理，請先在 [PSA 代送評級](/business/psa-grading/) 頁面預約面交時段，再攜卡前往銅鑼灣謝斐道 522 號 1 樓 POKU。現場確認方案並完成點收後，會取得參考編號，其後可於網上查看現有進度。鑑定卡返回後，十四日取件期限由發出取件通知當日起計。面交步驟的完整說明，見 [香港 TCG 卡牌送評指南](/guides/hong-kong-tcg-grading-guide/)。中心成立與後續政策紀錄，見 [2026 PSA 政策變動時間線](/guides/psa-2026-policy-timeline/)。',
+        '若決定交給 Appaw 辦理，歡迎先在 [PSA 代送評級](/business/psa-grading/) 頁面預約面交時段，再攜卡前往銅鑼灣謝斐道 522 號 1 樓 POKU。現場確認方案並完成點收後，會取得參考編號，其後可於網上查看現有進度。鑑定卡返回後，十四日取件期限由發出取件通知當日起計。面交步驟的完整說明，見 [香港 TCG 卡牌送評指南](/guides/hong-kong-tcg-grading-guide/)。中心成立與後續政策紀錄，見 [2026 PSA 政策變動時間線](/guides/psa-2026-policy-timeline/)。',
         'POKU 負責場務及收費，Appaw Store 負責服務及跟進。Appaw Store 並非 PSA Authorized Dealer，亦非 PSA 官方合作夥伴；最終分數由 PSA 決定。相關權責、不接受郵寄裸卡，以及取件期限，亦可見 [服務條款](/terms/)。',
         '提交前如需自行核對置中，可使用免費 [卡牌置中工具](/tools/card-centering/)。若想進一步了解現場卡況說明，可參閱 [卡況顧問說明](/business/psa-grading/advisor/)。取回鑑定卡後，再核對證書或考慮外層保護，屬於後續步驟，並不是本頁要解決的問題。',
       ],
@@ -211,7 +211,7 @@ const guide: GuideContent = {
     },
     {
       q: '官方收件中心是否在香港評級？',
-      a: '不是。尖沙咀中港城的 PSA 香港收件中心負責收件與轉運，卡片仍然送往美國總部評級，完成後寄回香港中心，再轉交顧客。',
+      a: '尖沙咀中港城的 PSA 香港收件中心負責收件與轉運，卡片仍然送往美國總部評級，完成後寄回香港中心，再轉交顧客。',
     },
     {
       q: '親身到官方中心交件是否免運費？',
@@ -223,15 +223,15 @@ const guide: GuideContent = {
     },
     {
       q: '可否郵寄裸卡給 Appaw？',
-      a: '不可以。Appaw 只接受於銅鑼灣 POKU 當面交收，不接受郵寄裸卡。運送途中可用卡套或卡磚保護，到達後再由店方整理提交所需包裝。',
+      a: 'Appaw 只接受於銅鑼灣 POKU 當面交收，不接受郵寄裸卡。運送途中可用卡套或卡磚保護，到達後再由店方整理提交所需包裝。',
     },
     {
       q: 'Appaw 是不是 PSA 授權店？',
-      a: '不是。Appaw Store 並非 PSA Authorized Dealer，亦非 PSA 官方合作夥伴。POKU 負責場務及收費，Appaw Store 負責 PSA 代送評級及跟進。最終分數由 PSA 決定。',
+      a: 'Appaw Store 並非 PSA Authorized Dealer，亦非 PSA 官方合作夥伴。POKU 負責場務及收費，Appaw Store 負責 PSA 代送評級及跟進。最終分數由 PSA 決定。',
     },
     {
       q: '是否保證 PSA 10？',
-      a: '不保證。現場討論卡況僅供參考，並不構成對 PSA 10 或其他分數的承諾。最終評級由 PSA 決定。',
+      a: '分數不作保證。現場討論卡況僅供參考，並不構成對 PSA 10 或其他分數的承諾。最終評級由 PSA 決定。',
     },
     {
       q: '進度如何查看？',
@@ -246,13 +246,13 @@ const guide: GuideContent = {
     afterSectionId: 'decision-table',
     title: '若選擇本地面交，可預約銅鑼灣交收',
     body: '預約、當日價目、方案上限與加價說明，均以 PSA 代送評級頁面為準。Appaw Store 並非 PSA Authorized Dealer，亦不能保證分數。',
-    primary: { label: '預約交卡', href: '/business/psa-grading/' },
+    primary: { label: '預約面交', href: '/business/psa-grading/' },
     secondary: { label: '查看現有進度', href: '/business/psa-grading/track/' },
   },
   cta: {
     title: '預約香港 PSA 代送評級',
     body: '於網站預約後，前往銅鑼灣 POKU 當面辦理。POKU 負責場務及收費；Appaw Store 負責服務及跟進。Appaw Store 並非 PSA Authorized Dealer，最終分數由 PSA 決定。憑登記的電話號碼及參考編號，可於網上查看批次現有進度。',
-    primary: { label: '預約交卡', href: '/business/psa-grading/' },
+    primary: { label: '預約面交', href: '/business/psa-grading/' },
     secondary: { label: '面交流程詳解', href: '/guides/hong-kong-tcg-grading-guide/' },
   },
   relatedSlugs: [

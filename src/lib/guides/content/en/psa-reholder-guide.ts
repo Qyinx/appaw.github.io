@@ -25,51 +25,51 @@ const guide: GuideContent = {
       paragraphs: [
         'The PSA Reholder service covers cosmetic maintenance of the slab itself. Graders remove your card from its old case and seal it in the latest acrylic holder with fresh label stock, while the grade, certification number, and population history are preserved.',
         'Reholder fits straightforward physical wear: superficial scuffs, clouded plastic, minor edge dulling, or a fading label on an otherwise sound card. If you are satisfied with the grade and simply want a cleaner presentation, or want to unify older slab styles across a collection, Reholder is the sensible option.',
-        'The $12.99 Standard fee excludes shipping and declared shipping insurance, so the real cost per card rises with logistics, especially for international collectors. Consolidating several scuffed slabs into one batch dilutes those fixed costs. Hong Kong collectors can instead drop off at [POKU](/business/psa-grading/) in Causeway Bay: POKU handles the venue and payment, while Appaw Store folds Reholder cards into shared PSA grading submission batches, removing the need to self-ship overseas. The official PSA Hong Kong Submission Center does not currently accept Reholder submissions. To compare official intake with local drop-off, see [PSA Hong Kong Submission Center vs local proxy](/guides/psa-hk-submission-center-vs-proxy/).',
+        'The $12.99 Standard fee excludes shipping and declared shipping insurance, so the real cost per card rises with logistics, especially for international collectors. Consolidating several scuffed slabs into one batch spreads those fixed costs. Hong Kong collectors can instead drop off at [POKU](/business/psa-grading/) in Causeway Bay: POKU handles the venue and payment, while Appaw Store folds Reholder cards into shared PSA grading submission batches, removing the need to self-ship overseas. The official PSA Hong Kong Submission Center does not currently accept Reholder submissions. To compare official intake with local drop-off, see [PSA Hong Kong Submission Center vs local proxy](/guides/psa-hk-submission-center-vs-proxy/).',
       ],
       bridge: 'Reholder sounds like a simple cosmetic fix, but the transfer step carries boundaries and risks worth knowing before you pay.',
     },
     {
       id: 'hidden-risks',
-      title: 'Hidden risks: Why it is not 100% safe',
+      title: 'Risks to note: reholder is not entirely without risk',
       paragraphs: [
         'PSA does not formally regrade your card during a Reholder, but it does inspect it. Graders must confirm the integrity of the holder, ensure the label matches the item, and verify that the card condition has not deteriorated since it was originally graded. This inspection is where the risk lies.',
         'Under PSA terms, if graders spot new damage, such as a chipped corner caused by the card moving inside the case over time, or fading from UV exposure, they can refuse a simple Reholder. In those scenarios PSA may issue a lower numerical grade or return the card raw.',
-        'Severely fractured slabs carry a similar risk, particularly when the crack runs over the card itself. PSA is unlikely to process these as a Standard Reholder and often flags them for a full regrading process. Buyers picking up heavily cracked slabs on the secondary market should be cautious about unseen surface damage.',
+        'Severely fractured slabs carry a similar risk, particularly when the crack runs over the card itself. PSA is unlikely to process these as a Standard Reholder and often flags them for a full regrading process. Buyers considering heavily cracked slabs on the secondary market are advised to take particular care over possible unseen surface damage.',
       ],
       bridge: 'Physical wear aside, sometimes a Reholder is needed simply because the text on the label is wrong.',
     },
     {
       id: 'label-corrections',
-      title: 'Fixing typos: Free CRC label corrections',
+      title: 'Label errors: free CRC corrections',
       paragraphs: [
         'If your slab contains a clerical error made by PSA, such as an incorrect year, a misspelled player name, or a missing variation callout like "Japanese" or "Tiffany", you do not have to pay the standard fee.',
-        'You can submit a Label Correction inquiry through the PSA Customer Request Center (CRC). If approved, PSA covers the reholder fee and provides a shipping label for transit both ways.',
-        'One caveat: if the correction reveals that the card is a different, less valuable version than originally labeled, such as a Base card mistakenly labeled as Tiffany, PSA will correct the label downward. This type of correction is often excluded from PSA\'s Financial Guarantee payouts, which are PSA\'s own terms rather than insurance or compensation from Appaw.',
+        'You can submit a Label Correction enquiry through the PSA Customer Request Center (CRC). If approved, PSA covers the reholder fee and provides a shipping label for transit both ways.',
+        'Please note: if the correction reveals that the card is a different, less valuable version than originally labelled, such as a Base card mistakenly labelled as Tiffany, PSA will correct the label downward. This type of correction is often excluded from PSA\'s Financial Guarantee payouts, which are PSA\'s own terms rather than insurance or compensation from Appaw.',
       ],
-      bridge: 'Once the limits of Reholder are clear, the real decision is whether you are fixing plastic or chasing a higher grade.',
+      bridge: 'Once the limits of Reholder are clear, the decision is whether you are restoring the holder or seeking a higher grade.',
     },
     {
       id: 'regrade-teaser',
-      title: 'Fixing the case vs chasing the grade',
+      title: 'Restoring the holder or seeking a higher grade',
       paragraphs: [
-        'If you are satisfied with the grade and want a clean presentation, stick to Reholder. Paying full grading fees to regrade a card just because the case is scratched adds downgrade risk with no financial upside.',
+        'If you are satisfied with the grade and would like a cleaner presentation, Reholder is the recommended route. Paying full grading fees to regrade a card just because the case is scratched adds downgrade risk with no financial upside.',
         'If your goal is a higher grade because you believe the card was underscored, a Reholder will not help. You will need to weigh an in-slab Review against cracking the card out for a new submission, which is the decision covered in our [Review vs crack and resubmit guide](/guides/psa-review-vs-crack/).',
-        'The table and formula below summarise the trade-off. The rule of thumb: only chase a higher grade when the expected value reaches at least 1.5 to 2 times the current slab value. Otherwise, Reholder or simply keeping the slab is the rational choice.',
-        'For high-value PSA 9s, measure margins with the [free centering tool](/tools/card-centering/) before running this math. Hong Kong collectors can also visit POKU, where Appaw checks centering, surface dents, and corners on site and advises whether Reholder, Review, or crack-and-resubmit is the rational path.',
+        'The table and formula below summarise the trade-off. The rule of thumb: it is generally worth seeking a higher grade only when the expected value reaches at least 1.5 to 2 times the current slab value. Otherwise, Reholder or simply keeping the slab is the rational choice.',
+        'For high-value PSA 9s, measure margins with the [free centering tool](/tools/card-centering/) before making this calculation. Hong Kong collectors can also visit POKU, where Appaw checks centering, surface dents, and corners on site and advises whether Reholder, Review, or crack-and-resubmit is the suitable option.',
       ],
       table: {
         headers: ['Factor', 'Reholder', 'Regrade (New Submission)'],
         rows: [
           ['Fee', '$12.99 (Standard)', 'Grading fee by declared value tier'],
           ['Timeline', 'Weeks, batched with grading', 'Weeks to months by service level'],
-          ['Outcome', 'Grade preserved (100% same)', 'Can upgrade, downgrade, or stay'],
+          ['Outcome', 'Grade preserved in most cases', 'Can upgrade, downgrade, or stay'],
           ['Cert number', 'Original number kept', 'New cert number issued'],
           ['Best for', 'Scuffed or cracked case, happy with grade', 'Suspected undergraded high-value card'],
         ],
       },
       formula: {
-        eyebrow: 'Chase the grade or not',
+        eyebrow: 'Whether to seek a higher grade',
         result: 'Expected Value (EV)',
         terms: [
           { text: 'PSA 10 value × upgrade probability', hint: 'Check recent sold prices' },
@@ -90,7 +90,7 @@ const guide: GuideContent = {
     },
     {
       q: 'Can I Reholder a cracked PSA slab?',
-      a: 'Minor chipping or hairline fractures away from the card are usually fine. If the crack extends over the card body or the case is structurally compromised, PSA may force the card into a full regrading process.',
+      a: 'Minor chipping or hairline fractures away from the card are usually fine. If the crack extends over the card body or the case is structurally compromised, PSA may move the card into a full regrading process.',
     },
     {
       q: 'Do I have to pay if PSA made a mistake on the label?',
@@ -104,8 +104,8 @@ const guide: GuideContent = {
   cta: {
     title: 'A sound slab does not need a reholder',
     body: 'If the slab is still sound and you are hoping for a higher grade, a reholder is the wrong tool. Hand the card in at POKU in Causeway Bay for a new submission: Appaw Store will assess the card condition and explain the suitable path first, and PSA still decides the final grade.',
-    primary: { label: 'Hand in the card', href: '/business/psa-grading/' },
-    secondary: { label: 'Shop PSA Protectors', href: '/products/psa-protectors/' },
+    primary: { label: 'Book an appointment', href: '/business/psa-grading/' },
+    secondary: { label: 'View PSA protectors', href: '/products/psa-protectors/' },
   },
   relatedSlugs: ['psa-hk-submission-center-vs-proxy', 'psa-review-vs-crack', 'hong-kong-tcg-grading-guide', 'grade-or-protect-first'],
   sources: [

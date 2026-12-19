@@ -21,7 +21,7 @@ const guide: GuideContent = {
   sections: [
     {
       id: 'what-is-psa',
-      title: 'PSA grades are the checkout language',
+      title: 'What PSA is',
       paragraphs: [
         'PSA (Professional Sports Authenticator), founded by David Hall in 1991, is one of the world\'s largest third-party card grading companies. According to [PSA\'s About page](https://www.psacard.com/info/about-psa), PSA has certified over 65 million items since 1991. That figure is company-published marketing copy, not a live submission counter.',
         'For collectors and investors, a PSA grade is the shared condition language: higher numbers mean sharper corners, cleaner surfaces, and better centering closer to factory state.',
@@ -50,7 +50,7 @@ const guide: GuideContent = {
       id: 'grade-scale',
       title: 'PSA 1–10 Grade Scale',
       paragraphs: [
-        'PSA scores five factors together. Grade 1 is very poor; Grade 10 Gem Mint is near-perfect. The table below lists each official designation and core visual requirements.',
+        'PSA scores five factors together. Grade 1 is very poor; Grade 10 Gem Mint is the highest grade on the scale. The table below lists each official designation and core visual requirements.',
       ],
       bulletGroups: [
         {
@@ -60,7 +60,7 @@ const guide: GuideContent = {
             { label: 'Edges', text: 'Whitening, chips, and edge wear.' },
             { label: 'Surface', text: 'Scratches, stains, and print flaws.' },
             { label: 'Centering', text: 'Front and back image symmetry.' },
-            { label: 'Print', text: 'Clarity, color, and factory defects.' },
+            { label: 'Print', text: 'Clarity, colour, and factory defects.' },
           ],
         },
       ],
@@ -126,7 +126,7 @@ const guide: GuideContent = {
       title: 'PSA Qualifier Codes',
       paragraphs: [
         'A card may meet a numeric grade overall but carry a Qualifier when one major flaw is present, shown as "PSA 8 OC" on the label. Many collectors prefer NQ (No Qualifier) grades for cleaner interpretation.',
-        'Surface dirt, wax residue, and light staining often map to ST (Staining) qualifiers. On arrival at POKU, Appaw completes a preliminary inspection and may apply basic surface cleaning, while POKU handles the venue and collects payment. That check is a reference only; PSA sets the final grade. Cleaning cannot remove factory print defects (PD) or off-center issues (OC).',
+        'Surface dirt, wax residue, and light staining often map to ST (Staining) qualifiers. On arrival at POKU, Appaw completes a preliminary inspection and may apply basic surface cleaning, while POKU handles the venue and collects payment. That check is a reference only; PSA sets the final grade. Cleaning cannot remove factory print defects (PD) or off-centre issues (OC).',
       ],
       bulletGroups: [
         {
@@ -134,7 +134,7 @@ const guide: GuideContent = {
           items: [
             {
               label: 'OC (Off-Center)',
-              text: 'Image significantly off-center; symmetry falls below the threshold for that grade.',
+              text: 'Image significantly off-centre; symmetry falls below the threshold for that grade.',
             },
             {
               label: 'ST (Staining)',
@@ -163,13 +163,13 @@ const guide: GuideContent = {
           ],
         },
       ],
-      bridge: 'With the scale and qualifier codes clear, the auction record shows what the very top of that scale is worth.',
+      bridge: 'With the scale and qualifier codes clear, the auction record shows how the market values the highest grades.',
     },
     {
       id: 'record-sales',
       title: 'Record PSA 10 Sales',
       paragraphs: [
-        'PSA 10 Gem Mint signals extreme scarcity plus authentication, and top grades at auction often command order-of-magnitude premiums. Three public sales illustrate how the market prices perfection.',
+        'PSA 10 Gem Mint combines scarcity with authentication, and the highest grades at auction can command substantial premiums. Three public sales illustrate how the market values such examples.',
       ],
       bulletGroups: [
         {
@@ -181,23 +181,23 @@ const guide: GuideContent = {
             },
             {
               label: '1993 Magic Alpha Black Lotus, PSA 10',
-              text: 'Sold for **$540,000** (~£428K) at auction in 2023. Banned in tournament play, but as a TCG history icon, PSA 10 condition makes it a trophy collectible.',
+              text: 'Sold for **$540,000** (~£428K) at auction in 2023. Banned in tournament play, but as a notable piece of TCG history, its PSA 10 condition adds to its collectible appeal.',
             },
             {
               label: '1998 Japanese Silver Pikachu Trophy (2nd Tournament), PSA 10',
-              text: 'Sold for **$444,000** (~£347K) in 2023, proof of Pokémon tournament prize cards\' auction dominance.',
+              text: 'Sold for **$444,000** (~£347K) in 2023, an example of the strong auction results achieved by Pokémon tournament prize cards.',
             },
           ],
         },
       ],
       callout:
-        'Record sales involve globally tiny PSA 10 populations. On mainstream hot cards, PSA 10 vs PSA 9 spreads can still be multiples, so screen raw copies before submitting. See the [raw to protected slab workflow](/guides/grade-or-protect-first/).',
+        'Record sales involve globally tiny PSA 10 populations. On widely traded cards, the difference between PSA 10 and PSA 9 prices can still be several times over, so it is worth screening raw copies before submitting. See the [raw to protected slab workflow](/guides/grade-or-protect-first/).',
     },
     {
       id: 'bottom-line',
-      title: 'Read the grade before you pay',
+      title: 'Understanding the grade before submitting',
       paragraphs: [
-        'PSA 1–10 and Qualifiers are the market\'s shared vocabulary. Cross-check the scale and centering thresholds before submitting; verify cert numbers and slab authenticity before buying.',
+        'PSA 1–10 and Qualifiers are the market\'s shared vocabulary. We recommend cross-checking the scale and centering thresholds before submitting, and verifying cert numbers and slab authenticity before buying.',
       ],
       bulletGroups: [
         {
@@ -213,7 +213,7 @@ const guide: GuideContent = {
             },
             {
               label: 'Centering screen',
-              text: 'Screen raw cards with the [free centering tool](/tools/card-centering/) before submitting. At POKU, Appaw also evaluates condition and predicts potential grades on-site.',
+              text: 'You are welcome to screen raw cards with the [free centering tool](/tools/card-centering/) before submitting. At POKU, Appaw also evaluates condition and predicts potential grades on-site.',
             },
           ],
         },
@@ -223,7 +223,7 @@ const guide: GuideContent = {
   faq: [
     {
       q: 'Should I grade before auction?',
-      a: 'Usually yes. A PSA label backs authenticity and condition, reduces buyer doubt, and often draws more bidders at higher final prices. Skip if condition likely caps below PSA 8 or raw value cannot cover grading fees.',
+      a: 'Usually yes. A PSA label backs authenticity and condition, reduces buyer doubt, and often draws more bidders at higher final prices. It may be less worthwhile if the condition is likely to fall below PSA 8, or if the raw value cannot cover the grading fees.',
     },
     {
       q: 'Do low-grade rare cards still hold value?',
@@ -235,7 +235,7 @@ const guide: GuideContent = {
     },
     {
       q: 'How do I verify my PSA slab after grading?',
-      a: 'Enter the certification number at psacard.com/cert and confirm photos, grade, and card details match the slab. Cross-check with UV blacklight, label era, and shell feel.',
+      a: 'Enter the certification number at psacard.com/cert and confirm photos, grade, and card details match the slab. These details may also be checked against the UV blacklight response, label era, and shell feel.',
     },
     {
       q: 'Can I regrade if I think the score is too low?',
@@ -245,13 +245,13 @@ const guide: GuideContent = {
   midCta: {
     afterSectionId: 'qualifiers',
     title: 'Before grading fees: measure centering, check the slab',
-    body: 'Upload raw or seller photos against PSA 10 thresholds; verify cert and shell on graded buys.',
+    body: 'You are welcome to upload raw or seller photos for comparison with the PSA 10 thresholds, and to verify the cert and shell before buying a graded card.',
     primary: { label: 'Free centering tool', href: '/tools/card-centering/' },
     secondary: { label: 'PSA slab authentication guide', href: '/guides/identify-fake-psa-slabs/' },
   },
   cta: {
     title: 'Measure centering before you submit',
-    body: 'Upload raw or seller photos against the PSA 10 55/45 and 75/25 thresholds, then decide whether the fee is worth paying. Hong Kong collectors who want to submit for grading book online, then complete intake face to face at POKU: POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. The preliminary inspection on arrival is a reference only; PSA sets the final grade.',
+    body: 'You are welcome to upload raw or seller photos for comparison with the PSA 10 55/45 and 75/25 thresholds, then decide whether the fee is worth paying. Hong Kong collectors who want to submit for grading book online, then complete intake face to face at POKU: POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. The preliminary inspection on arrival is a reference only; PSA sets the final grade.',
     primary: { label: 'Free centering tool', href: '/tools/card-centering/' },
     secondary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
   },

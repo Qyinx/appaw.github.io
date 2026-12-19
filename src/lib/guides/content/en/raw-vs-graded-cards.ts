@@ -15,15 +15,15 @@ const guide: GuideContent = {
     { label: 'Raw cards', value: 'Flexibility and upside, but condition is your word' },
     { label: 'Graded cards', value: 'Certified condition, easier resale, fixed label' },
     { label: 'Decision tool', value: 'Sold prices for raw, PSA 9 and PSA 10' },
-    { label: 'Biggest trap', value: 'Grading a card whose 9 price barely covers fees' },
+    { label: 'Main consideration', value: 'A 9 price that barely covers fees' },
   ],
   sections: [
     {
       id: 'short-answer',
       title: 'The short answer: price all three outcomes first',
       paragraphs: [
-        'Before submitting or buying, look up recent sold prices for the same card in three states: raw, graded 9 and graded 10. Those three numbers frame the whole decision. If the 9 price comfortably covers the raw value plus grading and shipping, submitting is low-risk. If only the 10 price makes the maths work, you are paying for a gamble. If a graded copy already sells for little more than raw plus fees, buying graded is usually the calmer route.',
-        'Use sold prices, not asking prices. Listings show what sellers hope for; completed sales show what buyers actually paid. For the gap between grades, see our guide to the [PSA 9 vs PSA 10 price gap](/guides/psa-9-vs-psa-10-price-gap/).',
+        'Before submitting or buying, look up recent sold prices for the same card in three states: raw, graded 9 and graded 10. Those three numbers frame the whole decision. If the 9 price comfortably covers the raw value plus grading and shipping, submitting is low-risk. If only the 10 price makes the maths work, the outcome depends on achieving the top grade. If a graded copy already sells for little more than raw plus fees, buying graded is usually the calmer route.',
+        'We recommend using sold prices rather than asking prices. Listings show what sellers hope for; completed sales show what buyers actually paid. For the gap between grades, see our guide to the [PSA 9 vs PSA 10 price gap](/guides/psa-9-vs-psa-10-price-gap/).',
       ],
       bridge: 'With the numbers in hand, four questions settle most cases.',
       subsections: [
@@ -68,7 +68,7 @@ const guide: GuideContent = {
       id: 'common-mistakes',
       title: 'Common mistakes',
       paragraphs: [
-        'The most expensive mistake is grading on hope: submitting every shiny pull without checking centering or sold prices, then discovering the 9 sells for less than the fees. The second is the opposite — keeping a genuinely valuable, grade-worthy card raw in a flimsy sleeve, where one drop or humid summer can erase the premium. Raw does not mean unprotected; use a proper sleeve, toploader or magnetic case, and store it away from heat and humidity.',
+        'The most expensive mistake is grading on hope: submitting every new pull without checking centering or sold prices, then discovering the 9 sells for less than the fees. The second is the opposite, keeping a genuinely valuable, grade-worthy card raw in a flimsy sleeve, where one drop or a humid summer can reduce its value. Raw does not mean unprotected; we recommend a proper sleeve, toploader or magnetic case, stored away from heat and humidity.',
         'A third mistake is treating the label as the collection. A slab certifies condition; it does not make a card you do not like worth owning. Decide whether you want the card first, then decide raw or graded. Whichever you choose, protect the result: a [magnetic graded slab protector](/products/psa-protectors/) for slabs, and quality sleeves for raw cards.',
       ],
     },
