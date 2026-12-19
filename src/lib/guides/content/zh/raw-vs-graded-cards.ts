@@ -28,9 +28,9 @@ const guide: GuideContent = {
       bridge: '掌握數字之後，四個問題便能解決大部分情況。',
       subsections: [
         {
-          title: '鑑定帶嚟咩',
+          title: '鑑定帶來甚麼',
           images: [
-            { src: '/images-optimized/describe/sell%203.webp', caption: '鑑定卡封存喺殼內，可直接展示或出售' },
+            { src: '/images-optimized/describe/sell%203.webp', caption: '鑑定卡封存於鑑定公司封裝之內，可直接展示或出售' },
             { src: '/images-optimized/guides/charizard-ex-199.svg', caption: '151 Charizard ex 199/165，裸卡與鑑定卡成交量都高。圖片：PriceCharting' },
           ],
         },

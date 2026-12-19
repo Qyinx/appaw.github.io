@@ -20,16 +20,16 @@ export const en = {
   // Home Page
   home: {
     hero: {
-      badge: 'Premium Card Protection',
-      title: 'Display Your Slabs. Keep Them Worth Grading.',
+      badge: 'Graded Card Protection',
+      title: 'Display your collection, beautifully protected.',
       headlineLines: [
-        { text: 'Showcase Your Passion.', accent: true },
-        { text: 'Protect Your Investment.', accent: false },
+        { text: 'Display with care.', accent: true },
+        { text: 'Protect what you collect.', accent: false },
       ],
       h1Keyword: 'Graded Card Protectors & PSA Submission in Hong Kong',
       subtitle: 'UV glass, N52 magnets, 35PT PSA and CGC fit. Designed in Hong Kong.',
       description: 'Appaw Store offers UV glass protectors and face-to-face PSA grading submission to help collectors protect and manage their collections.',
-      cta: 'Shop Now',
+      cta: 'Shop the Collection',
       shopUrl: 'https://appawstore.etsy.com/',
       learnMore: 'PSA Grading',
       trustIndicators: {
@@ -67,7 +67,7 @@ export const en = {
       },
       featureFocus: {
         uv: 'Blocks harmful light. Preserves holo, chrome, and vintage card color.',
-        magnets: 'N52 neodymium closure. Secure dust-proof seal with a satisfying snap.',
+        magnets: 'N52 neodymium closure, with a precise, dust-proof seal.',
         fit: 'Standard 35PT PSA and CGC slab compatibility.',
       },
     },
@@ -76,7 +76,7 @@ export const en = {
       title: 'Graded Card Protector - Key Specs',
       intro: '',
       fullSpecsCta: 'Full specifications & pricing',
-      cta: 'Shop Now',
+      cta: 'Shop the Collection',
       tiles: {
         compatibility: { hint: 'Standard 35PT PSA and CGC slab compatibility.' },
         material: { hint: 'Metal frame helps absorb shock on impact.' },
@@ -104,31 +104,31 @@ export const en = {
     },
     features: {
       badge: 'Why UV Glass',
-      title: 'Why Collectors Switch to UV Glass Cases',
-      subtitle: 'Built for collectors who display graded slabs without risking fade or impact damage.',
+      title: 'The case for UV glass',
+      subtitle: 'For collectors who wish to display their cards with confidence.',
       quality: {
-        title: 'UV Defense',
+        title: 'UV Protection',
         description: 'Tempered UV-blocking glass blocks harmful light to preserve holo, chrome, and vintage graded card color.',
       },
       trust: {
-        title: 'True Drop Protection',
+        title: 'Metal Frame Protection',
         description: 'A rigid metal frame absorbs shock and helps keep your PSA slab safe.',
       },
       support: {
         title: 'Magnetic Closure',
-        description: 'N52 neodymium closure. Secure dust-proof seal with a satisfying snap on your slab case.',
+        description: 'N52 neodymium closure, with a precise, dust-proof seal.',
       },
     },
     cta: {
-      title: 'Ready to Upgrade Your Display?',
-      description: 'Whether you want to protect your collection or submit cards for PSA grading, Appaw Store can help.',
-      button: 'Shop Now',
+      title: 'For your next display',
+      description: 'Whether you are protecting a collection or submitting cards for PSA grading, we would be pleased to assist.',
+      button: 'Shop the Collection',
       shopUrl: 'https://appawstore.etsy.com/',
     },
     services: {
-      badge: 'Our Services',
-      title: 'Ways We Serve Collectors',
-      subtitle: 'From UV glass protection to PSA grading submission, Appaw Store covers every stage of your collection.',
+      badge: 'Services',
+      title: 'Services for Collectors',
+      subtitle: 'From UV glass protection to PSA grading submission, Appaw Store accompanies each stage of collecting.',
       protector: {
         badge: 'UV Protection',
         subtitle: 'Tempered UV glass protection and clean display presentation for your PSA graded cards.',
@@ -136,16 +136,16 @@ export const en = {
         chips: ['>95% UV', 'N52 Magnet', 'Anti-Fade', '74g'],
       },
       collection: {
-        badge: 'Organize',
+        badge: 'Collection',
         title: 'My Collection',
-        description: 'Add, organize and track your cards with values, provenance and condition.',
+        description: 'Record and organise your cards, with values, provenance and condition.',
         cta: 'Open Collection',
       },
       centering: {
-        badge: 'Analyze',
+        badge: 'Centering',
         title: 'Centering Analyzer',
-        description: 'Measure raw or graded slab photos. Screen PSA 10 margins and regrade vs reholder risk before you pay fees.',
-        cta: 'Analyze Now',
+        description: 'Measure raw or graded slab photographs, and consider PSA 10 margins before deciding on submission.',
+        cta: 'Measure Centering',
       },
       psaGrading: {
         badge: 'PSA Grading Submission',
@@ -158,7 +158,7 @@ export const en = {
       guidesCta: 'Read Guides',
       trading: {
         badge: 'Graded Card Trading',
-        title: 'Browse Our Graded Card Inventory',
+        title: 'The Current Selection',
         subtitle: 'Buy, sell, and consign PSA & CGC graded cards in Hong Kong.',
         description: 'Curated PSA & CGC graded cards. Pokémon, sports cards, and MTG.',
         cta: 'Browse Marketplace',
@@ -166,11 +166,11 @@ export const en = {
     },
     tradingPreview: {
       badge: 'Trading Desk',
-      title: 'Browse Our Graded Card Inventory',
+      title: 'The Current Selection',
       description: 'Curated PSA & CGC graded cards. Pokémon, sports cards, and MTG.',
       features: [
         'PSA & CGC graded cards available',
-        'Competitive pricing with full transparency',
+        'Prices stated clearly',
         'Consignment & brokerage services',
         'Secure transactions with buyer protection',
       ],
@@ -227,7 +227,7 @@ export const en = {
   // Business Page
   business: {
     title: 'Our Services',
-    subtitle: 'Premium Card Protection & PSA Grading Submission',
+    subtitle: 'Graded Card Protection & PSA Grading Submission',
     hero: {
       line1: 'Protect.',
       line2Collect: 'Collect.',
@@ -243,7 +243,7 @@ export const en = {
       title: 'PSA grading submission in Hong Kong',
       description:
         'Face-to-face PSA grading submission from POKU, Causeway Bay. We help you decide whether a card should go to PSA, then track every batch online.',
-      chips: ['POKU', 'From HKD 320', 'Face-to-face only', 'Batch tracking'],
+      chips: ['POKU', 'From HKD 320', 'In person at POKU', 'Batch tracking'],
       cta: 'View PSA grading submission',
       trackCta: 'Track a batch',
       bookCta: 'Book drop-off',
@@ -251,7 +251,7 @@ export const en = {
     cardProtector: {
       title: 'Graded Slab UV Glass Protector',
       description: 'Tempered UV glass protection with clean display presentation, engineered for standard 35PT PSA and CGC graded slabs.',
-      whatsappOrder: 'Hi! I\'m interested in ordering a Graded Slab UV Glass Protector.',
+      whatsappOrder: 'Hello, I would like to enquire about ordering a Graded Slab UV Glass Protector.',
       teaserLine: 'See full specs, colors, and pricing on our product page.',
       startingPrice: 'Recommended Price',
       shippingInfo: 'Hong Kong rates · overseas via Etsy',
@@ -265,16 +265,16 @@ export const en = {
       },
       pillars: [
         {
-          title: 'UV Defense',
+          title: 'UV Protection',
           description: 'Tempered UV-blocking glass preserves the vibrant colors of your chrome, holo, and vintage cards by blocking harmful light.',
         },
         {
-          title: 'True Drop Protection',
+          title: 'Metal Frame Protection',
           description: 'A rigid metal frame acts as a bumper, absorbing shock and helping keep your slab safe.',
         },
         {
           title: 'The "Click" of Quality',
-          description: 'Experience the satisfying snap of the magnetic closure. It creates a secure, dust-proof seal while allowing for easy access.',
+          description: 'The magnetic closure provides a secure, dust-proof seal, while remaining easy to open by hand.',
         },
       ],
       features: [
@@ -282,19 +282,19 @@ export const en = {
         'Frame: Metal frame (Rigid & Impact Resistant)',
         'Closure: Strong Magnetic Seal (N52 Magnets – No screws needed)',
         'Interior: Precision fit with soft buffer zone to prevent scratching',
-        'Build: Solid, premium feel in the hand',
+        'Build: A reassuring weight in the hand',
       ],
       compatibility: {
         fits: 'Standard 35PT PSA Graded Slabs (Pokemon, Sports, MTG), CGC Slabs Compatible',
         notFits: 'Thick memorabilia/jersey cards, BGS or TAG slabs',
-        note: 'Case only. PSA card not included.',
+        note: 'Protector only; the PSA card shown is not included.',
       },
-      cta: 'Shop Now',
+      cta: 'Shop the Collection',
       shopUrl: 'https://appawstore.etsy.com/',
     },
     cardTrading: {
       title: 'TCG Trading & Brokerage',
-      description: 'A trusted marketplace for buying, selling, and brokering premium graded trading cards. Whether you\'re looking to acquire a grail or liquidate a collection, we handle the process with transparency and expertise. Consignment is landed mainly at POKU, and the same cards are also consigned in parallel on marketplaces.',
+      description: 'A considered marketplace for graded trading cards. Whether you are seeking a particular piece or placing part of a collection for sale, each transaction is handled with care and transparency. Consignment is arranged mainly at POKU, with listings also appearing on partner marketplaces.',
       badge: 'Trading Desk',
       featureTitles: ['Buy & Sell', 'Price Appraisal', 'Consignment', 'Authenticity Check'],
       chips: ['Flat 5% commission', 'PSA & CGC', 'HK Face-to-Face', 'POKU consignment'],
@@ -304,7 +304,7 @@ export const en = {
         'Professional price appraisal based on real-time market data',
         'Secure transactions with full buyer/seller protection',
       ],
-      cta: 'Start Trading',
+      cta: 'View the Marketplace',
       stats: {
         cardsTraded: 'Cards Traded',
         avgRating: 'Avg. Rating',
@@ -328,13 +328,13 @@ export const en = {
       protectorLabel: 'Graded Slab Protector',
       protectorHeading: 'Protect Your Collection',
       tradingLabel: 'Card Trading',
-      tradingHeading: 'Start Your Trade Today',
+      tradingHeading: 'The Marketplace',
       gradingLabel: 'PSA Grading Submission',
       gradingHeading: 'Submit Cards Face to Face',
     },
     cta: {
-      title: 'Ready to Get Started?',
-      description: "Whether you want to protect your collection with our premium UV glass cases or submit cards for PSA grading at POKU, we're here to help.",
+      title: 'We would be pleased to assist',
+      description: 'Whether you are considering a UV glass protector or PSA grading submission at POKU, you are welcome to contact us.',
       whatsapp: 'WhatsApp Us',
       email: 'Email Us',
     },
@@ -345,7 +345,7 @@ export const en = {
     badge: 'UV Protection',
     seoH1: '35PT Graded Card Protector: UV Glass, Hong Kong',
     heroImageAlt: 'Appaw Store 35PT graded card protector with tempered UV-blocking glass and N52 magnetic closure',
-    heroCta: 'See colors & pricing ↓',
+    heroCta: 'View finishes and pricing ↓',
     centeringCrossLink: {
       badge: 'Pre-Grade Tool',
       title: 'Check centering before you grade',
@@ -370,7 +370,7 @@ export const en = {
     },
     overview: {
       badge: 'Collector Notes',
-      title: 'Premium Graded Card Protector',
+      title: 'The Graded Card Protector',
       body: [
         '35PT PSA slab protector for Hong Kong collectors: tempered UV-blocking glass (>95%), metal frame, N52 magnets. Fits standard PSA and CGC holders. HK$60 single / HK$80 gradient. Third-party product, not made by PSA. The outer case takes display scratches so the factory PSA slab does not.',
       ],
@@ -382,9 +382,9 @@ export const en = {
       autoPlaying: 'Auto-playing',
     },
     fitGuideBadge: 'Fit Guide',
-    featuresSubtitle: 'Click on each feature to see the details',
+    featuresSubtitle: 'Select a detail to learn more',
     compatibilityTitle: 'Compatibility',
-    compatibilitySubtitle: 'Make sure your cards fit perfectly',
+    compatibilitySubtitle: 'Confirm the fit for your slab',
     compatible: 'Compatible',
     notCompatible: 'Not Compatible',
     note: 'Note',
@@ -421,7 +421,7 @@ export const en = {
       weightDesc: 'Lightweight & portable',
       materials: 'Materials',
       materialsValue: 'Tempered UV Glass & Metal Frame',
-      materialsDesc: 'Premium quality build',
+      materialsDesc: 'Considered construction',
       uvProtection: 'UV Protection',
       uvProtectionValue: '> 95%',
       uvProtectionDesc: 'Blocks harmful UV rays',
@@ -433,11 +433,11 @@ export const en = {
       closureDesc: 'Tool-free, secure swap',
     },
     colorVariants: {
-      badge: 'Color Options',
-      title: 'Choose Your Style',
-      subtitle: 'Available in a range of finishes to match your display setup',
+      badge: 'Colour Options',
+      title: 'Finishes',
+      subtitle: 'A range of finishes to complement your display',
       pickColor: 'Select a Finish',
-      note: 'Colors shown are representative. Actual product color may vary slightly due to screen settings and manufacturing.',
+      note: 'Colours shown are representative. The colour of the piece you receive may vary slightly with screen settings and production batch.',
       colors: {
         blueDarkGrey: 'Storm',
         silver: 'Champagne',
@@ -451,8 +451,8 @@ export const en = {
       pricing: {
         label: 'Suggested Price',
         suggestedBadge: 'Suggested',
-        gradient: 'Gradient color',
-        single: 'Single color',
+        gradient: 'Gradient colour',
+        single: 'Single colour',
         note: 'Prices are recommended retail prices in HKD. Taxes and shipping may apply.'
       },
     },
@@ -462,7 +462,7 @@ export const en = {
       uvBlocked: 'UV Blocked',
       magnetGrade: 'Magnet Grade',
       weight: 'Weight',
-      colors: 'Colors',
+      colors: 'Colours',
     },
     ctaTitle: 'Add a protector for your slab',
     ctaSubtitle: 'UV glass and N52 magnets for standard 35PT PSA / CGC slabs',
@@ -474,7 +474,7 @@ export const en = {
     faq: {
       badge: 'FAQs',
       title: 'Frequently Asked Questions',
-      subtitle: 'Everything you need to know before you order',
+      subtitle: 'Details to consider before ordering',
       items: [
         {
           q: 'Is this a PSA magnetic case?',
@@ -486,11 +486,11 @@ export const en = {
         },
         {
           q: 'How does the magnetic closure work?',
-          a: 'N52 neodymium magnets snap the case shut without any screws, tools, or latches. Firm enough for display and transport, yet easy to open by hand.',
+          a: 'N52 neodymium magnets close the case securely, without screws, tools or latches. It is suited to display and transport, and remains easy to open by hand.',
         },
         {
           q: 'What level of UV protection does the glass provide?',
-          a: 'The glass lens blocks greater than 95% of ultraviolet light, preventing the UV-induced colour fading that affects chrome, holographic, and vintage cards over time.',
+          a: 'The glass lens blocks more than 95% of ultraviolet light, helping to reduce the colour fading that can affect chrome, holographic and vintage cards over time.',
         },
         {
           q: 'Will the magnets damage my card?',
@@ -527,16 +527,16 @@ export const en = {
       title: 'How to buy a card',
       rules: [
         {
-          heading: 'Message Us on WhatsApp',
-          body: 'Send us the card name and your offer price via WhatsApp at +852-9285-1189. We will confirm availability and agree on a final price with you.',
+          heading: 'Enquire via WhatsApp',
+          body: 'You are welcome to send the card name and your offer via WhatsApp at +852-9285-1189. We will confirm availability and agree the final price with you.',
         },
         {
-          heading: 'Complete Payment',
+          heading: 'Payment',
           body: 'Pay via Cash, FPS, or Wise (HKD settlement). For in-person meetups in Hong Kong, payment is made at handover. For international orders, payment is required before shipping.',
         },
         {
-          heading: 'Receive Your Card',
-          body: 'For Hong Kong meetups, collect your card on the spot. For overseas enquiries, message us on WhatsApp; shipping options and terms are confirmed case by case.',
+          heading: 'Collection',
+          body: 'In Hong Kong, your card may be collected in person. For overseas enquiries, please contact us on WhatsApp; delivery options and terms are confirmed individually.',
         },
       ],
       faq: {
@@ -548,11 +548,11 @@ export const en = {
           },
           {
             q: 'What payment methods do you accept when buying graded cards?',
-            a: 'We accept Cash, FPS (Faster Payment System), and Wise (HKD settlement) at the time of handover. We do not accept credit cards, bank transfers, or instalment payments.',
+            a: 'Payment is accepted by cash, FPS (Faster Payment System) or Wise (HKD settlement) at handover. Credit cards, bank transfers and instalments are not accepted at present.',
           },
           {
             q: 'Can someone else collect the card on my behalf?',
-            a: 'No. The payer and recipient must be the same person. Third-party pickups are not accepted under any circumstances.',
+            a: 'For security, payment and collection are completed by the same person, and we are unable to release cards to a third party.',
           },
           {
             q: 'Do you offer postal delivery for card purchases or consignments?',
@@ -574,11 +574,11 @@ export const en = {
         },
         {
           heading: 'Quarterly Stocktake',
-          body: 'Every 3 months we contact you to confirm whether you wish to continue listing. If we receive no response within 2 months of that notice, ownership of the card is considered transferred to Appaw Store.',
+          body: 'Every three months, we will contact you to confirm whether you wish to continue the listing. If we do not hear from you within two months of that notice, ownership of the card will be considered transferred to Appaw Store.',
         },
         {
-          heading: 'Update Your Price Anytime',
-          body: 'You can request a price change at any time. Updates are reflected within 48 hours, or sooner if a buyer has already expressed interest.',
+          heading: 'Adjusting Your Price',
+          body: 'You are welcome to request a price change at any time. Updates are reflected within 48 hours, or sooner where a buyer has expressed interest.',
         },
         {
           heading: 'Authenticity Check',
@@ -602,7 +602,7 @@ export const en = {
           },
           {
             q: 'What happens if my card fails the authenticity check?',
-            a: 'We will notify you immediately and return the card at the next meetup. No fees are charged for declined submissions.',
+            a: 'We will notify you promptly and return the card at your next visit. No fee is charged for a declined submission.',
           },
           {
             q: 'Can I change the listing price after submitting my card?',
@@ -702,8 +702,8 @@ export const en = {
       excellent: 'Excellent',
     },
     emptyState: {
-      title: 'No cards match',
-      description: 'Clear filters or try a different search.',
+      title: 'No cards match your search',
+      description: 'You may wish to clear the filters, or search by another term.',
       reset: 'Reset filters',
     },
     resultsCount: 'cards',
@@ -717,8 +717,8 @@ export const en = {
       nameAZ: 'Name: A–Z',
     },
     ctaBanner: {
-      title: 'Looking for a specific card?',
-      description: 'Tell us what you need on WhatsApp and we can check stock and similar listings.',
+      title: 'Seeking a particular card?',
+      description: 'You are welcome to tell us what you are seeking on WhatsApp, and we will check current and similar listings.',
       button: 'WhatsApp us',
     },
     whyAppaw: {
@@ -758,11 +758,11 @@ export const en = {
     },
     inProgress: {
       badge: 'In Progress',
-      title: 'Marketplace Coming Soon',
+      title: 'The Marketplace, in preparation',
       description:
-        'We are preparing an online gallery of graded cards. Check back soon, or contact us on WhatsApp in the meantime.',
+        'We are preparing an online gallery of graded cards. We invite you to return shortly; in the meantime, you are welcome to contact us on WhatsApp.',
       whatsapp: 'Contact Us on WhatsApp',
-      dismiss: 'Got it',
+      dismiss: 'Close',
     },
     sellPage: {
       title: 'List a card',
@@ -896,7 +896,7 @@ export const en = {
       badge: 'After pickup',
       title: 'Protect the slab after pickup',
       body:
-        'After pickup, keep the graded slab in a UV glass protector for display and long-term storage. Card trading and consignment are no longer offered.',
+        'After pickup, keep the graded slab in a UV glass protector for display and long-term storage.',
       cta: 'View protectors',
       ctaHref: '/products/psa-protectors/',
     },
@@ -1147,7 +1147,7 @@ export const en = {
             },
             {
               q: 'What happens after I get a PSA 10 back?',
-              a: 'Collect the slab at POKU as usual. For display and storage, use a Graded Slab UV Glass Protector. Appaw Store no longer offers card trading or consignment.',
+              a: 'Collect the slab at POKU as usual. For display and storage, use a Graded Slab UV Glass Protector.',
             },
           ],
         },
@@ -1510,13 +1510,6 @@ export const en = {
       },
       {
         num: '07',
-        heading: 'Card trading and consignment',
-        body: [
-          'Appaw Store no longer offers card trading or consignment. Those services have been discontinued. Existing storefront listings, if any, are not an invitation to consign new cards.',
-        ],
-      },
-      {
-        num: '08',
         heading: 'Liability',
         body: [
           'PSA sets grades and controls its own pipeline. Appaw Store is not liable for the grade PSA assigns, or for delays inside PSA\'s system.',
@@ -1525,14 +1518,14 @@ export const en = {
         ],
       },
       {
-        num: '09',
+        num: '08',
         heading: 'Contact',
         body: [
           'Questions about these terms, a booking, or an order may be sent by WhatsApp to +852-9285-1189 or by email to support@appaw.store.',
         ],
       },
       {
-        num: '10',
+        num: '09',
         heading: 'Changes',
         body: [
           'Appaw Store may update these terms from time to time. The date at the top of this page is the date of the latest revision. Continued use of the website or of the services after a change means you accept the updated terms. These terms were last updated on 1 December 2026.',
@@ -1554,7 +1547,7 @@ export const en = {
     badge: 'Where to Buy',
     title: 'Purchase Channels',
     subtitle: 'In-store stock is available for purchase.\n1/F, 522 Jaffe Road, Causeway Bay (POKU).',
-    buyNow: 'Shop Now',
+    buyNow: 'Shop the Collection',
     orVisit: 'or visit POKU (partner venue)',
     visitStore: 'Visit POKU',
     visitPartner: 'Visit on Instagram',
@@ -1653,8 +1646,8 @@ export const en = {
       },
       featuresSection: {
         badge: 'Capabilities',
-        title: 'Built for serious collectors',
-        subtitle: 'Everything you need to manage investment-grade graded cards in one place.',
+        title: 'Designed for collectors',
+        subtitle: 'A considered way to manage a graded card collection in one place.',
       },
       preview: {
         label: 'Dashboard Preview',
@@ -1678,8 +1671,8 @@ export const en = {
       },
       finalCta: {
         eyebrow: 'Get started',
-        title: 'Ready to catalogue your collection?',
-        subtitle: 'Free to use. Sign in and add your first card in under a minute.',
+        title: 'Begin your collection',
+        subtitle: 'Complimentary to use. Sign in to add your first card.',
       },
     },
     features: [
@@ -1689,14 +1682,14 @@ export const en = {
       { title: 'Slab Scanner', body: 'Upload a slab photo and let AI extract grade, cert number, set, and card name, then review and save.' },
     ],
     cta: {
-      prompt: 'Ready to manage your collection?',
+      prompt: 'Your collection, in order',
       buttonSignIn: 'Sign in to get started',
     },
     dropdown: {
       stored: 'Stored',
       portfolios: 'Portfolios',
       upgrade: 'Upgrade',
-      upgradeDesc: 'Upgrade to increase limits and unlock advanced features.',
+      upgradeDesc: 'Membership options offer greater capacity and additional features.',
       planFree: 'Free plan',
       planSuffix: 'plan',
     },
@@ -1758,7 +1751,7 @@ export const en = {
       shareFacebook: 'Facebook',
       shareWhatsApp: 'WhatsApp',
       shareNative: 'Share',
-      upgradeForShare: 'Upgrade to Foil for social share buttons',
+      upgradeForShare: 'Available with Foil membership',
       downloadCollage: 'Download image',
       downloadCollageWatermarked: 'Download image (watermarked)',
       collageEmpty: 'No cards to export. Add cards or change the filter.',
@@ -1868,7 +1861,7 @@ export const en = {
       fixFollowing: 'Please fix the following:',
       errors: {
         nameRequired: 'Card name is required',
-        buyPriceInvalid: 'Buy price must be a valid number',
+        buyPriceInvalid: 'Please enter a valid buy price',
         yearInvalid: 'Valid year is required',
         gradeInvalid: 'Valid grade is required',
       },
@@ -1904,7 +1897,7 @@ export const en = {
       },
       {
         q: 'How accurate is the Appaw centering analyzer?',
-        a: 'It depends on the photo. A flat scan with guides on the cut edge and art border usually lands within one or two points of a grader. Angled phone shots skew the ratios. Don\u2019t trust those readings.',
+        a: 'It depends on the photograph. A flat scan, with guides placed on the cut edge and art border, usually falls within one or two points of a grader\u2019s measurement. Angled phone photographs can skew the ratios, and such readings are best treated with caution.',
       },
       {
         q: 'How do I take the best photo for measuring centering?',
@@ -1928,7 +1921,7 @@ export const en = {
       },
       {
         q: 'Can regrading downgrade my card?',
-        a: 'Yes. PSA re-scores corners, edges, surface, and centering under current rules. PSA 10 often comes back as PSA 9. Front centering worse than 55/45 is a red flag.',
+        a: 'Yes. PSA re-scores corners, edges, surface and centering under current rules, and a PSA 10 may return as a PSA 9. Front centering beyond 55/45 suggests particular caution.',
       },
       {
         q: 'Can I check centering on a graded slab photo?',
@@ -1973,7 +1966,7 @@ export const en = {
         },
       },
       gradingCompanyLabel: 'Grading standard',
-      emptyTitle: 'Upload a card to start',
+      emptyTitle: 'Begin with a photograph',
       emptyBadge: 'Source · none',
       emptyHint: 'Straight-on photo or scan on a dark, flat surface',
       chooseImage: 'Choose image',
@@ -2033,7 +2026,7 @@ export const en = {
       guideModeBorder: 'Border',
       guideModeBoth: 'Both',
       trustpilotReviewLabel: 'Rate Appaw Store',
-      trustpilotRateShort: 'Satisfied? Share your experience on Trustpilot!',
+      trustpilotRateShort: 'We would welcome your review on Trustpilot.',
       imageFilterLabel: 'Blemish filter',
       imageFilterOff: 'Normal',
       imageFilterContrast: 'High contrast',
@@ -2041,7 +2034,7 @@ export const en = {
       imageFilterRelief: 'Relief',
       imageFilterCycle: 'Cycle blemish filter',
       imageFilterOffHint: 'Natural color. No filter applied.',
-      imageFilterContrastHint: 'High contrast. Harsh tones pull out edge wear and subtle surface marks.',
+      imageFilterContrastHint: 'High contrast. Heightened tones reveal edge wear and subtle surface marks.',
       imageFilterInvertHint: 'Invert. Flips light and dark to reveal whitening, stains, and holo scratches.',
       imageFilterReliefHint: 'Relief. Embossed grayscale lifts print ridges and border edges for surface checks.',
       dragHandlesHint: 'Drag the handles on each side to align guides',
@@ -2077,7 +2070,7 @@ export const en = {
       photoModeSlab: 'Graded slab',
       verdicts: {
         regradeCandidate: {
-          label: 'Regrade Recommended',
+          label: 'Regrading may be considered',
           hint: 'Centering sits in Gem Mint range. Check corners and surface before paying regrade fees.',
         },
         borderlineRegrade: {
@@ -2090,7 +2083,7 @@ export const en = {
         },
         downgradeRisk: {
           label: 'Downgrade risk',
-          hint: 'Centering exceeds PSA 8 tolerance. Avoid regrade unless you accept a lower label.',
+          hint: 'Centering exceeds PSA 8 tolerance. Regrading is best avoided unless a lower label would be acceptable.',
         },
       },
       reholderNote:
@@ -2149,9 +2142,9 @@ export const en = {
       gradingServiceAfter: '.',
       whyMattersTitle: 'Why card centering matters',
       whyMattersP1:
-        'Graders score corners, edges, surface, and centering. Only centering is measurable from a photo before you pay submission fees. Sharp corners and a clean surface still cap at PSA 8 or 9 when borders sit off. PSA 9 to PSA 10 can double or triple resale. Measure margins first. Cheapest check before you submit.',
+        'Graders assess corners, edges, surface and centering. Of these, centering is the one quality that may be measured from a photograph before submission fees are paid. Even with sharp corners and a clean surface, uneven borders may limit a card to PSA 8 or 9, and the difference between PSA 9 and PSA 10 can materially affect value. Measuring the margins first is a prudent preliminary check.',
       whyMattersBeforeProtector:
-        'Once you\u2019ve confirmed a card is well centred and worth grading, protect it on its way to and from the grader with a premium ',
+        'Once you\u2019ve confirmed a card is well centred and worth grading, protect it on its way to and from the grader with a ',
       protectorLink: 'PSA UV glass protector',
       whyMattersBeforeTrading: ', or book ',
       tradingLink: 'PSA grading submission',
@@ -2194,9 +2187,9 @@ export const en = {
       regradeAeoAnswer:
         'Reholder keeps your grade and swaps a damaged case. Regrade reopens every subgrade and can drop the label. On a flat slab photo, check centering first. Gem Mint margins with a PSA 9 label may justify the fee. Sound case, acceptable centering: reholder only.',
       regradeP1:
-        'Paying regrade fees when only the plastic failed is the common mistake. Reholder swaps the shell and keeps the number. Regrade sends the card through full grading again under current standards.',
+        'A frequent misunderstanding arises where only the holder has failed. Reholder replaces the shell and preserves the grade, whereas regrading submits the card to full assessment again under current standards.',
       regradeP2:
-        'Slab listings on eBay, Carousell, and show tables are rarely flat scans. Centering is the one subgrade you can pre-screen from photos. If margins already fail PSA 8 tolerance, regrade usually isn\u2019t worth the fee, even when the case looks fine.',
+        'Listings on eBay, Carousell and at shows are rarely accompanied by flat scans. Centering is the one aspect that may be screened from photographs in advance. Where margins already fall outside PSA 8 tolerance, regrading is unlikely to justify the fee, even if the holder appears sound.',
       regradeGuideLink: 'PSA regrade vs reholder: full decision guide',
       referencesTitle: 'References & further reading',
       referencesExternalLabel: 'Official grading standards',

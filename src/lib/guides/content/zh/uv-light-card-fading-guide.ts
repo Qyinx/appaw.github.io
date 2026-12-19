@@ -28,9 +28,9 @@ const guide: GuideContent = {
       bridge: '明白機制之後，早期警號便較容易辨認。',
       subsections: [
         {
-          title: '光線係慢性敵人',
+          title: '光線的長遠影響',
           images: [
-            { src: '/images-optimized/describe/sell%205.webp', caption: '近窗展示嘅鑑定卡需要防 UV 保護，擋住日光' },
+            { src: '/images-optimized/describe/sell%205.webp', caption: '近窗展示的鑑定卡，建議配備防 UV 保護，以遮擋日光' },
             { src: '/images-optimized/guides/base-set-blastoise-2.svg', caption: 'Base Set Blastoise 2/102，早期閃卡，顏色會隨光照褪色。圖片：PriceCharting' },
           ],
         },
@@ -54,7 +54,7 @@ const guide: GuideContent = {
       table: {
         headers: ['光源', '褪色風險', '實務指引'],
         rows: [
-          ['陽光直射', '非常高', '切勿在陽光斑點可到達處展示卡牌'],
+          ['陽光直射', '非常高', '建議避開陽光斑點可到達的位置展示'],
           ['明亮窗邊光，無直射', '長遠而言高', '展示遠離窗戶或使用 UV 阻隔'],
           ['光管', '中等；有部分 UV 輸出', '保持距離、限制時數、優先選 LED'],
           ['鹵素射燈', '中等，另加熱力', '避免近距離射燈；熱力本身亦造成損傷'],

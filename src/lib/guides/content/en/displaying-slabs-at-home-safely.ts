@@ -49,7 +49,7 @@ const guide: GuideContent = {
           ['Open shelf', 'Dust, sun patch, domino falls', 'Interior wall, retaining rail, regular dusting'],
           ['Wall frame', 'Fixing failure, damp behind frame', 'Rated fixings, air gap, no bathroom walls'],
           ['Glass cabinet', 'Heat from internal lights', 'LED only, modest brightness, door kept closed'],
-          ['Windowsill', 'Fading, heat, falls', 'Do not use for slabs you value'],
+          ['Windowsill', 'Fading, heat, falls', 'Best avoided for slabs you value'],
         ],
       },
     },
@@ -58,7 +58,7 @@ const guide: GuideContent = {
       title: 'Light, cleaning and the rest of the household',
       paragraphs: [
         'Light the display for viewing, not for ambience. Modern LED lighting emits very little ultraviolet compared with older fluorescent tubes or halogen spots, so LED is the sensible default, but visible light still fades ink over years, which means brightness and hours both count. A cabinet light on a switch or timer, used when you are actually looking at the collection, gives you the pleasure with a fraction of the dose. Rotation does the rest: display a slab for a few months, then rest it in dark storage and show another. Your display stays fresh and no single card absorbs years of light.',
-        'Cleaning is where good intentions scratch slabs. Dust with a dry, soft microfibre cloth and a light touch; never use household glass cleaner, alcohol wipes or paper towels on slab plastic, and never scrub a mark. If a slab is already scratched or cloudy, an outer case hides minor wear, while serious shell damage is a reholder question rather than a cleaning one. Finally, plan for the household you actually have: slabs within reach of small children should be behind a cabinet door or high enough to be boring, and cat owners should assume any stand near a jumping route will be tested. Display height and a closed door are cheaper than a replacement slab.',
+        'Cleaning is where good intentions scratch slabs. Dust with a dry, soft microfibre cloth and a light touch; please avoid household glass cleaner, alcohol wipes and paper towels on slab plastic, and avoid scrubbing marks. If a slab is already scratched or cloudy, an outer case hides minor wear, while serious shell damage is a reholder question rather than a cleaning one. Finally, plan for the household you actually have: slabs within reach of small children should be behind a cabinet door or high enough to be boring, and cat owners should assume any stand near a jumping route will be tested. Display height and a closed door are cheaper than a replacement slab.',
       ],
     },
     {
@@ -81,7 +81,7 @@ const guide: GuideContent = {
     },
     {
       q: 'How should I clean a dusty slab?',
-      a: 'Use a dry, soft microfibre cloth with a light touch. Avoid glass cleaner, alcohol wipes and paper towels, which can cloud or scratch slab plastic, and never scrub marks. An outer protective case takes fingerprints and scratches instead of the slab itself.',
+      a: 'Use a dry, soft microfibre cloth with a light touch. Avoid glass cleaner, alcohol wipes and paper towels, which can cloud or scratch slab plastic, and avoid scrubbing marks. An outer protective case takes fingerprints and scratches instead of the slab itself.',
     },
     {
       q: 'How often should I rotate displayed slabs?',

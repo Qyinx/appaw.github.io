@@ -14,7 +14,7 @@ const guide: GuideContent = {
   heroSpecs: [
     { label: 'Standard setup', value: 'Penny sleeve inside a 35pt toploader' },
     { label: 'Grading submissions', value: 'Semi-rigid holder, sleeved first' },
-    { label: 'Thick cards', value: 'Match the point size; never force the fit' },
+    { label: 'Thick cards', value: 'Match the point size, without forcing the fit' },
     { label: 'Archival material', value: 'Polypropylene, not cheap PVC' },
   ],
   sections: [

@@ -33,7 +33,7 @@ const guide: GuideContent = {
       title: 'Dual-border layout: thin and thick on one face',
       paragraphs: [
         'An e-Series / e-Reader front shows two border thicknesses at once. The thinner and thicker runs are not mirrored as a clean left–right or top–bottom pair. If you still compare left with right the way you would on a single-border card, the ratio has nothing to do with the pairs graders check, so a precise millimetre reading still answers the wrong question.',
-        'In practice, first identify which sides are thin and which are thick, then form the pairs. The thin sides form the blue pair; the thick sides form the red pair. Work each pair on its own. Never mix a thin reading and a thick reading in the same ratio.',
+        'In practice, first identify which sides are thin and which are thick, then form the pairs. The thin sides form the blue pair; the thick sides form the red pair. Work each pair on its own. Each ratio should pair readings of the same kind.',
         'The gold inner border is the end point that keeps measurements consistent. Measure from the physical outer edge of the card to the inner edge of the gold line, not to artwork edges or fuzzy print boundaries that shift from person to person.',
       ],
       bridge: 'With the layout in mind, three rules lock out the mistakes collectors make most often.',
@@ -42,8 +42,8 @@ const guide: GuideContent = {
       id: 'three-rules',
       title: 'Three rules you should not break',
       paragraphs: [
-        'First, do not compare left with right. On e-Series cards those sides sit on different border thicknesses, so a left–right ratio is not the check that matters and can make a card look safer or worse than it is.',
-        'Second, do not compare top with bottom. Top and bottom also sit on different thicknesses. The usual single-border “horizontal / vertical axis” habit has to stop here.',
+        'First, left and right are not compared directly. On e-Series cards those sides sit on different border thicknesses, so a left–right ratio is not the check that matters and can make a card look safer or worse than it is.',
+        'Second, top and bottom are likewise not compared directly. Top and bottom also sit on different thicknesses. The usual single-border “horizontal / vertical axis” habit has to stop here.',
         'Third, measure straight runs only: outer edge of the card to the inner edge of the gold border. Skip corners, curved art, and the bumps on the bottom edge. Those spots make millimetre readings jump and pull the 45/55 call off track.',
       ],
       bridge: 'With the rules fixed, here is how to choose a tool and take each side cleanly.',
@@ -118,7 +118,7 @@ const guide: GuideContent = {
       id: 'bottom-line',
       title: 'Confirm both paired sides before you pay the fee',
       paragraphs: [
-        'The core of e-Series / e-Reader centering is one sentence: use two paired sides (thin top with right, thick left with bottom), check each for 45/55, and do not fall back to left–right or top–bottom. Measure only straight runs from outer edge to inner gold border, and skip corners and bumps.',
+        'The core of e-Series / e-Reader centering is one sentence: use two paired sides (thin top with right, thick left with bottom), check each for 45/55, rather than returning to left–right or top–bottom comparisons. Measure only straight runs from outer edge to inner gold border, and skip corners and bumps.',
         'After both pairs pass, still check corners, surface, and market spread before you pay. If the pairs or measure points are wrong, every percentage that follows sits on a false premise. Measure correctly first, then decide whether to submit. That is the lowest-cost filter you have.',
       ],
     },
@@ -130,7 +130,7 @@ const guide: GuideContent = {
     },
     {
       q: 'Which sides belong to the blue pair and the red pair?',
-      a: 'The blue pair (thin) compares top with right. The red pair (thick) compares left with bottom. Calculate each pair on its own and do not mix readings across pairs.',
+      a: 'The blue pair (thin) compares top with right. The red pair (thick) compares left with bottom. Calculate each pair on its own, keeping readings within their pair.',
     },
     {
       q: 'What is the 45/55 check in this guide?',

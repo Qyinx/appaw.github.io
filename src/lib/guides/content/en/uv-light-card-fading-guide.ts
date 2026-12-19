@@ -48,13 +48,13 @@ const guide: GuideContent = {
       id: 'lighting-and-storage',
       title: 'Lighting and storage choices that work',
       paragraphs: [
-        'The first rule is absolute: no direct sunlight on cards, ever, including through glass. Window glass blocks some UV but passes plenty of visible light and a portion of UV, and a sun patch moves across a room through the day and the seasons, so a shelf that looks safe in the morning may be lit by afternoon. The second rule is to keep display light low and distant. Modern LED lighting generally emits very little UV compared with older fluorescent tubes or halogen spots, which makes LED the sensible default for a display cabinet, but brightness and hours still count. Light the display when you are enjoying it; do not leave spotlights running on the same cards all day.',
+        'The first consideration is direct sunlight, which is best avoided altogether, including through glass. Window glass blocks some UV but passes plenty of visible light and a portion of UV, and a sun patch moves across a room through the day and the seasons, so a shelf that looks safe in the morning may be lit by afternoon. The second rule is to keep display light low and distant. Modern LED lighting generally emits very little UV compared with older fluorescent tubes or halogen spots, which makes LED the sensible default for a display cabinet, but brightness and hours still count. Light the display when you are enjoying it; we recommend switching spotlights off once you have finished viewing.',
         'Rotation is the collector\'s simplest tool. Display a card for a few months, then rest it in dark storage and put another in its place. That spreads the light dose across the collection and keeps the display fresh. For cards that stay on show, a UV-blocking outer case adds a real layer of screening on top of good placement; it is a supplement, not a licence to use a sunny wall. Storage should be dark, cool and dry, with cards upright and protected from humidity as well as light — in Hong Kong the two problems travel together, as [storing slabs in Hong Kong humidity](/guides/storing-slabs-hong-kong-humidity/) explains. A closed box in a cupboard beats a beautiful open shelf for anything you are not actively displaying.',
       ],
       table: {
         headers: ['Light source', 'Fading risk', 'Practical guidance'],
         rows: [
-          ['Direct sunlight', 'Very high', 'Never display cards where a sun patch can reach'],
+          ['Direct sunlight', 'Very high', 'Please display away from anywhere a sun patch can reach'],
           ['Bright window light, no direct sun', 'High over time', 'Move display away from windows or use UV screening'],
           ['Fluorescent tubes', 'Moderate; some UV output', 'Keep distance, limit hours, prefer LED'],
           ['Halogen spotlights', 'Moderate, plus heat', 'Avoid close spots; heat adds its own damage'],

@@ -55,7 +55,7 @@ const guide: GuideContent = {
       id: 'expected-value-math',
       title: 'The Expected Value (EV) framework',
       paragraphs: [
-        'Never crack a slab based on intuition. Run an Expected Value (EV) check first to see whether the upside covers the downside and the fees.',
+        'We recommend deciding on evidence rather than intuition before cracking a slab. An Expected Value (EV) check will show whether the upside covers the downside and the fees.',
         'Consider a card worth $200 in a PSA 9, $800 in a PSA 10, and $50 in a PSA 8. If you are highly confident (60% chance of a 10, 40% chance of an 8), and grading costs $50, your EV is ($800 × 0.6) + ($50 × 0.4) − $50 = $450. Because $450 is significantly higher than your current $200 baseline, cracking makes mathematical sense.',
         'Rule of thumb: only attempt a crack and resubmit if the calculated EV is at least 1.5x to 2x the value of your current slab, and only after screening the card against current PSA centering and surface standards. Hong Kong collectors can drop off at [POKU](/business/psa-grading/) before cracking: Appaw Store completes a preliminary inspection of centering, surface dents, and corners as a decision aid (a reference only; PSA sets the final grade), while POKU handles the venue and collects payment.',
       ],

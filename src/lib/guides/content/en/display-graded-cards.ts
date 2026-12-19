@@ -51,7 +51,7 @@ const guide: GuideContent = {
         'For large sorted sets, drawer cabinets scale better than open shelving.',
         'Wall display works for vertical hero cards using floating frames or slab ledges. Stay off sun-hit windows and use UV-filtering glass or acrylic. Anchor each unit for its 74–150 g load with real fixings, because adhesive strips tend to fail after a humid Hong Kong summer.',
         'For card shows, use a portable case with layered packing and spare sleeves, and insure high-value copies. Keep the same slab in the same outer case end to end so photos and inventory stay aligned.',
-        'On shelves, stand slabs upright with at least 5 mm between outer cases. Never stack bare slabs ten deep flat, because the weight and vibration stress the inner case seams.',
+        'On shelves, stand slabs upright with at least 5 mm between outer cases. We recommend standing slabs upright rather than stacking bare slabs flat, as weight and vibration stress the inner case seams.',
       ],
     },
     {
