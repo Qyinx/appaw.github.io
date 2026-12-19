@@ -828,9 +828,9 @@ export const zh: Translations = {
       ctaAdvisor: '了解 Appaw 卡況顧問服務',
       facts: [
         { label: '服務費', value: '每張 HKD 320 起' },
-        { label: 'Value 預估時間', value: '約 75–85 個工作天' },
+        { label: 'Value 預計需時', value: '約 75–85 個工作天' },
         { label: '交卡方式', value: '銅鑼灣 POKU 當面交收' },
-        { label: '下一輪截單', value: '見下方進行中批次' },
+        { label: '下一輪收件截止', value: '見下方「進行中批次」' },
       ],
     },
     chapters: {
@@ -873,20 +873,20 @@ export const zh: Translations = {
     },
     trust: {
       badge: '可核對流程',
-      title: '交卡前可先核對的流程',
+      title: '交卡前，流程一目了然',
       lead:
         '交卡前您可先核對三件事：銅鑼灣謝斐道 522 號 1/F（POKU）的地點、收據上的參考編號，以及網上查看批次進度的方式。POKU 負責場務及收費；Appaw Store 負責 PSA 代送評級與跟進。',
       items: [
         {
-          title: '只接受當面交收',
-          body: '送評與取回鑑定卡，一律於銅鑼灣謝斐道 522 號 1/F（POKU）當面辦理。本服務不接受以郵寄方式提交裸卡，以降低運送途中遺失或損毀的風險。',
+          title: '當面交收，安心託付',
+          body: '送評與取回鑑定卡，均於銅鑼灣謝斐道 522 號 1/F（POKU）當面辦理。為減低運送途中遺失或損毀的風險，我們不接受以郵寄方式提交裸卡。',
         },
         {
           title: '憑參考編號查看進度',
           body: '每個 PSA 服務方案均獲獨立參考編號。查詢時須同時輸入登記的電話號碼與參考編號；單憑電話無法查看他人批次，以保障隱私。',
         },
         {
-          title: '每一步都清清楚楚',
+          title: '每一步，清晰可查',
           body: '從香港收件、轉送美國 PSA，到完工寄回，每個階段都會同步更新於查詢系統。場地營業時間與最新安排見 Instagram @poku.hk。',
         },
       ],
@@ -904,7 +904,7 @@ export const zh: Translations = {
     batchBoard: {
       title: '現有 PSA 鑑定批次進度',
       lead:
-        '目前各批次的收件與處理進度。送評只接受銅鑼灣謝斐道 522 號 1/F（POKU）面交，不接受郵寄裸卡；憑登記的電話號碼與參考編號可於進度查詢頁查看批次狀態。',
+        '目前各批次的收件與處理進度。送評於銅鑼灣謝斐道 522 號 1/F（POKU）當面辦理，我們不接受郵寄裸卡；憑登記的電話號碼與參考編號，可於進度查詢頁查看批次狀態。',
       phases: {
         intake: '開放收件中',
         atPsa: '本輪已截單',
@@ -942,23 +942,23 @@ export const zh: Translations = {
     bookSection: {
       badge: '預約交卡',
       title: '預約交卡注意事項',
-      checklistTitle: '交卡前請確認以下事項：',
+      checklistTitle: '交卡前敬請留意',
       checklistItems: [
-        '請攜帶卡牌與聯絡電話；運送途中請先用卡套或卡磚保護，避免刮傷或跌損。',
+        '敬請攜帶卡牌及聯絡電話；運送途中建議先以卡套或卡磚保護，以免刮傷或跌損。',
         '現場會確認適合的 PSA 方案與申報價值（可先參考下方收費表）；如有需要，亦可一併討論卡況。',
-        '請妥善保管收據。上網查看進度時，請輸入登記的電話號碼與參考編號。',
+        '敬請妥善保存收據。查詢進度時，輸入登記的電話號碼與參考編號即可。',
       ],
       locationTitle: '收件地點：POKU',
       renameNotice: '前稱 138 Arena。',
       directionsLink: '查看 Google 路線圖',
       mapIframeTitle: '銅鑼灣 POKU 交卡地點地圖',
       ctaBook: '預約交卡',
-      questionsPrefix: '還有其他疑問嗎？',
+      questionsPrefix: '如有任何疑問，歡迎聯絡我們',
       questionsWhatsApp: 'WhatsApp 查詢',
       bookingNotes: [
-        '請攜帶卡牌（運送途中請先用卡套保護）與聯絡電話。',
+        '敬請攜帶卡牌（運送途中建議先以卡套保護）及聯絡電話。',
         '費用於交卡當日在 POKU 收取，以預約當日價目表為準。',
-        '需要改時間？經 WhatsApp 聯絡我們，我們會協助更改時段。',
+        '如需更改時間，歡迎透過 WhatsApp 與我們聯絡，我們樂意協助重新安排。',
       ],
     },
     mobileSticky: {
@@ -975,7 +975,7 @@ export const zh: Translations = {
           attribution: 'POKU 營運團隊',
         },
         {
-          body: '您的隱私很重要。請務必使用登記的電話號碼與參考編號才能查看現有進度。',
+          body: '您的私隱，我們同樣重視。查詢進度時，輸入登記的電話號碼與參考編號即可。',
           attribution: 'PSA 代送評級',
         },
         {
@@ -995,7 +995,7 @@ export const zh: Translations = {
         {
           title: 'POKU 現場收件',
           tagline: 'Received locally',
-          body: '只接受當面交收。現場核對卡片、確認申報方案，並發放參考編號；亦可一併討論卡況。',
+          body: '交收於 POKU 當面辦理。現場核對卡片、確認申報方案，並發放參考編號；亦歡迎一併討論卡況。',
         },
         {
           title: '轉送 PSA',
@@ -1048,7 +1048,7 @@ export const zh: Translations = {
             },
             {
               q: '面交 PSA 代送評級一定要親身去嗎？可以郵寄裸卡嗎？',
-              a: '一定要親身面交。送評與取回鑑定卡，一律於銅鑼灣謝斐道 522 號 1/F（POKU）當面辦理；本服務不接受以郵寄方式提交裸卡，以降低運送途中遺失或損毀的風險。',
+              a: '交收均以面交方式進行。送評與取回鑑定卡，均於銅鑼灣謝斐道 522 號 1/F（POKU）當面辦理；為減低運送途中遺失或損毀的風險，我們不接受以郵寄方式提交裸卡。',
             },
             {
               q: '有什麼類型的卡牌是不接受送評的嗎？',
@@ -1132,7 +1132,7 @@ export const zh: Translations = {
           items: [
             {
               q: '你們跟一般的「代寄評級服務」有什麼不同？',
-              a: '我們不只是負責把卡寄出而已。我們定位為「高價值鑑定顧問」：在收件時，我們會花時間與您討論卡況。如果發現卡片有硬傷拿不到高分，我們會誠實建議您別浪費錢；如果卡況極佳，我們再幫您挑選最有利的方案。當然，最終給分大權仍掌握在 PSA 手上。',
+              a: '我們的工作不止於代為寄送。收件時，我們會與您細看卡況：如發現卡況未如理想、高分機會不高，我們會如實建議暫緩，以免支出不必要的鑑定費用；如卡況理想，我們會協助您選擇最合適的方案。最終分數由 PSA 決定。',
             },
             {
               q: '什麼情況下會建議暫緩送評？',
@@ -1160,7 +1160,7 @@ export const zh: Translations = {
       book: '預約交卡',
       track: '查看現有進度',
       guide: '查閱 PSA 評分標準',
-      questionsPrefix: '如有疑問？',
+      questionsPrefix: '如有任何疑問，歡迎聯絡我們',
       questionsWhatsApp: 'WhatsApp 查詢',
     },
     pricing: {
@@ -1184,33 +1184,33 @@ export const zh: Translations = {
       days: '約 {days} 個工作天',
       includedTitle: '價格已包含',
       includedItems: ['初步檢驗', '送評所需耗材', '來回運費（至 POKU）'],
-      footnote1: '※ 價格可能會隨 PSA 官方政策變動而調整，恕不另行公告，請以現場報價為準。',
-      footnote2: '※ 請注意：若卡片評估後市值飆升，超過了您選擇方案的上限，PSA 有權強制升級方案並向您收取差額 (Upcharge)。',
+      footnote1: '※ 收費或會隨 PSA 官方政策調整，敬請以交卡當日價目表為準。',
+      footnote2: '※ 如鑑定後價值超出所選方案的最高申報價值上限，PSA 將升級方案並收取差額（upcharge）。',
       footnoteValueBulk:
         '※ Value Bulk：因 PSA 配額限制，每月 50 個名額優先保留予回購客戶，以感謝長期支持。',
-      totalCostTitle: '總共要畀幾多',
+      totalCostTitle: '費用總覽',
       totalCostBody:
-        '價目表費用以每張卡計算，已包括初步檢驗、送評所需耗材及來回運費（至 POKU），費用於 POKU 收取。每個方案設有最高申報價值上限（見價目表），請按卡片價值選取合適方案；若評級後價值超出上限，PSA 會收取差額（upcharge），詳見下文。以預約當日價目表為準。',
-      upchargeTitle: 'Upcharge 講清楚',
+        '價目表所列費用以每張卡計算，已包括初步檢驗、送評所需耗材及來回運費（至 POKU），於交卡當日在 POKU 收取。各方案均設最高申報價值上限（見價目表），建議按卡片價值選擇合適方案；如鑑定後價值超出上限，PSA 將收取方案差額（upcharge），詳見下文。收費以預約當日價目表為準。',
+      upchargeTitle: '申報價值與額外收費',
       upchargeBody:
-        '若鑑定後價值超出所選方案的最高申報價值上限，PSA 會將方案升級，並收取原方案與較高方案之間的差額。Appaw Store 會先聯絡您：可於取件時補回差額，或於取件期限內選擇放棄該卡。',
-      riskTitle: '送評前必讀',
+        '如鑑定後價值超出所選方案的最高申報價值上限，PSA 會將方案升級，並收取原方案與較高方案之間的差額。Appaw Store 會先與您聯絡：差額可於取件時繳付；如您選擇不接受，亦可於取件期限內放棄該卡。',
+      riskTitle: '送評前敬請留意',
       riskItems: [
         {
           title: '遺失或損壞',
-          body: '送評與取件一律於銅鑼灣 POKU 當面辦理，不接受郵寄裸卡，以降低運送途中遺失或損毀的風險。高價值卡牌預約前，請先經 WhatsApp 查詢按您的申報價值，遺失或損壞如何處理。',
+          body: '送評與取件均於銅鑼灣 POKU 當面辦理，我們不接受郵寄裸卡，以減低運送途中遺失或損毀的風險。如屬高價值卡牌，歡迎於預約前透過 WhatsApp 與我們聯絡，了解按申報價值計算的相關安排。',
         },
         {
-          title: 'Upcharge 差額',
-          body: '高分可能令卡片價值超出方案上限，PSA 會收取升級差額；您可以選擇取件時補回，或放棄該卡。',
+          title: '額外收費（upcharge）',
+          body: '如高分令卡片價值超出方案上限，PSA 將收取升級差額。您可選擇於取件時繳付差額，或放棄該卡。',
         },
         {
           title: '逾期取件',
-          body: '十四日取件期限由 Appaw Store 通知鑑定卡已返回 POKU 當日起計。逾期未取的卡牌會被視作放棄，Appaw Store 會發出書面通知，已繳費用不予退還。',
+          body: '十四日取件期限由 Appaw Store 通知鑑定卡已返回 POKU 當日起計。如逾期仍未取件，該卡將視作放棄，Appaw Store 會發出書面通知，已繳費用恕不退還。',
         },
       ],
       turnaroundFootnote:
-        '免責聲明：預估時間僅供參考，並非保證。計時起點為 PSA 總部將訂單正式登錄系統之日。實際等候時間受 PSA 當時收件量、假期與突發狀況影響，PSA 亦可能調整收費與工期。以上條款由 Appaw Store 保留最終解釋權。',
+        '預計需時僅供參考，並非交還日期承諾。計時由 PSA 總部將訂單正式登錄系統當日起計；實際等候時間視乎 PSA 收件量、假期及個別情況，PSA 亦可能調整收費與工期。',
     },
   },
 
@@ -1230,7 +1230,7 @@ export const zh: Translations = {
       certBody: '如需核對 PSA 證書編號，請前往 PSA 官方證書查詢。此頁追蹤的是 Appaw PSA 代送評級進度，不是 PSA.com 的證書紀錄。',
       certLink: 'PSA 官方證書查詢',
       authenticityTitle: '證書查得到，不代表外殼必然真確',
-      authenticityBody: '假殼常常複製真實編號。網上查到證書，本身不足以證明外殼真確。',
+      authenticityBody: '仿製外殼或會複製真實編號；網上查得證書，本身並不足以證明外殼真確。',
       authenticityLink: '辨別假 PSA 外殼指南',
     },
     breadcrumb: {
@@ -1246,29 +1246,29 @@ export const zh: Translations = {
       refLabel: '參考編號',
       refPlaceholder: 'BAT-XXXX-XX-XXX-N',
       refHelper: 'BAT- 已固定。可輸入或整段貼上其餘部分（例如 2026-07-EXP-99），亦可貼上完整編號。',
-      refReceiptHint: '參考編號印在 POKU 交卡收據上，請妥善保管。',
-      verifying: '安全驗證進行中，通常只需數秒…',
+      refReceiptHint: '參考編號印於 POKU 交卡收據上，敬請妥善保存。',
+      verifying: '正在進行安全驗證，一般只需數秒…',
       submit: '立即查詢',
       submitting: '連線中…',
       fillDemo: '使用示範帳號',
       fillDemoShort: '套用示範',
       notFoundTitle: '找不到此筆紀錄',
-      notFoundBody: '請確認電話號碼與參考編號是否與登記資料完全一致。若仍無法查詢，可透過 WhatsApp 聯絡查核資料。',
+      notFoundBody: '敬請核對電話號碼與參考編號是否與登記資料一致。如仍未能查詢，歡迎透過 WhatsApp 與我們聯絡，我們樂意協助查核。',
       retryLookup: '再試一次',
       pricingLink: 'PSA評級代送服務方案與收費',
       turnstileMissingKey: '安全系統驗證異常，請稍後重試。',
-      turnstileRequired: '為保護資料安全，請先勾選我是人類。',
+      turnstileRequired: '為保障資料安全，敬請先完成人機驗證。',
       turnstileFailed: '機器人驗證失敗，請再試一次。',
       turnstileLoadError: '驗證模組載入失敗，請重新整理網頁。',
-      lookupError: '伺服器繁忙，查詢失敗，請再試一次。',
+      lookupError: '查詢暫時未能完成，敬請稍後再試。',
     },
     legend: {
-      title: '各狀態代表甚麼',
+      title: '各狀態說明',
       items: [
-        '已於 POKU 收件 — 卡牌已在香港收妥。',
-        '已送交 PSA — 批次已寄往 PSA。',
+        '已於 POKU 收件 — 卡牌已於香港收妥。',
+        '已送交 PSA — 批次已送交 PSA。',
         'PSA 鑑定中 — PSA 進行研究、給分、裝殼與品管。',
-        '可於 POKU 取件 — 鑑定卡已返回，請於通知後十四日內取件。',
+        '可於 POKU 取件 — 鑑定卡已返回，敬請於通知後十四日內取件。',
       ],
     },
     summaryBar: {

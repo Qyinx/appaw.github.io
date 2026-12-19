@@ -827,9 +827,9 @@ export const en = {
       ctaAdvisor: 'Condition advice',
       facts: [
         { label: 'Service fee', value: 'From HKD 320 per card' },
-        { label: 'Value turnaround', value: 'Approx. 75–85 business days' },
+        { label: 'Estimated Value turnaround', value: 'Approx. 75–85 business days' },
         { label: 'Drop-off', value: 'In person at POKU, Causeway Bay' },
-        { label: 'Next intake cutoff', value: 'See current batches below' },
+        { label: 'Next intake closing', value: 'See current batches below' },
       ],
     },
     chapters: {
@@ -842,47 +842,47 @@ export const en = {
     },
     advisorTeaser: {
       badge: 'Also at intake',
-      title: 'Condition check before you commit',
+      title: 'A preliminary condition review',
       body:
-        'At intake we offer a preliminary condition check for centering and obvious flaws, plus basic surface cleaning when useful. That discussion is a reference only, not a grade promise. If a card is a poor fit for submission, we say so.',
+        'At intake we offer a preliminary condition review for centring and obvious flaws, together with basic surface care where appropriate. That conversation is offered as guidance rather than a promise of any grade; where a card appears unsuited to submission, we will share our view candidly.',
       cta: 'Read condition advice',
     },
     advisorPage: {
       backToHub: 'Back to PSA grading submission',
     },
     advisor: {
-      badge: 'Not a courier middleman',
-      title: 'High-value grading advisor, not a logistics handoff',
+      badge: 'Condition advice',
+      title: 'Considered advice, before your cards travel',
       lead:
-        'Anyone can forward a sleeve to PSA. The expensive mistake is paying full submission fees and waiting a full cycle on a card that cannot support the grade you need. Our job is to protect that decision before the batch leaves Hong Kong.',
+        'Sending cards to PSA is straightforward; the more considered question is whether the fee and the wait are well matched to the condition of the card. Our role is to help you weigh that decision carefully before the batch leaves Hong Kong.',
       items: [
         {
-          title: 'Condition-first screening mindset',
-          body: 'We look at surface, corners, edges, and centering with the tools that catch dents and whitening naked-eye intake misses. The goal is a clear submit or pause call before you spend the tier fee.',
+          title: 'A careful review of condition',
+          body: 'We review surface, corners, edges and centring with you, so that you can decide with confidence before committing to a tier fee.',
         },
         {
-          title: 'Honest advise-against',
-          body: 'If a fatal flaw makes a strong grade unrealistic, we say so. We would rather you keep the card and the fee than force every piece into a BAT round.',
+          title: 'Candid advice, including when to wait',
+          body: 'Where a flaw makes a strong grade unlikely, we will say so plainly. We would rather you kept both the card and the fee than submit a card unlikely to reward the wait.',
         },
         {
-          title: 'Tier advice when the card is strong',
-          body: 'When condition supports a serious PSA 10 attempt, we help match Value, Standard, Priority, Express, Super Express, or Premier to your time and declared-value stake. Faster tiers cost more; we only push them when the card justifies it. For scuffed holders that still grade right, we also offer Reholder.',
+          title: 'Choosing the right tier',
+          body: 'Where condition supports a strong result, we will help you match the tier to your timeframe and declared value, and explain the differences plainly. For a scuffed holder with a grade worth keeping, Reholder is also available.',
         },
       ],
     },
     trust: {
-      badge: 'What you can verify',
-      title: 'You see the process before you leave the cards',
+      badge: 'With complete transparency',
+      title: 'Every step, clear from the outset',
       lead:
-        'Before you hand over cards, check three things: the face-to-face venue at POKU, 1/F, 522 Jaffe Road, Causeway Bay; the reference code on your receipt; and live batch status online. POKU handles the floor and collects payment. Appaw Store runs PSA grading submission and follow-up.',
+        'Before you leave your cards with us, three things are there for you to confirm: our venue at POKU, 1/F, 522 Jaffe Road, Causeway Bay; the reference code on your receipt; and live batch status online. POKU looks after the venue and payment, while Appaw Store looks after the service and follow-up.',
       items: [
         {
-          title: 'Face-to-face only',
-          body: 'Drop-off and pickup both take place at POKU, 1/F, 522 Jaffe Road, Causeway Bay. Mailed raw-card submissions are not accepted, so cards are not left to open-mail loss or damage risk.',
+          title: 'In person, for peace of mind',
+          body: 'Drop-off and collection both take place at POKU, 1/F, 522 Jaffe Road, Causeway Bay. For the safety of your cards, we are unable to accept raw cards by post.',
         },
         {
           title: 'Track with your reference code',
-          body: 'Each PSA service tier gets its own reference code. Look up status with both the registered phone number and the reference number. A phone number alone never opens someone else\'s batch.',
+          body: 'Each PSA service tier has its own reference code, and progress may be followed with your registered phone number together with that code. For your privacy, a phone number on its own is not sufficient to view a batch.',
         },
         {
           title: 'Process you can follow',
@@ -903,7 +903,7 @@ export const en = {
     batchBoard: {
       title: 'Current progress of PSA grading batches',
       lead:
-        'Intake cutoff and where each BAT round sits. Drop-off is face-to-face only at POKU in Causeway Bay; mailed raw cards are not accepted. Track any batch with the registered phone number and reference number.',
+        'Intake closing dates and the progress of each batch. Drop-off takes place in person at POKU in Causeway Bay; for the safety of your cards, we are unable to accept raw cards by post. Progress may be followed with your registered phone number and reference code.',
       phases: {
         intake: 'Intake open',
         atPsa: 'Intake Closed',
@@ -943,21 +943,21 @@ export const en = {
       title: 'Before you arrive',
       checklistTitle: 'Before you arrive',
       checklistItems: [
-        'Bring your cards and a contact number. Sleeve cards for travel to avoid scratches.',
+        'We recommend travelling with your cards sleeved, and bringing a contact number with you.',
         'We provide free on-site card inspection, grade prediction, and basic cleaning & maintenance to help you confirm the optimal PSA service tier and declared value.',
-        'Registered phone number and reference number for batch status lookup.',
+        'Your receipt carries the reference code; with it and your registered number, you may follow your batch online at any time.',
       ],
       locationTitle: 'POKU',
       renameNotice: 'Formerly known as 138 Arena.',
       directionsLink: 'Get directions',
       mapIframeTitle: 'Map of POKU drop-off in Causeway Bay',
       ctaBook: 'Book appointment',
-      questionsPrefix: 'Questions?',
+      questionsPrefix: 'May we help?',
       questionsWhatsApp: 'WhatsApp us',
       bookingNotes: [
-        'Bring your cards (sleeved for travel) and a contact number.',
-        'Fees are collected at POKU on the day; the pricing table on your booking date applies.',
-        'Need a different time? Message us on WhatsApp and we will help you move the slot.',
+        'We recommend bringing your cards sleeved for the journey, together with a contact number.',
+        'Fees are payable at POKU on the day of drop-off, in line with the table in place on your booking date.',
+        'Should you wish to change your appointment, please contact us on WhatsApp and we will be pleased to rearrange it.',
       ],
     },
     mobileSticky: {
@@ -970,7 +970,7 @@ export const en = {
       next: 'Next quote',
       items: [
         {
-          body: 'Face-to-face only at POKU, with no mailed submissions.',
+          body: 'Drop-off and collection take place in person at POKU.',
           attribution: 'POKU team',
         },
         {
@@ -994,7 +994,7 @@ export const en = {
         {
           title: 'Drop off at POKU',
           tagline: 'Received locally',
-          body: 'Face-to-face intake at POKU. We conduct free preliminary card inspection, grade prediction, and basic cleaning & maintenance to reduce deduction risks, then confirm your PSA tier and assign a batch reference code.',
+          body: 'Intake takes place in person at POKU, where we offer a preliminary condition review and basic surface care, confirm the appropriate tier with you, and issue your reference code.',
         },
         {
           title: 'Submission to PSA',
@@ -1031,7 +1031,7 @@ export const en = {
           items: [
             {
               q: 'How do I hand in my cards?',
-              a: 'Do not ship them to the United States yourself. Bring them to POKU in Causeway Bay. POKU is the drop-off point. Appaw handles submission and follow-up.',
+              a: 'Cards are handed in in person at POKU in Causeway Bay; there is no need to post them to the United States yourself. POKU is the drop-off point, and Appaw looks after submission and follow-up.',
             },
             {
               q: 'Can Hong Kong TCG cards be submitted to PSA?',
@@ -1039,7 +1039,7 @@ export const en = {
             },
             {
               q: 'How do I book a drop-off?',
-              a: 'Use the Book appointment button to pick a time at POKU, Causeway Bay. Face-to-face only — no mailed submissions. Bring your cards; Appaw confirms tier and intake on-site.',
+              a: 'Appointments are made in person at POKU, Causeway Bay, using the Book appointment button. Please bring your cards with you; we will confirm the tier and complete intake together on the day.',
             },
             {
               q: 'Where is Causeway Bay PSA / POKU PSA drop-off and pickup?',
@@ -1047,7 +1047,7 @@ export const en = {
             },
             {
               q: 'Is face-to-face PSA submission required? Can I mail raw cards?',
-              a: 'Face-to-face only. Drop-off and pickup are at POKU in Causeway Bay. Mailed raw-card submissions are not accepted, so cards are not left to open-mail loss or damage risk.',
+              a: 'Drop-off and collection take place in person at POKU in Causeway Bay. For the safety of your cards, we are unable to accept raw cards by post.',
             },
             {
               q: 'Are any types of cards NOT accepted for submission?',
@@ -1065,7 +1065,7 @@ export const en = {
             },
             {
               q: 'How do I track my submission?',
-              a: 'Use the Track page with the registered phone number and reference number. Both are required. We never expose submissions by phone alone.',
+              a: 'Progress may be followed on the Track page with your registered phone number together with your reference code. Both are needed, so that your submission remains private.',
             },
             {
               q: 'If one visit includes more than one service tier from the published pricing table, such as Priority and Express, how do I track them?',
@@ -1083,7 +1083,7 @@ export const en = {
           items: [
             {
               q: 'How much does PSA grading cost in Hong Kong?',
-              a: 'The fee depends on the service level and how many cards. The price table lists each level. Check it before handing the card over.',
+              a: 'Fees depend on the service tier and the number of cards, and are set out in the table on this page. You are most welcome to review them before your appointment.',
             },
             {
               q: 'Will a reholder change the grade?',
@@ -1130,12 +1130,12 @@ export const en = {
           label: 'Advisor approach',
           items: [
             {
-              q: 'Are you just a PSA courier?',
-              a: 'No. Beyond coordinating batch submissions to PSA, we serve as high-value grading advisors. At intake we discuss condition and whether a card is worth the fee. If a hard flaw makes a strong grade unrealistic, we advise against submitting. Final grades are set by PSA.',
+              q: 'How does Appaw differ from a courier service?',
+              a: 'Our role extends beyond coordinating submissions to PSA. At intake, we discuss condition and whether submission is worthwhile; where a flaw makes a strong grade unlikely, we will candidly suggest waiting. Final grades are set by PSA.',
             },
             {
-              q: 'When do you advise against submitting?',
-              a: 'When intake shows an obvious crease, tear, severe whitening, metal or jumbo cards, unofficial fan-made cards, or non-card memorabilia, we advise pause or decline. Intake comments are a reference only — not a PSA grade.',
+              q: 'When might you suggest waiting?',
+              a: 'Where intake reveals an obvious crease, tear or severe whitening — or where an item is metal, jumbo-sized, unofficial or not a card at all — we may suggest waiting, or explain why we are unable to accept it. Intake comments are offered as guidance, and are not a PSA grade.',
             },
             {
               q: 'Is Appaw a PSA Authorized Dealer?',
@@ -1154,12 +1154,12 @@ export const en = {
       ],
     },
     cta: {
-      title: 'Hand your cards in at POKU',
+      title: 'We look forward to welcoming you at POKU',
       body: 'POKU in Causeway Bay is the drop-off point. We handle submission and follow-up. After that, track the batch with the registered phone number and reference number. PSA decides the grade.',
       book: 'Book appointment',
       track: 'Track submission',
       guide: 'PSA grading standards',
-      questionsPrefix: 'Questions?',
+      questionsPrefix: 'May we help?',
       questionsWhatsApp: 'WhatsApp us',
     },
     pricing: {
@@ -1174,7 +1174,7 @@ export const en = {
       colMaxValue: 'Max declared value',
       colTurnaround: 'Turnaround',
       ctaBook: 'Book appointment',
-      bookFooter: 'Ready to drop off?',
+      bookFooter: 'We look forward to welcoming you',
       listPriceLabel: 'List price {price}',
       feeFrom: 'From {price}',
       feeDependsOnPlan: 'Depends on plan',
@@ -1187,34 +1187,34 @@ export const en = {
         'Required submission supplies',
         'Round-trip shipping (to POKU)',
       ],
-      footnote1: 'Fees may change without notice.',
+      footnote1: 'Fees may be adjusted in line with PSA policy; the table in place on your booking date applies.',
       footnote2:
-        'If graded value exceeds the max declared value for your tier, PSA may upgrade the service level and charge the difference.',
+        'Should the graded value exceed the maximum declared value for the chosen tier, PSA will move the card to the appropriate higher tier and charge the difference.',
       footnoteValueBulk:
-        'Value Bulk: due to PSA quota limits, 50 monthly slots are reserved for returning clients.',
-      totalCostTitle: 'What you pay in total',
+        'Value Bulk: in view of PSA quota limits, fifty places each month are reserved for returning clients, with our thanks for their continued support.',
+      totalCostTitle: 'Fees at a glance',
       totalCostBody:
-        'The table fee is per card and includes initial inspection, required submission supplies, and round-trip shipping to POKU. Fees are collected at POKU. Each tier has a maximum declared value (shown in the table); choose the tier that covers your card. If PSA grades the card above that limit, an upcharge applies — see below. The table on your booking date applies.',
-      upchargeTitle: 'Upcharge, in plain terms',
+        'Fees in the table are per card and include the initial inspection, submission supplies, and return shipping to POKU, payable at POKU on the day of drop-off. Each tier carries a maximum declared value, shown in the table; we recommend choosing the tier that comfortably covers your card. Should PSA grade the card above that limit, an upcharge will apply, as explained below. The table in place on your booking date applies.',
+      upchargeTitle: 'Declared value and upcharges',
       upchargeBody:
-        'If the graded value exceeds the maximum declared value for your tier, PSA upgrades the service level and charges the difference between the original tier fee and the higher tier. We contact you first: you can pay the difference at pickup, or waive the card within the pickup window.',
-      riskTitle: 'Read before you submit',
+        'Should the graded value exceed the maximum declared value for the chosen tier, PSA will move the card to the appropriate higher tier and charge the difference. We will contact you first: the difference may be settled on collection, or, if you prefer, the card may be waived within the collection window.',
+      riskTitle: 'Before you submit',
       riskItems: [
         {
           title: 'Loss or damage',
-          body: 'Drop-off and pickup are face-to-face only at POKU; mailed raw cards are not accepted, so cards are not left to open-mail loss or damage risk. Before booking a high-value card, ask us on WhatsApp how loss or damage is handled for your declared value.',
+          body: 'Drop-off and collection take place in person at POKU; for the safety of your cards, we are unable to accept raw cards by post. If you are considering submitting a high-value card, you are most welcome to contact us on WhatsApp before booking, and we will be pleased to explain the arrangements for your declared value.',
         },
         {
           title: 'Upcharge',
-          body: 'A high grade can push your card above its tier limit. PSA then charges the difference to the higher tier; you choose whether to pay it at pickup or waive the card.',
+          body: 'A high grade may take a card above its tier limit, in which case PSA charges the difference to the higher tier. You may settle the difference on collection, or waive the card.',
         },
         {
-          title: 'Overdue pickup',
-          body: 'The fourteen-day collection window starts when we notify you that slabs are ready at POKU. Cards still uncollected after those fourteen days are treated as abandoned, we send a written abandonment notice, and fees already paid are not refunded.',
+          title: 'Collection window',
+          body: 'The fourteen-day collection window begins on the day we notify you that your slabs are ready at POKU. Cards remaining uncollected after that period are treated as abandoned; we will send a written notice, and fees already paid are not refundable.',
         },
       ],
       turnaroundFootnote:
-        'Estimated turnaround times are estimates only and are not guaranteed. The clock does not start until PSA enters the order into its grading system. Times depend on PSA submission volume, capacity, and other circumstances beyond our control, and may change without notice as conditions change. As demand for PSA services grows, PSA may adjust pricing, service offerings, and processing times. All terms and conditions are subject to change.',
+        'Estimated turnaround times are offered as a guide and are not a guarantee of a return date. Timing begins once PSA has entered the order into its grading system, and may vary with PSA volumes, holidays and other circumstances; PSA may also adjust fees, services and processing times.',
     },
   },
 
@@ -1233,8 +1233,8 @@ export const en = {
       certTitle: 'Official PSA cert lookup',
       certBody: 'To check a PSA certificate number, use PSA’s official Cert Verification. This page tracks Appaw submission progress, not PSA.com cert records.',
       certLink: 'PSA Cert Verification',
-      authenticityTitle: 'A matching cert does not prove the slab',
-      authenticityBody: 'Fake slabs often copy real certificate numbers. A cert that checks out online is not enough on its own.',
+      authenticityTitle: 'A note on certificate checks',
+      authenticityBody: 'Replica holders may copy genuine certificate numbers, so an online match alone is not proof of authenticity.',
       authenticityLink: 'Guide to spotting fake PSA slabs',
     },
     breadcrumb: {
@@ -1246,33 +1246,33 @@ export const en = {
     form: {
       phoneLabel: 'Phone number',
       phonePlaceholder: '+852 9123 4567',
-      phoneHelper: 'Enter your registered phone number. For non-local numbers, include the country code (e.g. +81xxxxxxxx).',
+      phoneHelper: 'Your registered phone number; for numbers outside Hong Kong, please include the country code (for example +81…).',
       refLabel: 'Reference code',
       refPlaceholder: 'BAT-XXXX-XX-XXX-N',
-      refHelper: 'BAT- is fixed. Type or paste the rest (e.g. 2026-07-EXP-99), or paste the full code.',
-      refReceiptHint: 'Your reference code is on the receipt from your POKU drop-off.',
-      verifying: 'Security check running — usually a few seconds…',
+      refHelper: 'The BAT- prefix is already in place; simply add or paste the remaining characters, or paste the full code.',
+      refReceiptHint: 'Your reference code appears on the receipt issued at POKU; please keep it in a safe place.',
+      verifying: 'Completing a brief security check — this usually takes only a few seconds…',
       submit: 'Look up submission',
       submitting: 'Looking up…',
       fillDemo: 'Fill demo credentials',
       fillDemoShort: 'Use demo',
       notFoundTitle: 'No submission found',
-      notFoundBody: 'The phone number and reference number must match what you registered. WhatsApp us if something looks wrong.',
+      notFoundBody: 'Please check that the phone number and reference code match your registration. If you would like a hand, contact us on WhatsApp and we will be pleased to help.',
       retryLookup: 'Try again',
       pricingLink: 'PSA service tiers & fees',
       turnstileMissingKey: 'Security check is not configured. Try again later.',
-      turnstileRequired: 'Complete the security check first.',
+      turnstileRequired: 'Please complete the brief security check to continue.',
       turnstileFailed: 'Security check failed. Try again.',
       turnstileLoadError: 'Security check failed to load. Refresh and try again.',
-      lookupError: 'Lookup failed. Try again.',
+      lookupError: 'We were unable to complete the lookup just now; please try again shortly.',
     },
     legend: {
-      title: 'What the statuses mean',
+      title: 'A guide to each status',
       items: [
-        'Card recorded at POKU — we have your cards locally.',
-        'Submitted to PSA — your batch has left for PSA.',
+        'Card recorded at POKU — your cards are safely with us in Hong Kong.',
+        'Submitted to PSA — your batch is on its way to PSA.',
         'PSA grading — research, grading, assembly and QA at PSA.',
-        'Ready for pickup at POKU — slabs are back; collect within fourteen days of our notice.',
+        'Ready for collection at POKU — your slabs have returned; we look forward to seeing you within fourteen days of our notice.',
       ],
     },
     summaryBar: {
