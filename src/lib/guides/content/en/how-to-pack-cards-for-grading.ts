@@ -15,7 +15,7 @@ const guide: GuideContent = {
     { label: 'Layer 1', value: 'Clean penny sleeve, handled by the edges' },
     { label: 'Layer 2', value: 'Semi-rigid holder or toploader, opening secured' },
     { label: 'Layer 3', value: 'Cardboard sandwich, no movement inside the box' },
-    { label: 'Biggest trap', value: 'Tape touching the holder opening or the card' },
+    { label: 'Point to note', value: 'Ordinary tape or adhesive touching the card' },
   ],
   sections: [
     {

@@ -49,7 +49,7 @@ const guide: GuideContent = {
         '安裝後，鑑定卡應平貼保護殼底面，四角不應翹起或產生擠壓。標準 PSA 10 寵物小精靈（寶可夢）鑑定卡放入後應恰好合身，無需額外塞入泡棉墊片，且正面必須能完整無遮擋地展示 PSA 或 CGC 標籤。',
         '外殼的側壁剛性同樣值得留意。過薄的軟膠殼在受壓時容易彎曲變形，導致衝擊直接傳導至內層鑑定公司封裝。相較之下，金屬外框搭配高透光背板的結構，在日常外出攜帶或參加卡展時更具備分散外力的能力。',
         '保護殼的開合機制亦會影響日常換卡體驗。採用高磁力磁鐵（如 N52 級）的磁吸結構，能讓藏家快速更換展示卡牌，同時免去傳統螺絲固定可能帶來的螺紋磨損問題。',
-        '尺寸貼合之後，下一步是考慮保護殼的存放環境。香港的日照與濕度長遠會影響標籤與卡面，詳見 [鑑定卡防紫外線指南](/guides/uv-protection-graded-cards/)；由裸卡（raw card）到加裝保護殼的完整流程，則可參考 [裸卡到受保護鑑定卡](/guides/grade-or-protect-first/)。',
+        '尺寸貼合之後，下一步是考慮保護殼的存放環境。香港的日照與濕度長遠會影響標籤與卡面，詳見 [鑑定卡防紫外線指南](/zh/guides/uv-protection-graded-cards/)；由裸卡（raw card）到加裝保護殼的完整流程，則可參考 [裸卡到受保護鑑定卡](/zh/guides/grade-or-protect-first/)。',
       ],
       specs: [
         { label: '邊角留白空隙', value: '保護殼內腔每側間隙小於 0.5 mm，貼合不鬆動' },
@@ -67,8 +67,8 @@ const guide: GuideContent = {
   cta: {
     title: '為標準 35PT 鑑定卡而設',
     body: 'Appaw Store 磁吸防 UV 鑑定卡保護殼專為標準 35PT 的 PSA 及 CGC 鑑定磚而設，面板於 400 nm 以下可阻隔超過 95% 紫外線，並以 N52 磁吸開合。鑑定卡由 PSA 交還、於 POKU 取回後，建議於展示或外出攜帶前加裝外層保護殼。香港藏家如欲送評，可先於網站預約，再到銅鑼灣 POKU 當面辦理：POKU 負責場務及收費，Appaw Store 負責 PSA 代送評級及跟進。顧客收貨後十四日內，如保護殼出現任何問題，可以退貨；退貨運費由買方承擔。',
-    primary: { label: '查看鑑定卡保護殼', href: '/products/psa-protectors/' },
-    secondary: { label: 'PSA 代送評級', href: '/business/psa-grading/' },
+    primary: { label: '查看鑑定卡保護殼', href: '/zh/products/psa-protectors/' },
+    secondary: { label: 'PSA 代送評級', href: '/zh/business/psa-grading/' },
   },
   relatedSlugs: ['uv-protection-graded-cards', 'grade-or-protect-first'],
   sources: [

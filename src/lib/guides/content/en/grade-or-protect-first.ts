@@ -5,7 +5,7 @@ const guide: GuideContent = {
   title: 'From Raw Card to Protected Slab: Grading Then Outer Case',
   badge: 'Workflow',
   lead:
-    'A raw card only justifies a PSA fee when it is worth about $25 or more and a PSA 10 could sell for two to four times that figure. Protection is a separate step that starts the day the slab lands, because a raw card does not fit a 35PT outer case. "Grade or protect first" is a false fork: the two happen at different moments on the same path.',
+    'As a rough guide, a raw card begins to justify a PSA fee at around $25 or more, with a PSA 10 selling for two to four times that figure; the firmer test is whether even a PSA 9 would cover the raw price plus the full submission cost at current fees (Appaw tiers start at HKD 320). Protection is a separate step that starts the day the slab lands, because a raw card does not fit a 35PT outer case. "Grade or protect first" is a false fork: the two happen at different moments on the same path.',
   metaDescription:
     'Grade or protect first? Neither. Raw cards need $25+ value and 2-4x PSA 10 upside to justify grading fees; finished slabs need a 35PT outer case. Full workflow.',
   published: '2026-06-07',
@@ -113,7 +113,7 @@ const guide: GuideContent = {
     },
     {
       q: 'When is raw submission worth the PSA fee?',
-      a: 'Usually when the raw value is $25 or more and a PSA 10 could sell for two to four times that, with gem-capable centering and surface.',
+      a: 'As a rough guide, when the raw value is around $25 or more and a PSA 10 could sell for two to four times that, with gem-capable centering and surface. Please also check that a PSA 9 would cover the raw price plus the full cost at current fees, rather than relying on a fixed threshold.',
     },
     {
       q: 'Do I need an outer case if the card is already slabbed?',

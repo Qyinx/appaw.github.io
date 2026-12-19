@@ -5,14 +5,14 @@ const guide: GuideContent = {
   title: 'Storing Graded Slabs in Hong Kong Humidity',
   badge: 'Preservation',
   lead:
-    'Hong Kong indoor relative humidity often sits around 70 to 80 percent, well above the roughly 40 to 50 percent range that suits paper collectibles. A graded slab slows moisture down, it does not stop it, so store slabs upright in a dry, stable spot with desiccant or a dry cabinet, away from windows, bathrooms and exterior walls.',
+    'Hong Kong indoor relative humidity often sits around 70 to 80 percent, well above the roughly 45 to 55 percent range that suits paper collectibles. A graded slab slows moisture down, it does not stop it, so store slabs upright in a dry, stable spot with desiccant or a dry cabinet, away from windows, bathrooms and exterior walls.',
   metaDescription:
-    'How to store PSA and CGC slabs in Hong Kong humidity: target 40 to 50 percent RH, desiccant, dry cabinets, mould risks and UV protection for graded cards.',
+    'How to store PSA and CGC slabs in Hong Kong humidity: target 45 to 55 percent RH, desiccant, dry cabinets, mould risks and UV protection for graded cards.',
   published: '2026-12-13',
   updated: '2026-12-13',
   readTime: '7 min',
   heroSpecs: [
-    { label: 'Humidity target', value: 'Around 40 to 50 percent relative humidity' },
+    { label: 'Humidity target', value: 'Around 45 to 55 percent relative humidity' },
     { label: 'Typical Hong Kong indoor air', value: 'Often 70 to 80 percent relative humidity' },
     { label: 'Slab position', value: 'Upright, with space between outer cases' },
     { label: 'Light', value: 'No direct sun; UV-filtering outer case for display' },
@@ -31,11 +31,11 @@ const guide: GuideContent = {
       id: 'target-conditions',
       title: 'Aim for stable, moderate humidity',
       paragraphs: [
-        'For paper collectibles, a commonly recommended storage range is around 40 to 50 percent relative humidity at a comfortable room temperature. The exact number matters less than stability: repeated swings between air-conditioned dryness and open-window damp are harder on paper and adhesives than a steady moderate level.',
+        'For paper collectibles, a commonly recommended storage range is around 45 to 55 percent relative humidity at a comfortable room temperature. The exact number matters less than stability: repeated swings between air-conditioned dryness and open-window damp are harder on paper and adhesives than a steady moderate level.',
         'We recommend placing a small hygrometer where the slabs actually live, rather than where you hope conditions are fine. In many Hong Kong flats the reading beside an exterior wall or inside a closed wardrobe is far worse than the reading in the middle of the room.',
       ],
       specs: [
-        { label: 'Target range', value: 'Around 40 to 50 percent relative humidity' },
+        { label: 'Target range', value: 'Around 45 to 55 percent relative humidity' },
         { label: 'Avoid', value: 'Bathrooms, kitchens, window ledges and exterior walls' },
         { label: 'Measure with', value: 'A hygrometer placed with the slabs' },
       ],
@@ -74,7 +74,7 @@ const guide: GuideContent = {
     },
     {
       q: 'What humidity should graded cards be stored at?',
-      a: 'Around 40 to 50 percent relative humidity at room temperature is a commonly recommended range for paper collectibles. Stability matters as much as the exact number.',
+      a: 'Around 45 to 55 percent relative humidity at room temperature is a commonly recommended range for paper collectibles. Stability matters as much as the exact number.',
     },
     {
       q: 'Is silica gel enough in Hong Kong?',

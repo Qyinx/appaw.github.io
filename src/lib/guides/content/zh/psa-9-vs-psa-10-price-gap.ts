@@ -68,7 +68,7 @@ const guide: GuideContent = {
       paragraphs: [
         '就個人收藏而言，現代卡的 PSA 9 經常以 10 分價格的一小部分，提供幾乎相同的視覺滿足——兩者的分別往往只是一個需要放大鏡才看得見的小瑕疵。買卡而非買標籤的收藏家，經常以此節省可觀金額，再將差額用於下一張卡。',
         '當目標是轉售或完成套卡、該卡的差距異常地窄，或存量數據顯示 10 分將保持稀缺時，10 分較為合理。無論如何，應比較近期成交價而非叫價：刊登價格反映賣家的希望，成交紀錄才反映買家實際付出的金額。',
-        '無論購買哪個分數，建議為鑑定公司封裝加裝保護。刮花的鑑定公司封裝會模糊你付費認證的品相，可配備[磁吸防 UV 鑑定卡保護殼](/products/psa-protectors/)，並存放於避免陽光直射與潮濕的環境。',
+        '無論購買哪個分數，建議為鑑定公司封裝加裝保護。刮花的鑑定公司封裝會模糊你付費認證的品相，可配備[磁吸防 UV 鑑定卡保護殼](/zh/products/psa-protectors/)，並存放於避免陽光直射與潮濕的環境。',
       ],
     },
   ],
@@ -93,7 +93,7 @@ const guide: GuideContent = {
   cta: {
     title: '在香港需要 PSA 代送評級？',
     body: 'Appaw Store 提供 PSA 代送評級服務，於銅鑼灣 POKU 面交評估卡況及提交，包括在批次處理前初步檢視置中、邊角與表面狀況。POKU 負責場地與收款支援，Appaw 負責提交與後續跟進。',
-    primary: { label: 'PSA 代送評級', href: '/business/psa-grading/' },
+    primary: { label: 'PSA 代送評級', href: '/zh/business/psa-grading/' },
     secondary: { label: '哪些卡牌值得鑑定', href: '/zh/guides/which-cards-worth-psa-grading/' },
   },
   relatedSlugs: ['which-cards-worth-psa-grading', 'psa-10-centering-requirements', 'psa-grading-standards', 'grade-or-protect-first'],

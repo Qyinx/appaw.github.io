@@ -15,7 +15,7 @@ const guide: GuideContent = {
     { label: '第一層', value: '乾淨內套，以邊緣拿取卡牌' },
     { label: '第二層', value: '半硬質卡夾或硬卡夾，封好開口' },
     { label: '第三層', value: '硬紙板夾層，盒內不移動' },
-    { label: '常見問題', value: '膠紙接觸卡夾開口或卡牌本身' },
+    { label: '留意事項', value: '一般膠紙或黏膠接觸卡牌本身' },
   ],
   sections: [
     {
@@ -83,7 +83,7 @@ const guide: GuideContent = {
   cta: {
     title: '在香港需要 PSA 代送評級？',
     body: 'Appaw Store 提供 PSA 代送評級服務，於銅鑼灣 POKU 面交評估卡況及提交，包括在批次處理前初步檢視置中、邊角與表面狀況。POKU 負責場地與收款支援，Appaw 負責提交與後續跟進。',
-    primary: { label: 'PSA 代送評級', href: '/business/psa-grading/' },
+    primary: { label: 'PSA 代送評級', href: '/zh/business/psa-grading/' },
     secondary: { label: '哪些卡牌值得送評', href: '/zh/guides/which-cards-worth-psa-grading/' },
   },
   relatedSlugs: ['which-cards-worth-psa-grading', 'photograph-graded-slabs-for-listings', 'one-piece-psa-grading-checklist', 'grade-or-protect-first'],

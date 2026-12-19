@@ -58,7 +58,7 @@ const guide: GuideContent = {
       paragraphs: [
         'CGC makes sense when the card is staying with you. Many collectors prefer the clear holder and tidy label for display, and a Pristine 10 provides a stricter highest grade than a standard Gem Mint 10. Just accept that resale comparisons may be thinner, so a CGC copy can take longer to price with confidence.',
         'BGS makes sense when the card itself is the argument. Subgrades show exactly where a card lost marks, which helps when centering is excellent but one corner keeps it from a 10. The Black Label, awarded when every subgrade is a 10, is genuinely rare and can command a large premium, but planning a submission around it involves considerable uncertainty: most strong cards still fall short.',
-        'Whichever holder you choose, we recommend protecting it afterwards. A scuffed slab can detract from the grade, so a [magnetic graded slab protector](/products/psa-protectors/) sized for your holder is worth considering, together with storage away from direct sun.',
+        'Whichever holder you choose, we recommend protecting it afterwards. A scuffed slab can detract from the grade, so a [magnetic graded slab protector](/products/psa-protectors/) is worth considering for standard 35PT PSA and CGC holders (thicker BGS holders need a case made for their dimensions), together with storage away from direct sun.',
       ],
     },
     {

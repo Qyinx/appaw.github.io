@@ -82,7 +82,7 @@ const guide: GuideContent = {
   cta: {
     title: '由香港送評 One Piece 卡牌',
     body: '於網上預約並前往銅鑼灣 POKU 面交評估卡況及提交。Appaw Store 負責 PSA 代送評級，包括初步卡況評估與基本清潔保養；POKU 負責場地與收款支援。',
-    primary: { label: 'PSA 代送評級', href: '/business/psa-grading/' },
+    primary: { label: 'PSA 代送評級', href: '/zh/business/psa-grading/' },
     secondary: { label: '香港卡牌鑑定指南', href: '/zh/guides/hong-kong-tcg-grading-guide/' },
   },
   relatedSlugs: ['hong-kong-tcg-grading-guide', 'which-cards-worth-psa-grading', 'psa-10-centering-requirements', 'psa-grading-standards'],

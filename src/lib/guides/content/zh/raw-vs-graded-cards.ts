@@ -68,7 +68,7 @@ const guide: GuideContent = {
       title: '常見錯誤',
       paragraphs: [
         '最昂貴的錯誤是憑希望送評：不檢查置中與成交價，便提交每一張閃亮的新卡，然後發現 9 分售價低於費用。第二個錯誤恰恰相反——將一張真正貴重、值得送評的卡，以薄弱的卡套裸卡保存，一次跌落或一個潮濕的夏天便可抹去溢價。裸卡不等於不保護；請使用合適的卡套、硬卡夾或磁吸卡殼，並遠離高溫與潮濕存放。',
-        '第三個錯誤是將標籤當成收藏本身。鑑定公司封裝認證品相，卻不會令一張您不喜歡的卡變得值得擁有。先決定您是否想要這張卡，再決定裸卡還是鑑定卡。無論選擇哪種，都建議妥善保護：鑑定卡配備[磁吸防 UV 鑑定卡保護殼](/products/psa-protectors/)，裸卡則使用優質卡套。',
+        '第三個錯誤是將標籤當成收藏本身。鑑定公司封裝認證品相，卻不會令一張您不喜歡的卡變得值得擁有。先決定您是否想要這張卡，再決定裸卡還是鑑定卡。無論選擇哪種，都建議妥善保護：鑑定卡配備[磁吸防 UV 鑑定卡保護殼](/zh/products/psa-protectors/)，裸卡則使用優質卡套。',
       ],
     },
   ],
@@ -93,7 +93,7 @@ const guide: GuideContent = {
   cta: {
     title: '在香港需要 PSA 代送評級？',
     body: 'Appaw Store 提供 PSA 代送評級服務，於銅鑼灣 POKU 面交評估卡況及提交，包括在批次處理前初步檢視置中、邊角與表面狀況。POKU 負責場地與收款支援，Appaw 負責提交與後續跟進。',
-    primary: { label: 'PSA 代送評級', href: '/business/psa-grading/' },
+    primary: { label: 'PSA 代送評級', href: '/zh/business/psa-grading/' },
     secondary: { label: '哪些卡牌值得送評', href: '/zh/guides/which-cards-worth-psa-grading/' },
   },
   relatedSlugs: ['which-cards-worth-psa-grading', 'psa-9-vs-psa-10-price-gap', 'psa-10-centering-requirements', 'grade-or-protect-first'],

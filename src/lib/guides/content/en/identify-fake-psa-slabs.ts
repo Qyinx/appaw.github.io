@@ -14,7 +14,7 @@ const guide: GuideContent = {
   heroImage: '/images/background/identify-fake-psa-slabs.png',
   heroSpecs: [
     { label: 'Stolen certs', value: 'Pass lookup, fail physical checks' },
-    { label: 'UV milestone', value: 'Hidden front text after cert #43' },
+    { label: 'UV milestone', value: 'Hidden front text after cert #43xxxxxx' },
     { label: 'Core rule', value: 'Cross-check: no single test on its own' },
     { label: 'Step 1', value: '[psacard.com/cert](https://www.psacard.com/cert) lookup' },
   ],
@@ -58,11 +58,11 @@ const guide: GuideContent = {
               label: '',
               items: [
                 {
-                  label: 'Before cert #43:',
+                  label: 'Before cert #43xxxxxx:',
                   text: 'No visible hidden text under UV.',
                 },
                 {
-                  label: 'After cert #43:',
+                  label: 'After cert #43xxxxxx:',
                   text: 'Hidden "PSA" text or patterns appear in specific zones, even, sharp glow.',
                 },
               ],
@@ -84,7 +84,7 @@ const guide: GuideContent = {
               items: [
                 {
                   label: 'All eras:',
-                  text: 'Six small glowing PSA logos should appear evenly around the main PSA logo (same before and after cert #43).',
+                  text: 'Six small glowing PSA logos should appear evenly around the main PSA logo (same before and after cert #43xxxxxx).',
                 },
               ],
             },
@@ -100,8 +100,8 @@ const guide: GuideContent = {
       callout:
         'Signs to note: glow in the wrong place, uneven brightness, blurry patterns, or no reaction at all.',
       specs: [
-        { label: 'Front (pre-#43)', value: 'No hidden text under UV' },
-        { label: 'Front (post-#43)', value: 'Hidden PSA mark, even glow' },
+        { label: 'Front (pre-#43xxxxxx)', value: 'No hidden text under UV' },
+        { label: 'Front (post-#43xxxxxx)', value: 'Hidden PSA mark, even glow' },
         { label: 'Back (all eras)', value: '6 small logos around main logo' },
         { label: 'Signs to note', value: 'Wrong zone, too bright/dim, blur, none' },
       ],
@@ -163,9 +163,9 @@ const guide: GuideContent = {
           ],
         },
         {
-          title: 'Milestone 2: Cert #4xxxxxxx–5xxxxxxx (NASDAQ : CLCT to PSA microtext transition)',
+          title: 'Milestone 2: Cert #4xxxxxxx–#5xxxxxxx (NASDAQ : CLCT to PSA microtext transition)',
           paragraphs: [
-            'From #27xxxxxx onward, labels share LightHouse™ two-tone shift under tilted light. After PSA\'s parent company went private and delisted from NASDAQ in early 2021, hologram microtext gradually switched from "NASDAQ : CLCT" to "PSA" across cert #4xxxxxxx through #5xxxxxxx, the #4xxxxxxx–5xxxxxxx transition window. Both microtext variants have been confirmed in each band. We recommend magnifying and tilting the label, as microtext should not be inferred from the cert number alone.',
+            'From #27xxxxxx onward, labels share LightHouse™ two-tone shift under tilted light. After PSA\'s parent company went private and delisted from NASDAQ in early 2021, hologram microtext gradually switched from "NASDAQ : CLCT" to "PSA" across cert #4xxxxxxx through #5xxxxxxx, the #4xxxxxxx–#5xxxxxxx transition window. Both microtext variants have been confirmed in each band. We recommend magnifying and tilting the label, as microtext should not be inferred from the cert number alone.',
           ],
         },
         {
@@ -173,7 +173,7 @@ const guide: GuideContent = {
           level: 4,
         },
         {
-          title: 'Before cert #4xxxxxxx (#27xxxxxx – #39xxxxxxx)',
+          title: 'Before cert #4xxxxxxx (#27xxxxxx – #39xxxxxx)',
           level: 4,
           paragraphs: [
             'LightHouse™ two-tone shift under tilt. Hidden microtext inside the security pattern consistently reads "NASDAQ : CLCT", the parent company\'s ticker before delisting.',
@@ -190,7 +190,7 @@ const guide: GuideContent = {
           ],
         },
         {
-          title: 'Cert #4xxxxxxx–5xxxxxxx (transition window)',
+          title: 'Cert #4xxxxxxx–#5xxxxxxx (transition window)',
           level: 4,
           paragraphs: [
             'During the delisting reorg, PSA phased in new label stock. Both CLCT and PSA microtext have been confirmed in the #4xxxxxxx and #5xxxxxxx bands, earlier numbers are more likely CLCT, later ones more likely PSA, but there is no fixed cutoff. We recommend tilting and magnifying before buying slabs in this range.',
@@ -205,11 +205,11 @@ const guide: GuideContent = {
           videos: [
             {
               src: '/images-optimized/guides/identify-fake-psa-slabs/appaw-store-real-psa-label-reflection-front-new-version.mp4',
-              caption: 'Every card in this video is genuine. Post-#5xxxxxxx front label tilt (microtext reads PSA)',
+              caption: 'Every card in this video is genuine. Post-transition front label tilt (microtext reads PSA)',
             },
             {
               src: '/images-optimized/guides/identify-fake-psa-slabs/appaw-store-real-psa-label-reflection-back-new-version.mp4',
-              caption: 'Every card in this video is genuine. Post-#5xxxxxxx back label tilt (microtext reads PSA)',
+              caption: 'Every card in this video is genuine. Post-transition back label tilt (microtext reads PSA)',
             },
           ],
         },
@@ -217,8 +217,8 @@ const guide: GuideContent = {
       specs: [
         { label: 'Magnification', value: '10× minimum' },
         { label: 'Tilt test', value: 'Two-tone LightHouse™ shift under tilt' },
-        { label: '#27 milestone', value: 'Hologram sticker added after' },
-        { label: '#4xxxxxxx–5xxxxxxx transition', value: 'CLCT and PSA in both bands, verify' },
+        { label: '#27xxxxxx milestone', value: 'Hologram sticker added after' },
+        { label: '#4xxxxxxx–#5xxxxxxx transition', value: 'CLCT and PSA in both bands, verify' },
         { label: 'Signs to note', value: 'Cert band vs measured microtext mismatch' },
       ],
     },
@@ -249,7 +249,7 @@ const guide: GuideContent = {
             },
             {
               label: 'Blacklight:',
-              text: 'Hidden PSA on the front only after certs starting with 43. The back, in every era, shows 6 small logos around the main logo. Wrong place, too bright, blurry, or no reaction: we recommend not proceeding with payment.',
+              text: 'Hidden PSA on the front only from cert #43xxxxxx onward. The back, in every era, shows 6 small logos around the main logo. Wrong place, too bright, blurry, or no reaction: we recommend not proceeding with payment.',
             },
             {
               label: 'Shell:',
@@ -257,7 +257,7 @@ const guide: GuideContent = {
             },
             {
               label: 'Label:',
-              text: 'Tilt and magnify the microtext. Certs starting with 4 or 5 have no fixed cutoff. Both CLCT and PSA show up. Please read the slab in your hand, rather than inferring the microtext from the number.',
+              text: 'Tilt and magnify the microtext. Certs in the #4xxxxxxx and #5xxxxxxx bands have no fixed cutoff. Both CLCT and PSA show up. Please read the slab in your hand, rather than inferring the microtext from the number.',
             },
             {
               label: 'After it matches:',
@@ -274,7 +274,7 @@ const guide: GuideContent = {
       a: 'No. Forgers reuse stolen cert numbers that pass psacard.com/cert. You still need UV, label-era, and shell checks.',
     },
     {
-      q: 'What UV reaction should a real PSA slab show after cert #43?',
+      q: 'What UV reaction should a real PSA slab show after cert #43xxxxxx?',
       a: 'Hidden PSA text or patterns on the label front under blacklight, plus six small glowing logos on the back.',
     },
     {

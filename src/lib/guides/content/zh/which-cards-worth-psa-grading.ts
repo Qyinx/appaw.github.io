@@ -36,8 +36,8 @@ const guide: GuideContent = {
       id: 'worth-value-and-condition',
       title: '值得提交的卡，須同時通過帳目與品相，而不是因為喜歡',
       paragraphs: [
-        '一張卡是否值得送交 PSA 評級，不能只看喜歡或稀有，而應同時看市值與品相。較穩妥的做法，是先確認版本，再查該卡在可能得到的分數（包括 PSA 9，而不只是希望中的 PSA 10）近期已售出成交，估計鑑定後行情是否仍可能覆蓋鑑定費用，以及因超出方案申報上限而可能產生的加價；費用與加價規則以 [PSA 代送評級](/business/psa-grading/) 頁面當日公布為準，不應依賴文章裡的舊數字。品相方面，須預先檢視置中、表面、邊角與邊緣；若已有明顯損傷，又或以合理分數計算已難以覆蓋成本，通常不宜為轉售而提交。鑑定不會憑空創造需求：熱門且成交穩定的卡，封裝後往往較易流通；冷門卡即使獲得高分，也可能難以出售。舊卡有時在不是滿分時仍有驗真與流通意義；許多現代卡的溢價則較集中在 PSA 10。最終分數由 PSA 決定，並無保證。若只為紀念而提交，應把費用視為開支。香港藏家如決定提交，可預約於銅鑼灣 POKU 當面辦理；Appaw 並非 PSA Authorized Dealer，只提供 PSA 代送評級。',
-        '本頁只回答「這張卡本身應否提交」。費用、方案與預約，一律以服務頁當日公布為準；本頁不會複製價目表，也不解釋該選哪個方案。送評與加裝保護殼是其後的先後步驟，詳見 [裸卡（raw card）到受保護鑑定卡](/guides/grade-or-protect-first/)。評級定義與置中量度，則見 [PSA 官方評級標準](/guides/psa-grading-standards/)、[PSA 10 置中要求](/guides/psa-10-centering-requirements/)，以及免費 [卡牌置中工具](/tools/card-centering/)。搜尋時偶爾會把 PSA 與 BGS 或 CGC 一併提問，但 Appaw 只提供 PSA 代送評級。',
+        '一張卡是否值得送交 PSA 評級，不能只看喜歡或稀有，而應同時看市值與品相。較穩妥的做法，是先確認版本，再查該卡在可能得到的分數（包括 PSA 9，而不只是希望中的 PSA 10）近期已售出成交，估計鑑定後行情是否仍可能覆蓋鑑定費用，以及因超出方案申報上限而可能產生的加價；費用與加價規則以 [PSA 代送評級](/zh/business/psa-grading/) 頁面當日公布為準，不應依賴文章裡的舊數字。品相方面，須預先檢視置中、表面、邊角與邊緣；若已有明顯損傷，又或以合理分數計算已難以覆蓋成本，通常不宜為轉售而提交。鑑定不會憑空創造需求：熱門且成交穩定的卡，封裝後往往較易流通；冷門卡即使獲得高分，也可能難以出售。舊卡有時在不是滿分時仍有驗真與流通意義；許多現代卡的溢價則較集中在 PSA 10。最終分數由 PSA 決定，並無保證。若只為紀念而提交，應把費用視為開支。香港藏家如決定提交，可預約於銅鑼灣 POKU 當面辦理；Appaw 並非 PSA Authorized Dealer，只提供 PSA 代送評級。',
+        '本頁只回答「這張卡本身應否提交」。費用、方案與預約，一律以服務頁當日公布為準；本頁不會複製價目表，也不解釋該選哪個方案。送評與加裝保護殼是其後的先後步驟，詳見 [裸卡（raw card）到受保護鑑定卡](/zh/guides/grade-or-protect-first/)。評級定義與置中量度，則見 [PSA 官方評級標準](/zh/guides/psa-grading-standards/)、[PSA 10 置中要求](/zh/guides/psa-10-centering-requirements/)，以及免費 [卡牌置中工具](/zh/tools/card-centering/)。搜尋時偶爾會把 PSA 與 BGS 或 CGC 一併提問，但 Appaw 只提供 PSA 代送評級。',
       ],
       bridge: '先記住要同時看三件事：市值、品相與流通性。',
     },
@@ -52,13 +52,13 @@ const guide: GuideContent = {
           title: '市值是否可能覆蓋鑑定費用與可能的加價',
           paragraphs: [
             '先確認這張卡的版本：年份、系列、編號、語言，以及是否為平行版或宣傳卡。版本對錯，後面查到的成交就沒有意義。確認之後，應查同一版本在目標分數，以及下一檔分數的近期已售出成交，而不是賣家正在叫的價錢。叫價只反映有人想賣多少，已售出成交才較接近實際成交水平。[PSA 官方入門說明](https://www.psacard.com/info/get-started) 建議參考過去三至六個月的已售出紀錄，用以估計申報價值（Declared Value）或最高投保價值（Max Insured Value）。本頁引用該做法，是為了說明應查什麼、查多久，不是指定行情站，亦非在本頁建議方案選擇。',
-            '較完整的想法，是把可能得到的分數行情加以權重，再減去提交成本，並與直接出售裸卡比較。較穩妥的檢查則更直接：若 PSA 9 的近期成交，已經難以覆蓋裸卡行情加上全成本，這次提交的結果便取決於能否取得 PSA 10。全成本須包括服務頁所列的鑑定費用，以及可能因評級後市值或分數超出方案申報上限而產生的加價。加價會讓最終支出在提交當下並不確定，因此「值不值得」不能只看最低標價。費用、申報上限與加價規則，一律以 [PSA 代送評級](/business/psa-grading/) 當日公布為準。下一節以不含數字的公式和空表作示範。',
+            '較完整的想法，是把可能得到的分數行情加以權重，再減去提交成本，並與直接出售裸卡比較。較穩妥的檢查則更直接：若 PSA 9 的近期成交，已經難以覆蓋裸卡行情加上全成本，這次提交的結果便取決於能否取得 PSA 10。全成本須包括服務頁所列的鑑定費用，以及可能因評級後市值或分數超出方案申報上限而產生的加價。加價會讓最終支出在提交當下並不確定，因此「值不值得」不能只看最低標價。費用、申報上限與加價規則，一律以 [PSA 代送評級](/zh/business/psa-grading/) 當日公布為準。下一節以不含數字的公式和空表作示範。',
           ],
         },
         {
           title: '品相是否足以支持您能接受的分數',
           paragraphs: [
-            '市值估算必須對上您實際可能拿到的分數，而不是預設一定是 PSA 10。提交前的預篩，至少應看置中、表面、邊角與邊緣，以及整體觀感。若已有明顯摺痕、壓傷、深刮或嚴重偏離，通常已不適合以高分為目標。詳細分數定義見 [PSA 官方評級標準](/guides/psa-grading-standards/)。置中方面，站內指南與官方自 2025 年起採用的 PSA 10 門檻為正面 55/45 或更佳、背面 75/25 或更佳；公開結果裡仍可見的 60/40，已不是現行正面標準。量度方法見 [PSA 10 置中要求](/guides/psa-10-centering-requirements/)，提交前亦可使用免費 [卡牌置中工具](/tools/card-centering/) 自行量度。現場初步檢視如有提供，僅供參考，最終分數由 PSA 決定，沒有保證。',
+            '市值估算必須對上您實際可能拿到的分數，而不是預設一定是 PSA 10。提交前的預篩，至少應看置中、表面、邊角與邊緣，以及整體觀感。若已有明顯摺痕、壓傷、深刮或嚴重偏離，通常已不適合以高分為目標。詳細分數定義見 [PSA 官方評級標準](/zh/guides/psa-grading-standards/)。置中方面，站內指南與官方自 2025 年起採用的 PSA 10 門檻為正面 55/45 或更佳、背面 75/25 或更佳；公開結果裡仍可見的 60/40，已不是現行正面標準。量度方法見 [PSA 10 置中要求](/zh/guides/psa-10-centering-requirements/)，提交前亦可使用免費 [卡牌置中工具](/zh/tools/card-centering/) 自行量度。現場初步檢視如有提供，僅供參考，最終分數由 PSA 決定，沒有保證。',
           ],
         },
         {
@@ -74,7 +74,7 @@ const guide: GuideContent = {
       id: 'method-demonstration',
       title: '代入當日成交的算法示範（數字不是行情）',
       paragraphs: [
-        '以下公式與表格只示範算法。當中沒有市價或收費數字，那些位置請代入您在查詢當日查到的已售出成交，以及 [PSA 代送評級](/business/psa-grading/) 頁面當日公布的費用。示範內容不是現況行情，也不是任何一張卡的建議申報價值，更不是「值得提交」名單。',
+        '以下公式與表格只示範算法。當中沒有市價或收費數字，那些位置請代入您在查詢當日查到的已售出成交，以及 [PSA 代送評級](/zh/business/psa-grading/) 頁面當日公布的費用。示範內容不是現況行情，也不是任何一張卡的建議申報價值，更不是「值得提交」名單。',
       ],
       formula: {
         eyebrow: '僅示範算法，數字不是行情',
@@ -169,8 +169,8 @@ const guide: GuideContent = {
       id: 'next-steps',
       title: '若決定提交，下一步如何辦理',
       paragraphs: [
-        '決定提交後，費用、方案、申報上限、加價說明與預約，一律以 [PSA 代送評級](/business/psa-grading/) 當日公布為準。面交步驟見 [香港 TCG 玩家送評指南](/guides/hong-kong-tcg-grading-guide/)。在香港亦可選擇自行前往官方收件中心，或交給本地面交，比較見 [香港 PSA 送評：官方收件中心還是本地代送？](/guides/psa-hk-submission-center-vs-proxy/)。',
-        '如選擇 Appaw 的本地面交，請於網站預約後，前往銅鑼灣謝斐道 522 號 1 樓 POKU（前稱 138 Arena）當面辦理；不接受郵寄裸卡。POKU 負責場務及收費，Appaw Store 負責服務及跟進。Appaw 並非 PSA Authorized Dealer，亦非 PSA 官方合作夥伴；最終分數由 PSA 決定，不作保證。權責說明見 [服務條款](/terms/)。歡迎到服務頁預約交卡。取件後的保護與證書核對，見 [保護流程指南](/guides/grade-or-protect-first/) 及 [鑑定卡保護殼](/products/psa-protectors/)。現場初步檢視說明見 [卡況顧問](/business/psa-grading/advisor/)，僅供參考。',
+        '決定提交後，費用、方案、申報上限、加價說明與預約，一律以 [PSA 代送評級](/zh/business/psa-grading/) 當日公布為準。面交步驟見 [香港 TCG 玩家送評指南](/zh/guides/hong-kong-tcg-grading-guide/)。在香港亦可選擇自行前往官方收件中心，或交給本地面交，比較見 [香港 PSA 送評：官方收件中心還是本地代送？](/zh/guides/psa-hk-submission-center-vs-proxy/)。',
+        '如選擇 Appaw 的本地面交，請於網站預約後，前往銅鑼灣謝斐道 522 號 1 樓 POKU（前稱 138 Arena）當面辦理；不接受郵寄裸卡。POKU 負責場務及收費，Appaw Store 負責服務及跟進。Appaw 並非 PSA Authorized Dealer，亦非 PSA 官方合作夥伴；最終分數由 PSA 決定，不作保證。權責說明見 [服務條款](/zh/terms/)。歡迎到服務頁預約交卡。取件後的保護與證書核對，見 [保護流程指南](/zh/guides/grade-or-protect-first/) 及 [鑑定卡保護殼](/zh/products/psa-protectors/)。現場初步檢視說明見 [卡況顧問](/zh/business/psa-grading/advisor/)，僅供參考。',
       ],
     },
   ],
@@ -178,14 +178,14 @@ const guide: GuideContent = {
     afterSectionId: 'how-to-research-prices',
     title: '若決定提交，可預約銅鑼灣交收',
     body: '預約、當日價目、方案上限與加價說明，均以 PSA 代送評級頁面為準。Appaw Store 並非 PSA Authorized Dealer，亦不能保證分數。',
-    primary: { label: '預約交卡', href: '/business/psa-grading/' },
-    secondary: { label: '查看現有進度', href: '/business/psa-grading/track/' },
+    primary: { label: '預約交卡', href: '/zh/business/psa-grading/' },
+    secondary: { label: '查看現有進度', href: '/zh/business/psa-grading/track/' },
   },
   cta: {
     title: '預約香港 PSA 代送評級',
     body: '於網站預約後，前往銅鑼灣 POKU 當面辦理。POKU 負責場務及收費；Appaw Store 負責服務及跟進。Appaw Store 並非 PSA Authorized Dealer，最終分數由 PSA 決定。憑登記的電話號碼及參考編號，可於網上查看批次現有進度。',
-    primary: { label: '預約交卡', href: '/business/psa-grading/' },
-    secondary: { label: '面交流程詳解', href: '/guides/hong-kong-tcg-grading-guide/' },
+    primary: { label: '預約交卡', href: '/zh/business/psa-grading/' },
+    secondary: { label: '面交流程詳解', href: '/zh/guides/hong-kong-tcg-grading-guide/' },
   },
   relatedSlugs: [
     'grade-or-protect-first',

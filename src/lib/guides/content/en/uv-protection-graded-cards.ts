@@ -29,7 +29,7 @@ const guide: GuideContent = {
       ],
       specs: [
         { label: 'Risk band', value: '300–400 nm (UVA / near-UV)' },
-        { label: 'Museum-grade target', value: '>95% below 400 nm' },
+        { label: 'Outer-case target', value: '>95% below 400 nm' },
         { label: 'Plain acrylic UVA', value: 'Blocks little above ~345 nm' },
       ],
       bridge: 'Ultraviolet light is one consideration; in Hong Kong, humidity is another.',

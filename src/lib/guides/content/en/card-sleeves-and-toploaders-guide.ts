@@ -33,7 +33,7 @@ const guide: GuideContent = {
       paragraphs: [
         'A toploader is the rigid plastic holder with an open top that most collectors picture first. Standard trading cards are about 35pt thick, and a 35pt toploader is the default for ordinary Pokémon, sports and trading card game cards. Thicker cards need thicker holders: memorabilia, patch and relic cards, booklet cards and some premium inserts can run from 55pt to well over 100pt. The point number describes the thickness the holder is made for, so match it to the card rather than guessing. A card that is too thick for its toploader bows under pressure, and that bow can become a permanent bend; a card in a holder that is far too thick slides around and knocks its edges against the plastic.',
         'For grading submissions, grading companies generally prefer a semi-rigid holder (the flexible, slightly larger holder often sold for submissions), because the card can be removed without anyone squeezing or prising at the edges. We recommend sleeving the card first, then sliding it in; our guide on [how to pack cards for grading](/guides/how-to-pack-cards-for-grading/) covers the full packing sequence.',
-        'Binder pages suit sets and lower-value cards you want to flip through, provided the pages are side-loading or otherwise designed so cards cannot slip out, and provided you sleeve first. Magnetic one-touch cases give a particularly clear display view and suit a favourite raw card on a shelf, but the card sits against hard plastic, so the case must be the correct thickness and the card should still be sleeved or handled with extra care when the case is opened. Once a card is graded, the same thickness logic applies to the outer protector; see [choosing a 35pt slab protector](/guides/choose-35pt-slab-protector/).',
+        'Binder pages suit sets and lower-value cards you want to flip through, provided the pages are side-loading or otherwise designed so cards cannot slip out, and provided you sleeve first. Magnetic one-touch cases give a particularly clear display view and suit a favourite raw card on a shelf, but the card sits against hard plastic, so the case must be the correct thickness and the card should still be sleeved or handled with extra care when the case is opened. Once a card is graded, the outer protector is sized to the slab\'s outer dimensions rather than the card\'s thickness; see [choosing a 35pt slab protector](/guides/choose-35pt-slab-protector/).',
       ],
       table: {
         headers: ['Option', 'Best for', 'Points to note'],
@@ -80,7 +80,7 @@ const guide: GuideContent = {
     },
     {
       q: 'What holder should I use for a grading submission?',
-      a: 'A sleeved card in a semi-rigid holder is the usual preference, because graders can remove the card without squeezing its edges. Please avoid tight toploaders and anything that forces the card to bend on the way out. If you tape the opening, use painter\'s tape on the holder only, folded into a pull tab.',
+      a: 'A sleeved card in a semi-rigid holder is the usual preference, because graders can remove the card without squeezing its edges. Please avoid tight toploaders and anything that forces the card to bend on the way out. If you seal the opening, painter\'s tape on the holder only, folded into a pull tab, is acceptable. Please keep strong adhesive tape away from the card and sleeve, and remove any tape gently so it does not catch an edge.',
     },
   ],
   cta: {

@@ -57,7 +57,7 @@ const guide: GuideContent = {
       paragraphs: [
         '決定破殼重送前，建議先以期望值（Expected Value, EV）估算潛在回報是否足以覆蓋風險與費用，而非只憑直覺。',
         '假設一張卡片目前 PSA 9 市值 $200，PSA 10 市值 $800，PSA 8 市值 $50。若您極具信心（預估 60% 機率升至 10，40% 機率降至 8），扣除 $50 鑑定與物流成本後，EV 為（$800 × 0.6）+（$50 × 0.4）− $50 = $450。由於 $450 遠高於目前的 $200，這次破殼在數學上成立。',
-        '經驗法則：除非期望值達到現有鑑定卡價值的 1.5 至 2 倍，且您已對照現行 PSA 置中與表面標準完成篩選，否則宜保持原狀或僅申請換殼。香港藏家在破殼前，可預約後前往 [POKU](/business/psa-grading/)，由 Appaw Store 現場初步評估置中比例、表面壓痕與邊角完整度，作為是否破殼的參考；該檢視僅供參考，最終分數由 PSA 決定。POKU 負責場務及收費。',
+        '經驗法則：除非期望值達到現有鑑定卡價值的 1.5 至 2 倍，且您已對照現行 PSA 置中與表面標準完成篩選，否則宜保持原狀或僅申請換殼。香港藏家在破殼前，可預約後前往 [POKU](/zh/business/psa-grading/)，由 Appaw Store 現場初步評估置中比例、表面壓痕與邊角完整度，作為是否破殼的參考；該檢視僅供參考，最終分數由 PSA 決定。POKU 負責場務及收費。',
       ],
       table: {
         headers: ['評估維度', '原殼重評（Review）', '破殼重送（Crack & Resubmit）'],
@@ -112,14 +112,14 @@ const guide: GuideContent = {
     afterSectionId: 'expected-value-math',
     title: '破殼前，先做現場卡況初步評估',
     body: '香港藏家可預約後前往 POKU，由 Appaw Store 點收並初步檢視置中、表面與邊角。該檢視僅供參考，最終分數由 PSA 決定。其後再決定是否破殼重送。POKU 負責場務及收費；Appaw Store 負責 PSA 代送評級及跟進。',
-    primary: { label: 'PSA 代送評級', href: '/business/psa-grading/' },
-    secondary: { label: '免費置中工具', href: '/tools/card-centering/' },
+    primary: { label: 'PSA 代送評級', href: '/zh/business/psa-grading/' },
+    secondary: { label: '免費置中工具', href: '/zh/tools/card-centering/' },
   },
   cta: {
     title: '重送前先評估，香港可面交辦理 PSA 代送評級',
     body: 'PSA 10 現時要求正面 55/45 的置中比例，決定破殼重送前，建議先使用免費置中工具測量邊距。香港藏家如欲送評，可先於網站預約，再到銅鑼灣 POKU 當面辦理。POKU 負責場務及收費；Appaw Store 負責 PSA 代送評級及跟進。現場初步檢視僅供參考，最終分數由 PSA 決定，以免付出不必要的鑑定費用。',
-    primary: { label: 'PSA 代送評級', href: '/business/psa-grading/' },
-    secondary: { label: '免費置中工具', href: '/tools/card-centering/' },
+    primary: { label: 'PSA 代送評級', href: '/zh/business/psa-grading/' },
+    secondary: { label: '免費置中工具', href: '/zh/tools/card-centering/' },
   },
   relatedSlugs: ['psa-reholder-guide', 'psa-10-centering-requirements', 'hong-kong-tcg-grading-guide'],
   sources: [

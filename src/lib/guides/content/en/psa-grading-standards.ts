@@ -177,7 +177,7 @@ const guide: GuideContent = {
           items: [
             {
               label: '1998 Pokémon Illustrator Pikachu, PSA 10',
-              text: 'Sold for **$5.275 million** (~£3.85 million). YouTuber Logan Paul acquired it in a private 2023 transaction, widely cited as the most expensive trading card ever sold.',
+              text: 'Sold for **$5.275 million** (~£3.85 million). YouTuber Logan Paul acquired it in a private transaction, widely cited as the most expensive trading card ever sold.',
             },
             {
               label: '1993 Magic Alpha Black Lotus, PSA 10',
@@ -213,7 +213,7 @@ const guide: GuideContent = {
             },
             {
               label: 'Centering screen',
-              text: 'You are welcome to screen raw cards with the [free centering tool](/tools/card-centering/) before submitting. At POKU, Appaw also evaluates condition and predicts potential grades on-site.',
+              text: 'You are welcome to screen raw cards with the [free centering tool](/tools/card-centering/) before submitting. On arrival at POKU, Appaw also offers a visual preliminary check of condition. This is for reference only and is not a prediction or guarantee of the grade PSA will assign.',
             },
           ],
         },
@@ -231,7 +231,7 @@ const guide: GuideContent = {
     },
     {
       q: 'How are PSA grading fees calculated?',
-      a: 'Hong Kong PSA grading submission publishes Value, Standard, Priority, Express, Super Express, Premier, and Reholder. Fees and declared-value limits follow the table at booking. Money is collected at POKU; if an adjustment applies, Appaw Store confirms the final amount. PSA\'s own price list is at psacard.com/services.',
+      a: 'Hong Kong PSA grading submission publishes Value Bulk, Value, Standard, Regular, Express, Super Express, Premier, and Reholder. Fees and declared-value limits follow the table at booking. Money is collected at POKU; if an adjustment applies, Appaw Store confirms the final amount. PSA\'s own price list is at psacard.com/services.',
     },
     {
       q: 'How do I verify my PSA slab after grading?',

@@ -92,7 +92,7 @@ const guide: GuideContent = {
   cta: {
     title: '在香港需要 PSA 代送評級？',
     body: 'Appaw Store 提供 PSA 代送評級服務，於銅鑼灣 POKU 面交評估卡況及提交，包括在批次處理前初步檢視置中、邊角與表面狀況。POKU 負責場地與收款支援，Appaw 負責提交與後續跟進。',
-    primary: { label: 'PSA 代送評級', href: '/business/psa-grading/' },
+    primary: { label: 'PSA 代送評級', href: '/zh/business/psa-grading/' },
     secondary: { label: 'PSA 10 置中要求', href: '/zh/guides/psa-10-centering-requirements/' },
   },
   relatedSlugs: ['psa-10-centering-requirements', 'pokemon-e-series-centering', 'psa-9-vs-psa-10-price-gap', 'raw-vs-graded-cards'],

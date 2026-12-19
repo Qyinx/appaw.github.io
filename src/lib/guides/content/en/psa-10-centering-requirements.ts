@@ -40,7 +40,7 @@ const guide: GuideContent = {
       id: 'why-centering-matters',
       title: 'Why centering drives resale price',
       paragraphs: [
-        'Centering shapes visual balance, and visual balance sets the market price. A well-centred PSA 10 often trades at two to four times the price of a PSA 9 copy of the same card, so a few percent of border drift carries real money.',
+        'Centering shapes visual balance, and visual balance sets the market price. For many modern cards, a well-centred PSA 10 often trades at two to four times the price of a PSA 9 copy of the same card, though the ratio varies by card and era, so a few percent of border drift carries real money.',
         'Modern print quality is better, but factory cuts still drift. TCG cards such as Pokémon use narrow borders that expose centering flaws far more than classic sports stock, and an off-centre raw copy receiving PSA 9 is a common source of disappointment.',
         'In practice the front limits the grade. A 65/35 front rarely achieves PSA 10 simply because the back is exactly centred, so we recommend photographing and measuring both sides before submitting or paying a PSA 10 price.',
       ],
@@ -111,7 +111,7 @@ const guide: GuideContent = {
   ],
   faq: [
     {
-      q: 'What centering does PSA 10 require in 2025?',
+      q: 'What centering does PSA 10 require in 2026?',
       a: 'Front 55/45 or better on both axes, and back 75/25 or better. PSA tightened the front threshold from 60/40 in early 2025.',
     },
     {

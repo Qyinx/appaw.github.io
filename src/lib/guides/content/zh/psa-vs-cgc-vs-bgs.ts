@@ -58,7 +58,7 @@ const guide: GuideContent = {
       paragraphs: [
         '當卡牌確定長期自藏時，CGC 是合理選擇。不少藏家偏好其清澈外殼與整潔標籤作展示用途，而 Pristine 10 亦提供比一般 Gem Mint 10 更嚴格的最高等級。需要接受的代價是轉售比較資料較少，日後定價需要更多耐心。',
         '當卡牌本身的品相是主要優勢時，BGS 更能發揮作用。細分分數清楚顯示扣分位置，例如置中出色但單一邊角未達滿分的卡牌，買家能即時理解分數由來。Black Label 要求四項細分分數全為 10 分，確實罕有並可帶來可觀溢價，但以此作為送評預期，結果並不確定，絕大多數品相優良的卡牌仍未能達到。',
-        '無論選擇哪一間公司，鑑定完成後都建議妥善保護外殼。刮花的鑑定公司封裝會削弱分數的展示效果，建議配備合適尺寸的[磁吸防 UV 鑑定卡保護殼](/products/psa-protectors/)，並置於避免陽光直射的位置。',
+        '無論選擇哪一間公司，鑑定完成後都建議妥善保護外殼。刮花的鑑定公司封裝會削弱分數的展示效果，標準 35PT 的 PSA 及 CGC 鑑定卡可配備[磁吸防 UV 鑑定卡保護殼](/zh/products/psa-protectors/)；較厚的 BGS 外殼則需選用對應尺寸的保護殼，並置於避免陽光直射的位置。',
       ],
     },
     {
@@ -92,7 +92,7 @@ const guide: GuideContent = {
   cta: {
     title: '由香港送評？',
     body: 'Appaw Store 提供 PSA 代送評級服務，於銅鑼灣 POKU 面交評估卡況及提交，提交前協助檢視置中、邊角與表面狀況。POKU 負責場地與收款支援，Appaw 負責送評與後續跟進。',
-    primary: { label: 'PSA 代送評級', href: '/business/psa-grading/' },
+    primary: { label: 'PSA 代送評級', href: '/zh/business/psa-grading/' },
     secondary: { label: '哪些卡牌值得送評', href: '/zh/guides/which-cards-worth-psa-grading/' },
   },
   relatedSlugs: ['which-cards-worth-psa-grading', 'psa-grading-standards', 'psa-10-centering-requirements', 'grade-or-protect-first'],

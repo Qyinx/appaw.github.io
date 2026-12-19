@@ -25,7 +25,7 @@ const guide: GuideContent = {
       paragraphs: [
         'The PSA Reholder service covers cosmetic maintenance of the slab itself. Graders remove your card from its old case and seal it in the latest acrylic holder with fresh label stock, while the grade, certification number, and population history are preserved.',
         'Reholder fits straightforward physical wear: superficial scuffs, clouded plastic, minor edge dulling, or a fading label on an otherwise sound card. If you are satisfied with the grade and simply want a cleaner presentation, or want to unify older slab styles across a collection, Reholder is the sensible option.',
-        'The $12.99 Standard fee excludes shipping and declared shipping insurance, so the real cost per card rises with logistics, especially for international collectors. Consolidating several scuffed slabs into one batch spreads those fixed costs. Hong Kong collectors can instead drop off at [POKU](/business/psa-grading/) in Causeway Bay: POKU handles the venue and payment, while Appaw Store folds Reholder cards into shared PSA grading submission batches, removing the need to self-ship overseas. The official PSA Hong Kong Submission Center does not currently accept Reholder submissions. To compare official intake with local drop-off, see [PSA Hong Kong Submission Center vs local proxy](/guides/psa-hk-submission-center-vs-proxy/).',
+        'The $12.99 Standard fee excludes shipping and declared shipping insurance, so the real cost per card rises with logistics, especially for international collectors. Consolidating several scuffed slabs into one batch spreads those fixed costs. Hong Kong collectors can instead drop off at [POKU](/business/psa-grading/) in Causeway Bay: POKU handles the venue and payment, while Appaw Store folds Reholder cards into shared PSA grading submission batches, removing the need to self-ship overseas. Through Appaw, Reholder starts at HKD 550 per card; the current figure is shown on the pricing table. Note that PSA\'s Standard Reholder level is separate from Appaw\'s Standard grading tier. The official PSA Hong Kong Submission Center does not currently accept Reholder submissions. To compare official intake with local drop-off, see [PSA Hong Kong Submission Center vs local proxy](/guides/psa-hk-submission-center-vs-proxy/).',
       ],
       bridge: 'Reholder sounds like a simple cosmetic fix, but the transfer step carries boundaries and risks worth knowing before you pay.',
     },
@@ -82,7 +82,7 @@ const guide: GuideContent = {
   faq: [
     {
       q: 'How much does it cost to Reholder a PSA card?',
-      a: 'The Standard Reholder service costs $12.99 per card as of 2026-10-05, per the PSA official site. Higher insured-value tiers cost more, and the base fee excludes return shipping and declared shipping insurance, so the total cost per card will be higher.',
+      a: 'The Standard Reholder service costs $12.99 per card as of 2026-10-05, per the PSA official site. Higher insured-value tiers cost more, and the base fee excludes return shipping and declared shipping insurance, so the total cost per card will be higher. Submitted through Appaw in Hong Kong, Reholder starts at HKD 550 per card.',
     },
     {
       q: 'Will a Reholder change my PSA grade?',
