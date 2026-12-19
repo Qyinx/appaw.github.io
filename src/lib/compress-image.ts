@@ -1,3 +1,5 @@
+import { ensureBrowserDecodableImage } from '@/lib/heic-jpeg';
+
 /** Card photos are portrait. Landscape shots rotate 90° clockwise. */
 export function isLandscapeSize(width: number, height: number): boolean {
   return width > height;
@@ -25,9 +27,10 @@ function canvasToJpegFile(canvas: HTMLCanvasElement, fileName: string, quality: 
  * Uses EXIF orientation when the browser applies it on decode.
  */
 export async function orientCardPhotoPortrait(file: File, quality = 0.92): Promise<File> {
-  const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+  const ready = await ensureBrowserDecodableImage(file);
+  const bitmap = await createImageBitmap(ready, { imageOrientation: 'from-image' });
   try {
-    if (!isLandscapeSize(bitmap.width, bitmap.height)) return file;
+    if (!isLandscapeSize(bitmap.width, bitmap.height)) return ready;
     const canvas = document.createElement('canvas');
     canvas.width = bitmap.height;
     canvas.height = bitmap.width;
@@ -36,20 +39,21 @@ export async function orientCardPhotoPortrait(file: File, quality = 0.92): Promi
     ctx.translate(canvas.width / 2, canvas.height / 2);
     ctx.rotate(Math.PI / 2);
     ctx.drawImage(bitmap, -bitmap.width / 2, -bitmap.height / 2);
-    return await canvasToJpegFile(canvas, file.name, quality);
+    return await canvasToJpegFile(canvas, ready.name, quality);
   } finally {
     bitmap.close();
   }
 }
 
-export function compressImage(
+export async function compressImage(
   file: File,
   maxPx = 1024,
   quality = 0.75,
 ): Promise<{ base64: string; mimeType: string }> {
+  const ready = await ensureBrowserDecodableImage(file);
   return new Promise((resolve, reject) => {
     const img = new Image();
-    const url = URL.createObjectURL(file);
+    const url = URL.createObjectURL(ready);
     img.onload = () => {
       URL.revokeObjectURL(url);
       const scale = Math.min(1, maxPx / Math.max(img.width, img.height));

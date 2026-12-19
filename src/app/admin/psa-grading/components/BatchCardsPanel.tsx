@@ -9,6 +9,7 @@ import type { AdminItem, AdminItemImage } from '@/lib/grading/admin-types';
 import { isItemFullyPaid } from '@/lib/grading/admin-types';
 import { paidToggleFields, parseCostInput } from '@/lib/grading/admin-utils';
 import { compressImage } from '@/lib/compress-image';
+import { HEIC_FILE_ACCEPT } from '@/lib/heic-jpeg';
 
 type Props = {
   items: AdminItem[];
@@ -401,7 +402,7 @@ function PhotoSide({
     >
       <input
         type="file"
-        accept="image/*"
+        accept={HEIC_FILE_ACCEPT}
         className="sr-only"
         disabled={disabled}
         aria-label={busy ? `Saving ${label.toLowerCase()}` : `Add ${label.toLowerCase()}`}

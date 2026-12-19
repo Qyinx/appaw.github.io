@@ -5,7 +5,6 @@ import type { AdminBatch } from '@/lib/grading/admin-types';
 import { parseServicePlanLabel } from '@/lib/grading/admin-types';
 import { completedStepLabel, sortBatchesByStage } from '@/lib/grading/admin-utils';
 import { isValidBatchReferenceCode } from '@/lib/grading/batch-reference-code';
-import BatchReferenceLink from './BatchReferenceLink';
 import ServicePlanBadge from './ServicePlanBadge';
 
 type Props = {
@@ -15,6 +14,8 @@ type Props = {
   loading?: boolean;
   autoFocus?: boolean;
   id?: string;
+  invalid?: boolean;
+  describedBy?: string;
 };
 
 export default function BatchReferencePicker({
@@ -24,6 +25,8 @@ export default function BatchReferencePicker({
   loading,
   autoFocus = false,
   id,
+  invalid = false,
+  describedBy,
 }: Props) {
   const listboxId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -130,14 +133,18 @@ export default function BatchReferencePicker({
           onFocus={() => setOpen(true)}
           onKeyDown={handleKeyDown}
           placeholder="Search or type BAT-2026-07-EXP-3"
-          className="w-full border border-border-default bg-surface-bg pl-3 pr-11 py-2 font-mono min-h-[44px]"
+          aria-invalid={invalid || undefined}
+          aria-describedby={describedBy}
+          className={`w-full border bg-surface-bg pl-3 pr-11 py-2 font-mono min-h-[44px] text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-link ${
+            invalid ? 'border-accent-danger' : 'border-border-default'
+          }`}
           autoComplete="off"
           autoFocus={autoFocus}
         />
         <button
           type="button"
           aria-label={open ? 'Close batch list' : 'Open batch list'}
-          className="absolute inset-y-0 right-0 px-3 text-text-muted hover:text-text-primary transition-colors"
+          className="absolute inset-y-0 right-0 min-w-[44px] px-3 text-text-secondary hover:text-text-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-link"
           onClick={() => {
             setOpen((current) => !current);
             inputRef.current?.focus();
@@ -189,7 +196,7 @@ export default function BatchReferencePicker({
                       {completedStepLabel(batch.completedStepIndex)}
                     </p>
                     <p className="text-xs text-text-secondary mt-0.5 tabular-nums font-mono">
-                      {batch.orderCount} orders · {batch.cardCount} cards
+                      {`${batch.orderCount} ${batch.orderCount === 1 ? 'order' : 'orders'} · ${batch.cardCount} ${batch.cardCount === 1 ? 'card' : 'cards'}`}
                       {(batch.psaSubmissionNumber ?? batch.psaOrderNumber) && (
                         <>
                           {' '}
@@ -208,16 +215,9 @@ export default function BatchReferencePicker({
       </div>
 
       {matchedBatch && (
-        <div className="border border-border-default bg-surface-bg px-3 py-2.5 text-xs space-y-1">
-          <p className="text-text-secondary">
-            Selected batch ·{' '}
-            <BatchReferenceLink referenceCode={matchedBatch.referenceCode} />
-          </p>
-          <p className="text-text-muted">
-            {completedStepLabel(matchedBatch.completedStepIndex)} · {matchedBatch.orderCount} orders
-            · {matchedBatch.cardCount} cards
-          </p>
-        </div>
+        <p className="text-xs text-text-secondary tabular-nums">
+          {`${matchedBatch.orderCount} ${matchedBatch.orderCount === 1 ? 'order' : 'orders'} · ${matchedBatch.cardCount} ${matchedBatch.cardCount === 1 ? 'card' : 'cards'}`}
+        </p>
       )}
 
       {!matchedBatch && isValidNewCode && (

@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/context/LanguageContext';
 import LocalLink from '@/components/LocalLink';
+import { isAdminOpsPath } from '@/lib/admin-path';
 
 const COOKIE_CONSENT_KEY = 'appaw-cookie-consent';
 
@@ -31,8 +33,10 @@ function updateAnalyticsConsent(granted: boolean): void {
 }
 
 export function CookieConsent() {
+  const pathname = usePathname();
   const { t } = useLanguage();
   const [showBanner, setShowBanner] = useState(false);
+  const hideOnAdmin = isAdminOpsPath(pathname);
   const noticeRef = useRef<HTMLDivElement>(null);
 
   const copy = t.cookieConsent;
@@ -97,7 +101,7 @@ export function CookieConsent() {
     updateAnalyticsConsent(false);
   };
 
-  if (!showBanner) return null;
+  if (!showBanner || hideOnAdmin) return null;
 
   return (
     <div

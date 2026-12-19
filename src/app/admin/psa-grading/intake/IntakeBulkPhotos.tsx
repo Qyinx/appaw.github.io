@@ -1,7 +1,9 @@
 'use client';
 
-import React, { useId, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { orientCardPhotoPortrait } from '@/lib/compress-image';
+import { downloadIntakeDriveFile, listIntakeDriveFolder } from '@/lib/grading/admin-api';
+import { HEIC_FILE_ACCEPT, looksLikeHeicName } from '@/lib/heic-jpeg';
 import {
   applyPasteNames,
   cardCountFromSlots,
@@ -25,16 +27,28 @@ import {
   type IntakeNameMap,
   type IntakePhotoSlot,
 } from '@/lib/grading/intake-bulk';
+import { duplicateNameCards, formatDraftClock } from '@/lib/grading/intake-workflow';
 
 const fieldClass =
   'w-full border border-border-strong bg-surface-bg px-3 py-2 text-sm min-h-[44px] text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-link';
 
+const labelClass = 'block text-[12px] font-medium text-text-primary';
+const helperClass = 'mt-1 text-[12px] leading-snug text-text-secondary';
+
 type Scope = 'page' | 'all';
+
+export type IntakeBulkPhotosHandle = {
+  copyCollage: () => Promise<void>;
+  focusPaste: () => void;
+};
 
 export type IntakeBulkPhotosProps = {
   slots: IntakePhotoSlot[];
   names: IntakeNameMap;
   disabled?: boolean;
+  namesInvalid?: boolean;
+  photosInvalid?: boolean;
+  blockingReason?: string;
   onSlotsChange: React.Dispatch<React.SetStateAction<IntakePhotoSlot[]>>;
   onNamesChange: React.Dispatch<React.SetStateAction<IntakeNameMap>>;
 };
@@ -47,7 +61,13 @@ function releaseSlots(slots: IntakePhotoSlot[]) {
 
 function filesFromList(list: FileList | File[] | null): File[] {
   if (!list) return [];
-  return Array.from(list).filter((file) => file.type.startsWith('image/') || file.type === '');
+  return Array.from(list).filter(
+    (file) =>
+      file.type.startsWith('image/') ||
+      file.type === '' ||
+      file.type === 'application/octet-stream' ||
+      looksLikeHeicName(file.name),
+  );
 }
 
 function slotsFromFiles(files: File[]): IntakePhotoSlot[] {
@@ -67,401 +87,671 @@ async function copyText(value: string): Promise<boolean> {
   }
 }
 
-export default function IntakeBulkPhotos({
-  slots,
-  names,
-  disabled = false,
-  onSlotsChange,
-  onNamesChange,
-}: IntakeBulkPhotosProps) {
-  const fileId = useId();
-  const pasteId = useId();
-  const promptId = useId();
-  const pageSizeId = useId();
-  const colsId = useId();
-  const gridRef = useRef<HTMLDivElement>(null);
-  const dragIdRef = useRef<string | null>(null);
-  const [page, setPage] = useState(0);
-  const [pageSize, setPageSize] = useState(INTAKE_BULK_DEFAULT_PAGE_SIZE);
-  const [cols, setCols] = useState(INTAKE_BULK_DEFAULT_COLS);
-  const [frontOnly, setFrontOnly] = useState(true);
-  const [fitScreen, setFitScreen] = useState(true);
-  const [scope, setScope] = useState<Scope>('page');
-  const [prompt, setPrompt] = useState(INTAKE_GEMINI_PROMPT);
-  const [status, setStatus] = useState('');
-  const [dragOver, setDragOver] = useState(false);
+function AutoGrowName({
+  cardNumber,
+  value,
+  disabled,
+  unnamed,
+  duplicate,
+  onChange,
+}: {
+  cardNumber: number;
+  value: string;
+  disabled: boolean;
+  unnamed: boolean;
+  duplicate: boolean;
+  onChange: (value: string) => void;
+}) {
+  const ref = useRef<HTMLTextAreaElement>(null);
 
-  const totalCards = cardCountFromSlots(slots);
-  const bounds = useMemo(
-    () => pageBounds(totalCards, page, pageSize),
-    [totalCards, page, pageSize],
+  const grow = () => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.height = '0px';
+    el.style.height = `${Math.max(44, el.scrollHeight)}px`;
+  };
+
+  useEffect(() => {
+    grow();
+  }, [value]);
+
+  useEffect(() => {
+    window.addEventListener('resize', grow);
+    return () => window.removeEventListener('resize', grow);
+  }, []);
+
+  return (
+    <textarea
+      ref={ref}
+      rows={2}
+      value={value}
+      disabled={disabled}
+      placeholder="2021 Pokemon Celebrations #025 Mew-Holo"
+      aria-label={`Card ${cardNumber} name`}
+      aria-invalid={unnamed || duplicate || undefined}
+      onChange={(event) => onChange(event.target.value)}
+      className={`w-full resize-none overflow-hidden whitespace-pre-wrap break-words border bg-surface-bg px-1.5 py-1 text-[12px] leading-snug min-h-[44px] text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-link ${
+        unnamed || duplicate ? 'border-accent-danger' : 'border-border-default'
+      }`}
+    />
   );
-  const filled = filledNameCount(names, totalCards);
-  const fit = fitScreen && frontOnly;
-  const rangeStart = scope === 'page' ? bounds.startCard : 1;
-  const rangeEnd = scope === 'page' ? bounds.endCard : totalCards;
-  const pasteLines = namesToLines(names, rangeStart, rangeEnd);
-  const pasteText = pasteLines.some((line) => line.trim())
-    ? pasteLines.join('\n').replace(/\n+$/, '')
-    : '';
+}
 
-  const addFiles = (files: File[]) => {
-    if (disabled || files.length === 0) return;
-    void (async () => {
-      setStatus('Orienting photos…');
+function SelectedMark() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none">
+      <path
+        d="M3.5 8.5 6.5 11.5 12.5 4.5"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+const IntakeBulkPhotos = React.forwardRef<IntakeBulkPhotosHandle, IntakeBulkPhotosProps>(
+  function IntakeBulkPhotos(
+    {
+      slots,
+      names,
+      disabled = false,
+      namesInvalid = false,
+      photosInvalid = false,
+      blockingReason = '',
+      onSlotsChange,
+      onNamesChange,
+    },
+    ref,
+  ) {
+    const fileId = useId();
+    const pasteId = useId();
+    const promptId = useId();
+    const pageSizeId = useId();
+    const colsId = useId();
+    const settingsId = useId();
+    const gridRef = useRef<HTMLDivElement>(null);
+    const pasteRef = useRef<HTMLTextAreaElement>(null);
+    const dragIdRef = useRef<string | null>(null);
+    const [page, setPage] = useState(0);
+    const [pageSize, setPageSize] = useState(INTAKE_BULK_DEFAULT_PAGE_SIZE);
+    const [cols, setCols] = useState(INTAKE_BULK_DEFAULT_COLS);
+    const [viewportWidth, setViewportWidth] = useState(1280);
+    const [frontOnly, setFrontOnly] = useState(true);
+    const [fitScreen, setFitScreen] = useState(true);
+    const [settingsOpen, setSettingsOpen] = useState(false);
+    const [scope, setScope] = useState<Scope>('page');
+    const [prompt, setPrompt] = useState(INTAKE_GEMINI_PROMPT);
+    const [toast, setToast] = useState<{ message: string; time: string } | null>(null);
+    const [dragOver, setDragOver] = useState(false);
+    const [driveUrl, setDriveUrl] = useState('');
+    const [importing, setImporting] = useState(false);
+    const driveId = useId();
+    const driveHintId = useId();
+    const namesReasonId = useId();
+
+    const totalCards = cardCountFromSlots(slots);
+    const bounds = useMemo(
+      () => pageBounds(totalCards, page, pageSize),
+      [totalCards, page, pageSize],
+    );
+    const filled = filledNameCount(names, totalCards);
+    const dupes = useMemo(() => duplicateNameCards(names, totalCards), [names, totalCards]);
+    const fit = fitScreen && frontOnly;
+    const rangeStart = scope === 'page' ? bounds.startCard : 1;
+    const rangeEnd = scope === 'page' ? bounds.endCard : totalCards;
+    const pasteLines = namesToLines(names, rangeStart, rangeEnd);
+    const pasteText = pasteLines.some((line) => line.trim())
+      ? pasteLines.join('\n').replace(/\n+$/, '')
+      : '';
+
+    const showToast = (message: string) => {
+      setToast({ message, time: formatDraftClock(Date.now()) });
+    };
+
+    useEffect(() => {
+      if (!toast) return;
+      const handle = window.setTimeout(() => setToast(null), 4000);
+      return () => window.clearTimeout(handle);
+    }, [toast]);
+
+    useEffect(() => {
+      const sync = () => setViewportWidth(window.innerWidth);
+      sync();
+      window.addEventListener('resize', sync);
+      return () => window.removeEventListener('resize', sync);
+    }, []);
+
+    const addFiles = async (files: File[]) => {
+      if (disabled || files.length === 0) return;
+      showToast(files.length === 1 ? 'Preparing photo…' : `Preparing ${files.length} photos…`);
       const oriented: File[] = [];
+      const failed: string[] = [];
       for (const file of files) {
         try {
           oriented.push(await orientCardPhotoPortrait(file));
         } catch {
-          oriented.push(file);
+          failed.push(file.name || 'photo');
         }
       }
-      onSlotsChange((prev) => [...prev, ...slotsFromFiles(oriented)]);
-      setStatus(`Added ${oriented.length} photo${oriented.length === 1 ? '' : 's'}.`);
-    })();
-  };
-
-  const applyBulk = (nextSlots: IntakePhotoSlot[], nextNames: IntakeNameMap, released: IntakePhotoSlot[] = []) => {
-    releaseSlots(released);
-    onSlotsChange(nextSlots);
-    onNamesChange(nextNames);
-  };
-
-  const onDropFiles = (event: React.DragEvent) => {
-    event.preventDefault();
-    setDragOver(false);
-    if (disabled) return;
-    addFiles(filesFromList(event.dataTransfer.files));
-  };
-
-  const onSlotDragStart = (event: React.DragEvent, id: string) => {
-    if (disabled) {
-      event.preventDefault();
-      return;
-    }
-    dragIdRef.current = id;
-    event.dataTransfer.effectAllowed = 'move';
-    event.dataTransfer.setData('text/plain', id);
-  };
-
-  const onSlotDrop = (event: React.DragEvent, targetId: string) => {
-    event.preventDefault();
-    event.stopPropagation();
-    const dragId = dragIdRef.current || event.dataTransfer.getData('text/plain');
-    dragIdRef.current = null;
-    if (!dragId || dragId === targetId || disabled) return;
-
-    const grid = gridRef.current;
-    if (!grid) return;
-    const nodes = Array.from(grid.querySelectorAll<HTMLElement>('[data-slot-id]'));
-    const ids = nodes.map((node) => node.dataset.slotId || '');
-    const from = ids.indexOf(dragId);
-    const to = ids.indexOf(targetId);
-    if (from < 0 || to < 0) return;
-    ids.splice(from, 1);
-    ids.splice(to, 0, dragId);
-
-    if (frontOnly) {
-      const cardOrder = ids.map((id) => {
-        const node = nodes.find((item) => item.dataset.slotId === id);
-        return Number(node?.dataset.card || 0);
-      });
-      const next = reorderPairsOnPage(slots, names, bounds.startCard, bounds.endCard, cardOrder);
-      onSlotsChange(next.slots);
-      onNamesChange(next.names);
-      return;
-    }
-
-    const startIdx = (bounds.startCard - 1) * 2;
-    const endIdx = Math.min(slots.length, bounds.endCard * 2);
-    onSlotsChange(reorderSlotsOnPage(slots, startIdx, endIdx, ids));
-  };
-
-  const copyPrompt = async () => {
-    const ok = await copyText(prompt);
-    setStatus(ok ? 'Prompt copied.' : 'Could not copy the prompt.');
-  };
-
-  const copyCollage = async () => {
-    const cards = pairSlots(slots);
-    const list: Array<{ badge: string; url: string }> = [];
-    for (let cardNumber = bounds.startCard; cardNumber <= bounds.endCard; cardNumber += 1) {
-      const card = cards[cardNumber - 1];
-      if (!card) continue;
-      if (frontOnly) {
-        if (card.front?.previewUrl) list.push({ badge: `#${cardNumber}`, url: card.front.previewUrl });
-      } else {
-        if (card.front?.previewUrl) list.push({ badge: `#${cardNumber}F`, url: card.front.previewUrl });
-        if (card.back?.previewUrl) list.push({ badge: `#${cardNumber}B`, url: card.back.previewUrl });
+      if (oriented.length > 0) {
+        onSlotsChange((prev) => [...prev, ...slotsFromFiles(oriented)]);
       }
-    }
-    if (list.length === 0) {
-      setStatus('This page has no photos to copy.');
-      return;
-    }
-
-    const colCount = clampCols(cols);
-    const rows = Math.ceil(list.length / colCount);
-    const cellW = 540;
-    const cellH = 750;
-    const canvas = document.createElement('canvas');
-    canvas.width = colCount * cellW;
-    canvas.height = rows * cellH;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) {
-      setStatus('Canvas not supported.');
-      return;
-    }
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    for (let i = 0; i < list.length; i += 1) {
-      const img = await new Promise<HTMLImageElement>((resolve, reject) => {
-        const image = new Image();
-        image.onload = () => resolve(image);
-        image.onerror = () => reject(new Error('Image load failed'));
-        image.src = list[i].url;
-      });
-      const x = (i % colCount) * cellW;
-      const y = Math.floor(i / colCount) * cellH;
-      const scale = Math.min((cellW - 12) / img.width, (cellH - 12) / img.height);
-      ctx.drawImage(
-        img,
-        x + (cellW - img.width * scale) / 2,
-        y + (cellH - img.height * scale) / 2,
-        img.width * scale,
-        img.height * scale,
-      );
-      ctx.fillStyle = '#111';
-      ctx.fillRect(x + 8, y + 8, 102, 42);
-      ctx.fillStyle = '#ffd600';
-      ctx.font = 'bold 26px sans-serif';
-      ctx.fillText(list[i].badge, x + 16, y + 38);
-    }
-
-    try {
-      const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
-      if (!blob) throw new Error('Collage failed');
-      await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-      setStatus(`Copied page ${bounds.page + 1} collage (#${bounds.startCard}–#${bounds.endCard}). Paste into Gemini.`);
-    } catch {
-      const opened = window.open('');
-      if (opened) {
-        opened.document.write(
-          `<img src="${canvas.toDataURL('image/jpeg', 0.92)}" style="max-width:100%" alt="Intake collage"/>`,
+      if (failed.length > 0) {
+        showToast(
+          `Added ${oriented.length} photo${oriented.length === 1 ? '' : 's'}. Could not read ${failed.join(', ')}.`,
         );
+        return;
       }
-      setStatus('Clipboard image blocked. Opened the collage in a new tab.');
+      showToast(`Added ${oriented.length} photo${oriented.length === 1 ? '' : 's'}.`);
+    };
+
+    const importDriveFolder = async () => {
+      if (disabled || importing) return;
+      const url = driveUrl.trim();
+      if (!url) {
+        showToast('Paste a public Google Drive folder link.');
+        return;
+      }
+      setImporting(true);
+      try {
+        showToast('Listing Drive folder…');
+        const listed = await listIntakeDriveFolder(url);
+        if (listed.length === 0) {
+          showToast('No image files in that Drive folder.');
+          return;
+        }
+        const files: File[] = [];
+        for (let index = 0; index < listed.length; index += 1) {
+          const item = listed[index];
+          showToast(`Downloading Drive photo ${index + 1} / ${listed.length}…`);
+          const blob = await downloadIntakeDriveFile(item.id);
+          files.push(new File([blob], item.name, { type: blob.type || '' }));
+        }
+        await addFiles(files);
+      } catch (error) {
+        showToast(error instanceof Error ? error.message : String(error));
+      } finally {
+        setImporting(false);
+      }
+    };
+
+    const applyBulk = (
+      nextSlots: IntakePhotoSlot[],
+      nextNames: IntakeNameMap,
+      released: IntakePhotoSlot[] = [],
+    ) => {
+      releaseSlots(released);
+      onSlotsChange(nextSlots);
+      onNamesChange(nextNames);
+    };
+
+    const onDropFiles = (event: React.DragEvent) => {
+      event.preventDefault();
+      setDragOver(false);
+      if (disabled || importing) return;
+      void addFiles(filesFromList(event.dataTransfer.files));
+    };
+
+    const onSlotDragStart = (event: React.DragEvent, id: string) => {
+      if (disabled || importing) {
+        event.preventDefault();
+        return;
+      }
+      dragIdRef.current = id;
+      event.dataTransfer.effectAllowed = 'move';
+      event.dataTransfer.setData('text/plain', id);
+    };
+
+    const onSlotDrop = (event: React.DragEvent, targetId: string) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const dragId = dragIdRef.current || event.dataTransfer.getData('text/plain');
+      dragIdRef.current = null;
+      if (!dragId || dragId === targetId || disabled || importing) return;
+
+      const grid = gridRef.current;
+      if (!grid) return;
+      const nodes = Array.from(grid.querySelectorAll<HTMLElement>('[data-slot-id]'));
+      const ids = nodes.map((node) => node.dataset.slotId || '');
+      const from = ids.indexOf(dragId);
+      const to = ids.indexOf(targetId);
+      if (from < 0 || to < 0) return;
+      ids.splice(from, 1);
+      ids.splice(to, 0, dragId);
+
+      if (frontOnly) {
+        const cardOrder = ids.map((id) => {
+          const node = nodes.find((item) => item.dataset.slotId === id);
+          return Number(node?.dataset.card || 0);
+        });
+        const next = reorderPairsOnPage(slots, names, bounds.startCard, bounds.endCard, cardOrder);
+        onSlotsChange(next.slots);
+        onNamesChange(next.names);
+        return;
+      }
+
+      const startIdx = (bounds.startCard - 1) * 2;
+      const endIdx = Math.min(slots.length, bounds.endCard * 2);
+      onSlotsChange(reorderSlotsOnPage(slots, startIdx, endIdx, ids));
+    };
+
+    const copyPrompt = async () => {
+      const ok = await copyText(prompt);
+      showToast(ok ? 'Prompt copied.' : 'Could not copy the prompt.');
+    };
+
+    const pasteNamesFromClipboard = async () => {
+      if (busy || totalCards === 0) return;
+      try {
+        const text = await navigator.clipboard.readText();
+        if (!text.trim()) {
+          showToast('Clipboard has no names.');
+          pasteRef.current?.focus();
+          return;
+        }
+        onNamesChange(applyPasteNames(names, parsePsaPaste(text), rangeStart, rangeEnd));
+        showToast('Names pasted from clipboard.');
+      } catch {
+        showToast('Clipboard blocked. Paste names manually.');
+        pasteRef.current?.focus();
+      }
+    };
+
+    const copyCollage = async () => {
+      const cards = pairSlots(slots);
+      const list: Array<{ badge: string; url: string }> = [];
+      for (let cardNumber = bounds.startCard; cardNumber <= bounds.endCard; cardNumber += 1) {
+        const card = cards[cardNumber - 1];
+        if (!card) continue;
+        if (frontOnly) {
+          if (card.front?.previewUrl) list.push({ badge: `#${cardNumber}`, url: card.front.previewUrl });
+        } else {
+          if (card.front?.previewUrl) list.push({ badge: `#${cardNumber}F`, url: card.front.previewUrl });
+          if (card.back?.previewUrl) list.push({ badge: `#${cardNumber}B`, url: card.back.previewUrl });
+        }
+      }
+      if (list.length === 0) {
+        showToast('This page has no photos to copy.');
+        return;
+      }
+
+      const colCount = clampCols(cols);
+      const rows = Math.ceil(list.length / colCount);
+      const cellW = 540;
+      const cellH = 750;
+      const canvas = document.createElement('canvas');
+      canvas.width = colCount * cellW;
+      canvas.height = rows * cellH;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        showToast('Canvas not supported.');
+        return;
+      }
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < list.length; i += 1) {
+        const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+          const image = new Image();
+          image.onload = () => resolve(image);
+          image.onerror = () => reject(new Error('Image load failed'));
+          image.src = list[i].url;
+        });
+        const x = (i % colCount) * cellW;
+        const y = Math.floor(i / colCount) * cellH;
+        const scale = Math.min((cellW - 12) / img.width, (cellH - 12) / img.height);
+        ctx.drawImage(
+          img,
+          x + (cellW - img.width * scale) / 2,
+          y + (cellH - img.height * scale) / 2,
+          img.width * scale,
+          img.height * scale,
+        );
+        ctx.fillStyle = '#111';
+        ctx.fillRect(x + 8, y + 8, 102, 42);
+        ctx.fillStyle = '#ffd600';
+        ctx.font = 'bold 26px sans-serif';
+        ctx.fillText(list[i].badge, x + 16, y + 38);
+      }
+
+      try {
+        const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
+        if (!blob) throw new Error('Collage failed');
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+        showToast(`Copied page ${bounds.page + 1} collage (#${bounds.startCard}–#${bounds.endCard}). Paste into Gemini.`);
+      } catch {
+        const opened = window.open('');
+        if (opened) {
+          opened.document.write(
+            `<img src="${canvas.toDataURL('image/jpeg', 0.92)}" style="max-width:100%" alt="Intake collage"/>`,
+          );
+        }
+        showToast('Clipboard image blocked. Opened the collage in a new tab.');
+      }
+    };
+
+    React.useImperativeHandle(ref, () => ({
+      copyCollage,
+      focusPaste: () => pasteRef.current?.focus(),
+    }));
+
+    useEffect(() => {
+      const onKeyDown = (event: KeyboardEvent) => {
+        if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.key.toLowerCase() !== 'c') return;
+        event.preventDefault();
+        void copyCollage();
+      };
+      window.addEventListener('keydown', onKeyDown);
+      return () => window.removeEventListener('keydown', onKeyDown);
+    });
+
+    const visible: Array<{
+      slot: IntakePhotoSlot;
+      cardNumber: number;
+      isFront: boolean;
+    }> = [];
+    if (totalCards > 0) {
+      const startIdx = (bounds.startCard - 1) * 2;
+      const endIdx = Math.min(slots.length, bounds.endCard * 2);
+      for (let idx = startIdx; idx < endIdx; idx += 1) {
+        const slot = slots[idx];
+        if (!slot) continue;
+        const cardNumber = Math.floor(idx / 2) + 1;
+        const isFront = idx % 2 === 0;
+        if (frontOnly && !isFront) continue;
+        visible.push({ slot, cardNumber, isFront });
+      }
     }
-  };
 
-  const visible: Array<{
-    slot: IntakePhotoSlot;
-    cardNumber: number;
-    isFront: boolean;
-  }> = [];
-  if (totalCards > 0) {
-    const startIdx = (bounds.startCard - 1) * 2;
-    const endIdx = Math.min(slots.length, bounds.endCard * 2);
-    for (let idx = startIdx; idx < endIdx; idx += 1) {
-      const slot = slots[idx];
-      if (!slot) continue;
-      const cardNumber = Math.floor(idx / 2) + 1;
-      const isFront = idx % 2 === 0;
-      if (frontOnly && !isFront) continue;
-      visible.push({ slot, cardNumber, isFront });
-    }
-  }
+    const maxColsForWidth = viewportWidth < 480 ? 2 : viewportWidth < 900 ? 3 : clampCols(cols);
+    const colCount = Math.min(clampCols(cols), maxColsForWidth);
+    const busy = disabled || importing;
+    const driveReady = Boolean(driveUrl.trim());
 
-  const colCount = clampCols(cols);
-  const rows = Math.max(1, Math.ceil(visible.length / colCount));
+    const confirmDelete = (label: string, cardNumber: number) => {
+      const message = frontOnly
+        ? `Delete card ${cardNumber} and both photos?`
+        : `Delete ${label}?`;
+      return window.confirm(message);
+    };
 
-  return (
-    <section className="panel p-5 space-y-4" aria-label="Card photos">
-      <div className="flex flex-wrap items-end gap-3">
-        <div>
-          <label htmlFor={fileId} className="text-xs text-text-secondary uppercase tracking-wide block mb-1">
-            Raw photos
+    return (
+      <section
+        id="intake-step-photos"
+        className={`panel scroll-mt-24 p-3 space-y-3 ${photosInvalid ? 'outline outline-1 outline-accent-danger' : ''}`}
+        aria-label="Card photos"
+      >
+        <div className="flex flex-wrap items-end gap-2">
+          <label className={`${labelClass} min-w-[16rem] flex-1`} htmlFor={driveId}>
+            Drive folder
+            <input
+              id={driveId}
+              type="url"
+              value={driveUrl}
+              disabled={busy}
+              placeholder="https://drive.google.com/drive/folders/…"
+              aria-describedby={!driveReady ? driveHintId : undefined}
+              onChange={(event) => setDriveUrl(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key !== 'Enter' || event.nativeEvent.isComposing) return;
+                event.preventDefault();
+                void importDriveFolder();
+              }}
+              className={`${fieldClass} mt-1`}
+            />
+          </label>
+          <button
+            type="button"
+            className="btn btn-secondary min-h-[44px]"
+            disabled={busy || !driveReady}
+            aria-describedby={!driveReady ? driveHintId : undefined}
+            onClick={() => void importDriveFolder()}
+          >
+            {importing ? 'Importing…' : 'Import Drive'}
+          </button>
+          <label
+            htmlFor={fileId}
+            className="btn btn-secondary min-h-[44px] inline-flex cursor-pointer items-center"
+          >
+            Upload photos
           </label>
           <input
             id={fileId}
             type="file"
-            accept="image/*"
+            accept={HEIC_FILE_ACCEPT}
             multiple
-            disabled={disabled}
-            className="block w-full max-w-xs text-sm text-text-primary file:mr-3 file:border file:border-border-strong file:bg-surface-bg file:px-3 file:py-2 file:text-sm"
+            disabled={busy}
+            className="sr-only"
             onChange={(event) => {
-              addFiles(filesFromList(event.target.files));
+              void addFiles(filesFromList(event.target.files));
               event.target.value = '';
             }}
           />
-        </div>
-        <div className="flex items-center gap-2 min-h-[44px]">
           <button
             type="button"
             className="btn btn-secondary min-h-[44px]"
-            disabled={disabled || bounds.page <= 0}
-            onClick={() => setPage(bounds.page - 1)}
+            disabled={busy}
+            onClick={() => void copyCollage()}
           >
-            Prev
+            Copy collage
           </button>
-          <span className="font-mono text-sm tabular-nums">
-            {bounds.page + 1} / {bounds.totalPages}
-          </span>
           <button
             type="button"
             className="btn btn-secondary min-h-[44px]"
-            disabled={disabled || bounds.page >= bounds.totalPages - 1}
-            onClick={() => setPage(bounds.page + 1)}
+            disabled={busy}
+            onClick={() => void copyPrompt()}
           >
-            Next
+            Copy prompt
+          </button>
+          <button
+            type="button"
+            className="btn btn-secondary min-h-[44px]"
+            disabled={busy || totalCards === 0}
+            onClick={() => void pasteNamesFromClipboard()}
+          >
+            Paste names from clipboard
           </button>
         </div>
-        <label className="text-xs text-text-secondary uppercase tracking-wide" htmlFor={pageSizeId}>
-          Per page
-          <input
-            id={pageSizeId}
-            type="number"
-            min={1}
-            max={100}
-            value={pageSize}
-            disabled={disabled}
-            onChange={(event) => {
-              setPageSize(clampPageSize(Number(event.target.value)));
-              setPage(0);
-            }}
-            className={`${fieldClass} mt-1 w-20`}
-          />
-        </label>
-        <label className="text-xs text-text-secondary uppercase tracking-wide" htmlFor={colsId}>
-          Columns
-          <input
-            id={colsId}
-            type="number"
-            min={1}
-            max={12}
-            value={cols}
-            disabled={disabled}
-            onChange={(event) => setCols(clampCols(Number(event.target.value)))}
-            className={`${fieldClass} mt-1 w-20`}
-          />
-        </label>
-        <label className="flex items-center gap-2 text-sm min-h-[44px]">
-          <input
-            type="checkbox"
-            checked={frontOnly}
-            disabled={disabled}
-            onChange={(event) => setFrontOnly(event.target.checked)}
-          />
-          Fronts only
-        </label>
-        <label className="flex items-center gap-2 text-sm min-h-[44px]">
-          <input
-            type="checkbox"
-            checked={fitScreen}
-            disabled={disabled}
-            onChange={(event) => setFitScreen(event.target.checked)}
-          />
-          Fit screen
-        </label>
-      </div>
-
-      <div className="flex flex-wrap items-end gap-2">
-        <label className="min-w-[16rem] flex-1 text-xs text-text-secondary uppercase tracking-wide" htmlFor={promptId}>
-          Gemini prompt
-          <input
-            id={promptId}
-            type="text"
-            value={prompt}
-            disabled={disabled}
-            onChange={(event) => setPrompt(event.target.value)}
-            className={`${fieldClass} mt-1`}
-          />
-        </label>
-        <button type="button" className="btn btn-secondary min-h-[44px]" disabled={disabled} onClick={() => void copyPrompt()}>
-          Copy prompt
-        </button>
-        <button type="button" className="btn btn-secondary min-h-[44px]" disabled={disabled} onClick={() => void copyCollage()}>
-          Copy this page collage
-        </button>
-      </div>
-
-      <p className="text-sm text-text-muted">
-        Order is card 1 front, card 1 back, card 2 front, card 2 back. Drag a tile to fix order. Copy the collage into Chrome Ask Gemini, then paste names.
-      </p>
-      {hasOddLeftover(slots) && (
-        <p className="text-sm text-accent-danger" role="alert">
-          Photo count is odd. Add the missing back, or delete the leftover photo.
+        {!driveReady && (
+          <p id={driveHintId} className={helperClass}>
+            Paste a Drive folder link first.
+          </p>
+        )}
+        <p className={helperClass}>
+          Order is front, back, front, back. Public Drive folders only. Shortcut: Alt+C copies the collage.
         </p>
-      )}
 
-      <div
-        className={`grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,22rem)] ${fit ? 'lg:h-[min(42rem,calc(100dvh-18rem))]' : ''}`}
-      >
-        <div
-          className={`min-h-[12rem] border border-dashed p-2 ${dragOver ? 'border-accent-link bg-surface-raised' : 'border-border-default'} ${fit ? 'overflow-hidden' : 'overflow-y-auto'}`}
-          onDragOver={(event) => {
-            event.preventDefault();
-            if (!disabled) setDragOver(true);
-          }}
-          onDragLeave={() => setDragOver(false)}
-          onDrop={onDropFiles}
-        >
-          {visible.length === 0 ? (
-            <p className="p-6 text-sm text-text-muted">Drop photos here, or use the file picker. First photo is card 1 front.</p>
-          ) : (
-            <div
-              ref={gridRef}
-              className="grid gap-2 w-full"
-              style={{
-                gridTemplateColumns: `repeat(${colCount}, minmax(0, 1fr))`,
-                gridTemplateRows: fit ? `repeat(${Math.max(2, rows)}, minmax(0, 1fr))` : undefined,
-                height: fit ? '100%' : undefined,
-              }}
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-2 min-h-[44px]">
+            <button
+              type="button"
+              className="btn btn-secondary min-h-[44px]"
+              disabled={busy || bounds.page <= 0}
+              onClick={() => setPage(bounds.page - 1)}
             >
-              {visible.map(({ slot, cardNumber, isFront }) => {
-                const label = frontOnly ? `#${cardNumber}` : `#${cardNumber}${isFront ? 'F' : 'B'}`;
-                return (
-                  <div
-                    key={slot.id}
-                    data-slot-id={slot.id}
-                    data-card={cardNumber}
-                    draggable={!disabled}
-                    onDragStart={(event) => onSlotDragStart(event, slot.id)}
-                    onDragOver={(event) => event.preventDefault()}
-                    onDrop={(event) => onSlotDrop(event, slot.id)}
-                    className={`relative flex min-h-0 flex-col gap-1 border p-1 ${isFront ? 'border-border-default bg-surface-bg' : 'border-dashed border-border-default bg-surface-raised'} ${disabled ? '' : 'cursor-grab'}`}
-                  >
-                    <div className={`relative flex items-center justify-center overflow-hidden bg-surface-raised ${fit ? 'min-h-0 flex-1' : 'h-40'}`}>
-                      <span className="absolute left-1 top-1 z-10 bg-text-primary px-1.5 py-0.5 font-mono text-xs font-bold text-accent-brand">
-                        {label}
-                      </span>
-                      <div className="absolute right-1 top-1 z-10 flex gap-1">
-                        {!frontOnly && (
-                          <button
-                            type="button"
-                            className="bg-surface-bg px-1.5 text-xs min-h-[28px] border border-border-default"
-                            disabled={disabled}
-                            onClick={() =>
-                              onSlotsChange(
-                                insertBlankAfter(slots, slot.id, {
-                                  id: crypto.randomUUID(),
-                                  file: null,
-                                  previewUrl: null,
-                                }),
-                              )
-                            }
-                          >
-                            + blank
-                          </button>
+              Prev
+            </button>
+            <span className="font-mono text-sm tabular-nums">
+              {bounds.page + 1} / {bounds.totalPages}
+            </span>
+            <button
+              type="button"
+              className="btn btn-secondary min-h-[44px]"
+              disabled={busy || bounds.page >= bounds.totalPages - 1}
+              onClick={() => setPage(bounds.page + 1)}
+            >
+              Next
+            </button>
+          </div>
+          <button
+            type="button"
+            className="btn btn-secondary btn-intake-toggle min-h-[44px]"
+            aria-pressed={frontOnly}
+            disabled={busy}
+            onClick={() => setFrontOnly((value) => !value)}
+          >
+            {frontOnly ? <SelectedMark /> : null}
+            Fronts only
+          </button>
+          <button
+            type="button"
+            className={`btn min-h-[44px] ${settingsOpen ? 'border-text-primary bg-surface-raised text-text-primary' : 'btn-secondary'}`}
+            aria-expanded={settingsOpen}
+            aria-controls={settingsId}
+            disabled={busy}
+            onClick={() => setSettingsOpen((value) => !value)}
+          >
+            Display & prompt settings
+          </button>
+        </div>
+        {settingsOpen && (
+          <div id={settingsId} className="flex flex-wrap items-end gap-3 border border-border-default bg-surface-bg p-3">
+            <label className={labelClass} htmlFor={pageSizeId}>
+              Per page
+              <input
+                id={pageSizeId}
+                type="number"
+                min={1}
+                max={100}
+                value={pageSize}
+                disabled={disabled}
+                onChange={(event) => {
+                  setPageSize(clampPageSize(Number(event.target.value)));
+                  setPage(0);
+                }}
+                className={`${fieldClass} mt-1 w-20`}
+              />
+            </label>
+            <label className={labelClass} htmlFor={colsId}>
+              Columns
+              <input
+                id={colsId}
+                type="number"
+                min={1}
+                max={12}
+                value={cols}
+                disabled={disabled}
+                onChange={(event) => setCols(clampCols(Number(event.target.value)))}
+                className={`${fieldClass} mt-1 w-20`}
+              />
+            </label>
+            <button
+              type="button"
+              className={`btn min-h-[44px] ${fitScreen ? 'border-text-primary bg-surface-raised text-text-primary' : 'btn-secondary'}`}
+              aria-pressed={fitScreen}
+              disabled={disabled}
+              onClick={() => setFitScreen((value) => !value)}
+            >
+              Fit screen
+            </button>
+            <label className={`${labelClass} min-w-[16rem] flex-1`} htmlFor={promptId}>
+              Gemini prompt
+              <input
+                id={promptId}
+                type="text"
+                value={prompt}
+                disabled={disabled}
+                onChange={(event) => setPrompt(event.target.value)}
+                className={`${fieldClass} mt-1`}
+              />
+            </label>
+          </div>
+        )}
+
+        {hasOddLeftover(slots) && (
+          <p className="text-sm text-accent-danger" role="alert">
+            Photo count is odd. Add the missing back, or delete the leftover photo.
+          </p>
+        )}
+        {frontOnly && totalCards > 0 && (
+          <p className={helperClass}>Backs hidden. Photo badges keep F so staff can see fronts only.</p>
+        )}
+
+        <div
+          id="intake-step-names"
+          className="grid scroll-mt-24 items-start gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,20rem)]"
+        >
+          <div
+            className={`border border-dashed p-2 ${visible.length === 0 ? 'min-h-[12rem]' : ''} ${dragOver ? 'border-accent-link bg-surface-raised' : 'border-border-default'}`}
+            onDragOver={(event) => {
+              event.preventDefault();
+              if (!disabled) setDragOver(true);
+            }}
+            onDragLeave={() => setDragOver(false)}
+            onDrop={onDropFiles}
+          >
+            {visible.length === 0 ? (
+              <p className="p-6 text-sm text-text-secondary">
+                Drop photos here, import a Drive folder, or upload photos. First photo is card 1 front.
+              </p>
+            ) : (
+              <div
+                ref={gridRef}
+                className="grid items-start gap-2 w-full"
+                style={{
+                  gridTemplateColumns: `repeat(${colCount}, minmax(0, 1fr))`,
+                }}
+              >
+                {visible.map(({ slot, cardNumber, isFront }) => {
+                  const label = `#${cardNumber}${isFront ? 'F' : 'B'}`;
+                  const name = names[cardNumber] || '';
+                  const unnamed = isFront && !name.trim();
+                  const duplicate = isFront && dupes.has(cardNumber);
+                  return (
+                    <div
+                      key={slot.id}
+                      data-slot-id={slot.id}
+                      data-card={cardNumber}
+                      draggable={!disabled}
+                      onDragStart={(event) => onSlotDragStart(event, slot.id)}
+                      onDragOver={(event) => event.preventDefault()}
+                      onDrop={(event) => onSlotDrop(event, slot.id)}
+                      className={`group relative flex min-h-0 flex-col gap-1 border p-1 ${isFront ? 'border-border-default bg-surface-bg' : 'border-dashed border-border-default bg-surface-raised'} ${disabled ? '' : 'cursor-grab'}`}
+                    >
+                      <div className={`relative flex items-center justify-center overflow-hidden bg-surface-raised ${fit ? 'h-32' : 'h-40'}`}>
+                        <span className="absolute left-1 top-1 z-10 bg-[#111111] px-1.5 py-0.5 font-mono text-xs font-bold text-[#F4F1EA]">
+                          {label}
+                        </span>
+                        {slot.previewUrl ? (
+                          // Blob preview of a photo just picked. next/image cannot load blob: URLs.
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={slot.previewUrl}
+                            alt={isFront ? `Card ${cardNumber} front raw photo` : `Card ${cardNumber} back raw photo`}
+                            className="h-full w-full object-contain"
+                            draggable={false}
+                          />
+                        ) : (
+                          <span className="text-[12px] text-text-secondary">Empty slot</span>
                         )}
+                      </div>
+                      <div className="intake-photo-actions flex flex-wrap items-center gap-1">
                         <button
                           type="button"
-                          className="bg-surface-bg px-1.5 text-xs min-h-[28px] border border-border-default text-accent-danger"
+                          className="min-h-[32px] min-w-[32px] border border-border-strong bg-surface-bg px-2 text-[12px] text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-link"
+                          disabled={disabled}
+                          onClick={() =>
+                            onSlotsChange(
+                              insertBlankAfter(slots, slot.id, {
+                                id: crypto.randomUUID(),
+                                file: null,
+                                previewUrl: null,
+                              }),
+                            )
+                          }
+                        >
+                          Insert blank after
+                        </button>
+                        <button
+                          type="button"
+                          className="min-h-[32px] min-w-[32px] border border-border-strong bg-surface-bg px-2 text-[12px] text-accent-danger focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-link"
                           disabled={disabled}
                           aria-label={`Delete ${label}`}
                           onClick={() => {
+                            if (!confirmDelete(label, cardNumber)) return;
                             const result = deleteSlotById(slots, names, slot.id, frontOnly);
                             applyBulk(result.slots, result.names, result.released);
                           }}
@@ -469,94 +759,99 @@ export default function IntakeBulkPhotos({
                           Delete
                         </button>
                       </div>
-                      {slot.previewUrl ? (
-                        // Blob preview of a photo just picked. next/image cannot load blob: URLs.
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={slot.previewUrl}
-                          alt={isFront ? `Card ${cardNumber} front raw photo` : `Card ${cardNumber} back raw photo`}
-                          className="h-full w-full object-contain"
-                          draggable={false}
-                        />
-                      ) : (
-                        <span className="text-xs text-text-muted">Empty slot</span>
+                      {isFront && (
+                        <>
+                          <p className={`text-[12px] ${unnamed && namesInvalid ? 'text-accent-danger' : 'text-text-secondary'}`}>
+                            {unnamed ? 'Unnamed' : duplicate ? 'Duplicate name' : 'Named'}
+                          </p>
+                          <AutoGrowName
+                            cardNumber={cardNumber}
+                            value={name}
+                            disabled={disabled}
+                            unnamed={unnamed && namesInvalid}
+                            duplicate={duplicate}
+                            onChange={(value) => onNamesChange(setCardName(names, cardNumber, value))}
+                          />
+                        </>
                       )}
                     </div>
-                    {isFront && (
-                      <input
-                        type="text"
-                        value={names[cardNumber] || ''}
-                        disabled={disabled}
-                        placeholder="PSA name"
-                        aria-label={`Card ${cardNumber} name`}
-                        onChange={(event) => onNamesChange(setCardName(names, cardNumber, event.target.value))}
-                        className="w-full border border-border-default bg-surface-bg px-1.5 py-1 text-xs min-h-[32px]"
-                      />
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
-
-        <div className="flex min-h-[16rem] flex-col gap-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex gap-1">
-              <button
-                type="button"
-                className={`btn min-h-[44px] ${scope === 'page' ? 'btn-primary' : 'btn-secondary'}`}
-                onClick={() => setScope('page')}
-              >
-                This page{totalCards ? ` (#${bounds.startCard}–${bounds.endCard})` : ''}
-              </button>
-              <button
-                type="button"
-                className={`btn min-h-[44px] ${scope === 'all' ? 'btn-primary' : 'btn-secondary'}`}
-                onClick={() => setScope('all')}
-              >
-                All
-              </button>
-            </div>
-            <p className="text-sm font-semibold tabular-nums">
-              Named {filled} / {totalCards}
-            </p>
+                  );
+                })}
+              </div>
+            )}
           </div>
-          <label htmlFor={pasteId} className="sr-only">
-            Paste PSA card names
-          </label>
-          <textarea
-            id={pasteId}
-            value={pasteText}
-            disabled={disabled || totalCards === 0}
-            placeholder={
-              totalCards
-                ? scope === 'page'
-                  ? `Paste ${Math.max(0, bounds.endCard - bounds.startCard + 1)} names for this page`
-                  : `Paste ${totalCards} names`
-                : 'Upload photos first'
-            }
-            onChange={(event) => {
-              onNamesChange(applyPasteNames(names, parsePsaPaste(event.target.value), rangeStart, rangeEnd));
-            }}
-            className="min-h-[12rem] flex-1 resize-none border border-border-strong bg-surface-bg p-3 font-mono text-sm leading-relaxed"
-          />
-          <button
-            type="button"
-            className="btn btn-secondary min-h-[44px]"
-            disabled={disabled || totalCards === 0}
-            onClick={() => onNamesChange(clearNamesInRange(names, rangeStart, rangeEnd))}
-          >
-            Clear names
-          </button>
-        </div>
-      </div>
 
-      {status && (
-        <p role="status" aria-live="polite" className="text-sm text-text-secondary">
-          {status}
-        </p>
-      )}
-    </section>
-  );
-}
+          <div id="intake-step-verify" className="flex scroll-mt-24 flex-col gap-2">
+            {blockingReason ? (
+              <p id={namesReasonId} className="text-sm text-text-primary" role="status">
+                {blockingReason}
+              </p>
+            ) : null}
+            <div className="flex flex-wrap items-center justify-between gap-2 min-h-[44px]">
+              <div className="flex gap-1">
+                <button
+                  type="button"
+                  className={`btn min-h-[44px] ${scope === 'page' ? 'border-text-primary bg-surface-raised text-text-primary' : 'btn-secondary'}`}
+                  onClick={() => setScope('page')}
+                >
+                  This page{totalCards ? ` (#${bounds.startCard}–${bounds.endCard})` : ''}
+                </button>
+                <button
+                  type="button"
+                  className={`btn min-h-[44px] ${scope === 'all' ? 'border-text-primary bg-surface-raised text-text-primary' : 'btn-secondary'}`}
+                  onClick={() => setScope('all')}
+                >
+                  All
+                </button>
+              </div>
+              <p className="text-sm font-semibold tabular-nums text-text-primary">
+                Named {filled} / {totalCards}
+              </p>
+            </div>
+            <label htmlFor={pasteId} className={labelClass}>
+              or paste names manually
+            </label>
+            <textarea
+              ref={pasteRef}
+              id={pasteId}
+              value={pasteText}
+              disabled={disabled || totalCards === 0}
+              placeholder={
+                totalCards
+                  ? scope === 'page'
+                    ? `Paste ${Math.max(0, bounds.endCard - bounds.startCard + 1)} names for this page`
+                    : `Paste ${totalCards} names`
+                  : 'Upload photos first'
+              }
+              onChange={(event) => {
+                onNamesChange(applyPasteNames(names, parsePsaPaste(event.target.value), rangeStart, rangeEnd));
+              }}
+              onPaste={() => showToast('Names pasted.')}
+              className="min-h-[8rem] resize-y border border-border-strong bg-surface-bg p-3 font-mono text-sm leading-relaxed text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-link"
+            />
+            <button
+              type="button"
+              className="btn btn-secondary min-h-[44px]"
+              disabled={disabled || totalCards === 0}
+              onClick={() => {
+                if (!window.confirm('Clear names for this range?')) return;
+                onNamesChange(clearNamesInRange(names, rangeStart, rangeEnd));
+                showToast('Names cleared.');
+              }}
+            >
+              Clear names
+            </button>
+          </div>
+        </div>
+
+        {toast && (
+          <p role="status" aria-live="polite" className="text-[12px] text-text-secondary">
+            {toast.time} · {toast.message}
+          </p>
+        )}
+      </section>
+    );
+  },
+);
+
+export default IntakeBulkPhotos;

@@ -1,18 +1,25 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
+import { isAdminOpsPath } from '@/lib/admin-path';
 
 export function ScrollProgressBar() {
+  const pathname = usePathname();
   const [progress, setProgress] = useState(0);
+  const hideOnAdmin = isAdminOpsPath(pathname);
 
   useEffect(() => {
+    if (hideOnAdmin) return;
     const handleScroll = () => {
       const total = document.documentElement.scrollHeight - window.innerHeight;
       setProgress(total > 0 ? (window.scrollY / total) * 100 : 0);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [hideOnAdmin]);
+
+  if (hideOnAdmin) return null;
 
   return (
     <div

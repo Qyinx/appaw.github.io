@@ -520,7 +520,7 @@ export default function GradingBatchDetailClient({ referenceCode }: Props) {
         </Link>
         <h2 className="text-xl font-semibold mt-2 font-mono">{batch.referenceCode}</h2>
         <p className="text-sm text-text-muted mt-1">
-          {completedStepLabel(batch.completedStepIndex)} · {orderCount} orders · {cardCount} cards
+          {`${completedStepLabel(batch.completedStepIndex)} · ${orderCount} orders · ${cardCount} cards`}
         </p>
       </div>
 

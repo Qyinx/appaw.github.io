@@ -39,3 +39,15 @@ export function phonesMatch(a: string, b: string): boolean {
   if (!na || !nb) return false;
   return na === nb;
 }
+
+/** Display HK numbers as +852 9285 1189. Leave other values unchanged. */
+export function formatPhoneDisplay(input: string): string {
+  const normalized = normalizePhone(input);
+  if (!normalized) return input;
+  const digits = normalized.replace(/\D/g, '');
+  if (digits.startsWith('852') && digits.length === 11) {
+    const local = digits.slice(3);
+    return `+852 ${local.slice(0, 4)} ${local.slice(4)}`;
+  }
+  return normalized;
+}

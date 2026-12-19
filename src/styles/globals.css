@@ -119,6 +119,44 @@
   --atmosphere-secondary-bg-opacity: 0;
 }
 
+html.admin-ops {
+  --site-header-height: 0px;
+}
+
+html.admin-ops input[type='checkbox'],
+html.admin-ops input[type='radio'] {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.intake-photo-actions {
+  opacity: 1;
+}
+
+.intake-save-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+}
+
+.intake-save-bar .btn-primary:disabled,
+.intake-save-bar .btn-primary[aria-disabled='true'],
+.intake-save-bar .btn-primary[aria-disabled='true']:hover {
+  opacity: 1;
+  background: transparent;
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+  cursor: not-allowed;
+}
+
+.btn.btn-intake-toggle[aria-pressed='true'],
+.btn.btn-intake-toggle[aria-pressed='true']:hover:not(:disabled) {
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--surface-bg);
+}
+
 .dark {
   color-scheme: dark;
 

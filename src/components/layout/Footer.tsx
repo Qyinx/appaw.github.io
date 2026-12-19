@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import LocalLink from '@/components/LocalLink';
 import { useLanguage } from '@/context/LanguageContext';
+import { isAdminOpsPath } from '@/lib/admin-path';
 import { COMPANY } from '@/lib/company';
 import { getImagePath } from '@/lib/utils';
 
@@ -14,7 +15,7 @@ export default function Footer() {
   const { t } = useLanguage();
   const year = new Date().getFullYear();
 
-  if (pathname?.startsWith(CHROMELESS_PREFIX)) {
+  if (pathname?.startsWith(CHROMELESS_PREFIX) || isAdminOpsPath(pathname)) {
     return null;
   }
 
@@ -60,7 +61,7 @@ export default function Footer() {
 
         <div className="site-footer__legal">
           <p className="site-footer__legal-meta">
-            <span translate="no">© {year} {COMPANY.brandName}</span>
+            <span translate="no">{`© ${year} ${COMPANY.brandName}`}</span>
             <span className="site-footer__sep" aria-hidden="true">
               ·
             </span>

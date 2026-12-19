@@ -15,35 +15,49 @@ import { parseServicePlanLabel } from '@/lib/grading/admin-types';
 import { sortBatchesByStage } from '@/lib/grading/admin-utils';
 import { isValidBatchReferenceCode } from '@/lib/grading/batch-reference-code';
 import { formatHkd } from '@/lib/grading/admin-format';
-import { getPsaDefaultTotalCost } from '@/lib/grading/psa-pricing';
+import { getPsaFeeForCardCount, getPsaPricingRows } from '@/lib/grading/psa-pricing';
+import { formatPhoneDisplay } from '@/lib/grading/phone';
+import { GRADING_SERVICE_PLAN_LABELS } from '@/lib/grading/reference-code';
 import { compressImage, orientCardPhotoPortrait } from '@/lib/compress-image';
 import BatchReferencePicker from '../components/BatchReferencePicker';
 import { useOpsMe } from '../components/OpsMeContext';
 import { filterIntakeItemDraft, opsCapabilities } from '@/lib/grading/ops-capabilities';
 import {
-  bulkSaveIssue,
   cardCountFromSlots,
   cardsReadyForSave,
+  filledNameCount,
   type IntakeNameMap,
   type IntakePhotoSlot,
 } from '@/lib/grading/intake-bulk';
+import {
+  clearIntakeDraft,
+  draftHasContent,
+  photosFromSlots,
+  readIntakeDraft,
+  slotsFromDraftPhotos,
+  writeIntakeDraft,
+} from '@/lib/grading/intake-draft';
+import {
+  currentIntakeStep,
+  formatDraftClock,
+  INTAKE_STEPS,
+  intakeMissingReason,
+  phoneFormatIssue,
+} from '@/lib/grading/intake-workflow';
 import IntakeBulkPhotos from './IntakeBulkPhotos';
 
 const CUSTOMER_SEARCH_DEBOUNCE_MS = 350;
+const DRAFT_SAVE_DEBOUNCE_MS = 700;
 
 const fieldClass =
   'w-full border border-border-strong bg-surface-bg px-3 py-2.5 text-sm min-h-[44px] text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-link';
 
-const labelClass = 'text-xs text-text-secondary uppercase tracking-wide block mb-1';
+const labelClass = 'mb-1 block text-[12px] font-medium text-text-primary';
+const helperClass = 'mt-1 text-[12px] leading-snug text-text-secondary';
 
 /** Stored raw photo size. */
 const STORE_PHOTO_MAX_PX = 1600;
 const STORE_PHOTO_QUALITY = 0.8;
-
-function defaultTotalForBatch(batchReferenceCode: string): number | null {
-  const plan = parseServicePlanLabel(batchReferenceCode);
-  return plan === '—' ? null : getPsaDefaultTotalCost(plan);
-}
 
 function releaseSlots(slots: IntakePhotoSlot[]) {
   for (const slot of slots) {
@@ -69,34 +83,60 @@ export default function GradingIntakeClient() {
   const [selectedCustomerId, setSelectedCustomerId] = useState<string | null>(null);
   const [slots, setSlots] = useState<IntakePhotoSlot[]>([]);
   const [names, setNames] = useState<IntakeNameMap>({});
+  const [isPaid, setIsPaid] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+  const [draftReady, setDraftReady] = useState(false);
+  const [draftSavedAt, setDraftSavedAt] = useState<number | null>(null);
+  const [savedClean, setSavedClean] = useState(false);
+  const [saveAttempted, setSaveAttempted] = useState(false);
+  const [photosResetKey, setPhotosResetKey] = useState(0);
 
   const phoneRef = useRef<HTMLInputElement>(null);
   const batchWasValidRef = useRef(isValidBatchReferenceCode(batchFromQuery));
   const appliedPhoneRef = useRef<string | null>(null);
   const slotsRef = useRef(slots);
+  const skipDraftRef = useRef(false);
+  const draftWriteGenRef = useRef(0);
 
   const customerNameId = useId();
   const phoneId = useId();
+  const phoneHintId = useId();
+  const batchErrorId = useId();
+  const nameErrorId = useId();
+  const phoneErrorId = useId();
+  const paymentLabelId = useId();
 
-  const planDefaultTotal = useMemo(
-    () => defaultTotalForBatch(batchReferenceCode),
-    [batchReferenceCode],
-  );
-
+  const plan = parseServicePlanLabel(batchReferenceCode);
   const cardCount = cardCountFromSlots(slots);
-  const photoIssue = bulkSaveIssue(slots, names);
-
-  const missingReason = useMemo(() => {
-    if (!batchReferenceCode.trim()) return 'Choose a batch.';
-    if (!isValidBatchReferenceCode(batchReferenceCode)) return 'Enter a valid batch reference.';
-    if (!customerName.trim()) return 'Enter the customer name.';
-    if (!phoneNumber.trim()) return 'Enter the phone number.';
-    if (photoIssue) return photoIssue;
-    return '';
-  }, [batchReferenceCode, customerName, phoneNumber, photoIssue]);
+  const perCardFee =
+    plan === '—' ? null : getPsaFeeForCardCount(plan, Math.max(cardCount, 1));
+  const pricingRow = plan === '—' ? null : getPsaPricingRows().find((row) => row.plan === plan) ?? null;
+  const feeStartsFrom = Boolean(pricingRow?.feeStartsFrom);
+  const totalSum = perCardFee != null ? perCardFee * cardCount : null;
+  const missing = intakeMissingReason({
+    batchReferenceCode,
+    customerName,
+    phoneNumber,
+    slots,
+    names,
+  });
+  const step = currentIntakeStep({
+    batchReferenceCode,
+    customerName,
+    phoneNumber,
+    slots,
+    names,
+  });
+  const dirty =
+    !savedClean &&
+    (Boolean(customerName.trim()) ||
+      Boolean(phoneNumber.trim()) ||
+      slots.length > 0 ||
+      Object.values(names).some((name) => name.trim()) ||
+      (Boolean(batchReferenceCode.trim()) && batchReferenceCode !== batchFromQuery) ||
+      isPaid);
 
   useEffect(() => {
     let cancelled = false;
@@ -114,6 +154,31 @@ export default function GradingIntakeClient() {
       cancelled = true;
     };
   }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    void readIntakeDraft()
+      .then((draft) => {
+        if (cancelled || !draft || !draftHasContent(draft)) return;
+        skipDraftRef.current = true;
+        setBatchReferenceCode(draft.batchReferenceCode || batchFromQuery);
+        setCustomerName(draft.customerName);
+        setPhoneNumber(formatPhoneDisplay(draft.phoneNumber));
+        setIsPaid(draft.isPaid);
+        setNames(draft.names);
+        setSlots(slotsFromDraftPhotos(draft.photos));
+        setDraftSavedAt(draft.savedAt);
+      })
+      .catch(() => {
+        /* Draft restore is best-effort. */
+      })
+      .finally(() => {
+        if (!cancelled) setDraftReady(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [batchFromQuery]);
 
   useEffect(() => {
     if (!isValidBatchReferenceCode(batchFromQuery)) return;
@@ -138,6 +203,81 @@ export default function GradingIntakeClient() {
     },
     [],
   );
+
+  useEffect(() => {
+    if (!draftReady) return;
+    if (skipDraftRef.current) {
+      skipDraftRef.current = false;
+      return;
+    }
+    if (savedClean) return;
+    const handle = window.setTimeout(() => {
+      const gen = draftWriteGenRef.current;
+      void (async () => {
+        const photos = await photosFromSlots(slots);
+        if (gen !== draftWriteGenRef.current) return;
+        const record = {
+          savedAt: Date.now(),
+          batchReferenceCode,
+          customerName,
+          phoneNumber,
+          isPaid,
+          names,
+          photos,
+        };
+        if (!draftHasContent(record)) {
+          await clearIntakeDraft();
+          if (gen !== draftWriteGenRef.current) return;
+          setDraftSavedAt(null);
+          return;
+        }
+        await writeIntakeDraft(record);
+        if (gen !== draftWriteGenRef.current) {
+          await clearIntakeDraft();
+          return;
+        }
+        setDraftSavedAt(record.savedAt);
+      })().catch(() => {
+        /* Keep working if IndexedDB is blocked. */
+      });
+    }, DRAFT_SAVE_DEBOUNCE_MS);
+    return () => window.clearTimeout(handle);
+  }, [
+    batchReferenceCode,
+    customerName,
+    phoneNumber,
+    isPaid,
+    names,
+    slots,
+    draftReady,
+    savedClean,
+  ]);
+
+  useEffect(() => {
+    if (!dirty) return;
+    const onBeforeUnload = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = '';
+    };
+    const onClick = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const link = target.closest('a');
+      if (!link || link.target === '_blank' || event.defaultPrevented) return;
+      const href = link.getAttribute('href');
+      if (!href || href.startsWith('#')) return;
+      if (!window.confirm('Leave this intake? A local draft stays on this device.')) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    };
+    window.addEventListener('beforeunload', onBeforeUnload);
+    document.addEventListener('click', onClick, true);
+    return () => {
+      window.removeEventListener('beforeunload', onBeforeUnload);
+      document.removeEventListener('click', onClick, true);
+    };
+  }, [dirty]);
 
   const runCustomerSearch = useCallback(async (query: string) => {
     const trimmed = query.trim();
@@ -179,17 +319,30 @@ export default function GradingIntakeClient() {
     return () => window.clearTimeout(handle);
   }, [phoneNumber, runCustomerSearch]);
 
+  useEffect(() => {
+    const formatted = formatPhoneDisplay(phoneNumber);
+    if (!phoneNumber.trim() || formatted === phoneNumber) return;
+    const handle = window.setTimeout(() => {
+      setPhoneNumber((current) => formatPhoneDisplay(current));
+    }, 400);
+    return () => window.clearTimeout(handle);
+  }, [phoneNumber]);
+
   const applyCustomer = (customer: AdminGradingCustomer) => {
-    appliedPhoneRef.current = customer.phoneNumber;
+    const formatted = formatPhoneDisplay(customer.phoneNumber);
+    appliedPhoneRef.current = formatted;
     setCustomerName(customer.customerName);
-    setPhoneNumber(customer.phoneNumber);
+    setPhoneNumber(formatted);
     setSelectedCustomerId(customer.id);
     setCustomerMatches([]);
     setCustomerSearchError('');
   };
 
   const save = async () => {
-    if (missingReason || loading) return;
+    if (missing.reason || loading) {
+      setSaveAttempted(true);
+      return;
+    }
 
     const cards = cardsReadyForSave(slots, names);
     if (cards.length === 0) return;
@@ -208,9 +361,9 @@ export default function GradingIntakeClient() {
               cardName: card.cardName,
               certNumber: null,
               grade: null,
-              isPaid: false,
-              totalCost: planDefaultTotal,
-              receivedCost: null,
+              isPaid,
+              totalCost: perCardFee,
+              receivedCost: isPaid ? perCardFee : null,
               psaUpgraded: false,
             },
             caps,
@@ -254,6 +407,13 @@ export default function GradingIntakeClient() {
       setPhoneNumber('');
       setCustomerMatches([]);
       setSelectedCustomerId(null);
+      setIsPaid(false);
+      setSavedClean(true);
+      setSaveAttempted(false);
+      draftWriteGenRef.current += 1;
+      skipDraftRef.current = true;
+      await clearIntakeDraft();
+      setDraftSavedAt(null);
       setTimeout(() => router.push('/admin/psa-grading'), photoFailures.length > 0 ? 2500 : 700);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -261,6 +421,42 @@ export default function GradingIntakeClient() {
       setLoading(false);
     }
   };
+
+  const discardDraft = async () => {
+    if (loading) return;
+    if (!window.confirm('Discard this draft? Photos and names on this device will be removed.')) {
+      return;
+    }
+    draftWriteGenRef.current += 1;
+    skipDraftRef.current = true;
+    releaseSlots(slots);
+    setSlots([]);
+    setNames({});
+    setCustomerName('');
+    setPhoneNumber('');
+    setCustomerMatches([]);
+    setCustomerSearchError('');
+    setCustomerSearchAttempted(false);
+    setSelectedCustomerId(null);
+    setIsPaid(false);
+    setBatchReferenceCode(batchFromQuery);
+    setSaveAttempted(false);
+    setError('');
+    setMessage('');
+    setDraftSavedAt(null);
+    setPhotosResetKey((key) => key + 1);
+    await clearIntakeDraft();
+  };
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 's') return;
+      event.preventDefault();
+      void save();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  });
 
   const onPhoneKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key !== 'Enter' || event.nativeEvent.isComposing) return;
@@ -270,22 +466,94 @@ export default function GradingIntakeClient() {
 
   const phoneDigits = phoneNumber.replace(/\D/g, '').length;
   const showCustomerSearchHint = phoneDigits > 0 && phoneDigits < MIN_CUSTOMER_PHONE_SEARCH;
-  const totalSum = planDefaultTotal != null ? planDefaultTotal * cardCount : null;
+  const phoneIssue = phoneFormatIssue(phoneNumber);
+  const showBatchError = missing.field === 'batch';
+  const showNameError = missing.field === 'customerName';
+  const showPhoneError = missing.field === 'phoneNumber' || Boolean(phoneIssue && phoneNumber.trim());
+  const planLabel = plan === '—' ? null : GRADING_SERVICE_PLAN_LABELS[plan];
+  const namedCount = filledNameCount(names, cardCount);
+  const namesPartial = cardCount > 0 && namedCount > 0 && namedCount < cardCount;
+  const namesInvalid = (saveAttempted && missing.field === 'names') || namesPartial;
+  const photosInvalid = saveAttempted && missing.field === 'photos';
+  const saveBlocked = Boolean(missing.reason);
+
+  const scrollToStep = (stepId: number) => {
+    const targetId =
+      stepId === 1
+        ? 'intake-step-customer'
+        : stepId === 2
+          ? 'intake-step-photos'
+          : stepId === 3
+            ? 'intake-step-names'
+            : stepId === 4
+              ? 'intake-step-verify'
+              : 'intake-step-save';
+    document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
-    <div className="flex w-full min-w-0 flex-col gap-6">
-      <header>
+    <div className="flex w-full min-w-0 flex-col gap-3 pb-40">
+      <header className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-xl font-semibold text-text-primary">New intake</h2>
-        <p className="text-sm text-text-muted mt-2 max-w-[65ch]">
-          One customer, one batch. Upload raw photos as front, back, front, back. Copy a page collage into Gemini, paste the names, then save. Price and payment can wait.
-        </p>
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="text-[12px] text-text-secondary">
+            {draftSavedAt ? `Draft saved ${formatDraftClock(draftSavedAt)}` : 'Draft autosaves on this device.'}
+          </p>
+          {dirty || draftSavedAt ? (
+            <button
+              type="button"
+              className="btn btn-secondary min-h-[44px]"
+              disabled={loading}
+              onClick={() => void discardDraft()}
+            >
+              Discard draft
+            </button>
+          ) : null}
+        </div>
       </header>
 
-      <section className="panel w-full p-5 space-y-4" aria-label="Customer">
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="md:col-span-2">
+      <ol className="flex flex-wrap gap-2" aria-label="Intake steps">
+        {INTAKE_STEPS.map((item) => {
+          const current = item.id === step;
+          const done = item.id < step;
+          return (
+            <li key={item.id}>
+              <button
+                type="button"
+                aria-current={current ? 'step' : undefined}
+                onClick={() => scrollToStep(item.id)}
+                className={`inline-flex min-h-[32px] items-center gap-1 border px-2 py-1 text-[12px] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-link ${
+                  current
+                    ? 'border-text-primary bg-text-primary font-semibold text-surface-bg'
+                    : done
+                      ? 'border-border-default bg-transparent text-text-secondary'
+                      : 'border-border-default text-text-secondary'
+                }`}
+              >
+                {done ? (
+                  <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none">
+                    <path
+                      d="M3.5 8.5 6.5 11.5 12.5 4.5"
+                      stroke="currentColor"
+                      strokeWidth="1.75"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                ) : null}
+                {item.id} {item.label}
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+
+      <section id="intake-step-customer" className="panel w-full scroll-mt-24 p-3 space-y-2" aria-label="Customer">
+        <div className="grid gap-3 lg:grid-cols-[minmax(14rem,1.4fr)_minmax(10rem,1fr)_minmax(10rem,1fr)]">
+          <div>
             <label className={labelClass} htmlFor="intake-batch">
-              Reference ID in PSA Batches
+              Batch <span aria-hidden="true">*</span>
+              <span className="sr-only">required</span>
             </label>
             <BatchReferencePicker
               id="intake-batch"
@@ -294,16 +562,26 @@ export default function GradingIntakeClient() {
               onChange={setBatchReferenceCode}
               loading={batchesLoading}
               autoFocus={!batchFromQuery}
+              invalid={showBatchError}
+              describedBy={showBatchError ? batchErrorId : undefined}
             />
+            {showBatchError && (
+              <p id={batchErrorId} className="mt-1 text-[12px] text-accent-danger">
+                {missing.field === 'batch' ? missing.reason : 'Choose a batch.'}
+              </p>
+            )}
           </div>
           <div>
             <label className={labelClass} htmlFor={customerNameId}>
-              Customer name
+              Customer name <span aria-hidden="true">*</span>
+              <span className="sr-only">required</span>
             </label>
             <input
               id={customerNameId}
               value={customerName}
               disabled={loading}
+              aria-invalid={showNameError || undefined}
+              aria-describedby={showNameError ? nameErrorId : undefined}
               onChange={(e) => {
                 setCustomerName(e.target.value);
                 setSelectedCustomerId(null);
@@ -313,12 +591,18 @@ export default function GradingIntakeClient() {
                 e.preventDefault();
                 phoneRef.current?.focus();
               }}
-              className={fieldClass}
+              className={`${fieldClass} ${showNameError ? 'border-accent-danger' : ''}`}
             />
+            {showNameError && (
+              <p id={nameErrorId} className="mt-1 text-[12px] text-accent-danger">
+                Enter the customer name.
+              </p>
+            )}
           </div>
           <div>
             <label className={labelClass} htmlFor={phoneId}>
-              Phone number
+              Phone number <span aria-hidden="true">*</span>
+              <span className="sr-only">required</span>
             </label>
             <input
               ref={phoneRef}
@@ -328,27 +612,38 @@ export default function GradingIntakeClient() {
               autoComplete="tel"
               value={phoneNumber}
               disabled={loading}
+              aria-invalid={showPhoneError || undefined}
+              aria-describedby={`${phoneHintId}${showPhoneError ? ` ${phoneErrorId}` : ''}`}
               onChange={(e) => {
                 setPhoneNumber(e.target.value);
                 setSelectedCustomerId(null);
               }}
+              onBlur={() => {
+                if (!phoneNumber.trim()) return;
+                setPhoneNumber((current) => formatPhoneDisplay(current));
+              }}
               onKeyDown={onPhoneKeyDown}
-              placeholder="+852… or 92851189"
-              className={fieldClass}
+              className={`${fieldClass} ${showPhoneError ? 'border-accent-danger' : ''}`}
             />
+            <p id={phoneHintId} className={helperClass}>
+              Example: 9123 4567 or +852 9123 4567.
+            </p>
+            {showPhoneError && (
+              <p id={phoneErrorId} className="mt-1 text-[12px] text-accent-danger">
+                {phoneNumber.trim() ? phoneIssue : 'Enter the phone number.'}
+              </p>
+            )}
             {showCustomerSearchHint && (
-              <p className="text-xs text-text-muted mt-1">
+              <p className={helperClass}>
                 Enter at least {MIN_CUSTOMER_PHONE_SEARCH} digits to find an existing customer.
               </p>
             )}
-            {customerSearchLoading && (
-              <p className="text-xs text-text-muted mt-1">Searching…</p>
-            )}
+            {customerSearchLoading && <p className={helperClass}>Searching…</p>}
             {selectedCustomerId && (
-              <p className="text-xs text-accent-success mt-1">Existing customer selected.</p>
+              <p className="mt-1 text-[12px] text-accent-success">Existing customer selected.</p>
             )}
             {customerSearchError && (
-              <p className="text-xs text-accent-danger mt-1">{customerSearchError}</p>
+              <p className="mt-1 text-[12px] text-accent-danger">{customerSearchError}</p>
             )}
             {!customerSearchLoading &&
               customerSearchAttempted &&
@@ -356,14 +651,14 @@ export default function GradingIntakeClient() {
               customerMatches.length === 0 &&
               !customerSearchError &&
               !selectedCustomerId && (
-                <p className="text-xs text-text-muted mt-1">No existing customer for this phone.</p>
+                <p className={helperClass}>No existing customer for this phone.</p>
               )}
           </div>
         </div>
 
         {!customerSearchLoading && customerMatches.length > 0 && (
           <div className="border border-border-default bg-surface-bg">
-            <p className="text-xs text-text-secondary uppercase tracking-wide px-3 py-2 border-b border-border-default">
+            <p className="border-b border-border-default px-3 py-2 text-[12px] text-text-secondary">
               Matching customers ({customerMatches.length})
               {customerMatches.length === 1 ? ' — Enter to use' : ''}
             </p>
@@ -372,11 +667,11 @@ export default function GradingIntakeClient() {
                 <li key={customer.id}>
                   <button
                     type="button"
-                    className="w-full text-left px-3 py-2.5 hover:bg-surface-raised transition-colors flex flex-wrap items-center justify-between gap-2 min-h-[44px]"
+                    className="flex min-h-[44px] w-full flex-wrap items-center justify-between gap-2 px-3 py-2.5 text-left transition-colors hover:bg-surface-raised focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-link"
                     onClick={() => applyCustomer(customer)}
                   >
                     <span className="font-medium text-text-primary">{customer.customerName}</span>
-                    <span className="font-mono text-xs text-text-secondary">{customer.phoneNumber}</span>
+                    <span className="font-mono text-[12px] text-text-secondary">{customer.phoneNumber}</span>
                   </button>
                 </li>
               ))}
@@ -386,54 +681,130 @@ export default function GradingIntakeClient() {
       </section>
 
       <IntakeBulkPhotos
+        key={photosResetKey}
         slots={slots}
         names={names}
         disabled={loading}
+        namesInvalid={namesInvalid}
+        photosInvalid={photosInvalid}
+        blockingReason={missing.reason}
         onSlotsChange={setSlots}
         onNamesChange={setNames}
       />
 
-      <section className="panel p-5 space-y-3" aria-label="Save intake">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="text-base font-semibold text-text-primary">
-            Cards ({cardCount})
-          </h3>
-          {cardCount > 0 && totalSum != null && (
-            <p className="text-sm font-mono tabular-nums text-text-secondary">
-              Total {formatHkd(totalSum)} · unpaid · batch default
-            </p>
-          )}
+      <section id="intake-step-save" className="panel scroll-mt-24 p-3 space-y-2" aria-label="Price and payment">
+        <h3 className="text-sm font-semibold text-text-primary">Price</h3>
+        {planLabel && perCardFee != null ? (
+          <ul className="space-y-1 text-sm text-text-primary">
+            <li>
+              {planLabel} service {feeStartsFrom ? 'from ' : ''}
+              {formatHkd(perCardFee)} per card
+            </li>
+            <li>
+              {cardCount} {cardCount === 1 ? 'card' : 'cards'} × {formatHkd(perCardFee)} ={' '}
+              {formatHkd(totalSum ?? 0)}
+            </li>
+            <li className={helperClass}>
+              Estimate from the batch service level. Final fees can be edited on the order after save.
+            </li>
+          </ul>
+        ) : (
+          <p className="text-sm text-text-secondary">
+            Choose a batch to estimate the total. Pricing is set from the batch service level, then can be edited on the order.
+          </p>
+        )}
+        <div>
+          <p id={paymentLabelId} className={labelClass}>
+            Payment status
+          </p>
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-labelledby={paymentLabelId}>
+            <button
+              type="button"
+              className="btn btn-secondary btn-intake-toggle min-h-[44px]"
+              aria-pressed={!isPaid}
+              disabled={loading || !caps.canWritePayment}
+              onClick={() => setIsPaid(false)}
+            >
+              {!isPaid ? (
+                <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none">
+                  <path
+                    d="M3.5 8.5 6.5 11.5 12.5 4.5"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              ) : null}
+              Unpaid
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary btn-intake-toggle min-h-[44px]"
+              aria-pressed={isPaid}
+              disabled={loading || !caps.canWritePayment}
+              onClick={() => setIsPaid(true)}
+            >
+              {isPaid ? (
+                <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none">
+                  <path
+                    d="M3.5 8.5 6.5 11.5 12.5 4.5"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              ) : null}
+              Paid
+            </button>
+          </div>
         </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      </section>
+
+      <div className="intake-save-bar sticky-bottom-bar">
+        <div className="mx-auto flex w-full max-w-none flex-wrap items-center gap-x-4 gap-y-2 px-[var(--space-page-x)]">
+          <p className="text-sm font-semibold text-text-primary">
+            {cardCount} {cardCount === 1 ? 'card' : 'cards'}
+          </p>
+          <p className="font-mono text-sm tabular-nums text-text-primary">
+            {totalSum != null
+              ? `${feeStartsFrom ? 'From ' : ''}${formatHkd(totalSum)} estimate`
+              : 'Total after batch'}
+          </p>
+          <p className="text-sm text-text-secondary">{isPaid ? 'Paid' : 'Unpaid'}</p>
           <button
             type="button"
             className="btn btn-primary min-h-[44px]"
             onClick={() => void save()}
-            disabled={loading || Boolean(missingReason)}
+            disabled={loading}
+            aria-disabled={saveBlocked || loading || undefined}
           >
             {loading ? 'Saving…' : 'Save intake'}
           </button>
           <Link
             href="/admin/psa-grading"
-            className="inline-flex items-center min-h-[44px] px-2 text-sm text-text-secondary hover:text-text-primary"
+            className="inline-flex min-h-[44px] items-center px-2 text-sm text-text-secondary hover:text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-link"
           >
             Cancel
           </Link>
-          {missingReason && !loading && (
-            <p className="text-sm text-text-muted">{missingReason}</p>
+          {missing.reason && !loading && (
+            <p className="text-sm text-text-primary" role="status">
+              {missing.reason}
+            </p>
           )}
         </div>
         {message && (
-          <p role="status" aria-live="polite" className="text-accent-success text-sm">
+          <p role="status" aria-live="polite" className="mt-1 px-[var(--space-page-x)] text-sm text-accent-success">
             {message}
           </p>
         )}
         {error && (
-          <p role="alert" aria-live="assertive" className="text-accent-danger text-sm">
+          <p role="alert" aria-live="assertive" className="mt-1 px-[var(--space-page-x)] text-sm text-accent-danger">
             {error}
           </p>
         )}
-      </section>
+      </div>
     </div>
   );
 }

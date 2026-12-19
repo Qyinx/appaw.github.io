@@ -644,6 +644,37 @@ export type IntakeCardRead = {
   cardName: string;
 };
 
+export type IntakeDriveFile = {
+  id: string;
+  name: string;
+};
+
+/** POST /grading/intake/drive-folder — public Drive folder image list. */
+export async function listIntakeDriveFolder(url: string): Promise<IntakeDriveFile[]> {
+  const res = await gradingOpsFetch('/grading/intake/drive-folder', {
+    method: 'POST',
+    body: JSON.stringify({ url }),
+  });
+  const parsed = (await parseJsonResponse(res)) as { files?: IntakeDriveFile[] };
+  return parsed.files ?? [];
+}
+
+/** GET /grading/intake/drive-file/:fileId — public Drive file bytes. */
+export async function downloadIntakeDriveFile(fileId: string): Promise<Blob> {
+  const res = await gradingOpsFetch(`/grading/intake/drive-file/${encodeURIComponent(fileId)}`, {
+    method: 'GET',
+  });
+  if (res.status === 401) {
+    clearOpsSession();
+    throw new Error('Session expired — log in again');
+  }
+  if (!res.ok) {
+    const payload = await res.json().catch(() => ({}));
+    throw new Error(errorFromPayload(payload, `Drive download failed (${res.status})`));
+  }
+  return res.blob();
+}
+
 /** POST /grading/intake/read-card — one photo to a PSA section 2 card name. */
 export async function readIntakeCard(image: string, mimeType: string): Promise<IntakeCardRead> {
   const res = await gradingOpsFetch('/grading/intake/read-card', {

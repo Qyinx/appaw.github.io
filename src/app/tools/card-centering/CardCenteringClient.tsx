@@ -2,6 +2,7 @@
 import React, { useEffect } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import { compressImage } from '@/lib/compress-image';
+import { HEIC_FILE_ACCEPT } from '@/lib/heic-jpeg';
 import {
   BELOW_TIER_ID,
   CENTERING_MEASURE_MODES,
@@ -2899,7 +2900,7 @@ export default function CardCenteringClient() {
           id="upload"
           ref={fileInputRef}
           className={styles.fileInput}
-          accept="image/*"
+          accept={HEIC_FILE_ACCEPT}
           aria-label={tool.uploadCardImage}
         />
         <div

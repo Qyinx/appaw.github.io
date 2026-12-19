@@ -22,6 +22,7 @@ import { CollectionAnimeEnter } from './CollectionAnimeEnter';
 import { CollectionAnimeStagger } from './CollectionAnimeStagger';
 import { CollectionChromeDots } from './CollectionChromeDots';
 import { useSubHeader } from '@/hooks/useSubHeader';
+import { HEIC_FILE_ACCEPT } from '@/lib/heic-jpeg';
 
 export interface CardFormViewProps {
   initial: CardFormState | null;
@@ -334,7 +335,7 @@ export function CardFormView({
                 </div>
               )}
 
-              <input ref={scanRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={handleScanFile} />
+              <input ref={scanRef} type="file" accept={HEIC_FILE_ACCEPT} capture="environment" className="hidden" onChange={handleScanFile} />
             </div>
           )}
 
@@ -552,7 +553,7 @@ export function CardFormView({
                           <span className="text-xs font-medium">{t.collection.form.addPrefix} {label}</span>
                         </button>
                       )}
-                      <input ref={ref} id={inputId} type="file" accept="image/*" capture="environment" className="hidden" onChange={e => handlePhotoChange(e, side)} />
+                      <input ref={ref} id={inputId} type="file" accept={HEIC_FILE_ACCEPT} capture="environment" className="hidden" onChange={e => handlePhotoChange(e, side)} />
                     </div>
                   );
                 })}

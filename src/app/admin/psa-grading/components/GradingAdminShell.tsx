@@ -130,7 +130,7 @@ export default function GradingAdminShell({ children }: Props) {
           {canCreateBatch && (
             <Link
               href={withLocale(pathname, '/admin/psa-grading/batches/new')}
-              className="btn btn-primary text-sm min-h-[40px]"
+              className="btn btn-secondary text-sm min-h-[44px]"
             >
               New Batch
             </Link>
