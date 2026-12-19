@@ -1170,6 +1170,9 @@ export const zh: Translations = {
       scheduleTabsLabel: '價目時段',
       tabThroughOct3: '至 2026 年 10 月 3 日',
       tabFromOct4: '2026 年 10 月 4 日起',
+      historyTitle: '歷史價目（2026 年 10 月 3 日或之前）',
+      historyNote:
+        '僅供對照。以下方案與收費適用於 2026 年 10 月 3 日或之前作出的預約；新預約以上方現行價目為準。',
       colService: '服務方案',
       colFee: '費用（HKD／每張）',
       colMaxValue: '最高申報價值限制',

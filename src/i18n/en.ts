@@ -1169,6 +1169,9 @@ export const en = {
       scheduleTabsLabel: 'Price schedule',
       tabThroughOct3: 'Through 3 Oct 2026',
       tabFromOct4: 'From 4 Oct 2026',
+      historyTitle: 'Historical pricing (through 3 October 2026)',
+      historyNote:
+        'For reference only. These tiers and fees applied to bookings made on or before 3 October 2026; the current table above applies to new bookings.',
       colService: 'Service',
       colFee: 'Fee (HKD per card)',
       colMaxValue: 'Max declared value',
