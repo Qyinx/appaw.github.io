@@ -115,7 +115,7 @@ const guide: GuideContent = {
       id: 'oct-fee-restructure',
       title: '2026-10-04: pricing and turnaround restructure',
       paragraphs: [
-        'From 4 October 2026, PSA updated tier pricing and estimated turnaround times. The main tiers are Standard, Priority, Express, Super Express, and Premier; compared with the previous schedule, the Standard and Priority estimates were shortened. Appaw Store’s own published tiers are separate from the PSA tier names above: Value Bulk, Value, Standard, Regular, Express, Super Express, Premier, and Reholder. Current Appaw fees and turnaround estimates are shown on the [PSA grading submission page](/business/psa-grading/).',
+        'From 4 October 2026, PSA updated tier pricing and estimated turnaround times. The main tiers are Standard, Priority, Express, Super Express, and Premier; compared with the previous schedule, the Standard and Priority estimates were shortened. Appaw Store’s published tiers follow the current PSA plan names: Value Bulk, Value, Standard, Priority, Express, Super Express, Premier, and Reholder. Current Appaw fees and turnaround estimates are shown on the [PSA grading submission page](/business/psa-grading/).',
         'Estimated turnaround before and after the change (as published by PSA; the clock starts when PSA enters the order into its system):',
       ],
       table: {
@@ -197,7 +197,7 @@ const guide: GuideContent = {
       paragraphs: [
         'The psacard.com services page is the only source that reflects changes immediately: tier availability (Currently Unavailable markers), USD pricing, and estimated turnaround all follow that page. Every proxy price list, including Appaw Store’s, adds a service fee on top of the official pricing and becomes void the day the official list changes.',
         'Structural changes show up in PSA’s official announcements (Articles/News), such as the Hong Kong Submission Center opening, the APAC routing change, Crossover pricing updates, or a stop on a specific card type. These announcements usually precede price-list updates, and the stated scope matters when a change involves submission channels or accepted items.',
-        'On the shop side, the Appaw Store [PSA grading submission](/business/psa-grading/) page shows the current published tiers — Value Bulk, Value, Standard, Regular, Express, Super Express, Premier, and Reholder — with their fees and turnaround estimates. The actual status of each batch can be verified with the registered phone number and reference code on the [tracking page](/business/psa-grading/track/).',
+        'On the shop side, the Appaw Store [PSA grading submission](/business/psa-grading/) page shows the current published tiers — Value Bulk, Value, Standard, Priority, Express, Super Express, Premier, and Reholder — with their fees and turnaround estimates. The actual status of each batch can be verified with the registered phone number and reference code on the [tracking page](/business/psa-grading/track/).',
       ],
     },
   ],

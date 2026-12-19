@@ -111,7 +111,7 @@ const guide: GuideContent = {
       id: 'oct-fee-restructure',
       title: '2026-10-04：價目與預計工期調整',
       paragraphs: [
-        '2026 年 10 月 4 日起，PSA 更新了方案價目與預計工期。以官方價目為準，主要方案為 Standard、Priority、Express、Super Express 及 Premier；與上一時段相比，Standard 及 Priority 的預計工期有所縮短。Appaw Store 公布的方案與上述 PSA 官方方案名稱並不相同，包括 Value Bulk、Value、Standard、Regular、Express、Super Express、Premier 及 Reholder；現行收費及預計工期以 [PSA 代送評級](/zh/business/psa-grading/) 頁面為準。',
+        '2026 年 10 月 4 日起，PSA 更新了方案價目與預計工期。以官方價目為準，主要方案為 Standard、Priority、Express、Super Express 及 Premier；與上一時段相比，Standard 及 Priority 的預計工期有所縮短。Appaw Store 公布的方案跟隨 PSA 現行方案名稱，包括 Value Bulk、Value、Standard、Priority、Express、Super Express、Premier 及 Reholder；現行收費及預計工期以 [PSA 代送評級](/zh/business/psa-grading/) 頁面為準。',
         '以下為調整前後的預計工期對照（以 PSA 公布為準，實際以訂單正式登錄系統之日起計）：',
       ],
       table: {
@@ -188,7 +188,7 @@ const guide: GuideContent = {
       paragraphs: [
         'PSA 官網價目頁是唯一即時反映變動的來源：方案開停（Currently Unavailable 標示）、美元定價及預計工期均以該頁為準。任何店方價目表（包括 Appaw Store）都是以官方價目為基礎加服務費，官方改價當日起不再適用。',
         '結構性變動則要看 PSA 官方公告（Articles／News），例如香港收件中心成立、亞太區收件安排、Crossover 收費變更，或特定卡種停收。此類公告通常先於價目頁更新，涉及收件渠道或可提交項目時須特別留意適用範圍。',
-        '店方層面，Appaw Store [PSA 代送評級](/zh/business/psa-grading/) 頁面列出現行公布方案——Value Bulk、Value、Standard、Regular、Express、Super Express、Premier 及 Reholder——以及各方案收費與預計工期。每批訂單的實際狀態，可憑登記的電話號碼及參考編號在 [進度查詢](/zh/business/psa-grading/track/) 頁面核實。',
+        '店方層面，Appaw Store [PSA 代送評級](/zh/business/psa-grading/) 頁面列出現行公布方案——Value Bulk、Value、Standard、Priority、Express、Super Express、Premier 及 Reholder——以及各方案收費與預計工期。每批訂單的實際狀態，可憑登記的電話號碼及參考編號在 [進度查詢](/zh/business/psa-grading/track/) 頁面核實。',
       ],
     },
   ],
