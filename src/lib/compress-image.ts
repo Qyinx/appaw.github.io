@@ -1,3 +1,47 @@
+/** Card photos are portrait. Landscape shots rotate 90° clockwise. */
+export function isLandscapeSize(width: number, height: number): boolean {
+  return width > height;
+}
+
+function canvasToJpegFile(canvas: HTMLCanvasElement, fileName: string, quality: number): Promise<File> {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(
+      (blob) => {
+        if (!blob) {
+          reject(new Error('Image encode failed'));
+          return;
+        }
+        const base = fileName.replace(/\.[^.]+$/, '') || 'card';
+        resolve(new File([blob], `${base}.jpg`, { type: 'image/jpeg' }));
+      },
+      'image/jpeg',
+      quality,
+    );
+  });
+}
+
+/**
+ * Rotate a landscape photo to portrait. Portrait and square files stay as-is.
+ * Uses EXIF orientation when the browser applies it on decode.
+ */
+export async function orientCardPhotoPortrait(file: File, quality = 0.92): Promise<File> {
+  const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+  try {
+    if (!isLandscapeSize(bitmap.width, bitmap.height)) return file;
+    const canvas = document.createElement('canvas');
+    canvas.width = bitmap.height;
+    canvas.height = bitmap.width;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Canvas not supported');
+    ctx.translate(canvas.width / 2, canvas.height / 2);
+    ctx.rotate(Math.PI / 2);
+    ctx.drawImage(bitmap, -bitmap.width / 2, -bitmap.height / 2);
+    return await canvasToJpegFile(canvas, file.name, quality);
+  } finally {
+    bitmap.close();
+  }
+}
+
 export function compressImage(
   file: File,
   maxPx = 1024,
