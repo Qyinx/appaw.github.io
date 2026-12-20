@@ -337,6 +337,22 @@ const GUIDE_KEYWORDS: Partial<Record<GuideSlug, string[]>> = {
     '球星卡送評',
     'TCG 與運動卡評級分別',
   ],
+  'what-happens-during-psa-grading': [
+    'what happens during PSA grading',
+    'PSA grading process step by step',
+    'PSA research identification grading sealing',
+    'PSA 評級流程',
+    'PSA 送評流程步驟',
+    'PSA 研究識別封裝',
+  ],
+  'how-long-psa-grading-takes': [
+    'how long does PSA grading take',
+    'PSA turnaround time business days',
+    'PSA grading time Hong Kong',
+    'PSA 評級要幾耐',
+    'PSA 工期幾耐',
+    '香港 PSA 送評時間',
+  ],
 };
 
 function guideOgImage(guide: GuideContent): string {

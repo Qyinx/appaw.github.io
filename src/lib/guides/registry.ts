@@ -30,6 +30,8 @@ import megaHyperRareGoldEn from './content/en/mega-hyper-rare-gold-card-deterior
 import onePieceRarityEn from './content/en/one-piece-card-rarity-guide';
 import resealedPacksEn from './content/en/how-to-spot-resealed-packs';
 import sportsVsTcgEn from './content/en/grading-sports-cards-vs-tcg';
+import psaProcessEn from './content/en/what-happens-during-psa-grading';
+import psaTurnaroundEn from './content/en/how-long-psa-grading-takes';
 import choose35ptZh from './content/zh/choose-35pt-slab-protector';
 import uvProtectionZh from './content/zh/uv-protection-graded-cards';
 import psa10CenteringZh from './content/zh/psa-10-centering-requirements';
@@ -62,6 +64,8 @@ import megaHyperRareGoldZh from './content/zh/mega-hyper-rare-gold-card-deterior
 import onePieceRarityZh from './content/zh/one-piece-card-rarity-guide';
 import resealedPacksZh from './content/zh/how-to-spot-resealed-packs';
 import sportsVsTcgZh from './content/zh/grading-sports-cards-vs-tcg';
+import psaProcessZh from './content/zh/what-happens-during-psa-grading';
+import psaTurnaroundZh from './content/zh/how-long-psa-grading-takes';
 
 export const GUIDE_SLUGS = [
   'choose-35pt-slab-protector',
@@ -95,6 +99,8 @@ export const GUIDE_SLUGS = [
   'one-piece-card-rarity-guide',
   'how-to-spot-resealed-packs',
   'grading-sports-cards-vs-tcg',
+  'what-happens-during-psa-grading',
+  'how-long-psa-grading-takes',
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
@@ -135,6 +141,8 @@ export const GUIDE_REGISTRY: GuideRegistryEntry[] = [
   { slug: 'one-piece-card-rarity-guide', published: '2026-12-18', updated: '2026-12-18' },
   { slug: 'how-to-spot-resealed-packs', published: '2026-12-19', updated: '2026-12-19' },
   { slug: 'grading-sports-cards-vs-tcg', published: '2026-12-19', updated: '2026-12-19' },
+  { slug: 'what-happens-during-psa-grading', published: '2026-12-20', updated: '2026-12-20' },
+  { slug: 'how-long-psa-grading-takes', published: '2026-12-20', updated: '2026-12-20' },
 ];
 
 const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
@@ -170,6 +178,8 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'one-piece-card-rarity-guide': onePieceRarityEn,
     'how-to-spot-resealed-packs': resealedPacksEn,
     'grading-sports-cards-vs-tcg': sportsVsTcgEn,
+    'what-happens-during-psa-grading': psaProcessEn,
+    'how-long-psa-grading-takes': psaTurnaroundEn,
   },
   zh: {
     'choose-35pt-slab-protector': choose35ptZh,
@@ -203,6 +213,8 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'one-piece-card-rarity-guide': onePieceRarityZh,
     'how-to-spot-resealed-packs': resealedPacksZh,
     'grading-sports-cards-vs-tcg': sportsVsTcgZh,
+    'what-happens-during-psa-grading': psaProcessZh,
+    'how-long-psa-grading-takes': psaTurnaroundZh,
   },
 };
 
