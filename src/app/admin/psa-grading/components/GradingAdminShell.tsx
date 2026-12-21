@@ -27,6 +27,7 @@ type NavItem = {
 const BASE_NAV: NavItem[] = [
   { href: '/admin/psa-grading', label: 'Dashboard', exact: true },
   { href: '/admin/psa-grading/intake', label: 'New Intake', roles: ['super_admin', 'grader'] },
+  { href: '/admin/psa-grading/pregrade', label: 'Pre-grade' },
   { href: '/admin/psa-grading/finance', label: 'Finance', roles: ['super_admin'] },
   { href: '/admin/psa-grading/overview', label: 'Overview', roles: ['super_admin'] },
   { href: '/admin/psa-grading/stores', label: 'Stores', roles: ['super_admin'] },

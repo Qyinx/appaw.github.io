@@ -7,6 +7,7 @@ import AdminCardsTable from '../../components/AdminCardsTable';
 import AdminPendingCards from '../../components/AdminPendingCards';
 import BatchReferenceLink from '../../components/BatchReferenceLink';
 import OrderPaymentMetaForm from '../../components/OrderPaymentMetaForm';
+import OrderPaymentProofs from '../../components/OrderPaymentProofs';
 import OrderPickedUpButton from '../../components/OrderPickedUpButton';
 import ServicePlanBadge from '../../components/ServicePlanBadge';
 import { useOpsMe } from '../../components/OpsMeContext';
@@ -475,6 +476,7 @@ export default function GradingCustomerOrderDetailClient({ orderId }: Props) {
                 setMessage('Payment meta saved.');
               }}
             />
+            <OrderPaymentProofs orderId={orderId} />
           </>
         )}
 

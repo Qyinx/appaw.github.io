@@ -10,6 +10,7 @@ import type { GradingRelatedSubmission, GradingSubmission } from '@/lib/grading/
 import type { GradingServicePlan } from '@/lib/grading/reference-code';
 import type { Translations } from '@/i18n/en';
 import { useLanguage } from '@/context/LanguageContext';
+import PaymentProofUpload from '../components/PaymentProofUpload';
 import GradingProgressStepper from '../components/GradingProgressStepper';
 import SubmissionItemsTable from '../components/SubmissionItemsTable';
 import SubmissionNotesMessage from '../components/SubmissionNotesMessage';
@@ -532,6 +533,13 @@ export default function TrackResultsPanel({
                 />
               </div>
             )}
+
+          <PaymentProofUpload
+            mode="lookup"
+            phoneNumber={phone}
+            referenceCode={submission.referenceCode}
+            locale={language === 'zh' ? 'zh' : 'en'}
+          />
 
           {submission.gradesReady && (
             <div className="panel border border-border-default p-4 sm:p-5">

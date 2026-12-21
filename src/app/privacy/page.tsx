@@ -10,7 +10,7 @@ const webPage = webPageJsonLd({
   name: 'Privacy Policy – Appaw Store',
   url: 'https://appaw.store/privacy/',
   datePublished: '2026-04-17',
-  dateModified: '2026-11-30',
+  dateModified: '2026-12-21',
   publisher: { '@type': 'Organization', name: 'Appaw Store', url: 'https://appaw.store' },
   inLanguage: 'en',
 });
@@ -41,7 +41,7 @@ export default function PrivacyPage() {
           <h1 className="text-4xl md:text-5xl font-bold font-display text-text-primary leading-tight mb-4">
             Privacy Policy
           </h1>
-          <p className="text-text-secondary text-sm">Last updated: 30 November 2026</p>
+          <p className="text-text-secondary text-sm">Last updated: 21 December 2026</p>
         </div>
       </section>
 
@@ -71,8 +71,8 @@ export default function PrivacyPage() {
             <p className="text-text-secondary text-sm leading-relaxed mb-6">
               This analytics data is aggregated and anonymised. Separately, some site features collect limited
               details you choose to submit — for example a registered phone number and reference number on the
-              PSA grading track page, and appointment details when you book a drop-off. We do not use analytics
-              tools to harvest your name or email from ordinary browsing.
+              PSA grading track page, appointment details when you book a drop-off, and partner-shop pre-grade
+              drop-off records. We do not use analytics tools to harvest your name or email from ordinary browsing.
             </p>
 
             <h3 className="text-base font-semibold text-text-primary mb-2">Automatically collected data (Microsoft Clarity)</h3>
@@ -102,8 +102,12 @@ export default function PrivacyPage() {
               If you contact us via WhatsApp (+852-9285-1189) or email (support@appaw.store), we receive
               the contact details and message content you choose to share. If you use the PSA grading track
               page, you submit a registered phone number and reference number to look up your batch. If you
-              book a drop-off appointment, we receive the booking details you enter. This information is used
-              solely to respond to your enquiry, provide tracking, or facilitate a transaction.
+              book a drop-off appointment, we receive the booking details you enter. If you leave cards for a
+              partner-shop pre-grade, we store the phone number, customer name, card photos, visual notes, GO or
+              NO-GO choices, electronic signature, confirmation time, IP address, and browser user agent. After a
+              converted order, we also store payment-proof files you upload. Pre-grade records are kept for sixty
+              days after drop-off, and longer while a returnable card is still uncollected. This information is used
+              solely to respond to your enquiry, provide tracking, complete the pre-grade, or facilitate a transaction.
             </p>
 
             <h3 className="text-base font-semibold text-text-primary mb-2">Card Centering Tools mobile app</h3>
@@ -257,8 +261,9 @@ export default function PrivacyPage() {
               Google Analytics 4 data is retained for 14 months, after which it is automatically deleted
               by Google. Microsoft Clarity session recordings and related analytics data are retained
               according to Microsoft&apos;s data retention policies (typically up to 30 days for session
-              replays). Contact data shared via WhatsApp or email is retained only as long as necessary
-              to fulfil your enquiry or complete a transaction.
+              replays).               Contact data shared via WhatsApp or email is retained only as long as necessary
+              to fulfil your enquiry or complete a transaction. Partner-shop pre-grade records are
+              kept for sixty days after drop-off, and longer while a returnable card is still uncollected.
             </p>
           </div>
 
