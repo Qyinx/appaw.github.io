@@ -32,6 +32,8 @@ import resealedPacksEn from './content/en/how-to-spot-resealed-packs';
 import sportsVsTcgEn from './content/en/grading-sports-cards-vs-tcg';
 import psaProcessEn from './content/en/what-happens-during-psa-grading';
 import psaTurnaroundEn from './content/en/how-long-psa-grading-takes';
+import insuranceStorageEn from './content/en/insurance-storage-high-value-slabs';
+import sellingGradedHkEn from './content/en/selling-graded-cards-hong-kong';
 import choose35ptZh from './content/zh/choose-35pt-slab-protector';
 import uvProtectionZh from './content/zh/uv-protection-graded-cards';
 import psa10CenteringZh from './content/zh/psa-10-centering-requirements';
@@ -66,6 +68,8 @@ import resealedPacksZh from './content/zh/how-to-spot-resealed-packs';
 import sportsVsTcgZh from './content/zh/grading-sports-cards-vs-tcg';
 import psaProcessZh from './content/zh/what-happens-during-psa-grading';
 import psaTurnaroundZh from './content/zh/how-long-psa-grading-takes';
+import insuranceStorageZh from './content/zh/insurance-storage-high-value-slabs';
+import sellingGradedHkZh from './content/zh/selling-graded-cards-hong-kong';
 
 export const GUIDE_SLUGS = [
   'choose-35pt-slab-protector',
@@ -101,6 +105,8 @@ export const GUIDE_SLUGS = [
   'grading-sports-cards-vs-tcg',
   'what-happens-during-psa-grading',
   'how-long-psa-grading-takes',
+  'insurance-storage-high-value-slabs',
+  'selling-graded-cards-hong-kong',
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
@@ -143,6 +149,8 @@ export const GUIDE_REGISTRY: GuideRegistryEntry[] = [
   { slug: 'grading-sports-cards-vs-tcg', published: '2026-12-19', updated: '2026-12-19' },
   { slug: 'what-happens-during-psa-grading', published: '2026-12-20', updated: '2026-12-20' },
   { slug: 'how-long-psa-grading-takes', published: '2026-12-20', updated: '2026-12-20' },
+  { slug: 'insurance-storage-high-value-slabs', published: '2026-12-21', updated: '2026-12-21' },
+  { slug: 'selling-graded-cards-hong-kong', published: '2026-12-21', updated: '2026-12-21' },
 ];
 
 const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
@@ -180,6 +188,8 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'grading-sports-cards-vs-tcg': sportsVsTcgEn,
     'what-happens-during-psa-grading': psaProcessEn,
     'how-long-psa-grading-takes': psaTurnaroundEn,
+    'insurance-storage-high-value-slabs': insuranceStorageEn,
+    'selling-graded-cards-hong-kong': sellingGradedHkEn,
   },
   zh: {
     'choose-35pt-slab-protector': choose35ptZh,
@@ -215,6 +225,8 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'grading-sports-cards-vs-tcg': sportsVsTcgZh,
     'what-happens-during-psa-grading': psaProcessZh,
     'how-long-psa-grading-takes': psaTurnaroundZh,
+    'insurance-storage-high-value-slabs': insuranceStorageZh,
+    'selling-graded-cards-hong-kong': sellingGradedHkZh,
   },
 };
 

@@ -353,6 +353,22 @@ const GUIDE_KEYWORDS: Partial<Record<GuideSlug, string[]>> = {
     'PSA 工期幾耐',
     '香港 PSA 送評時間',
   ],
+  'insurance-storage-high-value-slabs': [
+    'insurance for graded card collection',
+    'insuring high value slabs',
+    'storing valuable graded cards safely',
+    '鑑定卡保險',
+    '高價值鑑定卡儲存',
+    '收藏品保險香港',
+  ],
+  'selling-graded-cards-hong-kong': [
+    'selling graded cards in Hong Kong',
+    'where to sell PSA cards Hong Kong',
+    'sell graded slabs Hong Kong channels',
+    '香港賣鑑定卡',
+    '出售 PSA 鑑定卡',
+    '鑑定卡放售渠道',
+  ],
 };
 
 function guideOgImage(guide: GuideContent): string {
