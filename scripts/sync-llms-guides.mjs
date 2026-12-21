@@ -73,6 +73,14 @@ const TOPICS = {
     'How to spot resealed packs and boxes — wrap and seal checks, weak signals like weight, seller checks, and what to do if you suspect resealing',
   'grading-sports-cards-vs-tcg':
     'Grading sports cards vs TCG — thickness and patch/autograph cards, condition sensitivities, rookie and parallel markets, and when grading makes sense',
+  'what-happens-during-psa-grading':
+    'What happens during PSA grading — arrival and order entry, research and identification, authentication, grading, labelling, sealing and quality assurance',
+  'how-long-psa-grading-takes':
+    'How long PSA grading takes — batching, shipping, business-day turnaround estimates, service levels and planning around a deadline from Hong Kong',
+  'insurance-storage-high-value-slabs':
+    'Insurance and storage for high-value slabs — home contents limits, scheduled valuables, specialist collectibles cover, documentation, safes and safe deposit boxes',
+  'selling-graded-cards-hong-kong':
+    'Selling graded cards in Hong Kong — local shops, direct sales, card shows and overseas auctions compared on price, speed, fees and safe handover',
 };
 
 const registry = readFileSync(registryPath, 'utf8');

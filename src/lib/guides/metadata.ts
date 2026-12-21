@@ -337,6 +337,38 @@ const GUIDE_KEYWORDS: Partial<Record<GuideSlug, string[]>> = {
     '球星卡送評',
     'TCG 與運動卡評級分別',
   ],
+  'what-happens-during-psa-grading': [
+    'what happens during PSA grading',
+    'PSA grading process step by step',
+    'PSA research identification grading sealing',
+    'PSA 評級流程',
+    'PSA 送評流程步驟',
+    'PSA 研究識別封裝',
+  ],
+  'how-long-psa-grading-takes': [
+    'how long does PSA grading take',
+    'PSA turnaround time business days',
+    'PSA grading time Hong Kong',
+    'PSA 評級要幾耐',
+    'PSA 工期幾耐',
+    '香港 PSA 送評時間',
+  ],
+  'insurance-storage-high-value-slabs': [
+    'insurance for graded card collection',
+    'insuring high value slabs',
+    'storing valuable graded cards safely',
+    '鑑定卡保險',
+    '高價值鑑定卡儲存',
+    '收藏品保險香港',
+  ],
+  'selling-graded-cards-hong-kong': [
+    'selling graded cards in Hong Kong',
+    'where to sell PSA cards Hong Kong',
+    'sell graded slabs Hong Kong channels',
+    '香港賣鑑定卡',
+    '出售 PSA 鑑定卡',
+    '鑑定卡放售渠道',
+  ],
 };
 
 function guideOgImage(guide: GuideContent): string {
