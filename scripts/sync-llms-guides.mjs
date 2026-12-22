@@ -81,6 +81,10 @@ const TOPICS = {
     'Insurance and storage for high-value slabs — home contents limits, scheduled valuables, specialist collectibles cover, documentation, safes and safe deposit boxes',
   'selling-graded-cards-hong-kong':
     'Selling graded cards in Hong Kong — local shops, direct sales, card shows and overseas auctions compared on price, speed, fees and safe handover',
+  'buying-raw-cards-online':
+    'Buying raw cards online — reading listing photos, seller checks, condition questions, total cost with shipping and customs, and when to walk away',
+  'card-condition-terms-explained':
+    'Card condition terms explained — NM, LP, MP, HP and damaged, how sellers apply them differently, and checking corners, edges, surface and centering yourself',
 };
 
 const registry = readFileSync(registryPath, 'utf8');

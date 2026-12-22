@@ -369,6 +369,22 @@ const GUIDE_KEYWORDS: Partial<Record<GuideSlug, string[]>> = {
     '出售 PSA 鑑定卡',
     '鑑定卡放售渠道',
   ],
+  'buying-raw-cards-online': [
+    'buying raw cards online checks',
+    'how to buy ungraded cards safely',
+    'raw card listing photos condition',
+    '網上買裸卡注意事項',
+    '買裸卡點檢查',
+    '裸卡上架相片判讀',
+  ],
+  'card-condition-terms-explained': [
+    'card condition terms NM LP MP explained',
+    'near mint lightly played meaning cards',
+    'raw card condition guide',
+    '卡況術語 NM LP MP',
+    '裸卡品相分級',
+    '卡片狀態點分',
+  ],
 };
 
 function guideOgImage(guide: GuideContent): string {
