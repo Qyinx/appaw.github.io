@@ -2,7 +2,7 @@
 
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { orientCardPhotoPortrait } from '@/lib/compress-image';
-import { downloadIntakeDriveFile, listIntakeDriveFolder } from '@/lib/grading/admin-api';
+import { importDriveFolderResumable } from '@/lib/grading/drive-import';
 import { HEIC_FILE_ACCEPT, looksLikeHeicName } from '@/lib/heic-jpeg';
 import {
   applyPasteNames,
@@ -190,6 +190,8 @@ const IntakeBulkPhotos = React.forwardRef<IntakeBulkPhotosHandle, IntakeBulkPhot
     const driveId = useId();
     const driveHintId = useId();
     const namesReasonId = useId();
+    const importedDriveIdsRef = useRef<Set<string>>(new Set());
+    const [driveImportedCount, setDriveImportedCount] = useState(0);
 
     const totalCards = cardCountFromSlots(slots);
     const bounds = useMemo(
@@ -257,19 +259,47 @@ const IntakeBulkPhotos = React.forwardRef<IntakeBulkPhotosHandle, IntakeBulkPhot
       setImporting(true);
       try {
         showToast('Listing Drive folder…');
-        const listed = await listIntakeDriveFolder(url);
-        if (listed.length === 0) {
+        const result = await importDriveFolderResumable({
+          url,
+          scope: 'intake',
+          skipIds: importedDriveIdsRef.current,
+          onProgress: (item) => {
+            if (item.skipped) {
+              showToast(`Skipping imported Drive photo ${item.index} / ${item.total}…`);
+              return;
+            }
+            showToast(
+              item.fromCache
+                ? `Using cached Drive photo ${item.index} / ${item.total}…`
+                : `Downloading Drive photo ${item.index} / ${item.total}…`,
+            );
+          },
+        });
+        if (result.listed.length === 0) {
           showToast('No image files in that Drive folder.');
           return;
         }
-        const files: File[] = [];
-        for (let index = 0; index < listed.length; index += 1) {
-          const item = listed[index];
-          showToast(`Downloading Drive photo ${index + 1} / ${listed.length}…`);
-          const blob = await downloadIntakeDriveFile(item.id);
-          files.push(new File([blob], item.name, { type: blob.type || '' }));
+        const files = result.files.filter((file): file is File => Boolean(file));
+        result.listed.forEach((item, index) => {
+          if (result.files[index] || importedDriveIdsRef.current.has(item.id)) {
+            importedDriveIdsRef.current.add(item.id);
+          }
+        });
+        setDriveImportedCount(importedDriveIdsRef.current.size);
+        if (files.length > 0) await addFiles(files);
+        if (result.error) {
+          showToast(
+            `${result.error} Kept ${files.length} photo${files.length === 1 ? '' : 's'}. Resume Drive import to continue.`,
+          );
+          return;
         }
-        await addFiles(files);
+        if (files.length === 0) {
+          showToast('All Drive photos already imported.');
+          return;
+        }
+        showToast(
+          `Drive import: ${result.downloaded} downloaded, ${result.fromCache} cached, ${result.skipped} skipped.`,
+        );
       } catch (error) {
         showToast(error instanceof Error ? error.message : String(error));
       } finally {
@@ -510,7 +540,7 @@ const IntakeBulkPhotos = React.forwardRef<IntakeBulkPhotosHandle, IntakeBulkPhot
             aria-describedby={!driveReady ? driveHintId : undefined}
             onClick={() => void importDriveFolder()}
           >
-            {importing ? 'Importing…' : 'Import Drive'}
+            {importing ? 'Importing…' : driveImportedCount > 0 ? 'Resume Drive import' : 'Import Drive'}
           </button>
           <label
             htmlFor={fileId}

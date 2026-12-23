@@ -7,18 +7,18 @@ import AdminPartnerPicker from '../components/AdminPartnerPicker';
 import { useOpsMe } from '../components/OpsMeContext';
 import { listPartners } from '@/lib/grading/admin-api';
 import type { AdminPartner } from '@/lib/grading/admin-types';
+import { formatPhoneDisplay, normalizePhone } from '@/lib/grading/phone';
 import {
   createPregrade,
   customerViewUrl,
-  fetchPaymentInstructions,
   listPregrades,
-  patchPaymentInstructions,
   publishPregrade,
   readStoredCustomerUrl,
   reissuePregrade,
+  setPregradeStatus,
   writeStoredCustomerUrl,
 } from '@/lib/grading/pregrade-api';
-import type { PregradeRecord, PregradeStatus } from '@/lib/grading/pregrade-types';
+import { PREGRADE_STATUSES, type PregradeRecord, type PregradeStatus } from '@/lib/grading/pregrade-types';
 
 const STATUS_LABEL: Record<PregradeStatus, string> = {
   received: 'Received',
@@ -36,11 +36,25 @@ function viewHref(pathname: string, id: string) {
 
 function photosAndGradesReady(row: PregradeRecord) {
   return (
+    row.dropoffCount >= 1 &&
     row.photoCardCount === row.dropoffCount &&
     row.cards.length === row.dropoffCount &&
     row.cards.every((card) => Boolean(card.frontUrl && card.backUrl && card.pregradeLevel))
   );
 }
+
+function nextStep(row: PregradeRecord) {
+  if (row.status === 'cancelled' || row.status === 'converted') {
+    return row.pendingPickupCount > 0 ? 'Customer pickup at shop' : 'Done';
+  }
+  if (row.status === 'confirmed') return 'Convert GO cards to order';
+  if (row.status === 'awaiting_customer') return 'Send customer link, wait for confirm';
+  if (photosAndGradesReady(row)) return 'Generate customer URL';
+  if (row.dropoffCount < 1 || row.photoCardCount < row.dropoffCount) return 'Add front + back photos';
+  return 'Grade each card';
+}
+
+const PHONE_HINT = 'Use an 8-digit HK mobile, or international number with country code, e.g. +86 138 0013 8000.';
 
 function CustomerUrlCell({
   row,
@@ -139,9 +153,7 @@ export default function PregradeListClient() {
   const [partnerId, setPartnerId] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [customerName, setCustomerName] = useState('');
-  const [dropoffCount, setDropoffCount] = useState('1');
   const [filter, setFilter] = useState<PregradeStatus | 'all' | 'pickup'>('all');
-  const [instructions, setInstructions] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [customerUrls, setCustomerUrls] = useState<Record<string, string>>({});
@@ -151,15 +163,10 @@ export default function PregradeListClient() {
   const load = useCallback(async () => {
     setError('');
     try {
-      const [pregrades, partnerRows, pay] = await Promise.all([
-        listPregrades(),
-        listPartners(),
-        fetchPaymentInstructions(),
-      ]);
+      const [pregrades, partnerRows] = await Promise.all([listPregrades(), listPartners()]);
       setRows(pregrades);
       setPartners(partnerRows);
       setPartnerId((current) => current || partnerRows[0]?.id || '');
-      setInstructions(pay);
       const stored: Record<string, string> = {};
       for (const row of pregrades) {
         const url = readStoredCustomerUrl(row.id);
@@ -186,15 +193,16 @@ export default function PregradeListClient() {
     setBusy(true);
     setError('');
     try {
+      if (!normalizePhone(phoneNumber)) {
+        throw new Error(PHONE_HINT);
+      }
       const created = await createPregrade({
         partnerId,
         phoneNumber,
         customerName,
-        dropoffCount: Number(dropoffCount),
       });
       setCustomerName('');
       setPhoneNumber('');
-      setDropoffCount('1');
       await load();
       router.push(viewHref(pathname, created.id));
     } catch (err) {
@@ -208,9 +216,12 @@ export default function PregradeListClient() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-semibold">Pre-grade drop-off</h1>
-        <p className="text-sm text-text-secondary mt-1">
-          Partner shop intake. Staff URL only. Customer confirm uses a separate link.
-        </p>
+        <ol className="text-sm text-text-secondary mt-2 list-decimal pl-5 space-y-1">
+          <li>Shop receives cards: name and phone. Card count comes from photo upload.</li>
+          <li>Open the row. Add front/back photos, then grade each card.</li>
+          <li>Generate customer URL and send it. Customer confirms on their own page.</li>
+          <li>Convert GO cards to an order. NO-GO cards pickup at the same shop.</li>
+        </ol>
       </div>
 
       {error ? (
@@ -237,47 +248,22 @@ export default function PregradeListClient() {
             className="mt-1 w-full border border-border-default bg-surface-bg px-3 py-2 min-h-[44px]"
             value={phoneNumber}
             onChange={(e) => setPhoneNumber(e.target.value)}
+            onBlur={() => {
+              if (!phoneNumber.trim()) return;
+              setPhoneNumber((current) => formatPhoneDisplay(current));
+            }}
+            placeholder="9123 4567 or +86 138 0013 8000"
+            inputMode="tel"
             required
           />
-        </label>
-        <label className="block text-sm">
-          Card count
-          <input
-            type="number"
-            min={1}
-            max={80}
-            className="mt-1 w-full border border-border-default bg-surface-bg px-3 py-2 min-h-[44px]"
-            value={dropoffCount}
-            onChange={(e) => setDropoffCount(e.target.value)}
-            required
-          />
+          <span className="mt-1 block text-xs text-text-muted">
+            HK: 9123 4567. International: include country code, e.g. +86 138 0013 8000.
+          </span>
         </label>
         <button type="submit" className="btn btn-primary min-h-[44px]" disabled={busy}>
           {busy ? 'Saving…' : 'Create drop-off'}
         </button>
       </form>
-
-      {me?.role === 'super_admin' ? (
-        <div className="border border-border-default p-4 space-y-2 max-w-xl">
-          <p className="text-sm font-semibold">Payment instructions</p>
-          <textarea
-            className="w-full border border-border-default bg-surface-bg px-3 py-2 min-h-[88px] text-sm"
-            value={instructions}
-            onChange={(e) => setInstructions(e.target.value)}
-          />
-          <button
-            type="button"
-            className="btn btn-secondary min-h-[40px] text-sm"
-            onClick={() => {
-              void patchPaymentInstructions(instructions)
-                .then(setInstructions)
-                .catch((e) => setError(e instanceof Error ? e.message : String(e)));
-            }}
-          >
-            Save instructions
-          </button>
-        </div>
-      ) : null}
 
       <div className="flex flex-wrap gap-2">
         {(['all', 'received', 'in_grading', 'awaiting_customer', 'confirmed', 'converted', 'cancelled', 'pickup'] as const).map(
@@ -304,6 +290,7 @@ export default function PregradeListClient() {
               <th className="p-2">Customer</th>
               <th className="p-2">Cards</th>
               <th className="p-2">Status</th>
+              <th className="p-2">Next</th>
               <th className="p-2">Custody</th>
               <th className="p-2">Pickup</th>
               <th className="p-2">Customer URL</th>
@@ -319,9 +306,45 @@ export default function PregradeListClient() {
                   <span className="block text-xs text-text-muted">{row.phoneNumber}</span>
                 </td>
                 <td className="p-2">
-                  {row.photoCardCount}/{row.dropoffCount}
+                  {row.dropoffCount > 0 ? `${row.photoCardCount}/${row.dropoffCount}` : `${row.photoCardCount}/—`}
                 </td>
-                <td className="p-2">{STATUS_LABEL[row.status]}</td>
+                <td className="p-2">
+                  {canGrade ? (
+                    <select
+                      className="border border-border-default bg-surface-bg px-2 py-1 text-sm min-h-[36px]"
+                      value={row.status}
+                      onChange={(e) => {
+                        const next = e.target.value as PregradeStatus;
+                        if (next === row.status) return;
+                        const ok = window.confirm(
+                          `Change ${row.publicCode} from ${STATUS_LABEL[row.status]} to ${STATUS_LABEL[next]}? Grading lock and customer link may change. Setting Converted does not create an order.`,
+                        );
+                        if (!ok) {
+                          e.target.value = row.status;
+                          return;
+                        }
+                        void (async () => {
+                          setError('');
+                          try {
+                            await setPregradeStatus(row.id, next);
+                            await load();
+                          } catch (err) {
+                            setError(err instanceof Error ? err.message : String(err));
+                          }
+                        })();
+                      }}
+                    >
+                      {PREGRADE_STATUSES.map((status) => (
+                        <option key={status} value={status}>
+                          {STATUS_LABEL[status]}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    STATUS_LABEL[row.status]
+                  )}
+                </td>
+                <td className="p-2">{nextStep(row)}</td>
                 <td className="p-2">{row.custody === 'handed_to_appaw' ? 'Appaw' : 'Shop'}</td>
                 <td className="p-2">{row.pendingPickupCount}</td>
                 <td className="p-2 min-w-[220px]">

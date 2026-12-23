@@ -1,7 +1,7 @@
 import { joinBackendUrl } from '@/lib/collection/backendUrl';
 import { gradingImageUrlForBrowser } from '@/lib/grading/image-url';
 import { clearOpsSession, getOpsToken, resolveOpsImageUrl } from './admin-api';
-import type { PregradeCard, PregradeRecord } from './pregrade-types';
+import type { PregradeCard, PregradeRecord, PregradeStatus } from './pregrade-types';
 
 function sameOriginGradingUrl(url: string): string {
   if (/^https?:\/\//i.test(url)) return url;
@@ -70,7 +70,7 @@ export async function createPregrade(payload: {
   partnerId: string;
   phoneNumber: string;
   customerName: string;
-  dropoffCount: number;
+  dropoffCount?: number;
 }): Promise<PregradeRecord> {
   const res = await opsFetch('/grading/pregrades', {
     method: 'POST',
@@ -95,6 +95,7 @@ export async function patchPregrade(
 export async function uploadPregradePhotos(
   id: string,
   cards: Array<{
+    index?: number;
     front: { filename: string; contentType: string; data: string };
     back: { filename: string; contentType: string; data: string };
   }>,
@@ -141,6 +142,18 @@ export async function unpublishPregrade(id: string): Promise<void> {
   await parseOpsJson(res);
 }
 
+export async function markPregradeWhatsappSent(
+  id: string,
+  language: 'zh' | 'en',
+): Promise<PregradeRecord> {
+  const res = await opsFetch(`/grading/pregrades/${encodeURIComponent(id)}/whatsapp-sent`, {
+    method: 'POST',
+    body: JSON.stringify({ language }),
+  });
+  const body = (await parseOpsJson(res)) as { pregrade: PregradeRecord };
+  return body.pregrade;
+}
+
 export async function handoverPregrade(
   id: string,
   custody: 'at_shop' | 'handed_to_appaw',
@@ -155,6 +168,21 @@ export async function handoverPregrade(
 
 export async function cancelPregrade(id: string): Promise<PregradeRecord> {
   const res = await opsFetch(`/grading/pregrades/${encodeURIComponent(id)}/cancel`, { method: 'POST' });
+  const body = (await parseOpsJson(res)) as { pregrade: PregradeRecord };
+  return body.pregrade;
+}
+
+export async function restorePregrade(id: string): Promise<PregradeRecord> {
+  const res = await opsFetch(`/grading/pregrades/${encodeURIComponent(id)}/restore`, { method: 'POST' });
+  const body = (await parseOpsJson(res)) as { pregrade: PregradeRecord };
+  return body.pregrade;
+}
+
+export async function setPregradeStatus(id: string, status: PregradeStatus): Promise<PregradeRecord> {
+  const res = await opsFetch(`/grading/pregrades/${encodeURIComponent(id)}/status`, {
+    method: 'POST',
+    body: JSON.stringify({ status }),
+  });
   const body = (await parseOpsJson(res)) as { pregrade: PregradeRecord };
   return body.pregrade;
 }
@@ -248,6 +276,27 @@ export function customerViewUrl(customerPath: string, zh: boolean): string {
   return `${origin}${localized}`;
 }
 
+/** Rewrite a stored customer URL so WhatsApp language and page locale match. English has no `/en` prefix. */
+export function localizeCustomerViewUrl(url: string, lang: 'zh' | 'en'): string {
+  if (!url) return '';
+  try {
+    const absolute = /^https?:\/\//i.test(url);
+    const parsed = new URL(url, 'http://localhost');
+    let pathname = parsed.pathname || '/';
+    while (pathname === '/zh' || pathname.startsWith('/zh/')) {
+      pathname = pathname === '/zh' ? '/' : pathname.slice(3) || '/';
+    }
+    if (lang === 'zh') {
+      pathname = pathname === '/' ? '/zh/' : `/zh${pathname.startsWith('/') ? pathname : `/${pathname}`}`;
+    }
+    parsed.pathname = pathname;
+    if (absolute) return parsed.toString();
+    return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+  } catch {
+    return url;
+  }
+}
+
 export function readStoredCustomerUrl(id: string): string {
   if (typeof window === 'undefined') return '';
   return window.sessionStorage.getItem(`${CUSTOMER_URL_PREFIX}${id}`) || '';
@@ -293,11 +342,27 @@ export async function verifyPublicPregrade(payload: {
   return (await parseJson(res)) as { session: string; expiresIn: number };
 }
 
+const ACK_KEY_PREFIX = 'aaw-pregrade-ack:';
+
+export function readGuideAck(token: string): string {
+  if (typeof window === 'undefined' || !token) return '';
+  return window.sessionStorage.getItem(`${ACK_KEY_PREFIX}${token}`) || '';
+}
+
+export function writeGuideAck(token: string, acknowledgedAt: string) {
+  window.sessionStorage.setItem(`${ACK_KEY_PREFIX}${token}`, acknowledgedAt);
+}
+
+export function clearGuideAck(token: string) {
+  window.sessionStorage.removeItem(`${ACK_KEY_PREFIX}${token}`);
+}
+
 export async function submitPublicPregrade(payload: {
   token: string;
   publishedAt: string | null;
   decisions: Array<{ cardId: string; decision: 'GO' | 'NO-GO' }>;
   declarations: { ownership: boolean; disclaimer: boolean; pickup: boolean; pdpo: boolean };
+  acknowledgedAt: string;
   signatureDataUrl: string;
   turnstileToken: string;
 }) {

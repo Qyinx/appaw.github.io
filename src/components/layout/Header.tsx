@@ -5,10 +5,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import LocalLink from '@/components/LocalLink';
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
-import { stripZhPrefix, toggleLocalePath } from '@/lib/i18n-routing';
+import { routeLanguage, stripZhPrefix, toggleLocaleHref } from '@/lib/i18n-routing';
 import { writeLocalePreference } from '@/lib/locale-preference';
 
 import { useLanguage } from '@/context/LanguageContext';
+import { isPregradeCustomerPath } from '@/lib/pregrade-customer-path';
 import { getImagePath } from '@/lib/utils';
 
 type UserProfile = {
@@ -89,7 +90,7 @@ export default function Header() {
   const [isMobileBusinessOpen, setIsMobileBusinessOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [profile, setProfile] = useState<UserProfile | null>(cachedProfile);
-  const { language, setLanguage, t } = useLanguage();
+  const { setLanguage, t } = useLanguage();
   const menuToggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -159,14 +160,16 @@ export default function Header() {
     { href: '/about', label: t.nav.about },
   ];
 
+  const pageLanguage = routeLanguage(pathname);
   const selectLanguage = (next: 'en' | 'zh') => {
-    if (next === language) return;
+    if (next === pageLanguage) return;
     writeLocalePreference(next);
     setLanguage(next);
-    router.push(toggleLocalePath(pathname, next));
+    router.push(toggleLocaleHref(pathname, next, window.location.search, window.location.hash));
   };
 
   const pathWithoutLocale = stripZhPrefix(pathname);
+  const pregradeChrome = isPregradeCustomerPath(pathname);
 
   const isActivePath = (href: string) =>
     href === '/'
@@ -197,6 +200,9 @@ export default function Header() {
             </span>
           </LocalLink>
 
+          {pregradeChrome ? (
+            <div className="flex-1" aria-hidden="true" />
+          ) : (
           <nav className="hidden lg:flex items-center justify-center gap-0 min-w-0 flex-1 overflow-visible" aria-label="Main">
             {navLinks.map((link) => {
               const isActive = isActivePath(link.href);
@@ -261,40 +267,53 @@ export default function Header() {
               );
             })}
           </nav>
+          )}
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <div className="hidden lg:block">
+            <div className={pregradeChrome ? '' : 'hidden lg:block'}>
               <HeaderLanguageToggle
-                language={language}
+                language={pageLanguage}
                 groupLabel={t.nav.language}
                 onSelect={selectLanguage}
               />
             </div>
-            <LocalLink
-              href="/products/psa-protectors"
-              className="btn btn-primary header-bar-cta hidden sm:inline-flex"
-            >
-              {t.home.hero.cta}
-            </LocalLink>
+            {pregradeChrome ? (
+              <LocalLink
+                href="/support"
+                className="inline-flex items-center min-h-11 px-2 text-[15px] font-semibold text-text-secondary hover:text-text-primary"
+              >
+                {t.footer.support}
+              </LocalLink>
+            ) : (
+              <>
+                <LocalLink
+                  href="/products/psa-protectors"
+                  className="btn btn-primary header-bar-cta hidden sm:inline-flex"
+                >
+                  {t.home.hero.cta}
+                </LocalLink>
 
-            <button
-              ref={menuToggleRef}
-              type="button"
-              className="lg:hidden relative z-10 min-w-11 min-h-11 w-11 h-11 flex items-center justify-center border-2 border-border-strong text-text-primary cursor-pointer touch-manipulation"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-              aria-expanded={isMenuOpen}
-              aria-controls="site-mobile-nav"
-            >
-              {isMenuOpen ? (
-                <X className="w-4 h-4 pointer-events-none" aria-hidden="true" />
-              ) : (
-                <Menu className="w-4 h-4 pointer-events-none" aria-hidden="true" />
-              )}
-            </button>
+                <button
+                  ref={menuToggleRef}
+                  type="button"
+                  className="lg:hidden relative z-10 min-w-11 min-h-11 w-11 h-11 flex items-center justify-center border-2 border-border-strong text-text-primary cursor-pointer touch-manipulation"
+                  onClick={() => setIsMenuOpen(!isMenuOpen)}
+                  aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+                  aria-expanded={isMenuOpen}
+                  aria-controls="site-mobile-nav"
+                >
+                  {isMenuOpen ? (
+                    <X className="w-4 h-4 pointer-events-none" aria-hidden="true" />
+                  ) : (
+                    <Menu className="w-4 h-4 pointer-events-none" aria-hidden="true" />
+                  )}
+                </button>
+              </>
+            )}
           </div>
         </div>
 
+        {pregradeChrome ? null : (
         <div
           id="site-mobile-nav"
           className={`lg:hidden transition-[max-height,opacity] duration-200 ${
@@ -312,7 +331,7 @@ export default function Header() {
             <nav className="flex flex-col" aria-label="Mobile">
               <div className="px-4 py-3 flex items-center">
                 <HeaderLanguageToggle
-                  language={language}
+                  language={pageLanguage}
                   groupLabel={t.nav.language}
                   onSelect={selectLanguage}
                 />
@@ -375,6 +394,7 @@ export default function Header() {
             </nav>
           </div>
         </div>
+        )}
       </div>
       </div>
     </header>

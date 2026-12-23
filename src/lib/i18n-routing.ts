@@ -55,6 +55,19 @@ export function toggleLocalePath(pathname: string, targetLang: Language): string
   return localizedHref(stripZhPrefix(pathname), targetLang);
 }
 
+/** Switch locale and keep query/hash, e.g. pre-grade `?t=` links. */
+export function toggleLocaleHref(
+  pathname: string,
+  targetLang: Language,
+  search = '',
+  hash = '',
+): string {
+  const path = toggleLocalePath(pathname, targetLang);
+  const query = !search ? '' : search.startsWith('?') ? search : `?${search}`;
+  const fragment = !hash ? '' : hash.startsWith('#') ? hash : `#${hash}`;
+  return `${path}${query}${fragment}`;
+}
+
 export function routeLanguage(pathname: string | null): Language {
   if (!pathname) return 'en';
   return isZhPath(pathname) ? 'zh' : 'en';

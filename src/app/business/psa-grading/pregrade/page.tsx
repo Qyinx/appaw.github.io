@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import PregradeCustomerClient from './PregradeCustomerClient';
+import './pregrade-customer.css';
 
 export const metadata: Metadata = {
-  title: 'PSA pre-grade | Appaw Store',
+  title: 'Preliminary assessment | Appaw Store',
   robots: { index: false, follow: false },
 };
 

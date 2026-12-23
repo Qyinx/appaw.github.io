@@ -22,6 +22,8 @@ describe('phoneFormatIssue', () => {
     assert.equal(phoneFormatIssue(''), '');
     assert.equal(phoneFormatIssue('123'), 'Enter a valid phone number.');
     assert.equal(phoneFormatIssue('91234567'), '');
+    assert.equal(phoneFormatIssue('+86 138 0013 8000'), '');
+    assert.equal(phoneFormatIssue('123456789'), 'Enter a valid phone number.');
   });
 });
 

@@ -123,6 +123,22 @@ html.admin-ops {
   --site-header-height: 0px;
 }
 
+html.pregrade-bench-lock,
+html.pregrade-bench-lock body {
+  overflow: hidden;
+  height: 100%;
+}
+
+html.pregrade-bench-lock .site-main {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+.pregrade-scroll-contain {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 html.admin-ops input[type='checkbox'],
 html.admin-ops input[type='radio'] {
   width: 1.25rem;
@@ -511,6 +527,16 @@ textarea,
 
 .sticky-bottom-bar-spacer {
   padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+}
+
+body.pregrade-customer-sticky-pad {
+  padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+body.pregrade-zoom-open .pregrade-focus-bar,
+body.pregrade-sheet-open .pregrade-focus-bar {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 @media (min-width: 768px) {
