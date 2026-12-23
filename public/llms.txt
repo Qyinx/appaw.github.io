@@ -69,6 +69,8 @@ Chinese (zh-HK) mirror: prefix any public path with `/zh/` (e.g. https://appaw.s
 | selling-graded-cards-hong-kong | https://appaw.store/guides/selling-graded-cards-hong-kong/ | https://appaw.store/zh/guides/selling-graded-cards-hong-kong/ | Selling graded cards in Hong Kong — local shops, direct sales, card shows and overseas auctions compared on price, speed, fees and safe handover |
 | buying-raw-cards-online | https://appaw.store/guides/buying-raw-cards-online/ | https://appaw.store/zh/guides/buying-raw-cards-online/ | Buying raw cards online — reading listing photos, seller checks, condition questions, total cost with shipping and customs, and when to walk away |
 | card-condition-terms-explained | https://appaw.store/guides/card-condition-terms-explained/ | https://appaw.store/zh/guides/card-condition-terms-explained/ | Card condition terms explained — NM, LP, MP, HP and damaged, how sellers apply them differently, and checking corners, edges, surface and centering yourself |
+| surface-scratches-on-slabs | https://appaw.store/guides/surface-scratches-on-slabs/ | https://appaw.store/zh/guides/surface-scratches-on-slabs/ | Surface scratches on slabs — protector vs case vs card surface marks, what acrylic polishing can and cannot fix, and when reholdering is the honest answer |
+| magnetic-vs-screw-down-cases | https://appaw.store/guides/magnetic-vs-screw-down-cases/ | https://appaw.store/zh/guides/magnetic-vs-screw-down-cases/ | Magnetic cases vs screw-down cases — opening speed, pressure evenness, thickness fit, surface risk, display and storage, and choosing by what happens next |
 
 ## Purchase channels
 

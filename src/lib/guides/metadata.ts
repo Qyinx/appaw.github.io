@@ -385,6 +385,22 @@ const GUIDE_KEYWORDS: Partial<Record<GuideSlug, string[]>> = {
     '裸卡品相分級',
     '卡片狀態點分',
   ],
+  'surface-scratches-on-slabs': [
+    'surface scratches on slabs what can be fixed',
+    'scratched PSA slab case polish or reholder',
+    'graded slab case scratches',
+    '鑑定卡刮痕修復',
+    'PSA 封裝刮花拋光',
+    '鑑定卡更換封裝',
+  ],
+  'magnetic-vs-screw-down-cases': [
+    'magnetic vs screw-down card cases compared',
+    'one-touch magnetic case vs screw down',
+    'best rigid case for raw cards',
+    '磁吸卡殼螺絲卡殼比較',
+    '一觸式磁吸卡殼',
+    '裸卡硬殼點揀',
+  ],
 };
 
 function guideOgImage(guide: GuideContent): string {
