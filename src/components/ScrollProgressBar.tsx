@@ -3,11 +3,12 @@
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { isAdminOpsPath } from '@/lib/admin-path';
+import { isPregradeCustomerPath } from '@/lib/pregrade-customer-path';
 
 export function ScrollProgressBar() {
   const pathname = usePathname();
   const [progress, setProgress] = useState(0);
-  const hideOnAdmin = isAdminOpsPath(pathname);
+  const hideOnAdmin = isAdminOpsPath(pathname) || isPregradeCustomerPath(pathname);
 
   useEffect(() => {
     if (hideOnAdmin) return;

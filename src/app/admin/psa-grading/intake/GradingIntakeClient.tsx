@@ -37,6 +37,7 @@ import {
   slotsFromDraftPhotos,
   writeIntakeDraft,
 } from '@/lib/grading/intake-draft';
+import { clearDriveImportCache } from '@/lib/grading/drive-import-cache';
 import {
   currentIntakeStep,
   formatDraftClock,
@@ -413,6 +414,7 @@ export default function GradingIntakeClient() {
       draftWriteGenRef.current += 1;
       skipDraftRef.current = true;
       await clearIntakeDraft();
+      await clearDriveImportCache('intake');
       setDraftSavedAt(null);
       setTimeout(() => router.push('/admin/psa-grading'), photoFailures.length > 0 ? 2500 : 700);
     } catch (e) {
@@ -446,6 +448,7 @@ export default function GradingIntakeClient() {
     setDraftSavedAt(null);
     setPhotosResetKey((key) => key + 1);
     await clearIntakeDraft();
+    await clearDriveImportCache('intake');
   };
 
   useEffect(() => {
@@ -626,7 +629,7 @@ export default function GradingIntakeClient() {
               className={`${fieldClass} ${showPhoneError ? 'border-accent-danger' : ''}`}
             />
             <p id={phoneHintId} className={helperClass}>
-              Example: 9123 4567 or +852 9123 4567.
+              Example: 9123 4567, or international with country code such as +86 138 0013 8000.
             </p>
             {showPhoneError && (
               <p id={phoneErrorId} className="mt-1 text-[12px] text-accent-danger">

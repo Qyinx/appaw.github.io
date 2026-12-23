@@ -27,6 +27,7 @@ type NavItem = {
 const BASE_NAV: NavItem[] = [
   { href: '/admin/psa-grading', label: 'Dashboard', exact: true },
   { href: '/admin/psa-grading/intake', label: 'New Intake', roles: ['super_admin', 'grader'] },
+  { href: '/admin/psa-grading/pregrade', label: 'Pre-grade' },
   { href: '/admin/psa-grading/finance', label: 'Finance', roles: ['super_admin'] },
   { href: '/admin/psa-grading/overview', label: 'Overview', roles: ['super_admin'] },
   { href: '/admin/psa-grading/stores', label: 'Stores', roles: ['super_admin'] },
@@ -42,6 +43,11 @@ function isActive(pathname: string, href: string, exact?: boolean) {
 
 function pathWithoutLocale(pathname: string) {
   return pathname.replace(/^\/zh(?=\/|$)/, '') || '/';
+}
+
+function isPregradeWorkspace(pathKey: string) {
+  const trimmed = pathKey.replace(/\/$/, '') || '/';
+  return trimmed === '/admin/psa-grading/pregrade/view';
 }
 
 function withLocale(pathname: string, href: string) {
@@ -97,8 +103,9 @@ export default function GradingAdminShell({ children }: Props) {
   }, [me]);
 
   const canCreateBatch = !me || opsCapabilities(me).canCreateBatch;
+  const pregradeWorkspace = isPregradeWorkspace(pathKey);
 
-  useSubHeader({
+  useSubHeader(pregradeWorkspace ? null : {
     content: (
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -170,10 +177,29 @@ export default function GradingAdminShell({ children }: Props) {
 
   return (
     <OpsMeProvider me={me}>
-      <div className="min-h-dvh bg-surface-bg text-text-primary overflow-x-hidden">
-        <div className="w-full max-w-none min-w-0 px-[var(--space-page-x)] py-6">
+      <div
+        className={
+          pregradeWorkspace
+            ? 'h-dvh overflow-hidden bg-surface-bg text-text-primary'
+            : 'min-h-dvh bg-surface-bg text-text-primary overflow-x-hidden'
+        }
+      >
+        <div
+          className={
+            pregradeWorkspace
+              ? 'relative h-full min-h-0 w-full max-w-none'
+              : 'w-full max-w-none min-w-0 px-[var(--space-page-x)] py-6'
+          }
+        >
           {loadError && (
-            <p className="text-accent-danger text-sm mb-4" role="alert">
+            <p
+              className={
+                pregradeWorkspace
+                  ? 'absolute left-3 top-14 z-50 text-accent-danger text-sm'
+                  : 'text-accent-danger text-sm mb-4'
+              }
+              role="alert"
+            >
               {loadError}
             </p>
           )}

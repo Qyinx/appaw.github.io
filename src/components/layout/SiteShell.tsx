@@ -19,7 +19,11 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
   }, [adminOps]);
 
   if (pathname?.startsWith(CHROMELESS_PREFIX)) {
-    return <>{children}</>;
+    return (
+      <main id="main-content" className="site-main bg-surface-bg" tabIndex={-1}>
+        {children}
+      </main>
+    );
   }
 
   return (

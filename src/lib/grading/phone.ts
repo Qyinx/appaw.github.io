@@ -4,32 +4,23 @@ function stripPhoneInput(input: string): string {
 }
 
 /**
- * Normalize to E.164-style HK phone (+852XXXXXXXX) when possible.
- * Accepts: +85292851189, 85292851189, 92851189, +852 9285 1189
+ * Normalize to E.164-style phone.
+ * HK local: 91234567 / 85291234567 / +852 9123 4567
+ * International: +8613800138000 or 008613800138000
  */
 export function normalizePhone(input: string): string | null {
   const stripped = stripPhoneInput(input);
   if (!stripped) return null;
 
-  const digitsOnly = stripped.replace(/\D/g, '');
-  if (digitsOnly.length < 8) return null;
+  let digitsOnly = stripped.replace(/\D/g, '');
+  const international = stripped.startsWith('+') || stripped.startsWith('00');
+  if (stripped.startsWith('00')) digitsOnly = digitsOnly.replace(/^00/, '');
+  if (digitsOnly.length < 8 || digitsOnly.length > 15) return null;
 
-  if (digitsOnly.length === 8) {
-    return `+852${digitsOnly}`;
-  }
-
-  if (digitsOnly.length === 11 && digitsOnly.startsWith('852')) {
-    return `+${digitsOnly}`;
-  }
-
-  if (stripped.startsWith('+') && digitsOnly.length >= 10) {
-    return `+${digitsOnly}`;
-  }
-
-  if (digitsOnly.length >= 10) {
-    return `+${digitsOnly}`;
-  }
-
+  if (international) return `+${digitsOnly}`;
+  if (digitsOnly.length === 8) return `+852${digitsOnly}`;
+  if (digitsOnly.length === 11 && digitsOnly.startsWith('852')) return `+${digitsOnly}`;
+  if (digitsOnly.length >= 10) return `+${digitsOnly}`;
   return null;
 }
 

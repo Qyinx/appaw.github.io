@@ -9,7 +9,7 @@ const webPage = webPageJsonLd({
   name: 'Terms of Service – Appaw Store',
   url: 'https://appaw.store/terms/',
   datePublished: '2026-08-30',
-  dateModified: '2026-08-30',
+  dateModified: '2026-12-21',
   publisher: { '@type': 'Organization', name: 'Appaw Store', url: 'https://appaw.store' },
   inLanguage: 'en',
 });

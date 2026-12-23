@@ -17,6 +17,8 @@ Disallow: /admin/trade-cards/
 Disallow: /zh/admin/trade-cards/
 Disallow: /api/
 Disallow: /graphql/
+Disallow: /business/psa-grading/pregrade/
+Disallow: /zh/business/psa-grading/pregrade/
 
 Disallow: /style-guide/
 Disallow: /zh/style-guide/
@@ -44,6 +46,8 @@ Disallow: /admin/trade-cards/
 Disallow: /zh/admin/trade-cards/
 Disallow: /api/
 Disallow: /graphql/
+Disallow: /business/psa-grading/pregrade/
+Disallow: /zh/business/psa-grading/pregrade/
 Disallow: /style-guide/
 Disallow: /zh/style-guide/
 Disallow: /collection/list/

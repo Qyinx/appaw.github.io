@@ -1454,7 +1454,7 @@ export const en = {
     label: 'Legal',
     title: 'Terms of Service',
     lastUpdatedPrefix: 'Last updated',
-    lastUpdated: '1 December 2026',
+    lastUpdated: '21 December 2026',
     brLabel: 'Business Registration No.',
     hongKong: 'Hong Kong',
     intro:
@@ -1483,6 +1483,7 @@ export const en = {
           'PSA grading submission is booked through the website and completed face to face at POKU. Raw cards are not accepted by mail. The customer brings the cards to the partner venue, where intake, a preliminary inspection, and confirmation of the service tier take place.',
           'Service tiers follow only the pricing table published on the PSA grading submission page: Value Bulk, Value, Standard, Priority, Express, Super Express, Premier, and Reholder. Fees and declared-value limits are those shown on that table at the time of booking.',
           'Final grades are set by PSA. Appaw Store does not guarantee a score. A preliminary inspection and any grade discussion at intake are references only. They are not a promise of a PSA 10 or of any other result.',
+          'A partner shop may also receive cards for a free visual pre-grade. The customer later opens a private link, verifies with the last four digits of the recorded phone number and a Cloudflare human check, marks each card GO or NO-GO, and signs electronically. Signing locks the pre-grade. Staff convert GO cards into a regular grading order afterwards. The pre-grade itself is free.',
         ],
       },
       {
@@ -1492,6 +1493,7 @@ export const en = {
           'Money for PSA grading submission is collected at POKU. Appaw Store may adjust the final price because of the service relationship between the parties. Where an adjustment applies, Appaw Store confirms the amount and POKU collects it.',
           'If PSA issues an upcharge because a card grades above the declared-value limit of the chosen tier, two options are available. The customer may pay the difference between the original tier fee and the higher tier at pickup. That difference is paid to POKU; if an adjustment is involved, Appaw Store confirms the final amount. Alternatively, within the pickup window the customer may waive the card.',
           'Published fees can change when PSA changes its own charges, service list, or processing times. The figures on the pricing table at booking apply unless a later PSA change or an upcharge requires a different amount.',
+          'After a pre-grade is converted to an order, the customer uploads payment proof on the private pre-grade link or the track page. Staff confirm payment after reviewing the proof. Collection instructions may change and are shown on those pages.',
         ],
       },
       {
@@ -1501,6 +1503,7 @@ export const en = {
           'Returned PSA slabs are stored by Appaw Store. The fourteen-day pickup window starts when Appaw Store begins notifying the customer, by WhatsApp or email, that the cards are ready. It does not start from the PSA return date alone.',
           'Handover is arranged at POKU. Appaw Store holds the cards and, within fourteen days after the pickup notice is issued, arranges return at that partner venue.',
           'If the cards are not collected within those fourteen days, they are treated as abandoned. Appaw Store sends an abandonment notice. Fees already paid are not refunded.',
+          'NO-GO cards, cancelled drop-offs, and cards that are not converted stay at the original drop-off shop. The customer collects each returnable card there within thirty days after confirmation or cancellation. Graded slabs from a converted order still follow the fourteen-day pickup after the ready notice.',
         ],
       },
       {
@@ -1531,7 +1534,7 @@ export const en = {
         num: '09',
         heading: 'Changes',
         body: [
-          'Appaw Store may update these terms from time to time. The date at the top of this page is the date of the latest revision. Continued use of the website or of the services after a change means you accept the updated terms. These terms were last updated on 1 December 2026.',
+          'Appaw Store may update these terms from time to time. The date at the top of this page is the date of the latest revision. Continued use of the website or of the services after a change means you accept the updated terms. These terms were last updated on 21 December 2026.',
         ],
       },
     ],
