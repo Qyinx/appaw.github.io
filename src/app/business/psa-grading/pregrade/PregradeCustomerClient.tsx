@@ -138,7 +138,7 @@ export default function PregradeCustomerClient({ fontClass = '' }: { fontClass?:
       });
       setDecisions((prev) => ({ ...next, ...prev }));
     }
-  }, [token]);
+  }, [token, setDecisions]);
 
   useEffect(() => {
     setLocalHost(window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
