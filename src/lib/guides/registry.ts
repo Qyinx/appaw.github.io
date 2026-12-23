@@ -34,6 +34,10 @@ import psaProcessEn from './content/en/what-happens-during-psa-grading';
 import psaTurnaroundEn from './content/en/how-long-psa-grading-takes';
 import insuranceStorageEn from './content/en/insurance-storage-high-value-slabs';
 import sellingGradedHkEn from './content/en/selling-graded-cards-hong-kong';
+import buyingRawOnlineEn from './content/en/buying-raw-cards-online';
+import cardConditionTermsEn from './content/en/card-condition-terms-explained';
+import surfaceScratchesEn from './content/en/surface-scratches-on-slabs';
+import magneticVsScrewDownEn from './content/en/magnetic-vs-screw-down-cases';
 import choose35ptZh from './content/zh/choose-35pt-slab-protector';
 import uvProtectionZh from './content/zh/uv-protection-graded-cards';
 import psa10CenteringZh from './content/zh/psa-10-centering-requirements';
@@ -70,6 +74,10 @@ import psaProcessZh from './content/zh/what-happens-during-psa-grading';
 import psaTurnaroundZh from './content/zh/how-long-psa-grading-takes';
 import insuranceStorageZh from './content/zh/insurance-storage-high-value-slabs';
 import sellingGradedHkZh from './content/zh/selling-graded-cards-hong-kong';
+import buyingRawOnlineZh from './content/zh/buying-raw-cards-online';
+import cardConditionTermsZh from './content/zh/card-condition-terms-explained';
+import surfaceScratchesZh from './content/zh/surface-scratches-on-slabs';
+import magneticVsScrewDownZh from './content/zh/magnetic-vs-screw-down-cases';
 
 export const GUIDE_SLUGS = [
   'choose-35pt-slab-protector',
@@ -107,6 +115,10 @@ export const GUIDE_SLUGS = [
   'how-long-psa-grading-takes',
   'insurance-storage-high-value-slabs',
   'selling-graded-cards-hong-kong',
+  'buying-raw-cards-online',
+  'card-condition-terms-explained',
+  'surface-scratches-on-slabs',
+  'magnetic-vs-screw-down-cases',
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
@@ -151,6 +163,10 @@ export const GUIDE_REGISTRY: GuideRegistryEntry[] = [
   { slug: 'how-long-psa-grading-takes', published: '2026-12-20', updated: '2026-12-20' },
   { slug: 'insurance-storage-high-value-slabs', published: '2026-12-21', updated: '2026-12-21' },
   { slug: 'selling-graded-cards-hong-kong', published: '2026-12-21', updated: '2026-12-21' },
+  { slug: 'buying-raw-cards-online', published: '2026-12-22', updated: '2026-12-22' },
+  { slug: 'card-condition-terms-explained', published: '2026-12-22', updated: '2026-12-22' },
+  { slug: 'surface-scratches-on-slabs', published: '2026-12-23', updated: '2026-12-23' },
+  { slug: 'magnetic-vs-screw-down-cases', published: '2026-12-23', updated: '2026-12-23' },
 ];
 
 const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
@@ -190,6 +206,10 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'how-long-psa-grading-takes': psaTurnaroundEn,
     'insurance-storage-high-value-slabs': insuranceStorageEn,
     'selling-graded-cards-hong-kong': sellingGradedHkEn,
+    'buying-raw-cards-online': buyingRawOnlineEn,
+    'card-condition-terms-explained': cardConditionTermsEn,
+    'surface-scratches-on-slabs': surfaceScratchesEn,
+    'magnetic-vs-screw-down-cases': magneticVsScrewDownEn,
   },
   zh: {
     'choose-35pt-slab-protector': choose35ptZh,
@@ -227,6 +247,10 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'how-long-psa-grading-takes': psaTurnaroundZh,
     'insurance-storage-high-value-slabs': insuranceStorageZh,
     'selling-graded-cards-hong-kong': sellingGradedHkZh,
+    'buying-raw-cards-online': buyingRawOnlineZh,
+    'card-condition-terms-explained': cardConditionTermsZh,
+    'surface-scratches-on-slabs': surfaceScratchesZh,
+    'magnetic-vs-screw-down-cases': magneticVsScrewDownZh,
   },
 };
 

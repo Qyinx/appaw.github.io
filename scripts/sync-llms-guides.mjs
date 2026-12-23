@@ -81,6 +81,14 @@ const TOPICS = {
     'Insurance and storage for high-value slabs — home contents limits, scheduled valuables, specialist collectibles cover, documentation, safes and safe deposit boxes',
   'selling-graded-cards-hong-kong':
     'Selling graded cards in Hong Kong — local shops, direct sales, card shows and overseas auctions compared on price, speed, fees and safe handover',
+  'buying-raw-cards-online':
+    'Buying raw cards online — reading listing photos, seller checks, condition questions, total cost with shipping and customs, and when to walk away',
+  'card-condition-terms-explained':
+    'Card condition terms explained — NM, LP, MP, HP and damaged, how sellers apply them differently, and checking corners, edges, surface and centering yourself',
+  'surface-scratches-on-slabs':
+    'Surface scratches on slabs — protector vs case vs card surface marks, what acrylic polishing can and cannot fix, and when reholdering is the honest answer',
+  'magnetic-vs-screw-down-cases':
+    'Magnetic cases vs screw-down cases — opening speed, pressure evenness, thickness fit, surface risk, display and storage, and choosing by what happens next',
 };
 
 const registry = readFileSync(registryPath, 'utf8');

@@ -369,6 +369,38 @@ const GUIDE_KEYWORDS: Partial<Record<GuideSlug, string[]>> = {
     '出售 PSA 鑑定卡',
     '鑑定卡放售渠道',
   ],
+  'buying-raw-cards-online': [
+    'buying raw cards online checks',
+    'how to buy ungraded cards safely',
+    'raw card listing photos condition',
+    '網上買裸卡注意事項',
+    '買裸卡點檢查',
+    '裸卡上架相片判讀',
+  ],
+  'card-condition-terms-explained': [
+    'card condition terms NM LP MP explained',
+    'near mint lightly played meaning cards',
+    'raw card condition guide',
+    '卡況術語 NM LP MP',
+    '裸卡品相分級',
+    '卡片狀態點分',
+  ],
+  'surface-scratches-on-slabs': [
+    'surface scratches on slabs what can be fixed',
+    'scratched PSA slab case polish or reholder',
+    'graded slab case scratches',
+    '鑑定卡刮痕修復',
+    'PSA 封裝刮花拋光',
+    '鑑定卡更換封裝',
+  ],
+  'magnetic-vs-screw-down-cases': [
+    'magnetic vs screw-down card cases compared',
+    'one-touch magnetic case vs screw down',
+    'best rigid case for raw cards',
+    '磁吸卡殼螺絲卡殼比較',
+    '一觸式磁吸卡殼',
+    '裸卡硬殼點揀',
+  ],
 };
 
 function guideOgImage(guide: GuideContent): string {
