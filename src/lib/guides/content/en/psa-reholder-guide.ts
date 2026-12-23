@@ -98,13 +98,13 @@ const guide: GuideContent = {
     },
     {
       q: 'Can I submit PSA Reholder through Appaw PSA grading submission in Hong Kong?',
-      a: 'Yes. Hong Kong collectors book online, then complete intake at POKU in Causeway Bay. POKU handles the venue and collects payment, while Appaw Store folds Reholder cards into the PSA grading submission batch and assesses whether the holder damage still fits a simple Reholder.',
+      a: 'Yes. Hong Kong collectors walk in and complete intake at POKU during published hours; no appointment is needed. POKU handles the venue and collects payment, while Appaw Store folds Reholder cards into the PSA grading submission batch and assesses whether the holder damage still fits a simple Reholder.',
     },
   ],
   cta: {
     title: 'A sound slab does not need a reholder',
     body: 'If the slab is still sound and you are hoping for a higher grade, a reholder is the wrong tool. Hand the card in at POKU in Causeway Bay for a new submission: Appaw Store will assess the card condition and explain the suitable path first, and PSA still decides the final grade.',
-    primary: { label: 'Book an appointment', href: '/business/psa-grading/' },
+    primary: { label: 'Drop off at POKU', href: '/business/psa-grading/' },
     secondary: { label: 'View PSA protectors', href: '/products/psa-protectors/' },
   },
   relatedSlugs: ['psa-hk-submission-center-vs-proxy', 'psa-review-vs-crack', 'hong-kong-tcg-grading-guide', 'grade-or-protect-first'],

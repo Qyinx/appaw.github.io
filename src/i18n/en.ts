@@ -151,7 +151,7 @@ export const en = {
         badge: 'PSA Grading Submission',
         title: 'PSA grading submission (Hong Kong)',
         description:
-          'Hong Kong TCG face-to-face PSA intake at POKU, Causeway Bay. Condition advice before you ship, tiers from HKD 320. Track every batch online.',
+          'Hong Kong TCG face-to-face PSA intake at POKU, Causeway Bay. Walk in during published hours. Pre-grade after the cards are collected. Tiers from HKD 350. Track every batch online.',
         cta: 'View PSA grading submission',
       },
       guidesLink: 'Guides on slab fit, UV storage, centering, and regrade vs reholder',
@@ -184,7 +184,7 @@ export const en = {
     subtitle: 'Graded slab protectors and PSA submission in Hong Kong',
     story: {
       title: 'Our Story',
-      content: 'Appaw Store opened in Hong Kong in 2024. We sell magnetic UV glass graded-slab protectors (tempered glass, metal frame, N52 magnets) sized for standard 35PT PSA and CGC holders. For grading, drop-off is face to face at 1/F, 522 Jaffe Road, Causeway Bay (POKU, formerly 138 Arena): POKU handles the floor and payment; Appaw Store handles intake, preliminary inspection, forwarding to PSA, and tracking.',
+      content: 'Appaw Store opened in Hong Kong in 2024. We sell magnetic UV glass graded-slab protectors (tempered glass, metal frame, N52 magnets) sized for standard 35PT PSA and CGC holders. For grading, drop-off is face to face at 1/F, 522 Jaffe Road, Causeway Bay (POKU, formerly 138 Arena): POKU handles the floor and payment; Appaw Store collects the cards, pre-grades after collection, forwards to PSA, and tracks.',
       founderName: 'Appaw Store',
       founderRole: 'Founded 2024 · Hong Kong',
     },
@@ -243,10 +243,10 @@ export const en = {
       title: 'PSA grading submission in Hong Kong',
       description:
         'Face-to-face PSA grading submission from POKU, Causeway Bay. We help you decide whether a card should go to PSA, then track every batch online.',
-      chips: ['POKU', 'From HKD 320', 'In person at POKU', 'Batch tracking'],
+      chips: ['POKU', 'From HKD 350', 'In person at POKU', 'Batch tracking'],
       cta: 'View PSA grading submission',
       trackCta: 'Track a batch',
-      bookCta: 'Book drop-off',
+      bookCta: 'Drop off at POKU',
     },
     cardProtector: {
       title: 'Graded Slab UV Glass Protector',
@@ -789,16 +789,16 @@ export const en = {
     dropOffAddress: 'POKU, 1/F, 522 Jaffe Road, Causeway Bay',
     renameNotice: 'Formerly known as 138 Arena.',
     lastUpdatedLabel: 'Last updated',
-    lastUpdated: '2026-10-01',
+    lastUpdated: '2026-12-24',
     aeo: {
       title: 'How do I submit cards for PSA grading submission in Hong Kong?',
       answer:
-        'Hong Kong TCG collectors book an in-person slot at POKU in Causeway Bay to drop off raw or sleeved cards. If you have not yet decided between going yourself to the official PSA Hong Kong Submission Center in Tsim Sha Tsui and using a local in-person drop-off in Causeway Bay, see [PSA Hong Kong Submission Center vs local proxy](/guides/psa-hk-submission-center-vs-proxy/). Appaw provides free preliminary card inspection, condition evaluation, and grade prediction, alongside basic cleaning & maintenance to reduce point deduction risks; for a principles-based check of whether a card is worth submitting, see [which cards are worth submitting to PSA](/guides/which-cards-worth-psa-grading/). We confirm your PSA service tier, handle proxy submission, and provide a reference code to track batch progress online.',
+        'Hong Kong TCG collectors drop off raw or sleeved cards in person at POKU in Causeway Bay during published venue hours; no appointment is needed. If you have not yet decided between going yourself to the official PSA Hong Kong Submission Center in Tsim Sha Tsui and using a local in-person drop-off in Causeway Bay, see [PSA Hong Kong Submission Center vs local proxy](/guides/psa-hk-submission-center-vs-proxy/). After the cards are collected, Appaw pre-grades condition and offers a reference view of whether submission is worthwhile; for a principles-based check of whether a card is worth submitting, see [which cards are worth submitting to PSA](/guides/which-cards-worth-psa-grading/). We confirm your PSA service tier, handle proxy submission, and provide a reference code to track batch progress online.',
     },
     whoThisIsFor: {
       title: 'Who this service is for',
       body:
-        'Designed for Hong Kong collectors submitting Pokémon TCG, One Piece, sports cards, or MTG for PSA grading submission. We provide face-to-face intake at POKU with free preliminary card inspection, grade prediction, and basic cleaning & maintenance to minimize deduction risks before confirming your service tier and proxy submission.',
+        'Designed for Hong Kong collectors submitting Pokémon TCG, One Piece, sports cards, or MTG for PSA grading submission. Drop-off is face to face at POKU with no appointment. After the cards are collected, we pre-grade condition and offer a reference view before confirming your service tier and proxy submission.',
     },
     dropOff: {
       title: 'Drop-off location',
@@ -821,12 +821,12 @@ export const en = {
       // SEO FROZEN (2026-10-29): changing the H1 triggers Google re-evaluation and weeks of ranking fluctuation. Confirm with owner before editing.
       title: 'PSA Grading in Hong Kong',
       definition:
-        'In-person PSA grading submission at POKU, Causeway Bay (partner venue). POKU handles the venue and payment; Appaw Store handles the service and follow-up: condition check, tier, shipping to PSA, and tracking. Final grades are set by PSA; we do not guarantee scores.',
-      ctaBook: 'Book drop-off',
+        'In-person PSA grading submission at POKU, Causeway Bay (partner venue). Walk in during published hours; no appointment is needed. POKU handles the venue and payment; Appaw Store handles the service and follow-up: collection, pre-grade after the cards are received, tier, shipping to PSA, and tracking. Final grades are set by PSA; we do not guarantee scores.',
+      ctaBook: 'Drop off at POKU',
       ctaTrack: 'Track progress',
       ctaAdvisor: 'Condition advice',
       facts: [
-        { label: 'Service fee', value: 'From HKD 320 per card' },
+        { label: 'Service fee', value: 'From HKD 350 per card' },
         { label: 'Estimated Value turnaround', value: 'Approx. 75–85 business days' },
         { label: 'Drop-off', value: 'In person at POKU, Causeway Bay' },
         { label: 'Next intake closing', value: 'See current batches below' },
@@ -835,16 +835,16 @@ export const en = {
     chapters: {
       pricing: 'Pricing',
       howTo: 'How it works',
-      book: 'Book',
+      book: 'Drop-off',
       batches: 'Current batches',
       faq: 'FAQ',
       advisor: 'Condition',
     },
     advisorTeaser: {
-      badge: 'Also at intake',
+      badge: 'After collection',
       title: 'A preliminary condition review',
       body:
-        'At intake we offer a preliminary condition review for centring and obvious flaws, together with basic surface care where appropriate. That conversation is offered as guidance rather than a promise of any grade; where a card appears unsuited to submission, we will share our view candidly.',
+        'After the cards are collected, we pre-grade centring and obvious flaws, together with basic surface care where appropriate. That review is offered as guidance rather than a promise of any grade; where a card appears unsuited to submission, we will share our view candidly.',
       cta: 'Read condition advice',
     },
     advisorPage: {
@@ -922,11 +922,11 @@ export const en = {
       intakeClosed: 'Intake closed',
       noCutoff: 'No cutoff set',
       closingSoon: 'Closing soon',
-      bookCta: 'Book appointment',
+      bookCta: 'Drop off at POKU',
       trackCta: 'Track progress',
       emptyTitle: 'No open intake right now',
-      emptyBody: 'Book a slot and we open the next BAT on drop-off day.',
-      emptyCta: 'Book appointment',
+      emptyBody: 'Drop off at POKU during published hours. We open the next BAT after the cards are collected.',
+      emptyCta: 'Drop off at POKU',
       loading: 'Loading batches…',
       error: 'Could not load batch board.',
       retry: 'Retry',
@@ -939,30 +939,30 @@ export const en = {
       slideLabel: '{n} of {total}',
     },
     bookSection: {
-      badge: 'Book drop-off',
-      title: 'Before you arrive',
+      badge: 'Drop-off',
+      title: 'Walk in at POKU',
       checklistTitle: 'Before you arrive',
       checklistItems: [
+        'Drop-off is walk-in during published venue hours; no appointment is needed.',
         'We recommend travelling with your cards sleeved, and bringing a contact number with you.',
-        'We provide free on-site card inspection, grade prediction, and basic cleaning & maintenance to help you confirm the optimal PSA service tier and declared value.',
-        'Your receipt carries the reference code; with it and your registered number, you may follow your batch online at any time.',
+        'After the cards are collected, we pre-grade them. You later review that pre-grade on a private link. Your receipt carries the reference code; with it and your registered number, you may follow your batch online at any time.',
       ],
       locationTitle: 'POKU',
       renameNotice: 'Formerly known as 138 Arena.',
       directionsLink: 'Get directions',
       mapIframeTitle: 'Map of POKU drop-off in Causeway Bay',
-      ctaBook: 'Book appointment',
+      ctaBook: 'Open POKU map',
       questionsPrefix: 'May we help?',
       questionsWhatsApp: 'WhatsApp us',
       bookingNotes: [
-        'We recommend bringing your cards sleeved for the journey, together with a contact number.',
-        'Fees are payable at POKU on the day of drop-off, in line with the table in place on your booking date.',
-        'Should you wish to change your appointment, please contact us on WhatsApp and we will be pleased to rearrange it.',
+        'Walk in during published venue hours; no appointment is needed.',
+        'Fees are payable at POKU on the day of drop-off, in line with the table in place on that day.',
+        'Venue hours are published on Instagram @poku.hk. Questions may be sent on WhatsApp.',
       ],
     },
     mobileSticky: {
       label: 'Quick actions',
-      book: 'Book',
+      book: 'Drop-off',
       track: 'Track',
     },
     quotes: {
@@ -994,7 +994,7 @@ export const en = {
         {
           title: 'Drop off at POKU',
           tagline: 'Received locally',
-          body: 'Intake takes place in person at POKU, where we offer a preliminary condition review and basic surface care, confirm the appropriate tier with you, and issue your reference code.',
+          body: 'Drop off in person at POKU during published hours; no appointment is needed. We collect the cards and issue your reference code. Pre-grading takes place after collection; you later review it on a private link.',
         },
         {
           title: 'Submission to PSA',
@@ -1016,18 +1016,18 @@ export const en = {
     faq: {
       badge: 'FAQ',
       title: 'Common questions',
-      subtitle: 'Booking, tracking, and fees, before and after your drop-off at POKU.',
+      subtitle: 'Drop-off, tracking, and fees, before and after you hand cards in at POKU.',
       statLabel: 'questions answered',
       quickLinks: {
         title: 'Quick links',
-        book: 'Book appointment',
+        book: 'Drop-off at POKU',
         track: 'Track submission',
         pricing: 'PSA service tiers',
       },
       groups: [
         {
           id: 'booking',
-          label: 'Booking & drop-off',
+          label: 'Drop-off',
           items: [
             {
               q: 'How do I hand in my cards?',
@@ -1038,8 +1038,8 @@ export const en = {
               a: 'Yes. Pokémon TCG (PTCG), One Piece, MTG, and sports cards in raw or sleeved form are accepted at POKU through Appaw PSA grading submission.',
             },
             {
-              q: 'How do I book a drop-off?',
-              a: 'Appointments are made in person at POKU, Causeway Bay, using the Book appointment button. Please bring your cards with you; we will confirm the tier and complete intake together on the day.',
+              q: 'Do I need to book a drop-off?',
+              a: 'No. Walk in to POKU, Causeway Bay, during published venue hours and bring your cards. After collection, we pre-grade the cards; you later review that pre-grade on a private link.',
             },
             {
               q: 'Where is Causeway Bay PSA / POKU PSA drop-off and pickup?',
@@ -1051,7 +1051,7 @@ export const en = {
             },
             {
               q: 'Are any types of cards NOT accepted for submission?',
-              a: 'Metal cards, oversized Jumbo cards, unofficial fan-made cards, severely torn items, and non-card memorabilia are not accepted. High-value rare cards are fully supported—simply select the matching declared-value tier. Feel free to ask us on WhatsApp before booking if you have unusual items.',
+              a: 'Metal cards, oversized Jumbo cards, unofficial fan-made cards, severely torn items, and non-card memorabilia are not accepted. High-value rare cards are fully supported—simply select the matching declared-value tier. Feel free to ask us on WhatsApp before you drop off if you have unusual items.',
             },
           ],
         },
@@ -1083,7 +1083,7 @@ export const en = {
           items: [
             {
               q: 'How much does PSA grading cost in Hong Kong?',
-              a: 'Fees depend on the service tier and the number of cards, and are set out in the table on this page. You are most welcome to review them before your appointment.',
+              a: 'Fees depend on the service tier and the number of cards, and are set out in the table on this page. You are most welcome to review them before you drop off.',
             },
             {
               q: 'Will a reholder change the grade?',
@@ -1091,11 +1091,11 @@ export const en = {
             },
             {
               q: 'What does PTCG / PSA Value grading submission cost in Hong Kong?',
-              a: 'Full fees are on the pricing table on this page. Value is HKD 390 per card, with a max declared value of USD 500 and ~75–85 day turnaround. Value Bulk is HKD 320 with ~90–110 day turnaround. Fees are collected at POKU. The table on the booking date applies.',
+              a: 'Full fees are on the pricing table on this page. Value is HKD 420 per card, with a max declared value of USD 500 and ~75–85 day turnaround. Value Bulk is HKD 350 with ~90–110 day turnaround, reserved for returning clients with a monthly quota of 50. Fees are collected at POKU. The table on the drop-off date applies.',
             },
             {
               q: 'What does PTCG / PSA Standard grading submission cost in Hong Kong?',
-              a: 'Full fees are on the pricing table on this page. Standard is HKD 560 for 1–4 cards and HKD 550 for 5+ through 3 Oct 2026; from 4 Oct 2026 it is HKD 580 per card. Fees are collected at POKU. The table on the booking date applies.',
+              a: 'Full fees are on the pricing table on this page. Standard is HKD 560 for 1–4 cards and HKD 550 for 5+ through 3 Oct 2026; HKD 580 per card from 4 Oct 2026 through 20 Dec 2026; from 21 Dec 2026 it is HKD 610 per card. Fees are collected at POKU. The table on the drop-off date applies.',
             },
             {
               q: 'Where is payment collected for PSA grading submission?',
@@ -1131,11 +1131,11 @@ export const en = {
           items: [
             {
               q: 'How does Appaw differ from a courier service?',
-              a: 'Our role extends beyond coordinating submissions to PSA. At intake, we discuss condition and whether submission is worthwhile; where a flaw makes a strong grade unlikely, we will candidly suggest waiting. Final grades are set by PSA.',
+              a: 'Our role extends beyond coordinating submissions to PSA. After the cards are collected, we pre-grade condition and whether submission is worthwhile; where a flaw makes a strong grade unlikely, we will candidly suggest waiting. Final grades are set by PSA.',
             },
             {
               q: 'When might you suggest waiting?',
-              a: 'Where intake reveals an obvious crease, tear or severe whitening — or where an item is metal, jumbo-sized, unofficial or not a card at all — we may suggest waiting, or explain why we are unable to accept it. Intake comments are offered as guidance, and are not a PSA grade.',
+              a: 'Where the pre-grade after collection reveals an obvious crease, tear or severe whitening — or where an item is metal, jumbo-sized, unofficial or not a card at all — we may suggest waiting, or explain why we are unable to accept it. Those comments are offered as guidance, and are not a PSA grade.',
             },
             {
               q: 'Is Appaw a PSA Authorized Dealer?',
@@ -1156,7 +1156,7 @@ export const en = {
     cta: {
       title: 'We look forward to welcoming you at POKU',
       body: 'POKU in Causeway Bay is the drop-off point. We handle submission and follow-up. After that, track the batch with the registered phone number and reference number. PSA decides the grade.',
-      book: 'Book appointment',
+      book: 'Drop off at POKU',
       track: 'Track submission',
       guide: 'PSA grading standards',
       questionsPrefix: 'May we help?',
@@ -1169,14 +1169,17 @@ export const en = {
       scheduleTabsLabel: 'Price schedule',
       tabThroughOct3: 'Through 3 Oct 2026',
       tabFromOct4: 'From 4 Oct 2026',
+      historyTitlePrevious: 'Previous pricing (4 October – 20 December 2026)',
+      historyNotePrevious:
+        'For reference only. These tiers and fees applied to drop-offs from 4 October 2026 through 20 December 2026; the current table above applies to new drop-offs.',
       historyTitle: 'Historical pricing (through 3 October 2026)',
       historyNote:
-        'For reference only. These tiers and fees applied to bookings made on or before 3 October 2026; the current table above applies to new bookings.',
+        'For reference only. These tiers and fees applied to drop-offs on or before 3 October 2026; the current table above applies to new drop-offs.',
       colService: 'Service',
       colFee: 'Fee (HKD per card)',
       colMaxValue: 'Max declared value',
       colTurnaround: 'Turnaround',
-      ctaBook: 'Book appointment',
+      ctaBook: 'Drop off at POKU',
       bookFooter: 'We look forward to welcoming you',
       listPriceLabel: 'List price {price}',
       feeFrom: 'From {price}',
@@ -1190,14 +1193,14 @@ export const en = {
         'Required submission supplies',
         'Round-trip shipping (to POKU)',
       ],
-      footnote1: 'Fees may be adjusted in line with PSA policy; the table in place on your booking date applies.',
+      footnote1: 'Fees may be adjusted in line with PSA policy; the table in place on your drop-off date applies.',
       footnote2:
         'Should the graded value exceed the maximum declared value for the chosen tier, PSA will move the card to the appropriate higher tier and charge the difference.',
       footnoteValueBulk:
         'Value Bulk: in view of PSA quota limits, fifty places each month are reserved for returning clients, with our thanks for their continued support.',
       totalCostTitle: 'Fees at a glance',
       totalCostBody:
-        'Fees in the table are per card and include the initial inspection, submission supplies, and return shipping to POKU, payable at POKU on the day of drop-off. Each tier carries a maximum declared value, shown in the table; we recommend choosing the tier that comfortably covers your card. Should PSA grade the card above that limit, an upcharge will apply, as explained below. The table in place on your booking date applies.',
+        'Fees in the table are per card and include the initial inspection, submission supplies, and return shipping to POKU, payable at POKU on the day of drop-off. Each tier carries a maximum declared value, shown in the table; we recommend choosing the tier that comfortably covers your card. Should PSA grade the card above that limit, an upcharge will apply, as explained below. The table in place on your drop-off date applies.',
       upchargeTitle: 'Declared value and upcharges',
       upchargeBody:
         'Should the graded value exceed the maximum declared value for the chosen tier, PSA will move the card to the appropriate higher tier and charge the difference. We will contact you first: the difference may be settled on collection, or, if you prefer, the card may be waived within the collection window.',
@@ -1205,7 +1208,7 @@ export const en = {
       riskItems: [
         {
           title: 'Loss or damage',
-          body: 'Drop-off and collection take place in person at POKU; for the safety of your cards, we are unable to accept raw cards by post. If you are considering submitting a high-value card, you are most welcome to contact us on WhatsApp before booking, and we will be pleased to explain the arrangements for your declared value.',
+          body: 'Drop-off and collection take place in person at POKU; for the safety of your cards, we are unable to accept raw cards by post. If you are considering submitting a high-value card, you are most welcome to contact us on WhatsApp before you drop off, and we will be pleased to explain the arrangements for your declared value.',
         },
         {
           title: 'Upcharge',
@@ -1253,7 +1256,7 @@ export const en = {
       refLabel: 'Reference code',
       refPlaceholder: 'BAT-XXXX-XX-XXX-N',
       refHelper: 'The BAT- prefix is already in place; simply add or paste the remaining characters, or paste the full code.',
-      refReceiptHint: 'Your reference code appears on the receipt issued at POKU; please keep it in a safe place.',
+      refReceiptHint: '',
       verifying: 'Completing a brief security check — this usually takes only a few seconds…',
       submit: 'Look up submission',
       submitting: 'Looking up…',
@@ -1454,25 +1457,25 @@ export const en = {
     label: 'Legal',
     title: 'Terms of Service',
     lastUpdatedPrefix: 'Last updated',
-    lastUpdated: '21 December 2026',
+    lastUpdated: '24 December 2026',
     brLabel: 'Business Registration No.',
     hongKong: 'Hong Kong',
     intro:
-      'These terms set out how Appaw Store Limited provides services through the website at appaw.store, and how that work is carried out with POKU as the partner venue. They cover PSA grading submission, payment, storage and pickup, and graded-card protectors. Please read them before you book a drop-off or place an order.',
+      'These terms set out how Appaw Store Limited provides services through the website at appaw.store, and how that work is carried out with POKU as the partner venue. They cover PSA grading submission, payment, storage and pickup, and graded-card protectors. Please read them before you drop off cards or place an order.',
     sections: [
       {
         num: '01',
         heading: 'Parties and roles',
         body: [
           'Appaw Store Limited, trading as Appaw Store, provides PSA grading submission, follow-up with the customer, and related collector services. POKU in Causeway Bay is the partner venue for face-to-face work.',
-          'POKU is responsible for venue operations and for collecting payment. Appaw Store is responsible for the service itself and for follow-up. Because of that service relationship, Appaw Store may adjust the final price payable on a booking.',
+          'POKU is responsible for venue operations and for collecting payment. Appaw Store is responsible for the service itself and for follow-up. Because of that service relationship, Appaw Store may adjust the final price payable on a drop-off.',
         ],
       },
       {
         num: '02',
         heading: 'Website',
         body: [
-          'The website at appaw.store is operated by Appaw Store. By using the site you agree to these terms and to the privacy policy. The site publishes information about products and services, accepts bookings for PSA grading submission, and provides tracking for submitted batches, together with related tools.',
+          'The website at appaw.store is operated by Appaw Store. By using the site you agree to these terms and to the privacy policy. The site publishes information about products and services for PSA grading submission, including walk-in drop-off at POKU, and provides tracking for submitted batches, together with related tools.',
           'Content on the site may be updated from time to time. The version that appears when you use a page is the one that applies to that visit, unless a later notice says otherwise.',
         ],
       },
@@ -1480,10 +1483,9 @@ export const en = {
         num: '03',
         heading: 'PSA grading submission',
         body: [
-          'PSA grading submission is booked through the website and completed face to face at POKU. Raw cards are not accepted by mail. The customer brings the cards to the partner venue, where intake, a preliminary inspection, and confirmation of the service tier take place.',
-          'Service tiers follow only the pricing table published on the PSA grading submission page: Value Bulk, Value, Standard, Priority, Express, Super Express, Premier, and Reholder. Fees and declared-value limits are those shown on that table at the time of booking.',
-          'Final grades are set by PSA. Appaw Store does not guarantee a score. A preliminary inspection and any grade discussion at intake are references only. They are not a promise of a PSA 10 or of any other result.',
-          'A partner shop may also receive cards for a free visual pre-grade. The customer later opens a private link, verifies with the last four digits of the recorded phone number and a Cloudflare human check, marks each card GO or NO-GO, and signs electronically. Signing locks the pre-grade. Staff convert GO cards into a regular grading order afterwards. The pre-grade itself is free.',
+          'PSA grading submission is completed face to face at POKU. Walk-in drop-off is accepted during published venue hours; no website appointment is required. Raw cards are not accepted by mail. The customer brings the cards to the partner venue, where the cards are collected. After collection, Appaw performs a visual pre-grade. The customer later opens a private link, verifies with the last four digits of the recorded phone number and a Cloudflare human check, marks each card GO or NO-GO, and signs electronically. Signing locks the pre-grade. Staff convert GO cards into a regular grading order afterwards. The pre-grade itself is free.',
+          'Service tiers follow only the pricing table published on the PSA grading submission page: Value Bulk, Value, Standard, Priority, Express, Super Express, Premier, and Reholder. Fees and declared-value limits are those shown on that table at the time of drop-off.',
+          'Final grades are set by PSA. Appaw Store does not guarantee a score. A pre-grade and any grade discussion after collection are references only. They are not a promise of a PSA 10 or of any other result.',
         ],
       },
       {
@@ -1492,7 +1494,7 @@ export const en = {
         body: [
           'Money for PSA grading submission is collected at POKU. Appaw Store may adjust the final price because of the service relationship between the parties. Where an adjustment applies, Appaw Store confirms the amount and POKU collects it.',
           'If PSA issues an upcharge because a card grades above the declared-value limit of the chosen tier, two options are available. The customer may pay the difference between the original tier fee and the higher tier at pickup. That difference is paid to POKU; if an adjustment is involved, Appaw Store confirms the final amount. Alternatively, within the pickup window the customer may waive the card.',
-          'Published fees can change when PSA changes its own charges, service list, or processing times. The figures on the pricing table at booking apply unless a later PSA change or an upcharge requires a different amount.',
+          'Published fees can change when PSA changes its own charges, service list, or processing times. The figures on the pricing table at drop-off apply unless a later PSA change or an upcharge requires a different amount.',
           'After a pre-grade is converted to an order, the customer uploads payment proof on the private pre-grade link or the track page. Staff confirm payment after reviewing the proof. Collection instructions may change and are shown on those pages.',
         ],
       },
@@ -1527,7 +1529,7 @@ export const en = {
         num: '08',
         heading: 'Contact',
         body: [
-          'Questions about these terms, a booking, or an order may be sent by WhatsApp to +852-9285-1189 or by email to support@appaw.store.',
+          'Questions about these terms, a drop-off, or an order may be sent by WhatsApp to +852-9285-1189 or by email to support@appaw.store.',
         ],
       },
       {
@@ -2152,7 +2154,7 @@ export const en = {
       whyMattersBeforeProtector:
         'Once you\u2019ve confirmed a card is well centred and worth grading, protect it on its way to and from the grader with a ',
       protectorLink: 'PSA UV glass protector',
-      whyMattersBeforeTrading: ', or book ',
+      whyMattersBeforeTrading: ', or drop off cards for ',
       tradingLink: 'PSA grading submission',
       whyMattersAfterTrading: ' at POKU.',
       follow: {

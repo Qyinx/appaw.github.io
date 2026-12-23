@@ -122,7 +122,7 @@ export const zh: Translations = {
     },
     cta: {
       title: '為收藏添置合適的保護',
-      description: '無論是為珍藏添置保護，還是預約 PSA 代送評級，我們樂意協助。',
+      description: '無論是為珍藏添置保護，還是親臨 POKU 交卡辦理 PSA 代送評級，我們樂意協助。',
       button: '瀏覽選購',
       shopUrl: 'https://www.carousell.com.hk/u/appaw.store/',
     },
@@ -152,7 +152,7 @@ export const zh: Translations = {
         badge: 'PSA 代送評級',
         title: '香港PSA 代送評級',
         description:
-          '於銅鑼灣 POKU 面交收件，由 Appaw Store 批次轉送 PSA。服務費 HKD 320 起，支援線上查看現有進度，交收時可即場討論卡況。',
+          '於銅鑼灣 POKU 面交收件，由 Appaw Store 批次轉送 PSA。服務費 HKD 350 起，支援線上查看現有進度。卡片收妥後會作預評。',
         cta: '了解 PSA 代送評級',
       },
       guidesLink: '鑑定卡保護、防 UV、置中檢測與重新評級實用指南',
@@ -185,7 +185,7 @@ export const zh: Translations = {
     subtitle: '香港鑑定卡保護殼與 PSA 代送評級',
     story: {
       title: '品牌故事',
-      content: 'Appaw Store 於 2024 年在香港成立，主營磁吸防 UV 鑑定卡保護殼（強化玻璃、金屬邊框、N52 磁吸，適配標準 35PT PSA／CGC）。評級方面，於銅鑼灣謝斐道 522 號 1/F（POKU，前稱 138 Arena）提供 PSA 代送評級面交：POKU 負責場務及收費，Appaw Store 負責點收、初步檢視、轉送及進度跟進。',
+      content: 'Appaw Store 於 2024 年在香港成立，主營磁吸防 UV 鑑定卡保護殼（強化玻璃、金屬邊框、N52 磁吸，適配標準 35PT PSA／CGC）。評級方面，於銅鑼灣謝斐道 522 號 1/F（POKU，前稱 138 Arena）提供 PSA 代送評級面交：POKU 負責場務及收費，Appaw Store 負責點收、收妥後預評、轉送及進度跟進。',
       founderName: 'Appaw Store 團隊',
       founderRole: '創立於 2024 年 · 香港',
     },
@@ -243,11 +243,11 @@ export const zh: Translations = {
       badge: 'PSA 代送評級',
       title: '香港PSA 代送評級',
       description:
-        '於銅鑼灣 POKU 面交收件，由 Appaw Store 穩妥批次轉送 PSA。批次進度可於網上查看，交收時 Appaw Store 亦會提供卡況評估，協助判斷評級效益。',
-      chips: ['POKU 面交', 'HKD 320 起', '面交辦理', '線上進度查詢'],
+        '於銅鑼灣 POKU 面交收件，由 Appaw Store 穩妥批次轉送 PSA。批次進度可於網上查看。卡片收妥後會作預評，協助判斷評級效益。',
+      chips: ['POKU 面交', 'HKD 350 起', '面交辦理', '線上進度查詢'],
       cta: '了解 PSA 代送評級',
       trackCta: '查詢批次進度',
-      bookCta: '預約面交時段',
+      bookCta: '前往 POKU 交卡',
     },
     cardProtector: {
       title: '磁吸防 UV 鑑定卡保護殼',
@@ -790,16 +790,16 @@ export const zh: Translations = {
     dropOffAddress: '銅鑼灣謝斐道 522 號 1/F（POKU）',
     renameNotice: '前稱 138 Arena。',
     lastUpdatedLabel: '資訊最後更新於',
-    lastUpdated: '2026-10-01',
+    lastUpdated: '2026-12-24',
     aeo: {
       title: '在香港如何將 TCG 卡牌送交 PSA 評級？',
       answer:
-        '香港的 TCG 玩家可以先線上預約銅鑼灣謝斐道 522 號 1/F（POKU）的面交時段，親自帶上寵物小精靈（寶可夢）、One Piece、運動卡或 MTG 卡牌（裸卡或含卡套皆可）。若尚未決定自行前往尖沙咀官方收件中心，或交由銅鑼灣面交代送，可先參閱 [香港 PSA 送評：官方收件中心還是本地代送？](/guides/psa-hk-submission-center-vs-proxy/)。現場會確認適合的 PSA 服務等級，代為寄送，並提供專屬參考編號以便於網上查看現有進度。收件時亦可討論卡況，作為是否提交的參考；判斷原則見 [哪些卡值得送交 PSA 評級](/guides/which-cards-worth-psa-grading/)。',
+        '香港的 TCG 玩家可於 POKU 營業時間內，直接前往銅鑼灣謝斐道 522 號 1/F（POKU）當面交卡，無須預約。卡片可為裸卡或含卡套。若尚未決定自行前往尖沙咀官方收件中心，或交由銅鑼灣面交代送，可先參閱 [香港 PSA 送評：官方收件中心還是本地代送？](/guides/psa-hk-submission-center-vs-proxy/)。收妥卡片後，Appaw 會作預評，作為是否提交的參考；判斷原則見 [哪些卡值得送交 PSA 評級](/guides/which-cards-worth-psa-grading/)。其後會確認適合的 PSA 服務等級，代為寄送，並提供專屬參考編號以便於網上查看現有進度。',
     },
     whoThisIsFor: {
       title: '這項服務適合誰？',
       body:
-        '適合身在香港，想將寵物小精靈（寶可夢） TCG、One Piece、運動卡或 MTG 送交 PSA 評級的收藏家。交收於銅鑼灣謝斐道 522 號 1/F（POKU）當面辦理，並可協助確認合適的服務等級。送評前建議先用免費置中工具初步篩選；若現場發現卡況明顯無法達到目標分數，Appaw Store 會說明相關風險。',
+        '適合身在香港，想將寵物小精靈（寶可夢） TCG、One Piece、運動卡或 MTG 送交 PSA 評級的收藏家。交收於銅鑼灣謝斐道 522 號 1/F（POKU）當面辦理，營業時間內直接前往即可，無須預約。收妥卡片後會作預評，並可協助確認合適的服務等級。送評前建議先用免費置中工具初步篩選；若預評發現卡況明顯無法達到目標分數，Appaw Store 會說明相關風險。',
     },
     dropOff: {
       title: '面交收件地點',
@@ -822,12 +822,12 @@ export const zh: Translations = {
       // SEO FROZEN (2026-10-29): H1 已排「香港PSA評級代送」#2。改動會觸發 Google 重新評估，排名浮動數星期。改之前先問負責人。
       title: '香港 PSA 代送評級',
       definition:
-        'Appaw Store 與銅鑼灣 POKU 合作提供 PSA 代送評級：POKU 負責場務及收費，Appaw Store 負責服務及跟進，代您將寵物小精靈（寶可夢）、One Piece、運動卡或 MTG 送交美國 PSA，並協助挑選合適的服務等級。每批訂單附獨立追蹤編號，可於網上查看現有進度。卡片返回香港後，Appaw Store 會通知取件。收件時會與您討論卡況，協助判斷是否值得提交（最終評級分數由 PSA 決定，Appaw Store 無法保證分數）。',
-      ctaBook: '預約面交時段',
+        'Appaw Store 與銅鑼灣 POKU 合作提供 PSA 代送評級：POKU 負責場務及收費，Appaw Store 負責服務及跟進，代您將寵物小精靈（寶可夢）、One Piece、運動卡或 MTG 送交美國 PSA，並協助挑選合適的服務等級。可於營業時間內直接前往交卡，無須預約。每批訂單附獨立追蹤編號，可於網上查看現有進度。卡片返回香港後，Appaw Store 會通知取件。收妥卡片後會作預評，協助判斷是否值得提交（最終評級分數由 PSA 決定，Appaw Store 無法保證分數）。',
+      ctaBook: '前往 POKU 交卡',
       ctaTrack: '查詢進度',
       ctaAdvisor: '了解 Appaw 卡況顧問服務',
       facts: [
-        { label: '服務費', value: '每張 HKD 320 起' },
+        { label: '服務費', value: '每張 HKD 350 起' },
         { label: 'Value 預計需時', value: '約 75–85 個工作天' },
         { label: '交卡方式', value: '銅鑼灣 POKU 當面交收' },
         { label: '下一輪收件截止', value: '見下方「進行中批次」' },
@@ -836,16 +836,16 @@ export const zh: Translations = {
     chapters: {
       pricing: '服務收費',
       howTo: '送評流程',
-      book: '預約時段',
+      book: '交卡',
       batches: '進行中批次',
       faq: '常見疑問',
       advisor: '卡況把關',
     },
     advisorTeaser: {
-      badge: '初步檢驗',
+      badge: '收妥後預評',
       title: '卡況初步評估說明',
       body:
-        'Appaw Store 提供現場卡況初步評估，協助檢視置中比例與明顯瑕疵，並可作基本表面清潔。該評估僅供參考，並非分數承諾；若卡況不適合提交，Appaw Store 會誠實建議暫緩。',
+        '卡片收妥後，Appaw Store 會作預評，協助檢視置中比例與明顯瑕疵，並可作基本表面清潔。該評估僅供參考，並非分數承諾；若卡況不適合提交，Appaw Store 會誠實建議暫緩。',
       cta: '了解卡況判斷',
     },
     advisorPage: {
@@ -923,11 +923,11 @@ export const zh: Translations = {
       intakeClosed: '本輪收件已截止',
       noCutoff: '目前未設定截止日',
       closingSoon: '即將截單',
-      bookCta: '預約交卡',
+      bookCta: '前往 POKU 交卡',
       trackCta: '查詢進度',
       emptyTitle: '目前暫無開放中的 PSA 代送評級批次',
-      emptyBody: '您可先預約交卡時段；交卡當天 Appaw Store 會為您開立新的批次（BAT）。',
-      emptyCta: '預約交卡時段',
+      emptyBody: '可於 POKU 營業時間內直接前往交卡；卡片收妥後，Appaw Store 會為您開立新的批次（BAT）。',
+      emptyCta: '前往 POKU 交卡',
       loading: '正在載入批次資料…',
       error: '無法載入批次看板。',
       retry: '重新整理',
@@ -940,30 +940,30 @@ export const zh: Translations = {
       slideLabel: '第 {n} / {total} 批',
     },
     bookSection: {
-      badge: '預約交卡',
-      title: '預約交卡注意事項',
+      badge: '交卡',
+      title: '親臨 POKU 交卡',
       checklistTitle: '交卡前敬請留意',
       checklistItems: [
+        '可於 POKU 營業時間內直接前往交卡，無須預約。',
         '敬請攜帶卡牌及聯絡電話；運送途中建議先以卡套或卡磚保護，以免刮傷或跌損。',
-        '現場會確認適合的 PSA 方案與申報價值（可先參考下方收費表）；如有需要，亦可一併討論卡況。',
-        '敬請妥善保存收據。查詢進度時，輸入登記的電話號碼與參考編號即可。',
+        '卡片收妥後會作預評，其後會以私人連結供您查閱。敬請妥善保存收據。查詢進度時，輸入登記的電話號碼與參考編號即可。',
       ],
       locationTitle: '收件地點：POKU',
       renameNotice: '前稱 138 Arena。',
       directionsLink: '查看 Google 路線圖',
       mapIframeTitle: '銅鑼灣 POKU 交卡地點地圖',
-      ctaBook: '預約交卡',
+      ctaBook: '開啟 POKU 地圖',
       questionsPrefix: '如有任何疑問，歡迎聯絡我們',
       questionsWhatsApp: 'WhatsApp 查詢',
       bookingNotes: [
+        '可於營業時間內直接前往交卡，無須預約。詳細營業時間請參考 Instagram @poku.hk。',
         '敬請攜帶卡牌（運送途中建議先以卡套保護）及聯絡電話。',
-        '費用於交卡當日在 POKU 收取，以預約當日價目表為準。',
-        '如需更改時間，歡迎透過 WhatsApp 與我們聯絡，我們樂意協助重新安排。',
+        '費用於交卡當日在 POKU 收取，以交卡當日價目表為準。',
       ],
     },
     mobileSticky: {
       label: '快速導航',
-      book: '預約面交',
+      book: '前往交卡',
       track: '查看現有進度',
     },
     quotes: {
@@ -995,7 +995,7 @@ export const zh: Translations = {
         {
           title: 'POKU 現場收件',
           tagline: 'Received locally',
-          body: '交收於 POKU 當面辦理。現場核對卡片、確認申報方案，並發放參考編號；亦歡迎一併討論卡況。',
+          body: '可於 POKU 營業時間內直接前往交卡，無須預約。現場點收並發放參考編號。預評於卡片收妥後進行，其後會以私人連結供您查閱。',
         },
         {
           title: '轉送 PSA',
@@ -1017,18 +1017,18 @@ export const zh: Translations = {
     faq: {
       badge: '解開疑惑',
       title: 'PSA 代送評級常見問題（FAQ）',
-      subtitle: '預約前、查看現有進度或對費用有疑問？這裡為您一次解答。',
+      subtitle: '交卡前、查看現有進度或對費用有疑問？這裡為您一次解答。',
       statLabel: '個常見問答',
       quickLinks: {
         title: '快速導航',
-        book: '去預約',
+        book: '前往交卡',
         track: '查看現有進度',
         pricing: '看收費',
       },
       groups: [
         {
           id: 'booking',
-          label: '關於預約與交卡',
+          label: '關於交卡',
           items: [
             {
               q: '怎樣交卡？',
@@ -1039,8 +1039,8 @@ export const zh: Translations = {
               a: '寵物小精靈（寶可夢） TCG（PTCG）、One Piece 海賊王、萬智牌（MTG）及各類運動卡（包含裸卡或裝於軟卡套內）均可透過 Appaw PSA 代送評級，於銅鑼灣謝斐道 522 號 1/F（POKU）交卡。',
             },
             {
-              q: '我該如何預約送件時間？',
-              a: '點擊頁面上的「預約交卡」，選擇方便前往銅鑼灣謝斐道 522 號 1/F（POKU）的時段。本服務只接受親自面交；抵達後會協助確認方案與完成點收。',
+              q: '交卡是否需要預約？',
+              a: '無須預約。可於銅鑼灣謝斐道 522 號 1/F（POKU）營業時間內直接前往交卡。本服務只接受親自面交。卡片收妥後會作預評，其後會以私人連結供您查閱。',
             },
             {
               q: '銅鑼灣 PSA / POKU PSA 交收地點在哪？',
@@ -1052,7 +1052,7 @@ export const zh: Translations = {
             },
             {
               q: '有什麼類型的卡牌是不接受送評的嗎？',
-              a: '主要不接受金屬卡、巨幅超大卡（Jumbo Cards）、非官方自製卡、嚴重撕裂損毀卡，以及非卡牌類紀念品。若為極高價值的稀有卡牌，請選取相應的申報價值等級。如對特殊卡款有疑問，預約前可經 WhatsApp 查詢。',
+              a: '主要不接受金屬卡、巨幅超大卡（Jumbo Cards）、非官方自製卡、嚴重撕裂損毀卡，以及非卡牌類紀念品。若為極高價值的稀有卡牌，請選取相應的申報價值等級。如對特殊卡款有疑問，交卡前可經 WhatsApp 查詢。',
             },
           ],
         },
@@ -1092,11 +1092,11 @@ export const zh: Translations = {
             },
             {
               q: 'PTCG PSA 代送評級價錢／PSA Value 香港收費是多少？',
-              a: '完整收費見本頁價目表。Value 方案為每張 HKD 390，最高申報價值 USD 500，預估工期約 75–85 日；Value Bulk 為每張 HKD 320，預估工期約 90–110 日。費用由 POKU 現場收取；實際以預約當日價目表為準。',
+              a: '完整收費見本頁價目表。Value 方案為每張 HKD 420，最高申報價值 USD 500，預估工期約 75–85 日；Value Bulk 為每張 HKD 350，預估工期約 90–110 日，每月 50 個名額保留予回購客戶。費用由 POKU 現場收取；實際以交卡當日價目表為準。',
             },
             {
               q: 'PTCG PSA 代送評級價錢／PSA Standard 香港收費是多少？',
-              a: '完整收費見本頁價目表。Standard 方案至 2026 年 10 月 3 日為 1–4 張 HKD 560、5 張或以上 HKD 550；2026 年 10 月 4 日起為每張 HKD 580。費用由 POKU 現場收取；實際以預約當日價目表為準。',
+              a: '完整收費見本頁價目表。Standard 方案至 2026 年 10 月 3 日為 1–4 張 HKD 560、5 張或以上 HKD 550；2026 年 10 月 4 日至 12 月 20 日為每張 HKD 580；2026 年 12 月 21 日起為每張 HKD 610。費用由 POKU 現場收取；實際以交卡當日價目表為準。',
             },
             {
               q: 'PSA 代送評級的費用由誰收取？',
@@ -1132,11 +1132,11 @@ export const zh: Translations = {
           items: [
             {
               q: '你們跟一般的「代寄評級服務」有什麼不同？',
-              a: '我們的工作不止於代為寄送。收件時，我們會與您細看卡況：如發現卡況未如理想、高分機會不高，我們會如實建議暫緩，以免支出不必要的鑑定費用；如卡況理想，我們會協助您選擇最合適的方案。最終分數由 PSA 決定。',
+              a: '我們的工作不止於代為寄送。卡片收妥後，我們會作預評：如發現卡況未如理想、高分機會不高，我們會如實建議暫緩，以免支出不必要的鑑定費用；如卡況理想，我們會協助您選擇最合適的方案。最終分數由 PSA 決定。',
             },
             {
               q: '什麼情況下會建議暫緩送評？',
-              a: '若現場可見明顯壓痕、撕裂、嚴重白邊、金屬卡、巨幅超大卡、非官方自製卡或非卡牌類紀念品，我們會建議暫緩或不接受提交。收件時的卡況討論僅供參考，並不構成 PSA 分數承諾。',
+              a: '若收妥後預評可見明顯壓痕、撕裂、嚴重白邊、金屬卡、巨幅超大卡、非官方自製卡或非卡牌類紀念品，我們會建議暫緩或不接受提交。預評的卡況討論僅供參考，並不構成 PSA 分數承諾。',
             },
             {
               q: 'Appaw 是 PSA 官方授權經銷商嗎？',
@@ -1144,7 +1144,7 @@ export const zh: Translations = {
             },
             {
               q: '聽你們的建議，就能保證拿到 PSA 10 嗎？',
-              a: '沒有人能保證分數。我們能協助的，是在收件時指出肉眼可見、明顯不利高分的瑕疵，作為是否提交的參考。任何分數預估僅屬經驗分享，最終評級由 PSA 決定。',
+              a: '沒有人能保證分數。我們能協助的，是在卡片收妥後的預評中指出肉眼可見、明顯不利高分的瑕疵，作為是否提交的參考。任何分數預估僅屬經驗分享，最終評級由 PSA 決定。',
             },
             {
               q: '順利取得 PSA 10 後，如擬出售，應如何處理？',
@@ -1157,7 +1157,7 @@ export const zh: Translations = {
     cta: {
       title: '可到銅鑼灣謝斐道 522 號 1/F（POKU）當面交卡',
       body: 'POKU 為交收點，PSA 代送評級與跟進由 Appaw Store 負責。送評後可憑登記的電話號碼與參考編號查看現有進度。最終分數由 PSA 決定。',
-      book: '預約交卡',
+      book: '前往 POKU 交卡',
       track: '查看現有進度',
       guide: '查閱 PSA 評分標準',
       questionsPrefix: '如有任何疑問，歡迎聯絡我們',
@@ -1170,15 +1170,18 @@ export const zh: Translations = {
       scheduleTabsLabel: '價目時段',
       tabThroughOct3: '至 2026 年 10 月 3 日',
       tabFromOct4: '2026 年 10 月 4 日起',
+      historyTitlePrevious: '先前價目（2026 年 10 月 4 日至 12 月 20 日）',
+      historyNotePrevious:
+        '僅供對照。以下方案與收費適用於 2026 年 10 月 4 日至 12 月 20 日的交卡；新的交卡以上方現行價目為準。',
       historyTitle: '歷史價目（2026 年 10 月 3 日或之前）',
       historyNote:
-        '僅供對照。以下方案與收費適用於 2026 年 10 月 3 日或之前作出的預約；新預約以上方現行價目為準。',
+        '僅供對照。以下方案與收費適用於 2026 年 10 月 3 日或之前的交卡；新的交卡以上方現行價目為準。',
       colService: '服務方案',
       colFee: '費用（HKD／每張）',
       colMaxValue: '最高申報價值限制',
       colTurnaround: '預估等待時間',
-      ctaBook: '預約交卡',
-      bookFooter: '準備好預約交卡時段？',
+      ctaBook: '前往 POKU 交卡',
+      bookFooter: '準備好前往 POKU 交卡？',
       listPriceLabel: '原價 {price}',
       feeFrom: '{price} 起',
       feeDependsOnPlan: '視乎方案而定',
@@ -1193,7 +1196,7 @@ export const zh: Translations = {
         '※ Value Bulk：因 PSA 配額限制，每月 50 個名額優先保留予回購客戶，以感謝長期支持。',
       totalCostTitle: '費用總覽',
       totalCostBody:
-        '價目表所列費用以每張卡計算，已包括初步檢驗、送評所需耗材及來回運費（至 POKU），於交卡當日在 POKU 收取。各方案均設最高申報價值上限（見價目表），建議按卡片價值選擇合適方案；如鑑定後價值超出上限，PSA 將收取方案差額（upcharge），詳見下文。收費以預約當日價目表為準。',
+        '價目表所列費用以每張卡計算，已包括初步檢驗、送評所需耗材及來回運費（至 POKU），於交卡當日在 POKU 收取。各方案均設最高申報價值上限（見價目表），建議按卡片價值選擇合適方案；如鑑定後價值超出上限，PSA 將收取方案差額（upcharge），詳見下文。收費以交卡當日價目表為準。',
       upchargeTitle: '申報價值與額外收費',
       upchargeBody:
         '如鑑定後價值超出所選方案的最高申報價值上限，PSA 會將方案升級，並收取原方案與較高方案之間的差額。Appaw Store 會先與您聯絡：差額可於取件時繳付；如您選擇不接受，亦可於取件期限內放棄該卡。',
@@ -1201,7 +1204,7 @@ export const zh: Translations = {
       riskItems: [
         {
           title: '遺失或損壞',
-          body: '送評與取件均於銅鑼灣 POKU 當面辦理，我們不接受郵寄裸卡，以減低運送途中遺失或損毀的風險。如屬高價值卡牌，歡迎於預約前透過 WhatsApp 與我們聯絡，了解按申報價值計算的相關安排。',
+          body: '送評與取件均於銅鑼灣 POKU 當面辦理，我們不接受郵寄裸卡，以減低運送途中遺失或損毀的風險。如屬高價值卡牌，歡迎於交卡前透過 WhatsApp 與我們聯絡，了解按申報價值計算的相關安排。',
         },
         {
           title: '額外收費（upcharge）',
@@ -1249,7 +1252,7 @@ export const zh: Translations = {
       refLabel: '參考編號',
       refPlaceholder: 'BAT-XXXX-XX-XXX-N',
       refHelper: 'BAT- 已固定。可輸入或整段貼上其餘部分（例如 2026-07-EXP-99），亦可貼上完整編號。',
-      refReceiptHint: '參考編號印於 POKU 交卡收據上，敬請妥善保存。',
+      refReceiptHint: '',
       verifying: '正在進行安全驗證，一般只需數秒…',
       submit: '立即查詢',
       submitting: '連線中…',
@@ -1449,11 +1452,11 @@ export const zh: Translations = {
     label: '法律資訊',
     title: '服務條款',
     lastUpdatedPrefix: '最後更新日期',
-    lastUpdated: '2026年12月21日',
+    lastUpdated: '2026年12月24日',
     brLabel: '商業登記號碼',
     hongKong: '香港',
     intro:
-      '本條款說明 Appaw Store Limited 如何透過網站 appaw.store 提供服務，以及如何與合作場地 POKU 分工辦理。條文涵蓋 PSA 代送評級、費用繳付、保管與取件，以及鑑定卡保護殼。顧客在預約交卡或下單前，應先閱讀本條款。',
+      '本條款說明 Appaw Store Limited 如何透過網站 appaw.store 提供服務，以及如何與合作場地 POKU 分工辦理。條文涵蓋 PSA 代送評級、費用繳付、保管與取件，以及鑑定卡保護殼。顧客在交卡或下單前，應先閱讀本條款。',
     sections: [
       {
         num: '01',
@@ -1467,7 +1470,7 @@ export const zh: Translations = {
         num: '02',
         heading: '網站',
         body: [
-          '網站 appaw.store 由 Appaw Store 營運。使用本網站，即表示同意本條款及私隱政策。網站公布產品與服務資料、接受 PSA 代送評級預約，並提供已提交批次的進度查詢及相關工具。',
+          '網站 appaw.store 由 Appaw Store 營運。使用本網站，即表示同意本條款及私隱政策。網站公布產品與服務資料、說明 PSA 代送評級於 POKU 直接交卡，並提供已提交批次的進度查詢及相關工具。',
           '網站內容可不時更新。除非另有通知，顧客使用某頁面當時所見的版本，即適用於該次瀏覽。',
         ],
       },
@@ -1475,10 +1478,9 @@ export const zh: Translations = {
         num: '03',
         heading: 'PSA 代送評級',
         body: [
-          'PSA 代送評級須先於網站預約，並於 POKU 當面辦理。本服務不接受以郵寄方式提交裸卡。顧客須親自將卡片帶至合作場地，由現場完成點收、初步檢視，並確認服務方案。',
-          '服務方案僅以 PSA 代送評級頁面公布的價目表為準，包括 Value Bulk、Value、Standard、Priority、Express、Super Express、Premier 及 Reholder。收費及最高申報價值限制，以預約當時價目表所列為準。',
-          '最終評級由 PSA 決定。Appaw Store 不保證分數。交卡時的初步檢視及任何分數討論，僅供參考，並不構成對 PSA 10 或其他結果的承諾。',
-          '合作店鋪亦可代收卡片，作免費目視預評。顧客其後以私人連結開啟，輸入登記電話尾四位並完成 Cloudflare 人機驗證，再逐張選擇 GO 或 NO-GO，並以電子方式簽署。簽署後預評鎖定。職員其後才把 GO 卡轉成正式送評訂單。預評本身免費。',
+          'PSA 代送評級於 POKU 當面辦理。可於公布的營業時間內直接交卡，無須網站預約。本服務不接受以郵寄方式提交裸卡。顧客須親自將卡片帶至合作場地完成點收。卡片收妥後，Appaw 會作免費目視預評。顧客其後以私人連結開啟，輸入登記電話尾四位並完成 Cloudflare 人機驗證，再逐張選擇 GO 或 NO-GO，並以電子方式簽署。簽署後預評鎖定。職員其後才把 GO 卡轉成正式送評訂單。預評本身免費。',
+          '服務方案僅以 PSA 代送評級頁面公布的價目表為準，包括 Value Bulk、Value、Standard、Priority、Express、Super Express、Premier 及 Reholder。收費及最高申報價值限制，以交卡當時價目表所列為準。',
+          '最終評級由 PSA 決定。Appaw Store 不保證分數。收妥後的預評及任何分數討論，僅供參考，並不構成對 PSA 10 或其他結果的承諾。',
         ],
       },
       {
@@ -1487,7 +1489,7 @@ export const zh: Translations = {
         body: [
           'PSA 代送評級的費用由 POKU 收取。基於雙方的服務安排，Appaw Store 可調整最終應付金額。若有調整，由 Appaw Store 確認金額，再由 POKU 收取。',
           '若卡片評級後的市值或分數超出所選方案的最高申報價值，PSA 可能發出加價。顧客有兩項選擇。其一，於取件時向 POKU 補繳原方案與較高方案之間的差額；若涉及調整，則由 Appaw Store 確認最終金額。其二，在取件期限內聲明放棄該卡。',
-          '價目表上的收費可隨 PSA 調整其收費、服務項目或處理時間而變更。除後來因 PSA 變更或加價而須另計的金額外，以預約當時價目表為準。',
+          '價目表上的收費可隨 PSA 調整其收費、服務項目或處理時間而變更。除後來因 PSA 變更或加價而須另計的金額外，以交卡當時價目表為準。',
           '預評轉成正式訂單後，顧客可於私人預評連結或進度查詢頁上傳付款憑證。職員核對後才確認入帳。收款說明可再調整，並以該等頁面當時顯示為準。',
         ],
       },
@@ -1522,7 +1524,7 @@ export const zh: Translations = {
         num: '08',
         heading: '聯絡',
         body: [
-          '有關本條款、預約或訂單的查詢，可透過 WhatsApp 致電 +852-9285-1189，或電郵至 support@appaw.store 提出。',
+          '有關本條款、交卡或訂單的查詢，可透過 WhatsApp 致電 +852-9285-1189，或電郵至 support@appaw.store 提出。',
         ],
       },
       {
@@ -2145,7 +2147,7 @@ export const zh: Translations = {
         '評級涵蓋四角、邊緣、表面與置中四個方面，其中置中可在提交前憑照片量度。即使四角銳利，置中偏斜亦可能令評級止於 9 分；熱門卡的 9 分與 10 分，市價可相差兩至三倍。建議先行量度，再作送評決定。',
       whyMattersBeforeProtector: '量度後若確認卡牌置中達標並決定送評，運送途中建議使用 ',
       protectorLink: '抗 UV 磁吸玻璃保護殼',
-      whyMattersBeforeTrading: ' 加以保護。您亦可預約 ',
+      whyMattersBeforeTrading: ' 加以保護。您亦可前往 ',
       tradingLink: 'PSA 代送評級',
       whyMattersAfterTrading: '（POKU 面交）。',
       follow: {

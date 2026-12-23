@@ -1,5 +1,5 @@
 import { flattenPsaFaqItems } from '@/lib/grading/psa-faq-types';
-import { PSA_SUBMISSION_APPOINTMENT_URL } from '@/lib/grading/psa-booking';
+import { PSA_DROP_OFF_SECTION_HREF } from '@/lib/grading/psa-booking';
 import { en, zh } from '@/i18n';
 import { GRADING_SERVICE_PLAN_LABELS } from '@/lib/grading/reference-code';
 import { getActivePsaPricingSchedule, getPsaDisplayFee, getPsaPricingRows } from '@/lib/grading/psa-pricing';
@@ -98,9 +98,9 @@ export function buildPsaGradingHubStructuredData(locale: PsaGradingLocale) {
       ];
     }),
     potentialAction: {
-      '@type': 'ReserveAction',
-      target: PSA_SUBMISSION_APPOINTMENT_URL,
-      name: locale === 'zh' ? '預約交卡' : 'Book drop-off',
+      '@type': 'Action',
+      target: `${url}${PSA_DROP_OFF_SECTION_HREF}`,
+      name: locale === 'zh' ? '前往 POKU 交卡' : 'Drop off at POKU',
     },
   });
 

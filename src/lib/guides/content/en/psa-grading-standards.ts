@@ -231,7 +231,7 @@ const guide: GuideContent = {
     },
     {
       q: 'How are PSA grading fees calculated?',
-      a: 'Hong Kong PSA grading submission publishes Value Bulk, Value, Standard, Priority, Express, Super Express, Premier, and Reholder. Fees and declared-value limits follow the table at booking. Money is collected at POKU; if an adjustment applies, Appaw Store confirms the final amount. PSA\'s own price list is at psacard.com/services.',
+      a: 'Hong Kong PSA grading submission publishes Value Bulk, Value, Standard, Priority, Express, Super Express, Premier, and Reholder. Fees and declared-value limits follow the table at drop-off. Money is collected at POKU; if an adjustment applies, Appaw Store confirms the final amount. PSA\'s own price list is at psacard.com/services.',
     },
     {
       q: 'How do I verify my PSA slab after grading?',
@@ -251,7 +251,7 @@ const guide: GuideContent = {
   },
   cta: {
     title: 'Measure centering before you submit',
-    body: 'You are welcome to upload raw or seller photos for comparison with the PSA 10 55/45 and 75/25 thresholds, then decide whether the fee is worth paying. Hong Kong collectors who want to submit for grading book online, then complete intake face to face at POKU: POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. The preliminary inspection on arrival is a reference only; PSA sets the final grade.',
+    body: 'You are welcome to upload raw or seller photos for comparison with the PSA 10 55/45 and 75/25 thresholds, then decide whether the fee is worth paying. Hong Kong collectors who want to submit for grading walk in and complete intake face to face at POKU during published hours; no appointment is needed. POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. The preliminary inspection on arrival is a reference only; PSA sets the final grade.',
     primary: { label: 'Free centering tool', href: '/tools/card-centering/' },
     secondary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
   },

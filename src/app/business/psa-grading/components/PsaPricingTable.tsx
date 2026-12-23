@@ -1,6 +1,6 @@
 'use client';
 
-import { Calendar } from 'iconoir-react';
+import { MapPin } from 'iconoir-react';
 import React from 'react';
 
 import { formatHkd } from '@/lib/grading/admin-format';
@@ -10,7 +10,7 @@ import {
   getPsaPricingRows,
   type PsaPricingRow,
 } from '@/lib/grading/psa-pricing';
-import { PSA_SUBMISSION_APPOINTMENT_URL } from '@/lib/grading/psa-booking';
+import { PSA_DROP_OFF_SECTION_HREF } from '@/lib/grading/psa-booking';
 import { GRADING_SERVICE_PLAN_LABELS } from '@/lib/grading/reference-code';
 import { en, type Translations } from '@/i18n/en';
 
@@ -112,8 +112,100 @@ function PsaPricingFeeCell({
   );
 }
 
+function PsaPricingHistoryTable({
+  rows,
+  copy,
+  renameReg,
+}: {
+  rows: PsaPricingRow[];
+  copy: PricingCopy;
+  renameReg: boolean;
+}) {
+  return (
+    <div className="mt-3 overflow-x-auto">
+      <table className="w-full min-w-[560px] border-collapse text-sm">
+        <thead>
+          <tr className="border-b border-border-default">
+            <th scope="col" className="py-2 pr-5 text-left font-mono text-xs uppercase tracking-wide text-text-muted w-[28%]">
+              {pricingText(copy, 'colService')}
+            </th>
+            <th scope="col" className="py-2 pr-5 text-left font-mono text-xs uppercase tracking-wide text-text-muted">
+              {pricingText(copy, 'colFee')}
+            </th>
+            <th scope="col" className="py-2 pr-5 text-left font-mono text-xs uppercase tracking-wide text-text-muted">
+              {pricingText(copy, 'colMaxValue')}
+            </th>
+            <th scope="col" className="py-2 text-left font-mono text-xs uppercase tracking-wide text-text-muted">
+              {pricingText(copy, 'colTurnaround')}
+            </th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-border-default">
+          {rows.map((row) => (
+            <tr key={row.plan} className="align-top" data-plan={row.plan}>
+              <th scope="row" className="py-2.5 pr-5 text-left">
+                <span className="font-medium text-text-secondary">
+                  {renameReg && row.plan === 'REG'
+                    ? 'Regular'
+                    : GRADING_SERVICE_PLAN_LABELS[row.plan]}
+                </span>
+              </th>
+              <td className="py-2.5 pr-5">
+                <PsaPricingFeeCell row={row} copy={copy} />
+              </td>
+              <td className="py-2.5 pr-5 font-mono font-tabular text-text-secondary">
+                USD {row.maxDeclaredValueUsd.toLocaleString('en-US')}
+              </td>
+              <td className="py-2.5 font-tabular text-text-secondary">
+                {fillTemplate(
+                  pricingText(copy, 'days'),
+                  '{days}',
+                  row.turnaroundDays,
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function PsaPricingHistoryDetails({
+  title,
+  note,
+  rows,
+  copy,
+  renameReg,
+}: {
+  title: string;
+  note: string;
+  rows: PsaPricingRow[];
+  copy: PricingCopy;
+  renameReg: boolean;
+}) {
+  return (
+    <details className="panel group">
+      <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 text-sm font-medium text-text-primary [&::-webkit-details-marker]:hidden">
+        <span>{title}</span>
+        <span
+          aria-hidden="true"
+          className="font-mono text-text-muted transition-transform group-open:rotate-45"
+        >
+          +
+        </span>
+      </summary>
+      <div className="border-t border-border-default px-5 py-4">
+        <p className="text-xs text-text-muted leading-relaxed">{note}</p>
+        <PsaPricingHistoryTable rows={rows} copy={copy} renameReg={renameReg} />
+      </div>
+    </details>
+  );
+}
+
 export default function PsaPricingTable({ copy }: Props) {
   const rows = getPsaPricingRows(getActivePsaPricingSchedule());
+  const previousRows = getPsaPricingRows('from-2026-10-04');
   const historyRows = getPsaPricingRows('through-2026-10-03');
 
   return (
@@ -181,6 +273,9 @@ export default function PsaPricingTable({ copy }: Props) {
           </tbody>
         </table>
       </div>
+      <p className="text-xs text-text-muted leading-relaxed max-w-3xl">
+        {pricingText(copy, 'footnoteValueBulk')}
+      </p>
       <div className="panel p-5">
         <p className="text-sm font-medium text-text-primary">
           {pricingText(copy, 'includedTitle')}
@@ -231,82 +326,26 @@ export default function PsaPricingTable({ copy }: Props) {
           ))}
         </div>
       </div>
-      <p className="text-xs text-text-muted leading-relaxed max-w-3xl">
-        {pricingText(copy, 'footnoteValueBulk')}
-      </p>
 
-      <details className="panel group">
-        <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 text-sm font-medium text-text-primary [&::-webkit-details-marker]:hidden">
-          <span>{pricingText(copy, 'historyTitle')}</span>
-          <span
-            aria-hidden="true"
-            className="font-mono text-text-muted transition-transform group-open:rotate-45"
-          >
-            +
-          </span>
-        </summary>
-        <div className="border-t border-border-default px-5 py-4">
-          <p className="text-xs text-text-muted leading-relaxed">
-            {pricingText(copy, 'historyNote')}
-          </p>
-          <div className="mt-3 overflow-x-auto">
-            <table className="w-full min-w-[560px] border-collapse text-sm">
-              <thead>
-                <tr className="border-b border-border-default">
-                  <th scope="col" className="py-2 pr-5 text-left font-mono text-xs uppercase tracking-wide text-text-muted w-[28%]">
-                    {pricingText(copy, 'colService')}
-                  </th>
-                  <th scope="col" className="py-2 pr-5 text-left font-mono text-xs uppercase tracking-wide text-text-muted">
-                    {pricingText(copy, 'colFee')}
-                  </th>
-                  <th scope="col" className="py-2 pr-5 text-left font-mono text-xs uppercase tracking-wide text-text-muted">
-                    {pricingText(copy, 'colMaxValue')}
-                  </th>
-                  <th scope="col" className="py-2 text-left font-mono text-xs uppercase tracking-wide text-text-muted">
-                    {pricingText(copy, 'colTurnaround')}
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border-default">
-                {historyRows.map((row) => (
-                  <tr key={row.plan} className="align-top" data-plan={row.plan}>
-                    <th scope="row" className="py-2.5 pr-5 text-left">
-                      <span className="font-medium text-text-secondary">
-                        {row.plan === 'REG'
-                          ? 'Regular'
-                          : GRADING_SERVICE_PLAN_LABELS[row.plan]}
-                      </span>
-                    </th>
-                    <td className="py-2.5 pr-5">
-                      <PsaPricingFeeCell row={row} copy={copy} />
-                    </td>
-                    <td className="py-2.5 pr-5 font-mono font-tabular text-text-secondary">
-                      USD {row.maxDeclaredValueUsd.toLocaleString('en-US')}
-                    </td>
-                    <td className="py-2.5 font-tabular text-text-secondary">
-                      {fillTemplate(
-                        pricingText(copy, 'days'),
-                        '{days}',
-                        row.turnaroundDays,
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </details>
+      <PsaPricingHistoryDetails
+        title={pricingText(copy, 'historyTitlePrevious')}
+        note={pricingText(copy, 'historyNotePrevious')}
+        rows={previousRows}
+        copy={copy}
+        renameReg={false}
+      />
+      <PsaPricingHistoryDetails
+        title={pricingText(copy, 'historyTitle')}
+        note={pricingText(copy, 'historyNote')}
+        rows={historyRows}
+        copy={copy}
+        renameReg={true}
+      />
 
       <div className="panel-raised p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <p className="text-sm text-text-secondary">{pricingText(copy, 'bookFooter')}</p>
-        <a
-          href={PSA_SUBMISSION_APPOINTMENT_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-primary shrink-0 min-h-[44px]"
-        >
-          <Calendar className="w-4 h-4" aria-hidden="true" />
+        <a href={PSA_DROP_OFF_SECTION_HREF} className="btn btn-primary shrink-0 min-h-[44px]">
+          <MapPin className="w-4 h-4" aria-hidden="true" />
           <span>{pricingText(copy, 'ctaBook')}</span>
         </a>
       </div>

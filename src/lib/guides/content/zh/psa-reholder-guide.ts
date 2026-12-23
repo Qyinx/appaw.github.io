@@ -25,7 +25,7 @@ const guide: GuideContent = {
       paragraphs: [
         'PSA 換殼（Reholder）是一項以外觀更新為核心的基礎維護服務。鑑定人員會將卡片從舊外殼取出，重新封裝於最新的原廠壓克力外殼與標籤耗材中，卡片的原有分數、認證編號及歷史紀錄均會完全保留。',
         '適合申請換殼的情境相當單純：外殼只有日常物理磨損，例如表面刮痕、起霧、邊角輕微擦傷，或舊版標籤略為退色，而您完全滿意目前的分數。若希望統一舊版鑑定卡的外殼樣式以提升展示一致性，換殼亦是較穩妥的做法。',
-        '敬請留意，$12.99 美元的 Standard 費用並不包含國際來回運費與寄運投保，對香港藏家而言，實際每張成本會隨物流費用上升。將多張需要換殼的卡牌集中於同一批次提交，能有效分攤固定運費。香港藏家亦可預約後前往銅鑼灣 [POKU](/zh/business/psa-grading/) 當面辦理：POKU 負責場務及收費，Appaw Store 則將換殼卡牌併入 PSA 代送評級批次轉送，顧客無須自行跨境寄件。經 Appaw 辦理，Reholder 每張 HKD 550 起，現行收費以價目表為準。另請留意，PSA 的 Standard Reholder 級別與 Appaw 的 Standard 送評方案並不相同。另請留意，PSA 香港收件中心現時暫不接受換殼（Reholder）；若要比較官方收件與本地面交，可參閱 [香港 PSA 送評：官方收件中心還是本地代送？](/zh/guides/psa-hk-submission-center-vs-proxy/)。',
+        '敬請留意，$12.99 美元的 Standard 費用並不包含國際來回運費與寄運投保，對香港藏家而言，實際每張成本會隨物流費用上升。將多張需要換殼的卡牌集中於同一批次提交，能有效分攤固定運費。香港藏家亦可於營業時間內直接前往銅鑼灣 [POKU](/zh/business/psa-grading/) 當面辦理：POKU 負責場務及收費，Appaw Store 則將換殼卡牌併入 PSA 代送評級批次轉送，顧客無須自行跨境寄件。經 Appaw 辦理，Reholder 每張 HKD 550 起，現行收費以價目表為準。另請留意，PSA 的 Standard Reholder 級別與 Appaw 的 Standard 送評方案並不相同。另請留意，PSA 香港收件中心現時暫不接受換殼（Reholder）；若要比較官方收件與本地面交，可參閱 [香港 PSA 送評：官方收件中心還是本地代送？](/zh/guides/psa-hk-submission-center-vs-proxy/)。',
       ],
       bridge: '換殼看似單純的外觀修復，但轉移檢查這一關存在邊界條件與風險，付款前值得先了解。',
     },
@@ -56,7 +56,7 @@ const guide: GuideContent = {
         '若您滿意目前分數，只希望改善封裝外觀，換殼是成本較低、亦較穩妥的選擇。純粹因為外殼刮花而支付全額費用重新評級，不但沒有額外回報，更會平白引入降分風險。',
         '若目標是爭取更高分數，認為先前分數被低估，換殼便無法滿足需求。此時需要權衡原殼重評（Review）與破殼重送的利弊，詳細分析見 [原殼重評與破殼重送的期望值分析](/zh/guides/psa-review-vs-crack/)。',
         '下表與期望值算式歸納兩條路徑的分野。經驗法則是：只有當升分後的期望值達到現時鑑定卡市值的 1.5 至 2 倍，才值得申請重新評級；否則換殼或保留原殼才是理性選擇。',
-        '對於高價值的 PSA 9 藏品，建議先用 [免費置中計算器](/zh/tools/card-centering/) 檢視邊距，再代入上述算式。香港藏家亦可預約後前往 POKU，由 Appaw Store 現場初步評估置中比例、表面壓痕與邊角完整度，協助判斷應選擇換殼、原殼重評還是破殼重送，避免付出不必要的鑑定成本。',
+        '對於高價值的 PSA 9 藏品，建議先用 [免費置中計算器](/zh/tools/card-centering/) 檢視邊距，再代入上述算式。香港藏家亦可於營業時間內直接前往 POKU，由 Appaw Store 現場初步評估置中比例、表面壓痕與邊角完整度，協助判斷應選擇換殼、原殼重評還是破殼重送，避免付出不必要的鑑定成本。',
       ],
       table: {
         headers: ['評估維度', '換殼（Reholder）', '重新評級（Regrade）'],
@@ -98,13 +98,13 @@ const guide: GuideContent = {
     },
     {
       q: '香港可以透過 PSA 代送評級辦理換殼嗎？',
-      a: '可以。香港藏家可預約後前往銅鑼灣 POKU 當面辦理。POKU 負責場務及收費；Appaw Store 將換殼卡牌併入 PSA 代送評級批次，並於現場檢視外殼破損程度，判斷是否適合單純換殼。詳情見 PSA 代送評級服務頁。',
+      a: '可以。香港藏家可於營業時間內直接前往銅鑼灣 POKU 當面辦理。POKU 負責場務及收費；Appaw Store 將換殼卡牌併入 PSA 代送評級批次，並於現場檢視外殼破損程度，判斷是否適合單純換殼。詳情見 PSA 代送評級服務頁。',
     },
   ],
   cta: {
     title: '外殼完好便不必換殼',
-    body: '如果外殼仍然完好，只是希望爭取更高分數，換殼並非合適工具。重新送評可預約後到銅鑼灣 POKU 面交評估卡況及提交，Appaw Store 會先按卡況說明適合的做法，最終分數仍由 PSA 決定。',
-    primary: { label: '預約面交評估', href: '/zh/business/psa-grading/' },
+    body: '如果外殼仍然完好，只是希望爭取更高分數，換殼並非合適工具。重新送評可於營業時間內直接前往銅鑼灣 POKU 面交評估卡況及提交，Appaw Store 會先按卡況說明適合的做法，最終分數仍由 PSA 決定。',
+    primary: { label: '前往 POKU 交卡', href: '/zh/business/psa-grading/' },
     secondary: { label: '查看 PSA 鑑定卡保護殼', href: '/zh/products/psa-protectors/' },
   },
   relatedSlugs: ['psa-hk-submission-center-vs-proxy', 'psa-review-vs-crack', 'grade-or-protect-first'],

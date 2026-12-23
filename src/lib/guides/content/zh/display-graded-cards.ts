@@ -94,7 +94,7 @@ const guide: GuideContent = {
       id: 'bottom-line',
       title: '標籤清晰、外殼無新損傷',
       paragraphs: [
-        '良好的展示方式能提升賞玩體驗，同時不致對鑑定公司封裝造成額外損傷。只要官方標籤清晰可讀、亞加力膠外殼無新增刮痕，便表示展示設置恰當。對於仍是裸卡（raw card）的卡牌，歡迎先於網站預約，再到 POKU 當面辦理：POKU 負責場務及收費，Appaw Store 負責點收、初步檢視及 PSA 代送評級跟進。鑑定卡由 PSA 交還後，於 POKU 取回，再按本指南規劃防護展示。',
+        '良好的展示方式能提升賞玩體驗，同時不致對鑑定公司封裝造成額外損傷。只要官方標籤清晰可讀、亞加力膠外殼無新增刮痕，便表示展示設置恰當。對於仍是裸卡（raw card）的卡牌，歡迎於營業時間內直接前往 POKU 當面辦理：POKU 負責場務及收費，Appaw Store 負責點收、初步檢視及 PSA 代送評級跟進。鑑定卡由 PSA 交還後，於 POKU 取回，再按本指南規劃防護展示。',
       ],
     },
   ],
@@ -112,7 +112,7 @@ const guide: GuideContent = {
   },
   cta: {
     title: '展示用鑑定卡保護殼',
-    body: '磁吸防 UV 鑑定卡保護殼採用 400 nm 以下超過 95% 紫外線阻隔玻璃，專為標準 35PT 的 PSA 與 CGC 鑑定磚而設，適用於桌面陳列與收藏櫃展示。香港藏家如欲送評，歡迎先於網站預約，再到銅鑼灣 POKU 當面辦理：POKU 負責場務及收費，Appaw Store 負責 PSA 代送評級及跟進。',
+    body: '磁吸防 UV 鑑定卡保護殼採用 400 nm 以下超過 95% 紫外線阻隔玻璃，專為標準 35PT 的 PSA 與 CGC 鑑定磚而設，適用於桌面陳列與收藏櫃展示。香港藏家如欲送評，歡迎於營業時間內直接前往銅鑼灣 POKU 當面辦理：POKU 負責場務及收費，Appaw Store 負責 PSA 代送評級及跟進。',
     primary: { label: '鑑定卡保護殼', href: '/zh/products/psa-protectors/' },
     secondary: { label: 'PSA 代送評級', href: '/zh/business/psa-grading/' },
   },

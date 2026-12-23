@@ -77,7 +77,7 @@ Static params, sitemap, public index, and `llms.txt` pick up every slug in `GUID
 - UI/metadata language tag: `zh-HK`；避免簡體字（保护壳、鉴定卡等）。
 - **Register:** 書面語，唔用廣東話口語（唔、嘅、喺、俾、睇、揀、點樣等）或中英夾雜。
 - **Full phrases:** 唔好為短而縮：查看現有進度（not 查進度）、面交評估卡況及提交（not 面交交卡）、請勿等待、白白付出成本、未完成置中評估前送評（not 未完成置中評估前送評）。
-- **UI short labels**（nav/buttons only）: `預約交卡`、`查詢進度`、`PSA 代送評級`。
+- **UI short labels**（nav/buttons only）: `前往 POKU 交卡`、`查詢進度`、`PSA 代送評級`。
 
 ### Length, density, and service-page scope
 

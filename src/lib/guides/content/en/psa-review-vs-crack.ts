@@ -105,7 +105,7 @@ const guide: GuideContent = {
     },
     {
       q: 'Can Hong Kong collectors submit crack-and-resubmit or crossover through Appaw PSA grading submission?',
-      a: 'Yes. Book online, then complete intake at POKU in Causeway Bay. POKU handles the venue and collects payment, while Appaw Store completes a preliminary inspection and batches the cards for PSA grading submission. That inspection is a reference only. Screening before you crack helps you decide whether the expected value justifies the downgrade risk.',
+      a: 'Yes. Walk in and complete intake at POKU in Causeway Bay during published hours; no appointment is needed. POKU handles the venue and collects payment, while Appaw Store completes a preliminary inspection and batches the cards for PSA grading submission. That inspection is a reference only. Screening before you crack helps you decide whether the expected value justifies the downgrade risk.',
     },
   ],
   midCta: {
@@ -117,7 +117,7 @@ const guide: GuideContent = {
   },
   cta: {
     title: 'Assessment first, then submission in Hong Kong',
-    body: 'PSA 10 now requires a 55/45 front centering ratio, so you are welcome to use the free centering tool before cracking a slab. Hong Kong collectors who want to submit for grading book online, then complete intake face to face at POKU. POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. The preliminary inspection on arrival is a reference only; PSA sets the final grade.',
+    body: 'PSA 10 now requires a 55/45 front centering ratio, so you are welcome to use the free centering tool before cracking a slab. Hong Kong collectors who want to submit for grading walk in and complete intake face to face at POKU during published hours; no appointment is needed. POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. The preliminary inspection on arrival is a reference only; PSA sets the final grade.',
     primary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
     secondary: { label: 'Free Centering Tool', href: '/tools/card-centering/' },
   },

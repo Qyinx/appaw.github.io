@@ -11,7 +11,7 @@ const guide: GuideContent = {
   updated: '2026-12-02',
   readTime: '12 min read',
   notice:
-    'Grading fees, service levels, and upcharge rules follow the PSA grading submission page on the day you book. PSA sets the final grade; no score is guaranteed. Appaw is not a PSA Authorized Dealer.',
+    'Grading fees, service levels, and upcharge rules follow the PSA grading submission page on the day you drop off. PSA sets the final grade; no score is guaranteed. Appaw is not a PSA Authorized Dealer.',
   heroImage: '/images/background/grade-or-protect-first.png',
   heroSpecs: [
     {
@@ -20,7 +20,7 @@ const guide: GuideContent = {
     },
     {
       label: 'Fees and service levels',
-      value: 'Follow the PSA grading submission page on the day you book; this page does not list prices or recommend a tier',
+      value: 'Follow the PSA grading submission page on the day you drop off; this page does not list prices or recommend a tier',
     },
     {
       label: 'Grade',
@@ -28,7 +28,7 @@ const guide: GuideContent = {
     },
     {
       label: 'If you decide to submit',
-      value: 'Book an in-person drop-off at POKU in Causeway Bay',
+      value: 'Walk-in drop-off at POKU in Causeway Bay',
     },
   ],
   sections: [
@@ -36,8 +36,8 @@ const guide: GuideContent = {
       id: 'worth-value-and-condition',
       title: 'A card is worth submitting only if both the numbers and the condition hold up, not because you like it',
       paragraphs: [
-        'Whether a card is worth submitting to PSA cannot be decided by affection or rarity alone; you also need to look at market value and condition. A more reliable approach is to confirm the exact version first, then check recent sold prices for the grades you might actually receive (including PSA 9, not only the PSA 10 you hope for), and estimate whether the post-grading market can still cover the grading fee and a possible upcharge if the result exceeds the declared-value cap of the chosen service level. Fees and upcharge rules follow the [PSA grading submission](/business/psa-grading/) page on the day you book; please refer to those current figures rather than older figures in an article. On condition, inspect centering, surface, corners, and edges in advance. If visible damage is already obvious, or if a realistic grade is unlikely to cover the cost, submitting for resale is usually not recommended. Grading does not create demand out of thin air: popular cards with steady sold history often remain easier to trade once slabbed, while an obscure card may be hard to sell even with a high grade. Vintage cards can still be worth authenticating and circulating at grades below a perfect 10; for many modern cards, most of the premium sits in PSA 10. PSA sets the final grade, and no score is guaranteed. If you are submitting only as a keepsake, treat the fee as an expense. Hong Kong collectors who decide to submit can book an in-person drop-off at POKU in Causeway Bay. Appaw is not a PSA Authorized Dealer and provides PSA grading submission only.',
-        'This page answers only whether this card itself is worth submitting. Fees, service levels, and booking always follow the service page on the day you book; this guide does not copy a price table or tell you which tier to choose. Grading and adding an outer protector are later, sequential steps; see [raw card to protected slab](/guides/grade-or-protect-first/). Grade definitions and centering measurements are covered in [PSA grading standards](/guides/psa-grading-standards/), [PSA 10 centering requirements](/guides/psa-10-centering-requirements/), and the free [card centering tool](/tools/card-centering/). Search queries sometimes ask about PSA together with BGS or CGC, but Appaw provides PSA grading submission only.',
+        'Whether a card is worth submitting to PSA cannot be decided by affection or rarity alone; you also need to look at market value and condition. A more reliable approach is to confirm the exact version first, then check recent sold prices for the grades you might actually receive (including PSA 9, not only the PSA 10 you hope for), and estimate whether the post-grading market can still cover the grading fee and a possible upcharge if the result exceeds the declared-value cap of the chosen service level. Fees and upcharge rules follow the [PSA grading submission](/business/psa-grading/) page on the day you drop off; please refer to those current figures rather than older figures in an article. On condition, inspect centering, surface, corners, and edges in advance. If visible damage is already obvious, or if a realistic grade is unlikely to cover the cost, submitting for resale is usually not recommended. Grading does not create demand out of thin air: popular cards with steady sold history often remain easier to trade once slabbed, while an obscure card may be hard to sell even with a high grade. Vintage cards can still be worth authenticating and circulating at grades below a perfect 10; for many modern cards, most of the premium sits in PSA 10. PSA sets the final grade, and no score is guaranteed. If you are submitting only as a keepsake, treat the fee as an expense. Hong Kong collectors who decide to submit can walk in and drop off cards at POKU in Causeway Bay during published hours; no appointment is needed. Appaw is not a PSA Authorized Dealer and provides PSA grading submission only.',
+        'This page answers only whether this card itself is worth submitting. Fees, service levels, and drop-off always follow the service page on the day you drop off; this guide does not copy a price table or tell you which tier to choose. Grading and adding an outer protector are later, sequential steps; see [raw card to protected slab](/guides/grade-or-protect-first/). Grade definitions and centering measurements are covered in [PSA grading standards](/guides/psa-grading-standards/), [PSA 10 centering requirements](/guides/psa-10-centering-requirements/), and the free [card centering tool](/tools/card-centering/). Search queries sometimes ask about PSA together with BGS or CGC, but Appaw provides PSA grading submission only.',
       ],
       bridge: 'Start by holding three questions together: market value, condition, and liquidity.',
     },
@@ -52,7 +52,7 @@ const guide: GuideContent = {
           title: 'Can the market value cover the grading fee and a possible upcharge?',
           paragraphs: [
             'Confirm the version first: year, set, card number, language, and whether it is a parallel or promotional card. If the version is wrong, the sold prices you find will not apply. Then look up recent sold prices for that exact version at your target grade and at the grade below, not the prices sellers are asking. Asking prices only show what someone hopes to get; sold comps are closer to what buyers have actually paid. [PSA\'s getting-started guide](https://www.psacard.com/info/get-started) suggests using sold records from the past three to six months to estimate Declared Value or Max Insured Value. This page cites that method to explain what to look up and over what window. It does not make any price guide an Appaw data source, and it does not tell you which service level to pick here.',
-            'A fuller approach is to weight the recent sold prices of the grades you might receive, subtract the cost of submitting, and compare the result with selling the card raw. A more conservative check is simpler: if recent PSA 9 sales already struggle to cover the raw market plus the full cost, the outcome depends on achieving a PSA 10. Full cost includes the grading fee listed on the service page, and a possible upcharge if the post-grade market value or grade exceeds the declared-value cap of the chosen service level. An upcharge makes the final outlay uncertain at the moment you submit, so "is it worth it?" cannot be answered from the lowest headline fee alone. Fees, declared-value caps, and upcharge rules always follow the [PSA grading submission](/business/psa-grading/) page on the day you book. The next section shows how to plug in the figures you look up that day, using a formula and a blank table with no market prices or fee amounts.',
+            'A fuller approach is to weight the recent sold prices of the grades you might receive, subtract the cost of submitting, and compare the result with selling the card raw. A more conservative check is simpler: if recent PSA 9 sales already struggle to cover the raw market plus the full cost, the outcome depends on achieving a PSA 10. Full cost includes the grading fee listed on the service page, and a possible upcharge if the post-grade market value or grade exceeds the declared-value cap of the chosen service level. An upcharge makes the final outlay uncertain at the moment you submit, so "is it worth it?" cannot be answered from the lowest headline fee alone. Fees, declared-value caps, and upcharge rules always follow the [PSA grading submission](/business/psa-grading/) page on the day you drop off. The next section shows how to plug in the figures you look up that day, using a formula and a blank table with no market prices or fee amounts.',
           ],
         },
         {
@@ -121,7 +121,7 @@ const guide: GuideContent = {
           ],
           [
             'Sold comps from an up-to-date source, at a realistic grade, already struggle to cover the fee and upcharge risk',
-            'Usually not recommended for resale. Fees and upcharges follow the service page on the day you book',
+            'Usually not recommended for resale. Fees and upcharges follow the service page on the day you drop off',
           ],
           [
             'The numbers work only with a PSA 10, and the condition is not close to that level',
@@ -163,28 +163,28 @@ const guide: GuideContent = {
         'Match the exact version, and look at raw, PSA 9, and PSA 10 sold records where those sales exist. Please base the comparison on sold comps, as asking prices do not represent the market. Note the date and source so you can check again later. PSA\'s getting-started guide uses eBay sold filters as an example. Other public sold-price sources you already use are fine, while noting that no third-party price site is an Appaw data source, and this page will not name a Hong Kong platform as an official basis.',
         'This page deliberately does not include a "cards worth submitting right now" list with names and prices. Any such list goes stale, and it is easy to mistake someone else\'s example for a conclusion about the card in your hand. Plug the figures you find that day into the method above. Those figures belong to your research notes; they are not factual claims made by this article.',
       ],
-      bridge: 'If you have already decided to submit, the next step is to check that day\'s fees and book an in-person drop-off, not to choose a service level on this page.',
+      bridge: 'If you have already decided to submit, the next step is to check that day\'s fees and drop off cards in person, not to choose a service level on this page.',
     },
     {
       id: 'next-steps',
       title: 'If you decide to submit, here is how to proceed',
       paragraphs: [
-        'Once you decide to submit, fees, service levels, declared-value caps, upcharge notes, and booking always follow the [PSA grading submission](/business/psa-grading/) page on the day you book. The drop-off steps are in the [Hong Kong TCG grading submission guide](/guides/hong-kong-tcg-grading-guide/). In Hong Kong you can also go to the official submission centre yourself, or use a local in-person drop-off; the comparison is in [PSA Hong Kong Submission Center vs local proxy](/guides/psa-hk-submission-center-vs-proxy/).',
-        'If you choose Appaw\'s local drop-off, book online and then complete intake in person at POKU, 1/F, 522 Jaffe Road, Causeway Bay (formerly 138 Arena). Raw cards are not accepted by mail. POKU handles the venue and payment collection; Appaw Store handles the service and follow-up. Appaw is not a PSA Authorized Dealer and is not an official PSA partner; PSA sets the final grade, and no score is guaranteed. Responsibilities are set out in the [terms](/terms/). The main action is to book drop-off on the service page. After pickup, an outer protector or certificate check belongs to the existing [protection workflow guide](/guides/grade-or-protect-first/) and the [slab protector product page](/products/psa-protectors/); that is not the conversion goal of this page. For more on the preliminary in-person check, see the [condition advisor page](/business/psa-grading/advisor/); that check is for reference only.',
+        'Once you decide to submit, fees, service levels, declared-value caps, upcharge notes, and drop-off always follow the [PSA grading submission](/business/psa-grading/) page on the day you drop off. The drop-off steps are in the [Hong Kong TCG grading submission guide](/guides/hong-kong-tcg-grading-guide/). In Hong Kong you can also go to the official submission centre yourself, or use a local in-person drop-off; the comparison is in [PSA Hong Kong Submission Center vs local proxy](/guides/psa-hk-submission-center-vs-proxy/).',
+        'If you choose Appaw\'s local drop-off, walk in and complete intake in person at POKU, 1/F, 522 Jaffe Road, Causeway Bay (formerly 138 Arena), during published hours; no appointment is needed. Raw cards are not accepted by mail. POKU handles the venue and payment collection; Appaw Store handles the service and follow-up. Appaw is not a PSA Authorized Dealer and is not an official PSA partner; PSA sets the final grade, and no score is guaranteed. Responsibilities are set out in the [terms](/terms/). The main action is to drop off cards at POKU. After pickup, an outer protector or certificate check belongs to the existing [protection workflow guide](/guides/grade-or-protect-first/) and the [slab protector product page](/products/psa-protectors/); that is not the conversion goal of this page. For more on the preliminary in-person check, see the [condition advisor page](/business/psa-grading/advisor/); that check is for reference only.',
       ],
     },
   ],
   midCta: {
     afterSectionId: 'how-to-research-prices',
-    title: 'If you decide to submit, book a Causeway Bay drop-off',
-    body: 'Booking, current prices, service-level caps, and upcharge notes all follow the PSA grading submission page. Appaw Store is not a PSA Authorized Dealer and cannot guarantee a grade.',
-    primary: { label: 'Book drop-off', href: '/business/psa-grading/' },
+    title: 'If you decide to submit, drop off cards in Causeway Bay',
+    body: 'Drop-off details, current prices, service-level caps, and upcharge notes all follow the PSA grading submission page. Appaw Store is not a PSA Authorized Dealer and cannot guarantee a grade.',
+    primary: { label: 'Drop off at POKU', href: '/business/psa-grading/' },
     secondary: { label: 'Check batch status', href: '/business/psa-grading/track/' },
   },
   cta: {
-    title: 'Book PSA grading submission in Hong Kong',
-    body: 'Book online, then complete intake face to face at POKU in Causeway Bay. POKU handles the venue and payment collection; Appaw Store handles the service and follow-up. Appaw Store is not a PSA Authorized Dealer, and PSA sets the final grade. View batch status online with the registered phone number and reference code.',
-    primary: { label: 'Book drop-off', href: '/business/psa-grading/' },
+    title: 'PSA grading submission in Hong Kong',
+    body: 'Walk in and complete intake face to face at POKU in Causeway Bay during published hours; no appointment is needed. POKU handles the venue and payment collection; Appaw Store handles the service and follow-up. Appaw Store is not a PSA Authorized Dealer, and PSA sets the final grade. View batch status online with the registered phone number and reference code.',
+    primary: { label: 'Drop off at POKU', href: '/business/psa-grading/' },
     secondary: { label: 'Drop-off walkthrough', href: '/guides/hong-kong-tcg-grading-guide/' },
   },
   relatedSlugs: [
@@ -223,11 +223,11 @@ const guide: GuideContent = {
     },
     {
       q: 'Where do I find the fees, and why does this page not list prices?',
-      a: 'Grading fees, service levels, and upcharge rules follow the PSA grading submission page on the day you book. This page does not copy a price table, so that old figures in the article cannot drift from current prices, and so that "should I submit this card?" does not become a service-tier shopping guide.',
+      a: 'Grading fees, service levels, and upcharge rules follow the PSA grading submission page on the day you drop off. This page does not copy a price table, so that old figures in the article cannot drift from current prices, and so that "should I submit this card?" does not become a service-tier shopping guide.',
     },
     {
       q: 'What is an upcharge, and why does it affect whether grading is worth it?',
-      a: 'An upcharge usually applies when the post-grade market value or grade exceeds the declared-value cap of the chosen service level. It makes the final outlay uncertain at the moment you submit, so a cost-coverage check cannot rely on the lowest sticker price alone. The rules follow the service page on the day you book. This page does not restate the fee table or recommend a tier.',
+      a: 'An upcharge usually applies when the post-grade market value or grade exceeds the declared-value cap of the chosen service level. It makes the final outlay uncertain at the moment you submit, so a cost-coverage check cannot rely on the lowest sticker price alone. The rules follow the service page on the day you drop off. This page does not restate the fee table or recommend a tier.',
     },
     {
       q: 'Should I submit an obscure card?',
@@ -247,7 +247,7 @@ const guide: GuideContent = {
     },
     {
       q: 'If I decide to submit, where do I go?',
-      a: 'Check that day\'s fees and book on the PSA grading submission page, then complete intake in person at POKU in Causeway Bay. Raw cards are not accepted by mail. The drop-off steps are in the Hong Kong TCG grading submission guide. To compare going to the official submission centre yourself with a local drop-off, see the official-centre comparison guide.',
+      a: 'Check that day\'s fees on the PSA grading submission page, then complete intake in person at POKU in Causeway Bay during published hours; no appointment is needed. Raw cards are not accepted by mail. The drop-off steps are in the Hong Kong TCG grading submission guide. To compare going to the official submission centre yourself with a local drop-off, see the official-centre comparison guide.',
     },
   ],
 };

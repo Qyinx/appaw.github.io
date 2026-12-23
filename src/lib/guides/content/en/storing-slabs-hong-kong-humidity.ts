@@ -63,7 +63,7 @@ const guide: GuideContent = {
       title: 'Raw cards need the same care before grading',
       paragraphs: [
         'Humidity damage often happens before a card is ever graded. Raw cards kept in a damp drawer can develop edge swelling or surface issues that may affect the grade, however clean the centering looks.',
-        'We recommend keeping raw cards you intend to submit in sleeves and semi-rigid holders, stored with the same desiccant setup as your slabs. When you are ready, Hong Kong collectors can book online and complete intake face to face at POKU: POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission, preliminary condition checks and follow-up.',
+        'We recommend keeping raw cards you intend to submit in sleeves and semi-rigid holders, stored with the same desiccant setup as your slabs. When you are ready, Hong Kong collectors can walk in and complete intake face to face at POKU during published hours; no appointment is needed. POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission, preliminary condition checks and follow-up.',
       ],
     },
   ],

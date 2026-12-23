@@ -1,12 +1,12 @@
 'use client';
 
-import { ArrowRight, Calendar, Search } from 'iconoir-react';
+import { ArrowRight, MapPin, Search } from 'iconoir-react';
 import React, { useEffect, useState } from 'react';
 import LocalLink from '@/components/LocalLink';
 import { renderGuideParagraph } from '@/lib/guides/parseParagraphLinks';
 
 import { PSA_HOW_TO_SCENES } from '@/lib/grading/how-to-scenes';
-import { PSA_SUBMISSION_APPOINTMENT_URL } from '@/lib/grading/psa-booking';
+import { PSA_DROP_OFF_SECTION_HREF } from '@/lib/grading/psa-booking';
 import type { Translations } from '@/i18n/en';
 import PsaGradingHowToScrollBackground from './PsaGradingHowToScrollBackground';
 import PsaGradingWorkflowTimeline from './PsaGradingWorkflowTimeline';
@@ -58,13 +58,8 @@ export default function PsaGradingHowToSection({ badge, hero, howTo, aeo }: Prop
         ))}
       </dl>
       <div className="flex flex-wrap gap-3 mt-4">
-        <a
-          href={PSA_SUBMISSION_APPOINTMENT_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-primary group min-h-[44px]"
-        >
-          <Calendar className="w-4 h-4" aria-hidden="true" />
+        <a href={PSA_DROP_OFF_SECTION_HREF} className="btn btn-primary group min-h-[44px]">
+          <MapPin className="w-4 h-4" aria-hidden="true" />
           <span>{hero.ctaBook}</span>
         </a>
         <LocalLink href="/business/psa-grading/track" className="btn btn-secondary group min-h-[44px]">

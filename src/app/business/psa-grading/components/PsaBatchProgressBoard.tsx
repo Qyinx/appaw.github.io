@@ -1,6 +1,6 @@
 'use client';
 
-import { Calendar, NavArrowDown, Search } from 'iconoir-react';
+import { MapPin, NavArrowDown, Search } from 'iconoir-react';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import gsap from 'gsap';
@@ -8,7 +8,7 @@ import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import LocalLink from '@/components/LocalLink';
 import { useLanguage } from '@/context/LanguageContext';
-import { PSA_SUBMISSION_APPOINTMENT_URL } from '@/lib/grading/psa-booking';
+import { PSA_DROP_OFF_SECTION_HREF } from '@/lib/grading/psa-booking';
 import { GRADING_SERVICE_PLAN_LABELS } from '@/lib/grading/reference-code';
 import { planBoardAccent } from '@/lib/grading/plan-accent';
 import {
@@ -125,13 +125,8 @@ function BatchStrip({
 
         <div className="shrink-0 w-full md:w-auto">
           {showBook ? (
-            <a
-              href={PSA_SUBMISSION_APPOINTMENT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary w-full md:w-auto min-h-[44px]"
-            >
-              <Calendar className="w-4 h-4" aria-hidden="true" />
+            <a href={PSA_DROP_OFF_SECTION_HREF} className="btn btn-primary w-full md:w-auto min-h-[44px]">
+              <MapPin className="w-4 h-4" aria-hidden="true" />
               <span>{copy.bookCta}</span>
             </a>
           ) : (
@@ -226,12 +221,7 @@ function BatchCompactRow({
       </div>
       <div className="shrink-0">
         {showBook ? (
-          <a
-            href={PSA_SUBMISSION_APPOINTMENT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary min-h-[40px] text-xs px-3"
-          >
+          <a href={PSA_DROP_OFF_SECTION_HREF} className="btn btn-primary min-h-[40px] text-xs px-3">
             {copy.bookCta}
           </a>
         ) : (
@@ -459,13 +449,8 @@ export default function PsaBatchProgressBoard() {
           <div className="border border-border-default bg-surface-panel p-5 space-y-3 max-w-xl">
             <p className="font-display font-bold text-text-primary text-lg">{copy.emptyTitle}</p>
             <p className="text-sm text-text-secondary">{copy.emptyBody}</p>
-            <a
-              href={PSA_SUBMISSION_APPOINTMENT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary min-h-[44px] inline-flex"
-            >
-              <Calendar className="w-4 h-4" aria-hidden="true" />
+            <a href={PSA_DROP_OFF_SECTION_HREF} className="btn btn-primary min-h-[44px] inline-flex">
+              <MapPin className="w-4 h-4" aria-hidden="true" />
               <span>{copy.emptyCta}</span>
             </a>
           </div>

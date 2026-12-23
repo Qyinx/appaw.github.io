@@ -295,7 +295,7 @@ const guide: GuideContent = {
   },
   cta: {
     title: 'Verify first, then protect',
-    body: 'After the five-step cross-check, a rigid outer case shields the grader label from scratches and ultraviolet during display or travel. If you are buying raw instead, Hong Kong collectors book online, then complete intake face to face at POKU. POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up.',
+    body: 'After the five-step cross-check, a rigid outer case shields the grader label from scratches and ultraviolet during display or travel. If you are buying raw instead, Hong Kong collectors walk in and complete intake face to face at POKU during published hours; no appointment is needed. POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up.',
     primary: { label: 'Graded Slab Protector', href: '/products/psa-protectors/' },
     secondary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
   },

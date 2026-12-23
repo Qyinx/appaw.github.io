@@ -1,13 +1,13 @@
 'use client';
 
-import { Calendar } from 'iconoir-react';
+import { MapPin } from 'iconoir-react';
 import React, { useMemo, useState } from 'react';
 import LocalLink from '@/components/LocalLink';
 
 import Reveal from '@/components/ui/Reveal';
 import { useRevealOnScroll } from '@/hooks/useRevealOnScroll';
 import {
-  PSA_SUBMISSION_APPOINTMENT_URL,
+  PSA_DROP_OFF_SECTION_HREF,
   PSA_SUBMISSION_WHATSAPP_URL,
 } from '@/lib/grading/psa-booking';
 import { countPsaFaqItems } from '@/lib/grading/psa-faq-types';
@@ -61,9 +61,7 @@ export default function PsaGradingFaqSection({ copy }: Props) {
               <ul className="space-y-2 text-sm">
                 <li>
                   <a
-                    href={PSA_SUBMISSION_APPOINTMENT_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={PSA_DROP_OFF_SECTION_HREF}
                     className="text-accent-secondary hover:underline min-h-[44px] inline-flex items-center"
                   >
                     {copy.faq.quickLinks.book}
@@ -145,7 +143,7 @@ export default function PsaGradingFaqSection({ copy }: Props) {
 
         <div className="panel-raised mt-10 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex items-start gap-3 min-w-0">
-            <Calendar className="w-6 h-6 text-accent-secondary shrink-0 mt-0.5" aria-hidden="true" />
+            <MapPin className="w-6 h-6 text-accent-secondary shrink-0 mt-0.5" aria-hidden="true" />
             <div>
               <h3 className="font-display font-bold text-text-primary">{copy.cta.title}</h3>
               <p className="text-sm text-text-secondary mt-1 leading-relaxed">{copy.cta.body}</p>
@@ -163,13 +161,8 @@ export default function PsaGradingFaqSection({ copy }: Props) {
             </div>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-            <a
-              href={PSA_SUBMISSION_APPOINTMENT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary min-h-[44px]"
-            >
-              <Calendar className="w-4 h-4" aria-hidden="true" />
+            <a href={PSA_DROP_OFF_SECTION_HREF} className="btn btn-primary min-h-[44px]">
+              <MapPin className="w-4 h-4" aria-hidden="true" />
               <span>{copy.cta.book}</span>
             </a>
             <LocalLink href="/guides/psa-grading-standards/" className="btn btn-secondary min-h-[44px]">

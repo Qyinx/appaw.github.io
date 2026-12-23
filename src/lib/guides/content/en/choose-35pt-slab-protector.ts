@@ -77,7 +77,7 @@ const guide: GuideContent = {
   ],
   cta: {
     title: 'Built for standard 35PT slabs',
-    body: 'Appaw Store\'s magnetic UV glass case is sized for standard 35PT PSA and CGC holders, with glass that blocks more than 95% of ultraviolet below 400 nm and an N52 magnetic closure. Once a slab is collected at POKU after PSA returns it, we recommend fitting the outer case before display or travel. Hong Kong collectors who wish to submit for grading are welcome to book online, then complete intake face to face at POKU in Causeway Bay: POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. If any problem arises within fourteen days after you receive the protector, you may return it; return shipping is paid by the buyer.',
+    body: 'Appaw Store\'s magnetic UV glass case is sized for standard 35PT PSA and CGC holders, with glass that blocks more than 95% of ultraviolet below 400 nm and an N52 magnetic closure. Once a slab is collected at POKU after PSA returns it, we recommend fitting the outer case before display or travel. Hong Kong collectors who wish to submit for grading are welcome to walk in and complete intake face to face at POKU during published hours; no appointment is needed. POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission and follow-up. If any problem arises within fourteen days after you receive the protector, you may return it; return shipping is paid by the buyer.',
     primary: { label: 'View the graded card protector', href: '/products/psa-protectors/' },
     secondary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
   },

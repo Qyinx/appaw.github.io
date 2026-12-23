@@ -1,6 +1,6 @@
 'use client';
 
-import { Calendar, MapPin, OpenNewWindow } from 'iconoir-react';
+import { MapPin, OpenNewWindow } from 'iconoir-react';
 import React from 'react';
 
 import Reveal from '@/components/ui/Reveal';
@@ -9,7 +9,6 @@ import { useLanguage } from '@/context/LanguageContext';
 import { useRevealOnScroll } from '@/hooks/useRevealOnScroll';
 import {
   PSA_DROP_OFF_MAPS_URL,
-  PSA_SUBMISSION_APPOINTMENT_URL,
   PSA_SUBMISSION_WHATSAPP_URL,
 } from '@/lib/grading/psa-booking';
 import type { Translations } from '@/i18n/en';
@@ -78,12 +77,12 @@ export default function PsaGradingBookSection({ copy, dropOffAddress, hoursNote 
                 </ul>
 
                 <a
-                  href={PSA_SUBMISSION_APPOINTMENT_URL}
+                  href={PSA_DROP_OFF_MAPS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-primary min-h-[44px] mt-auto"
                 >
-                  <Calendar className="w-4 h-4" aria-hidden="true" />
+                  <MapPin className="w-4 h-4" aria-hidden="true" />
                   <span>{copy.ctaBook}</span>
                 </a>
 

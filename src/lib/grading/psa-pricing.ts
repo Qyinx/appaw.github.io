@@ -37,7 +37,13 @@ const PRICED_PLANS: GradingServicePlan[] = [
 /** First calendar day (HKT) of the post–3 Oct 2026 fee schedule. */
 export const PSA_PRICING_CUTOVER_HKT = '2026-10-04';
 
-export type PsaPricingSchedule = 'through-2026-10-03' | 'from-2026-10-04';
+/** First calendar day (HKT) of the 21 Dec 2026 fee schedule. */
+export const PSA_PRICING_CUTOVER_2026_12_21_HKT = '2026-12-21';
+
+export type PsaPricingSchedule =
+  | 'through-2026-10-03'
+  | 'from-2026-10-04'
+  | 'from-2026-12-21';
 
 type FeeMap = Record<GradingServicePlan, Omit<PsaPricingRow, 'plan'>>;
 
@@ -48,7 +54,7 @@ const NULL_FEE: Omit<PsaPricingRow, 'plan'> = {
   turnaroundDays: '—',
 };
 
-/** PSA Value Bulk (reopened 1 Dec 2026): Appaw HKD 320, max insured USD 500, ~90-110 days. */
+/** PSA Value Bulk (reopened 1 Dec 2026 through 20 Dec 2026): Appaw HKD 320, max insured USD 500, ~90-110 days. */
 const VALUE_BULK_FEE: Omit<PsaPricingRow, 'plan'> = {
   feeHkd: 320,
   discountedFeeHkd: null,
@@ -56,9 +62,25 @@ const VALUE_BULK_FEE: Omit<PsaPricingRow, 'plan'> = {
   turnaroundDays: '~90-110',
 };
 
-/** PSA Value (reopened 29 Oct 2026; ETA updated with Dec 2026 PSA list): Appaw HKD 390, max insured USD 500, ~75-85 days. */
+/** PSA Value (reopened 29 Oct 2026 through 20 Dec 2026): Appaw HKD 390, max insured USD 500, ~75-85 days. */
 const VALUE_FEE: Omit<PsaPricingRow, 'plan'> = {
   feeHkd: 390,
+  discountedFeeHkd: null,
+  maxDeclaredValueUsd: 500,
+  turnaroundDays: '~75-85',
+};
+
+/** PSA Value Bulk from 21 Dec 2026: Appaw HKD 350, returning clients, 50 monthly quota. */
+const VALUE_BULK_FEE_FROM_2026_12_21: Omit<PsaPricingRow, 'plan'> = {
+  feeHkd: 350,
+  discountedFeeHkd: null,
+  maxDeclaredValueUsd: 500,
+  turnaroundDays: '~90-110',
+};
+
+/** PSA Value from 21 Dec 2026: Appaw HKD 420, max insured USD 500, ~75-85 days. */
+const VALUE_FEE_FROM_2026_12_21: Omit<PsaPricingRow, 'plan'> = {
+  feeHkd: 420,
   discountedFeeHkd: null,
   maxDeclaredValueUsd: 500,
   turnaroundDays: '~75-85',
@@ -117,7 +139,7 @@ const FEE_THROUGH_2026_10_03: FeeMap = {
 };
 
 /**
- * Prices from 4 Oct 2026 (HKT).
+ * Prices from 4 Oct 2026 through 20 Dec 2026 (HKT).
  * From 29 Oct 2026: Value published.
  * From 1 Dec 2026: Value Bulk published; PSA ETA list refreshed (Value/Standard/Priority/SPX/Premier).
  */
@@ -168,9 +190,58 @@ const FEE_FROM_2026_10_04: FeeMap = {
   PRE3: NULL_FEE,
 };
 
+/** Prices from 21 Dec 2026 (HKT). Reholder unchanged. */
+const FEE_FROM_2026_12_21: FeeMap = {
+  VBLK: VALUE_BULK_FEE_FROM_2026_12_21,
+  VPLS: NULL_FEE,
+  VMAX: NULL_FEE,
+  VAL: VALUE_FEE_FROM_2026_12_21,
+  STD: {
+    feeHkd: 610,
+    discountedFeeHkd: null,
+    maxDeclaredValueUsd: 1000,
+    turnaroundDays: '~60-70',
+  },
+  REG: {
+    feeHkd: 840,
+    discountedFeeHkd: null,
+    maxDeclaredValueUsd: 1500,
+    turnaroundDays: '~40-50',
+  },
+  EXP: {
+    feeHkd: 2350,
+    discountedFeeHkd: null,
+    maxDeclaredValueUsd: 2500,
+    turnaroundDays: '~20-30',
+  },
+  SPX: {
+    feeHkd: 3600,
+    discountedFeeHkd: null,
+    maxDeclaredValueUsd: 5000,
+    turnaroundDays: '~10-15',
+  },
+  WALK: {
+    feeHkd: 5800,
+    discountedFeeHkd: null,
+    maxDeclaredValueUsd: 10000,
+    turnaroundDays: '~7-10',
+  },
+  RHLD: {
+    feeHkd: 550,
+    discountedFeeHkd: null,
+    feeStartsFrom: true,
+    maxDeclaredValueUsd: 5000,
+    turnaroundDays: '~65-75',
+  },
+  PRE1: NULL_FEE,
+  PRE2: NULL_FEE,
+  PRE3: NULL_FEE,
+};
+
 const FEE_BY_SCHEDULE: Record<PsaPricingSchedule, FeeMap> = {
   'through-2026-10-03': FEE_THROUGH_2026_10_03,
   'from-2026-10-04': FEE_FROM_2026_10_04,
+  'from-2026-12-21': FEE_FROM_2026_12_21,
 };
 
 /** YYYY-MM-DD in Asia/Hong_Kong. */
@@ -184,9 +255,10 @@ export function hongKongCalendarDate(now: Date = new Date()): string {
 }
 
 export function getActivePsaPricingSchedule(now: Date = new Date()): PsaPricingSchedule {
-  return hongKongCalendarDate(now) >= PSA_PRICING_CUTOVER_HKT
-    ? 'from-2026-10-04'
-    : 'through-2026-10-03';
+  const today = hongKongCalendarDate(now);
+  if (today >= PSA_PRICING_CUTOVER_2026_12_21_HKT) return 'from-2026-12-21';
+  if (today >= PSA_PRICING_CUTOVER_HKT) return 'from-2026-10-04';
+  return 'through-2026-10-03';
 }
 
 export function getPsaPricingRows(schedule: PsaPricingSchedule = getActivePsaPricingSchedule()): PsaPricingRow[] {

@@ -154,7 +154,7 @@ const guide: GuideContent = {
   },
   cta: {
     title: 'When the margins look sound',
-    body: 'If both paired sides look inside 45/55 and the rest of the card looks strong, you are welcome to book online and complete face-to-face intake at POKU. POKU handles the venue and collects payment, while Appaw Store looks after PSA grading submission and follow-up. The preliminary inspection on arrival is a reference only; PSA sets the final grade.',
+    body: 'If both paired sides look inside 45/55 and the rest of the card looks strong, you are welcome to walk in and complete face-to-face intake at POKU during published hours; no appointment is needed. POKU handles the venue and collects payment, while Appaw Store looks after PSA grading submission and follow-up. The preliminary inspection on arrival is a reference only; PSA sets the final grade.',
     primary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
     secondary: { label: 'PSA 10 centering requirements', href: '/guides/psa-10-centering-requirements/' },
   },

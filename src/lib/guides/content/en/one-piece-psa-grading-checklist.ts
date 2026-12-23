@@ -57,7 +57,7 @@ const guide: GuideContent = {
       paragraphs: [
         'Slide the card into a clean penny sleeve, then into a semi-rigid holder. Semi-rigid holders are what grading companies prefer for intake, because the card can be removed safely; a tight toploader or a screw-down case makes removal harder and risks fresh damage.',
         'Please avoid taping the holder shut across the opening, or adding sticky notes to the card itself. Keeping a simple list of what you are submitting is helpful, with the set, card number and language version for each copy.',
-        'Hong Kong collectors can book online and complete intake face to face at POKU in Causeway Bay: POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission, including a preliminary check of centering, corners and surface, plus basic cleaning before batching.',
+        'Hong Kong collectors can walk in and complete intake face to face at POKU during published hours; no appointment is needed. POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission, including a preliminary check of centering, corners and surface, plus basic cleaning before batching.',
       ],
     },
   ],
@@ -81,7 +81,7 @@ const guide: GuideContent = {
   ],
   cta: {
     title: 'Submitting One Piece cards from Hong Kong?',
-    body: 'You are welcome to book online and complete intake face to face at POKU in Causeway Bay. Appaw Store runs PSA grading submission with a preliminary condition check and basic cleaning; POKU handles the venue and collects payment.',
+    body: 'You are welcome to walk in and complete intake face to face at POKU during published hours; no appointment is needed. Appaw Store runs PSA grading submission with a preliminary condition check and basic cleaning; POKU handles the venue and collects payment.',
     primary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
     secondary: { label: 'Hong Kong TCG grading guide', href: '/guides/hong-kong-tcg-grading-guide/' },
   },

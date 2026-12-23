@@ -9,7 +9,7 @@ const guide: GuideContent = {
   metaDescription:
     '2026 PSA 政策時間線：香港收件中心、Value 停收與重開、10 月價目調整、11 月 Crossover 收費及部分寶可夢卡停收、12 月 Bulk 重開，逐項附官方來源，持續更新。',
   published: '2026-10-29',
-  updated: '2026-12-02',
+  updated: '2026-12-21',
   readTime: '9 分鐘',
   notice: '本頁為持續更新文件：PSA 每有政策公告，時間線與「最後更新」日期會同步修訂。',
   heroImage: '/images/background/psa-grading-standards.png',
@@ -64,7 +64,7 @@ const guide: GuideContent = {
           [
             '2026-10-28/29',
             'Value 方案重開收件',
-            '低價值卡（申報價值 USD 500 或以下）重新有預算選項；Appaw Store Value 服務費 HKD 390',
+            '低價值卡（申報價值 USD 500 或以下）重新有預算選項；當時 Appaw Store Value 服務費 HKD 390',
           ],
           [
             '2026-11-11',
@@ -132,7 +132,7 @@ const guide: GuideContent = {
       id: 'value-reopen',
       title: '2026-10-28/29：Value 方案重開',
       paragraphs: [
-        '2026 年 10 月 28 日至 29 日，PSA 重開 Value 方案收件，結束自 6 月 2 日起近五個月的停收期。重開後條款維持：申報價值上限 USD 500，Value 現時預計工期約 75–85 個工作天（Value Bulk 約 90–110）。重開當時，Value 是官方價目中單價最低的方案；其後 Collectors Club 會員專用的 Bulk 已於 12 月 1 日重開，詳見下文。Appaw Store 對應的 Value 服務費為 HKD 390；PSA 官方美元定價以官網價目頁為準。',
+        '2026 年 10 月 28 日至 29 日，PSA 重開 Value 方案收件，結束自 6 月 2 日起近五個月的停收期。重開後條款維持：申報價值上限 USD 500，Value 現時預計工期約 75–85 個工作天（Value Bulk 約 90–110）。重開當時，Value 是官方價目中單價最低的方案；其後 Collectors Club 會員專用的 Bulk 已於 12 月 1 日重開，詳見下文。重開當時 Appaw Store 對應的 Value 服務費為 HKD 390；2026 年 12 月 21 日起公布收費為 HKD 420。PSA 官方美元定價以官網價目頁為準。',
         '最直接的影響是低價值卡批次恢復可行：停收期間最低只能選 Regular US$79.99，現在預算型批次可以回到 Value。同一時間，10 月 4 日的新工期已經生效，Standard 及 Priority 的預計工期較停收前縮短，預算與速度之間的取捨要重新計算。還有一點值得留意：積壓數月的 Value 需求可能在短期內推高該方案的收件量，實際工期有機會偏離官方估計。',
         '實務上，Value 重開不代表適合所有卡。申報價值一旦超出 USD 500 上限，PSA 或會升級方案並收取差額（Upcharge），補價後總成本可能高於直接選用 Standard。送件前建議先參考近期成交價，確認卡片評級後市值不會接近上限。判斷哪些卡值得送評、哪些應留作裸卡（raw card）買賣，可參考 [裸卡到受保護鑑定卡](/zh/guides/grade-or-protect-first/) 的成本效益分析。',
       ],
@@ -176,7 +176,7 @@ const guide: GuideContent = {
       title: '2026-12-01：Collectors Club 會員 Bulk 方案重開',
       paragraphs: [
         '2026 年 12 月 1 日起，PSA 重開僅限有效 Collectors Club 會員使用的 Bulk 方案。官方公布單價為每張 US$31.99（停收前為 US$24.99），最低提交量由 20 張降至 15 張，每名會員每月上限 50 張（每月 1 日重置），申報價值上限每張 USD 500，預計工期約 90–110 個工作天（官方指較停收前估計縮短 50 個工作天）。PSA 並稱，連同 Bulk 重開，現時已恢復完整方案選擇。',
-        '官方指 Bulk 較 Value 便宜約 20%，即每張少 US$8；以 50 張計，較 Value 少 US$400。因此，自 12 月 1 日起，符合資格的會員若走 Bulk，單價低於 Value。每月上限是重開時的措施，官方表明並非長期目標，並會隨產能再作檢視。Appaw Store 於 [PSA 代送評級](/zh/business/psa-grading/) 價目表公布 Value Bulk 為 HKD 320（名額有限）；是否可交、餘額請以預約當日為準。',
+        '官方指 Bulk 較 Value 便宜約 20%，即每張少 US$8；以 50 張計，較 Value 少 US$400。因此，自 12 月 1 日起，符合資格的會員若走 Bulk，單價低於 Value。每月上限是重開時的措施，官方表明並非長期目標，並會隨產能再作檢視。Bulk 重開當時，Appaw Store 於 [PSA 代送評級](/zh/business/psa-grading/) 價目表公布 Value Bulk 為 HKD 320（名額有限）。2026 年 12 月 21 日起公布收費為 HKD 350，每月 50 個名額保留予回購客戶；是否可交、餘額請以交卡當日為準。',
       ],
       callout:
         '預計工期僅為官方估計，由訂單正式登錄系統之日起計。Bulk 只限有效 Collectors Club 會員，並受最低張數與每月上限約束。',
@@ -223,19 +223,19 @@ const guide: GuideContent = {
     },
     {
       q: 'Bulk 重開後的條款是什麼？',
-      a: '2026 年 12 月 1 日起，僅限有效 Collectors Club 會員：每張 US$31.99，最低 15 張，每月上限 50 張，申報價值上限每張 USD 500，預計工期約 90–110 個工作天。官方指其單價較 Value 低約 20%。Appaw Store 價目表已列 Value Bulk 為 HKD 320；是否可交、名額以服務頁預約當日為準。',
+      a: '2026 年 12 月 1 日起，僅限有效 Collectors Club 會員：每張 US$31.99，最低 15 張，每月上限 50 張，申報價值上限每張 USD 500，預計工期約 90–110 個工作天。官方指其單價較 Value 低約 20%。重開當時 Appaw Store 價目表列 Value Bulk 為 HKD 320；2026 年 12 月 21 日起為 HKD 350。是否可交、名額以服務頁交卡當日為準。',
     },
   ],
   midCta: {
     afterSectionId: 'value-reopen',
     title: 'Value 重開，考慮是否送評？',
-    body: '送件前先核實卡片評級後市值會否超出申報上限，並可使用免費置中工具自行篩選。確認方案後，歡迎預約 POKU 面交。',
+    body: '送件前先核實卡片評級後市值會否超出申報上限，並可使用免費置中工具自行篩選。確認方案後，歡迎於營業時間內直接前往 POKU 交卡。',
     primary: { label: 'PSA 代送評級價目', href: '/zh/business/psa-grading/' },
     secondary: { label: '免費置中工具', href: '/zh/tools/card-centering/' },
   },
   cta: {
-    title: '歡迎以最新價目預約送件',
-    body: 'Appaw Store 價目表列出現行公布方案及收費。歡迎預約後到銅鑼灣 POKU 當面交卡，憑登記的電話號碼及參考編號可查閱每批進度。',
+    title: '歡迎以最新價目交卡',
+    body: 'Appaw Store 價目表列出現行公布方案及收費。歡迎於營業時間內直接前往銅鑼灣 POKU 當面交卡，憑登記的電話號碼及參考編號可查閱每批進度。',
     primary: { label: 'PSA 代送評級', href: '/zh/business/psa-grading/' },
     secondary: { label: '查詢批次進度', href: '/zh/business/psa-grading/track/' },
   },

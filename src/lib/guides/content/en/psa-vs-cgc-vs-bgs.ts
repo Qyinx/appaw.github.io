@@ -67,7 +67,7 @@ const guide: GuideContent = {
       paragraphs: [
         'Before submitting, we recommend looking up recent completed sales of the same card in PSA, CGC and BGS holders at the grade you realistically expect, not the grade you hope for. If PSA copies sell often and the others rarely appear, that liquidity gap is real data. If BGS copies with strong subgrades clearly outprice PSA copies of your card, that is data too.',
         'Then assess the card carefully. Measure centering against the [PSA 10 centering requirements](/guides/psa-10-centering-requirements/), inspect corners and edges under bright light, and look for print lines or surface marks. The grader cannot change the underlying condition of a card that does not meet the standard for a 10.',
-        'Hong Kong collectors submitting to PSA can book online and complete intake face to face at POKU in Causeway Bay: POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission, preliminary condition checks and follow-up.',
+        'Hong Kong collectors submitting to PSA can walk in and complete intake face to face at POKU during published hours; no appointment is needed. POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission, preliminary condition checks and follow-up.',
       ],
     },
   ],

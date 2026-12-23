@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "Canonical URLs, product specs, purchase channels, collector guides, and crawl policy for Appaw Store (graded slab protectors, Hong Kong).",
       "url": "https://appaw.store/.well-known/agent-skills/appaw-site-overview/SKILL.md",
-      "digest": "sha256:3c4d957a0bd30fc3bd71acdeeba65a9acf9dd34a48550c54c0271965254fdcb8"
+      "digest": "sha256:64754849d9c81abaeaba3375760671ebc02454e51e9646a152b3e91a14597ff3"
     }
   ]
 }

@@ -7,12 +7,12 @@ const guide: GuideContent = {
   lead:
     'Compare the official PSA Hong Kong Submission Center in Tsim Sha Tsui with in-person proxy drop-off at POKU (formerly 138 Arena) in Causeway Bay: account setup, packaging, hours, shipping fees, and Reholder limits. Grading still happens in the US; no score is guaranteed.',
   metaDescription:
-    'Compare the PSA Hong Kong Submission Center in Tsim Sha Tsui with a Causeway Bay proxy drop-off: IP whitelist, packaging, shipping fees, and Reholder limits. Grading stays in the US; no score is guaranteed. Book current fees on the service page.',
+    'Compare the PSA Hong Kong Submission Center in Tsim Sha Tsui with a Causeway Bay proxy drop-off: IP whitelist, packaging, shipping fees, and Reholder limits. Grading stays in the US; no score is guaranteed. Current fees are on the service page.',
   published: '2026-12-02',
   updated: '2026-12-02',
   readTime: '10 min',
   notice:
-    'Accepted services, opening hours, and shipping rules follow PSA announcements on the day you submit. Appaw fees and booking follow the PSA grading submission page on the day you book.',
+    'Accepted services, opening hours, and shipping rules follow PSA announcements on the day you submit. Appaw fees and drop-off follow the PSA grading submission page on the day you drop off.',
   heroImage: '/images/background/psa-grading-standards.png',
   heroSpecs: [
     {
@@ -32,7 +32,7 @@ const guide: GuideContent = {
     {
       label: 'What this page covers',
       value:
-        'Helps you choose a submission route; booking, live prices, and service tiers are on the PSA grading submission page',
+        'Helps you choose a submission route; drop-off details, live prices, and service tiers are on the PSA grading submission page',
     },
   ],
   sections: [
@@ -40,7 +40,7 @@ const guide: GuideContent = {
       id: 'same-grading-process',
       title: 'Both routes use the same grading process; the difference is who handles the workflow',
       paragraphs: [
-        'In Hong Kong, you can book an appointment and submit cards yourself at the official PSA Hong Kong Submission Center in China Hong Kong City, Tsim Sha Tsui, or you can hand them to a local shop to submit for you. The grading process is the same on both routes: cards go to PSA headquarters in the United States, PSA sets the final grade, and no score is guaranteed. Direct submission means requesting IP whitelisting, opening the order yourself, and packing to official rules. Even if you drop off or pick up in person, PSA may still charge shipping, and it states that it will not send regular progress updates. The centre also does not currently accept Reholder, Crossover, oversized cards, or PSA Vault submissions. If you want the shop to handle forms, packing, batching, and status updates, or you need an item the official centre does not currently accept, in-person local drop-off may fit better. At Appaw, intake is face to face at POKU in Causeway Bay. Appaw is not a PSA Authorized Dealer; fees and booking follow the service page on the day you book.',
+        'In Hong Kong, you can book an appointment and submit cards yourself at the official PSA Hong Kong Submission Center in China Hong Kong City, Tsim Sha Tsui, or you can hand them to a local shop to submit for you. The grading process is the same on both routes: cards go to PSA headquarters in the United States, PSA sets the final grade, and no score is guaranteed. Direct submission means requesting IP whitelisting, opening the order yourself, and packing to official rules. Even if you drop off or pick up in person, PSA may still charge shipping, and it states that it will not send regular progress updates. The centre also does not currently accept Reholder, Crossover, oversized cards, or PSA Vault submissions. If you want the shop to handle forms, packing, batching, and status updates, or you need an item the official centre does not currently accept, in-person local drop-off may fit better. At Appaw, intake is face to face at POKU in Causeway Bay. Appaw is not a PSA Authorized Dealer; fees and drop-off follow the service page on the day you drop off.',
         'The Tsim Sha Tsui centre is an intake and transit point. It does not mean cards are now graded in Hong Kong. The official route and local drop-off are not mutually exclusive, and the official centre has not replaced local proxy submission; it is an extra path on which you handle the account, packing, and enquiries yourself. This page compares process, limits, status updates, and handover. It does not compare which route produces a higher grade, and ',
         'Search queries sometimes ask about PSA and BGS together, but Appaw provides PSA grading submission only. It does not submit to BGS, CGC, or other grading companies. If you need another company, this page and Appaw\'s service do not apply.',
       ],
@@ -127,7 +127,7 @@ const guide: GuideContent = {
           title: 'Shipping and fee structure (prices stay on the service page)',
           paragraphs: [
             'PSA states that shipping fees still apply even if you drop off and pick up in person. The current official shipping amount follows PSA\'s explanation on the day; this page does not invent a Hong Kong dollar figure.',
-            'The fee structure for local proxy submission follows the prices published that day on the [PSA grading submission](/business/psa-grading/) page. The fees now listed there include a preliminary check, the materials needed for submission, and round-trip shipping to POKU. When you compare the two routes, look at total cost, declared-value limits, and possible upcharges, not a single headline price. This guide does not reproduce a full price table; tiers and amounts payable always follow the service page on the day you book.',
+            'The fee structure for local proxy submission follows the prices published that day on the [PSA grading submission](/business/psa-grading/) page. The fees now listed there include a preliminary check, the materials needed for submission, and round-trip shipping to POKU. When you compare the two routes, look at total cost, declared-value limits, and possible upcharges, not a single headline price. This guide does not reproduce a full price table; tiers and amounts payable always follow the service page on the day you drop off.',
           ],
         },
         {
@@ -195,13 +195,13 @@ const guide: GuideContent = {
           ],
         ],
       },
-      bridge: 'If you choose local drop-off, the next step is to book Causeway Bay intake, not to look for a second price list.',
+      bridge: 'If you choose local drop-off, the next step is to drop off cards at POKU, not to look for a second price list.',
     },
     {
       id: 'next-steps',
       title: 'If you choose Causeway Bay drop-off, here is how to proceed',
       paragraphs: [
-        'If you decide to use Appaw, you are welcome to book a face-to-face slot on the [PSA grading submission](/business/psa-grading/) page, then bring your cards to POKU, 1/F, 522 Jaffe Road, Causeway Bay. After the service tier is confirmed and intake is complete, you receive a reference code and can then view batch status online. After the slabs return, the fourteen-day pickup window starts on the day the pickup notice is issued. For the full drop-off walkthrough, see the [Hong Kong TCG grading guide](/guides/hong-kong-tcg-grading-guide/). For the centre opening and later policy changes, see the [2026 PSA policy timeline](/guides/psa-2026-policy-timeline/).',
+        'If you decide to use Appaw, you are welcome to walk in with your cards at POKU, 1/F, 522 Jaffe Road, Causeway Bay, during published hours; no appointment is needed. Details are on the [PSA grading submission](/business/psa-grading/) page. After the service tier is confirmed and intake is complete, you receive a reference code and can then view batch status online. After the slabs return, the fourteen-day pickup window starts on the day the pickup notice is issued. For the full drop-off walkthrough, see the [Hong Kong TCG grading guide](/guides/hong-kong-tcg-grading-guide/). For the centre opening and later policy changes, see the [2026 PSA policy timeline](/guides/psa-2026-policy-timeline/).',
         'POKU handles venue operations and payment collection; Appaw Store handles the service and follow-up. Appaw Store is not a PSA Authorized Dealer and is not an official PSA partner; PSA sets the final grade. Roles, the rule against mailing raw cards, and the pickup window are also set out in the [terms of service](/terms/).',
         'If you would like to check centering yourself before submission, you are welcome to use the free [card centering tool](/tools/card-centering/). For more on on-site condition notes, see the [advisor page](/business/psa-grading/advisor/). Cert verification and an outer protector after pickup are later steps; they are not the question this page is here to answer.',
       ],
@@ -247,15 +247,15 @@ const guide: GuideContent = {
   ],
   midCta: {
     afterSectionId: 'decision-table',
-    title: 'If you choose local drop-off, book Causeway Bay intake',
-    body: 'Booking, live prices, declared-value limits, and upcharges follow the PSA grading submission page. Appaw Store is not a PSA Authorized Dealer and cannot guarantee a score.',
-    primary: { label: 'Book an appointment', href: '/business/psa-grading/' },
+    title: 'If you choose local drop-off, hand cards in at POKU',
+    body: 'Drop-off details, live prices, declared-value limits, and upcharges follow the PSA grading submission page. Appaw Store is not a PSA Authorized Dealer and cannot guarantee a score.',
+    primary: { label: 'Drop off at POKU', href: '/business/psa-grading/' },
     secondary: { label: 'View batch status', href: '/business/psa-grading/track/' },
   },
   cta: {
-    title: 'Book PSA grading submission in Hong Kong',
-    body: 'Book online, then complete intake face to face at POKU in Causeway Bay. POKU handles the venue and payment collection; Appaw Store handles the service and follow-up. Appaw Store is not a PSA Authorized Dealer, and PSA sets the final grade. View batch status online with the registered phone number and reference code.',
-    primary: { label: 'Book an appointment', href: '/business/psa-grading/' },
+    title: 'PSA grading submission in Hong Kong',
+    body: 'Walk in and complete intake face to face at POKU in Causeway Bay during published hours; no appointment is needed. POKU handles the venue and payment collection; Appaw Store handles the service and follow-up. Appaw Store is not a PSA Authorized Dealer, and PSA sets the final grade. View batch status online with the registered phone number and reference code.',
+    primary: { label: 'Drop off at POKU', href: '/business/psa-grading/' },
     secondary: { label: 'Drop-off walkthrough', href: '/guides/hong-kong-tcg-grading-guide/' },
   },
   relatedSlugs: [

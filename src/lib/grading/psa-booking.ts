@@ -1,6 +1,8 @@
-/** Canonical Google Calendar appointment link for PSA drop-off at POKU. */
-export const PSA_SUBMISSION_APPOINTMENT_URL =
-  'https://calendar.app.google/zq1mn6H7d8GGtQpq9';
+/** In-page drop-off section on the PSA hub. Walk-in; no appointment calendar. */
+export const PSA_DROP_OFF_SECTION_HREF = '#book';
+
+/** Hub drop-off section, locale-prefix applied by LocalLink. */
+export const PSA_DROP_OFF_PAGE_HREF = '/business/psa-grading/#book';
 
 /** Questions only — not intake or quotes. */
 export const PSA_SUBMISSION_WHATSAPP_URL = 'https://wa.me/85292851189';

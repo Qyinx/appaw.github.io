@@ -160,7 +160,7 @@ export const PSA_GRADING_SEO = {
     ],
     breadcrumb: 'PSA Grading Submission',
     trackBreadcrumb: 'Track',
-    lastUpdated: '2026-10-01',
+    lastUpdated: '2026-12-24',
   },
   zh: {
     title: '香港PSA鑑定｜HKTCG | Appaw Store',
@@ -178,7 +178,7 @@ export const PSA_GRADING_SEO = {
     ],
     breadcrumb: 'PSA 代送評級',
     trackBreadcrumb: '查詢進度',
-    lastUpdated: '2026-10-01',
+    lastUpdated: '2026-12-24',
   },
 } as const;
 

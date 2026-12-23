@@ -66,7 +66,7 @@ const guide: GuideContent = {
   ],
   cta: {
     title: '為標準 35PT 鑑定卡而設',
-    body: 'Appaw Store 磁吸防 UV 鑑定卡保護殼專為標準 35PT 的 PSA 及 CGC 鑑定磚而設，面板於 400 nm 以下可阻隔超過 95% 紫外線，並以 N52 磁吸開合。鑑定卡由 PSA 交還、於 POKU 取回後，建議於展示或外出攜帶前加裝外層保護殼。香港藏家如欲送評，可先於網站預約，再到銅鑼灣 POKU 當面辦理：POKU 負責場務及收費，Appaw Store 負責 PSA 代送評級及跟進。顧客收貨後十四日內，如保護殼出現任何問題，可以退貨；退貨運費由買方承擔。',
+    body: 'Appaw Store 磁吸防 UV 鑑定卡保護殼專為標準 35PT 的 PSA 及 CGC 鑑定磚而設，面板於 400 nm 以下可阻隔超過 95% 紫外線，並以 N52 磁吸開合。鑑定卡由 PSA 交還、於 POKU 取回後，建議於展示或外出攜帶前加裝外層保護殼。香港藏家如欲送評，可於營業時間內直接前往銅鑼灣 POKU 當面辦理：POKU 負責場務及收費，Appaw Store 負責 PSA 代送評級及跟進。顧客收貨後十四日內，如保護殼出現任何問題，可以退貨；退貨運費由買方承擔。',
     primary: { label: '查看鑑定卡保護殼', href: '/zh/products/psa-protectors/' },
     secondary: { label: 'PSA 代送評級', href: '/zh/business/psa-grading/' },
   },

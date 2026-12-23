@@ -57,7 +57,7 @@ const guide: GuideContent = {
       paragraphs: [
         '把卡牌放入乾淨的透明護套，再放入半硬質卡夾。鑑定公司偏好半硬質卡夾，因為取出卡牌時較為安全；過緊的硬質卡套或螺絲固定卡磚會增加取出難度，並可能造成新的損傷。',
         '敬請避免以膠紙封死卡夾開口，亦請避免在卡牌本體貼上任何便條。建議另備簡單清單，列明每張卡的系列、卡號與語言版本，方便核對。',
-        '香港藏家可於網上預約並前往銅鑼灣 POKU 面交評估卡況及提交：POKU 負責場地與收款支援，Appaw Store 負責 PSA 代送評級，包括初步檢視置中、邊角與表面狀況，以及提交前的基本清潔保養。',
+        '香港藏家可於營業時間內直接前往銅鑼灣 POKU 面交評估卡況及提交：POKU 負責場地與收款支援，Appaw Store 負責 PSA 代送評級，包括初步檢視置中、邊角與表面狀況，以及提交前的基本清潔保養。',
       ],
     },
   ],
@@ -81,7 +81,7 @@ const guide: GuideContent = {
   ],
   cta: {
     title: '由香港送評 One Piece 卡牌',
-    body: '於網上預約並前往銅鑼灣 POKU 面交評估卡況及提交。Appaw Store 負責 PSA 代送評級，包括初步卡況評估與基本清潔保養；POKU 負責場地與收款支援。',
+    body: '於營業時間內直接前往銅鑼灣 POKU 面交評估卡況及提交。Appaw Store 負責 PSA 代送評級，包括初步卡況評估與基本清潔保養；POKU 負責場地與收款支援。',
     primary: { label: 'PSA 代送評級', href: '/zh/business/psa-grading/' },
     secondary: { label: '香港卡牌鑑定指南', href: '/zh/guides/hong-kong-tcg-grading-guide/' },
   },

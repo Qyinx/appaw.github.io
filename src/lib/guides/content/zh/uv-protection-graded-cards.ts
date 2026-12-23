@@ -117,7 +117,7 @@ const guide: GuideContent = {
   },
   cta: {
     title: '展示鑑定卡，同時減緩紫外線與濕氣影響',
-    body: '了解風險之後，下一步是選擇合適的防護配置。磁吸防 UV 鑑定卡保護殼採用 400 nm 以下超過 95% 紫外線阻隔玻璃，貼合標準 35PT PSA 及 CGC 鑑定卡，適用於桌面陳列與展覽展示。鑑定卡由 PSA 交還、於 POKU 取回後，建議於展示前加裝外層保護殼。香港藏家如欲送評，可先於網站預約，再到銅鑼灣 POKU 當面辦理：POKU 負責場務及收費，Appaw Store 負責 PSA 代送評級及跟進。顧客收貨後十四日內，如保護殼出現任何問題，可以退貨；退貨運費由買方承擔。',
+    body: '了解風險之後，下一步是選擇合適的防護配置。磁吸防 UV 鑑定卡保護殼採用 400 nm 以下超過 95% 紫外線阻隔玻璃，貼合標準 35PT PSA 及 CGC 鑑定卡，適用於桌面陳列與展覽展示。鑑定卡由 PSA 交還、於 POKU 取回後，建議於展示前加裝外層保護殼。香港藏家如欲送評，可於營業時間內直接前往銅鑼灣 POKU 當面辦理：POKU 負責場務及收費，Appaw Store 負責 PSA 代送評級及跟進。顧客收貨後十四日內，如保護殼出現任何問題，可以退貨；退貨運費由買方承擔。',
     primary: { label: '查看防 UV 鑑定卡保護殼', href: '/zh/products/psa-protectors/' },
     secondary: { label: 'PSA 代送評級', href: '/zh/business/psa-grading/' },
   },

@@ -1,7 +1,7 @@
 'use client';
 
-import { Calendar, Search } from 'iconoir-react';
-import React, { useRef } from 'react';
+import { MapPin, Search } from 'iconoir-react';
+import React, { useEffect, useRef } from 'react';
 
 import { useLanguage } from '@/context/LanguageContext';
 import Reveal from '@/components/ui/Reveal';
@@ -17,7 +17,7 @@ import PsaGradingFaqSection from './components/PsaGradingFaqSection';
 import PsaAdvisorTeaser from './components/PsaAdvisorTeaser';
 import PsaBatchProgressBoard from './components/PsaBatchProgressBoard';
 import { PSA_HOW_TO_SCENES } from '@/lib/grading/how-to-scenes';
-import { PSA_SUBMISSION_APPOINTMENT_URL } from '@/lib/grading/psa-booking';
+import { PSA_DROP_OFF_SECTION_HREF } from '@/lib/grading/psa-booking';
 import { useSubHeader } from '@/hooks/useSubHeader';
 
 export default function PsaGradingHubClient() {
@@ -28,12 +28,35 @@ export default function PsaGradingHubClient() {
 
   useHowToBackgroundScrub(pageRef, PSA_HOW_TO_SCENES.length);
 
+  useEffect(() => {
+    const scrollToHash = () => {
+      const id = window.location.hash.replace(/^#/, '');
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (!el) return;
+      const margin = Number.parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+      const top = window.scrollY + el.getBoundingClientRect().top - margin;
+      window.scrollTo({ top, behavior: 'instant' });
+    };
+
+    scrollToHash();
+    const soon = window.setTimeout(scrollToHash, 250);
+    const afterMap = window.setTimeout(scrollToHash, 800);
+    const iframe = document.querySelector('#book iframe');
+    iframe?.addEventListener('load', scrollToHash);
+    return () => {
+      window.clearTimeout(soon);
+      window.clearTimeout(afterMap);
+      iframe?.removeEventListener('load', scrollToHash);
+    };
+  }, []);
+
   const chapterNavItems = React.useMemo(
     () => [
-      { id: 'pricing', label: copy.chapters.pricing },
       { id: 'how-to', label: copy.chapters.howTo },
-      { id: 'batches', label: copy.chapters.batches },
       { id: 'advisor', label: copy.chapters.advisor },
+      { id: 'pricing', label: copy.chapters.pricing },
+      { id: 'batches', label: copy.chapters.batches },
       { id: 'book', label: copy.chapters.book },
       { id: 'faq', label: copy.chapters.faq },
     ],
@@ -86,13 +109,8 @@ export default function PsaGradingHubClient() {
         aria-label={copy.mobileSticky.label}
       >
         <div className="flex gap-2">
-          <a
-            href={PSA_SUBMISSION_APPOINTMENT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary flex-1 min-h-[44px]"
-          >
-            <Calendar className="w-4 h-4" aria-hidden="true" />
+          <a href={PSA_DROP_OFF_SECTION_HREF} className="btn btn-primary flex-1 min-h-[44px]">
+            <MapPin className="w-4 h-4" aria-hidden="true" />
             <span>{copy.mobileSticky.book}</span>
           </a>
           <LocalLink href="/business/psa-grading/track" className="btn btn-secondary flex-1 min-h-[44px]">

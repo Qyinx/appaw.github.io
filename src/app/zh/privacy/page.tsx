@@ -23,7 +23,7 @@ export default function ZhPrivacyPage() {
         <h1 className="text-3xl md:text-4xl font-bold font-display text-text-primary mb-2">
           私隱保護政策
         </h1>
-        <p className="text-text-muted text-sm mb-10">最後更新：2026年12月21日</p>
+        <p className="text-text-muted text-sm mb-10">最後更新：2026年12月24日</p>
 
         <div className="mb-10">
           <SectionDivider num="01" />
@@ -41,7 +41,7 @@ export default function ZhPrivacyPage() {
           </ul>
           <p className="text-text-secondary text-sm leading-relaxed mb-6">
             上述分析資料會經彙總並匿名化處理。另外，部分網站功能會收集您主動提交的有限資料——例如
-            PSA評級代送鑑定進度查詢頁的登記電話號碼與參考編號、預約交卡時所填的預約資料，以及合作店預評收卡紀錄。我們不會透過分析工具，從一般瀏覽行為中擷取您的姓名或電郵。
+            PSA評級代送鑑定進度查詢頁的登記電話號碼與參考編號，以及交卡後的預評收卡紀錄。我們不會透過分析工具，從一般瀏覽行為中擷取您的姓名或電郵。
           </p>
 
           <h3 className="text-base font-semibold text-text-primary mb-2">自動收集的資料（Microsoft Clarity）</h3>
@@ -72,8 +72,8 @@ export default function ZhPrivacyPage() {
           <h3 className="text-base font-semibold text-text-primary mb-2">您自願提供的資料</h3>
           <p className="text-text-secondary text-sm leading-relaxed mb-6">
             若您透過 WhatsApp（+852-9285-1189）或電郵（support@appaw.store）聯絡我們，我們會收到您選擇分享的聯絡資料與訊息內容。
-            若您使用 PSA評級代送鑑定進度查詢頁，您會提交登記電話號碼與參考編號以查詢批次。若您預約交卡，我們會收到您填寫的預約資料。
-            若您把卡片交到合作店作預評，我們會儲存電話、姓名、卡牌相片、目視紀錄、GO 或 NO-GO 選擇、電子簽名、確認時間、IP 位址及瀏覽器 user agent。轉成正式訂單後，亦會儲存您上傳的付款憑證。預評紀錄於收卡後保存六十日；如仍有應退卡未取回，則保留至取回為止。
+            若您使用 PSA評級代送鑑定進度查詢頁，您會提交登記電話號碼與參考編號以查詢批次。
+            若您交卡後進行預評，我們會儲存電話、姓名、卡牌相片、目視紀錄、GO 或 NO-GO 選擇、電子簽名、確認時間、IP 位址及瀏覽器 user agent。轉成正式訂單後，亦會儲存您上傳的付款憑證。預評紀錄於收卡後保存六十日；如仍有應退卡未取回，則保留至取回為止。
             上述資料僅用於回覆查詢、提供進度查詢、完成預評或協助完成交易。
           </p>
 

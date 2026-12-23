@@ -41,7 +41,7 @@ export default function PrivacyPage() {
           <h1 className="text-4xl md:text-5xl font-bold font-display text-text-primary leading-tight mb-4">
             Privacy Policy
           </h1>
-          <p className="text-text-secondary text-sm">Last updated: 21 December 2026</p>
+          <p className="text-text-secondary text-sm">Last updated: 24 December 2026</p>
         </div>
       </section>
 
@@ -71,7 +71,7 @@ export default function PrivacyPage() {
             <p className="text-text-secondary text-sm leading-relaxed mb-6">
               This analytics data is aggregated and anonymised. Separately, some site features collect limited
               details you choose to submit — for example a registered phone number and reference number on the
-              PSA grading track page, appointment details when you book a drop-off, and partner-shop pre-grade
+              PSA grading track page, and partner-shop pre-grade
               drop-off records. We do not use analytics tools to harvest your name or email from ordinary browsing.
             </p>
 
@@ -102,8 +102,7 @@ export default function PrivacyPage() {
               If you contact us via WhatsApp (+852-9285-1189) or email (support@appaw.store), we receive
               the contact details and message content you choose to share. If you use the PSA grading track
               page, you submit a registered phone number and reference number to look up your batch. If you
-              book a drop-off appointment, we receive the booking details you enter. If you leave cards for a
-              partner-shop pre-grade, we store the phone number, customer name, card photos, visual notes, GO or
+              leave cards for a pre-grade after drop-off, we store the phone number, customer name, card photos, visual notes, GO or
               NO-GO choices, electronic signature, confirmation time, IP address, and browser user agent. After a
               converted order, we also store payment-proof files you upload. Pre-grade records are kept for sixty
               days after drop-off, and longer while a returnable card is still uncollected. This information is used

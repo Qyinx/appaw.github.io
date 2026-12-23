@@ -130,13 +130,13 @@ const guide: GuideContent = {
   midCta: {
     afterSectionId: 'psa-10-standard',
     title: 'Measuring your copy against PSA 10',
-    body: 'You are welcome to upload a flat scan or seller photo and compare front and back margins to the 55/45 and 75/25 thresholds. Hong Kong collectors are then welcome to book online and complete intake at POKU if they decide the fee is worth paying.',
+    body: 'You are welcome to upload a flat scan or seller photo and compare front and back margins to the 55/45 and 75/25 thresholds. Hong Kong collectors are then welcome to walk in and complete intake at POKU if they decide the fee is worth paying.',
     primary: { label: 'Free Centering Calculator', href: '/tools/card-centering/' },
     secondary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
   },
   cta: {
     title: 'Checking your margins',
-    body: 'If the margins pass, Hong Kong collectors who would like to submit for grading are welcome to book online, then complete intake face to face at POKU. POKU handles the venue and collects payment, while Appaw Store looks after the PSA grading submission and follow-up. The preliminary inspection on arrival is a reference only, and PSA sets the final grade.',
+    body: 'If the margins pass, Hong Kong collectors who would like to submit for grading are welcome to walk in and complete intake face to face at POKU during published hours; no appointment is needed. POKU handles the venue and collects payment, while Appaw Store looks after the PSA grading submission and follow-up. The preliminary inspection on arrival is a reference only, and PSA sets the final grade.',
     primary: { label: 'Free Centering Calculator', href: '/tools/card-centering/' },
     secondary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
   },
