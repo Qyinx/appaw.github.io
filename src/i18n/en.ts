@@ -1098,7 +1098,7 @@ export const en = {
           items: [
             {
               q: 'How much does PSA grading cost in Hong Kong?',
-              a: 'Submissions are handled under the default Value tier at HKD 420 per card; there is no tier to choose. Fees are payable only after you confirm submission on our payment confirmation; we handle the pre-grade, submission to PSA and progress updates. Other tiers are shown for reference only.',
+              a: 'Submissions are handled under the default Value tier at HKD 420 per card. Fees are payable only after you confirm submission on our payment confirmation; we handle the pre-grade, submission to PSA and progress updates. Other tiers are shown for reference only.',
             },
             {
               q: 'Will a reholder change the grade?',
@@ -1215,7 +1215,7 @@ export const en = {
         'Value Bulk: PSA quota is limited, so fifty places each month are reserved for returning clients.',
       totalCostTitle: 'Fees at a glance',
       totalCostBody:
-        'Fees in the table are per card and include the initial inspection, submission supplies, and return shipping to POKU. No fee is payable at drop-off; fees are payable only after you confirm submission on our payment confirmation; we handle the pre-grade, submission to PSA and progress updates. Submissions run under the default Value tier; there is no tier to choose, and other tiers are shown for reference only. Should PSA grade the card above that limit, PSA will charge the difference, and we will contact you to explain, as set out below. The table in place on your drop-off date applies.',
+        'Fees in the table are per card and include the initial inspection, submission supplies, and return shipping to POKU. No fee is payable at drop-off; fees are payable only after you confirm submission on our payment confirmation; we handle the pre-grade, submission to PSA and progress updates. Submissions run under the default Value tier; other tiers are shown for reference only. Should PSA grade the card above that limit, PSA will charge the difference, and we will contact you to explain, as set out below. The table in place on your drop-off date applies.',
       upchargeTitle: 'Declared value and upcharges',
       upchargeBody:
         'Should the graded value exceed the maximum declared value for the chosen tier, PSA will move the card to the appropriate higher tier and charge the difference. We will contact you to explain and notify you of the difference payable; if you prefer, the card may be waived within the collection window.',
