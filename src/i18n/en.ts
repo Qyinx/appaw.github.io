@@ -793,12 +793,12 @@ export const en = {
     aeo: {
       title: 'How do I submit cards for PSA grading submission in Hong Kong?',
       answer:
-        'Hong Kong TCG collectors drop off raw or sleeved cards in person at POKU in Causeway Bay during published venue hours; no appointment is needed. If you have not yet decided between going yourself to the official PSA Hong Kong Submission Center in Tsim Sha Tsui and using a local in-person drop-off in Causeway Bay, see [PSA Hong Kong Submission Center vs local proxy](/guides/psa-hk-submission-center-vs-proxy/). After the cards are collected, we pre-grade condition and offer a reference view of whether submission is worthwhile; for a principles-based check of whether a card is worth submitting, see [which cards are worth submitting to PSA](/guides/which-cards-worth-psa-grading/). We confirm your PSA service tier, handle proxy submission, and provide a reference code to track batch progress online.',
+        'Hong Kong TCG collectors drop off raw or sleeved cards in person at POKU in Causeway Bay during published venue hours; no appointment is needed. If you have not yet decided between going yourself to the official PSA Hong Kong Submission Center in Tsim Sha Tsui and using a local in-person drop-off in Causeway Bay, see [PSA Hong Kong Submission Center vs local proxy](/guides/psa-hk-submission-center-vs-proxy/). After drop-off, we check the card count and pre-grade each card, then return a report with photographs of the raw cards for you to review; for a principles-based check of whether a card is worth submitting, see [which cards are worth submitting to PSA](/guides/which-cards-worth-psa-grading/). You decide card by card whether to submit (GO or NO GO). Once you confirm, we issue a payment confirmation; after payment, the cards are formally placed in a batch for PSA. Batch progress may be followed on the website or in the iOS app.',
     },
     whoThisIsFor: {
       title: 'Who this service is for',
       body:
-        'Designed for Hong Kong collectors submitting Pokémon TCG, One Piece, sports cards, or MTG for PSA grading submission. Drop-off is face to face at POKU with no appointment. After the cards are collected, we pre-grade condition and offer a reference view before confirming your service tier and proxy submission.',
+        'Designed for Hong Kong collectors submitting Pokémon TCG, One Piece, sports cards, or MTG for PSA grading submission. Drop-off is face to face at POKU with no appointment. After drop-off, we check the count, pre-grade each card, and return a report with raw-card photographs. You decide whether to submit and, once you confirm and pay, the cards are placed in a batch.',
     },
     dropOff: {
       title: 'Drop-off location',
@@ -821,7 +821,7 @@ export const en = {
       // SEO FROZEN (2026-10-29): changing the H1 triggers Google re-evaluation and weeks of ranking fluctuation. Confirm with owner before editing.
       title: 'PSA Grading in Hong Kong',
       definition:
-        'In-person PSA grading submission at POKU, Causeway Bay (partner venue). Walk in during published hours; no appointment is needed. We handle the service and follow-up: collection, pre-grade after the cards are received, tier, shipping to PSA, and tracking. Final grades are set by PSA; we do not guarantee scores.',
+        'In-person PSA grading submission at POKU, Causeway Bay (partner venue). Walk in during published hours; no appointment is needed. We check the count, pre-grade each card, and return a report with photographs of the raw cards. You decide card by card; once you confirm and pay on our payment confirmation, the cards enter a batch for PSA. Follow progress on the website or in the iOS app. When the graded cards return to Hong Kong, we inspect them before notifying you to collect within fourteen days. Final grades are set by PSA; we do not guarantee scores.',
       ctaBook: 'Drop off at POKU',
       ctaTrack: 'Track progress',
       ctaAdvisor: 'Condition advice',
@@ -844,7 +844,7 @@ export const en = {
       badge: 'After collection',
       title: 'A preliminary condition review',
       body:
-        'After the cards are collected, we pre-grade centering and obvious flaws, with basic surface care where appropriate. The review is guidance, not a promise of any grade. Where a card looks unsuited to submission, we will say so plainly.',
+        'After drop-off, we check the count and pre-grade centering and obvious flaws, with basic surface care where appropriate. The report, with photographs of the raw cards, is returned to you to decide card by card. The review is guidance, not a promise of any grade. Where a card looks unsuited to submission, we will say so plainly.',
       cta: 'Read condition advice',
     },
     advisorPage: {
@@ -945,7 +945,7 @@ export const en = {
       checklistItems: [
         'Drop-off is walk-in during published venue hours; no appointment is needed.',
         'We recommend travelling with your cards sleeved, and bringing a contact number with you.',
-        'After the cards are collected, we pre-grade them. You later review that pre-grade on a private link. Your receipt carries the reference code; with it and your registered number, you may follow your batch online at any time.',
+        'After drop-off, we check the count and pre-grade each card. The report, with photographs of the raw cards, is returned to you on a private link. You decide card by card; once you confirm and pay, the cards enter a batch. Your receipt carries the reference code for following progress on the website or in the iOS app.',
       ],
       locationTitle: 'POKU',
       renameNotice: 'Formerly known as 138 Arena.',
@@ -956,7 +956,7 @@ export const en = {
       questionsWhatsApp: 'WhatsApp us',
       bookingNotes: [
         'Walk in during published venue hours; no appointment is needed.',
-        'Fees are collected on the day of drop-off, in line with the table in place on that day; we handle the pre-grade, submission to PSA and progress updates.',
+        'No submission fee is payable on the day of drop-off. After the pre-grade report is returned and you confirm which cards to submit, we issue a payment confirmation; once paid, the cards enter a batch. Fees follow the table in place on the drop-off date.',
         'Venue hours are published on Instagram @poku.hk. Questions may be sent on WhatsApp.',
       ],
     },
@@ -974,7 +974,7 @@ export const en = {
           attribution: 'POKU team',
         },
         {
-          body: 'Track each batch with your registered phone number and reference code.',
+          body: 'Follow each batch on the website or in the iOS app with your registered phone number and reference code.',
           attribution: 'PSA grading submission',
         },
         {
@@ -993,23 +993,38 @@ export const en = {
       steps: [
         {
           title: 'Drop off at POKU',
-          tagline: 'Received locally',
-          body: 'Drop off in person at POKU during published hours; no appointment is needed. We collect the cards and issue your reference code. Pre-grading takes place after collection; you later review it on a private link.',
+          tagline: 'Drop-off',
+          body: 'Drop off in person at POKU during published hours; no appointment is needed, and no submission fee is payable on the day.',
         },
         {
-          title: 'Submission to PSA',
-          tagline: 'Submitted to PSA',
-          body: 'We consolidate and ship on your chosen tier. Your reference code links to the PSA order.',
+          title: 'Count checked, pre-grade completed',
+          tagline: 'Pre-grade',
+          body: 'We check the number of cards, then pre-grade each one for centering and visible flaws.',
         },
         {
-          title: 'PSA grading & quality review',
-          tagline: 'PSA grading in progress',
-          body: 'PSA grades your cards through research, scoring, assembly, and QA. Progress syncs to our system at each stage. Check the Track page anytime.',
+          title: 'Report and raw-card photographs returned',
+          tagline: 'Report and photos',
+          body: 'The pre-grade report is returned to you with photographs of the raw cards, so each card may be judged on its own merits.',
         },
         {
-          title: 'Pick up in Causeway Bay',
+          title: 'You decide, card by card',
+          tagline: 'GO / NO GO',
+          body: 'Mark each card GO or NO GO. The decision is yours; our assessment is offered as a reference.',
+        },
+        {
+          title: 'Payment confirmed, batch formed',
+          tagline: 'Payment confirmed',
+          body: 'Once you confirm, we issue a payment confirmation. After payment, the cards are formally placed in a batch and sent to PSA.',
+        },
+        {
+          title: 'Follow progress; upcharges notified',
+          tagline: 'Tracking and upcharge',
+          body: 'Follow the batch on the website or in the iOS app. Should PSA apply an upcharge, we will notify you of the difference payable.',
+        },
+        {
+          title: 'Inspected on return, ready to collect',
           tagline: 'Ready for pickup',
-          body: 'Graded slabs return to POKU for pickup.',
+          body: 'When the graded cards return to Hong Kong, we inspect their condition before notifying you to collect at POKU within fourteen days.',
         },
       ],
     },
@@ -1039,7 +1054,7 @@ export const en = {
             },
             {
               q: 'Do I need an appointment to drop off cards?',
-              a: 'No. Walk in to POKU, Causeway Bay, during published venue hours and bring your cards. After collection, we pre-grade the cards; you later review that pre-grade on a private link.',
+              a: 'No. Walk in to POKU, Causeway Bay, during published venue hours and bring your cards. After drop-off, we check the count and pre-grade the cards; the report, with raw-card photographs, is returned to you on a private link.',
             },
             {
               q: 'Where is the Causeway Bay PSA drop-off and pickup point?',
@@ -1083,7 +1098,7 @@ export const en = {
           items: [
             {
               q: 'How much does PSA grading cost in Hong Kong?',
-              a: 'Fees depend on the service tier and the number of cards. Fees are collected on the day of drop-off; we handle the pre-grade, tier selection, submission to PSA and progress updates. The table on this page sets out each tier, ready to review before you drop off.',
+              a: 'Fees depend on the service tier and the number of cards. Fees are payable only after you confirm submission on our payment confirmation; we handle the pre-grade, tier selection, submission to PSA and progress updates. The table on this page sets out each tier, ready to review before you drop off.',
             },
             {
               q: 'Will a reholder change the grade?',
@@ -1091,15 +1106,15 @@ export const en = {
             },
             {
               q: 'What does PTCG / PSA Value grading submission cost in Hong Kong?',
-              a: 'Full fees are on the pricing table on this page. Value is HKD 420 per card, with a max declared value of USD 500 and ~75–85 day turnaround. Value Bulk is HKD 350 with ~90–110 day turnaround, reserved for returning clients with a monthly quota of 50. Fees are collected on the day of drop-off; we handle the pre-grade, submission to PSA and progress updates. The table in place on the drop-off date applies.',
+              a: 'Full fees are on the pricing table on this page. Value is HKD 420 per card, with a max declared value of USD 500 and ~75–85 day turnaround. Value Bulk is HKD 350 with ~90–110 day turnaround, reserved for returning clients with a monthly quota of 50. Fees are payable only after you confirm submission on our payment confirmation; we handle the pre-grade, submission to PSA and progress updates. The table in place on the drop-off date applies.',
             },
             {
               q: 'What does PTCG / PSA Standard grading submission cost in Hong Kong?',
-              a: 'Full fees are on the pricing table on this page. Standard is HKD 560 for 1–4 cards and HKD 550 for 5+ through 3 Oct 2026; HKD 580 per card from 4 Oct 2026 through 20 Dec 2026; from 21 Dec 2026 it is HKD 610 per card. Fees are collected on the day of drop-off; we handle the pre-grade, submission to PSA and progress updates. The table in place on the drop-off date applies.',
+              a: 'Full fees are on the pricing table on this page. Standard is HKD 560 for 1–4 cards and HKD 550 for 5+ through 3 Oct 2026; HKD 580 per card from 4 Oct 2026 through 20 Dec 2026; from 21 Dec 2026 it is HKD 610 per card. Fees are payable only after you confirm submission on our payment confirmation; we handle the pre-grade, submission to PSA and progress updates. The table in place on the drop-off date applies.',
             },
             {
               q: 'When are fees collected for PSA grading submission?',
-              a: 'Fees are collected on the day of drop-off at POKU, the partner venue. We handle the pre-grade, tier selection, submission to PSA and progress updates. Because of that service arrangement, we may adjust the final price, and the adjusted figure is the amount payable.',
+              a: 'No fee is payable on the day of drop-off. The pre-grade report, with raw-card photographs, is returned to you first; once you confirm which cards to submit, we issue a payment confirmation, and after payment the cards enter a batch. POKU is the partner venue; we handle the pre-grade, tier selection, submission to PSA and progress updates. Because of that service arrangement, we may adjust the final price, and the adjusted figure is the amount payable.',
             },
             {
               q: 'When should I collect my cards after they return?',
@@ -1111,14 +1126,14 @@ export const en = {
             },
             {
               q: 'Why does PSA charge an upcharge?',
-              a: 'Each service tier on the published pricing table carries a maximum declared value. If a card receives a high grade, such as a PSA 10, or if its market value after grading exceeds that limit, PSA charges an upcharge equal to the difference between the original tier fee and the higher tier that now applies. We then contact you to explain the difference and the two options set out in the next question; if you choose to pay, the difference is collected on collection.',
+              a: 'Each service tier on the published pricing table carries a maximum declared value. If a card receives a high grade, such as a PSA 10, or if its market value after grading exceeds that limit, PSA charges an upcharge equal to the difference between the original tier fee and the higher tier that now applies. We then contact you to explain the difference and the two options set out in the next question; we will notify you of the difference payable.',
             },
             {
               q: 'What happens if one of my cards is upcharged?',
               a: {
                 intro: 'When PSA issues an upcharge, we contact you with two options.',
                 options: [
-                  'Pay the difference between the original tier fee and the higher tier that now applies. That difference is collected at pickup. If an adjustment is involved, we confirm the final amount.',
+                  'Pay the difference between the original tier fee and the higher tier that now applies. If an adjustment is involved, we confirm the final amount.',
                   'Within the pickup window that runs from our notice, waive the card.',
                 ],
               },
@@ -1131,7 +1146,7 @@ export const en = {
           items: [
             {
               q: 'How does Appaw differ from a forwarding-only grading service?',
-              a: 'Our role extends beyond coordinating submissions to PSA. After the cards are collected, we pre-grade condition and whether submission is worthwhile; where a flaw makes a strong grade unlikely, we will candidly suggest waiting. Final grades are set by PSA.',
+              a: 'Our role extends beyond coordinating submissions to PSA. After drop-off, we check the count, pre-grade condition, and return a report with raw-card photographs for you to decide card by card, before any fee is payable; where a flaw makes a strong grade unlikely, we will candidly suggest waiting. Final grades are set by PSA.',
             },
             {
               q: 'When would we suggest waiting before submitting?',
@@ -1193,17 +1208,17 @@ export const en = {
         'Required submission supplies',
         'Round-trip shipping (to POKU)',
       ],
-      footnote1: 'Should PSA adjust its pricing policy, we will revise the table accordingly. Fees are collected on the day of drop-off, in line with the table in place on that day.',
+      footnote1: 'Should PSA adjust its pricing policy, we will revise the table accordingly. Fees are payable after you confirm submission, in line with the table in place on the drop-off date.',
       footnote2:
-        'Should the graded value exceed the maximum declared value for the chosen tier, PSA will move the card to the appropriate higher tier and charge the difference. we will contact you to explain; the difference is collected on collection.',
+        'Should the graded value exceed the maximum declared value for the chosen tier, PSA will move the card to the appropriate higher tier and charge the difference. We will notify you of the difference payable.',
       footnoteValueBulk:
         'Value Bulk: PSA quota is limited, so fifty places each month are reserved for returning clients.',
       totalCostTitle: 'Fees at a glance',
       totalCostBody:
-        'Fees in the table are per card and include the initial inspection, submission supplies, and return shipping to POKU. Fees are collected on the day of drop-off; we handle the pre-grade, tier selection, submission to PSA and progress updates. Each tier carries a maximum declared value, shown in the table, and we will help you choose the tier that comfortably covers your card. Should PSA grade the card above that limit, PSA will charge the difference, and we will contact you to explain, as set out below. The table in place on your drop-off date applies.',
+        'Fees in the table are per card and include the initial inspection, submission supplies, and return shipping to POKU. No fee is payable at drop-off; fees are payable only after you confirm submission on our payment confirmation; we handle the pre-grade, tier selection, submission to PSA and progress updates. Each tier carries a maximum declared value, shown in the table, and we will help you choose the tier that comfortably covers your card. Should PSA grade the card above that limit, PSA will charge the difference, and we will contact you to explain, as set out below. The table in place on your drop-off date applies.',
       upchargeTitle: 'Declared value and upcharges',
       upchargeBody:
-        'Should the graded value exceed the maximum declared value for the chosen tier, PSA will move the card to the appropriate higher tier and charge the difference. we will contact you to explain: if you accept, the difference is collected on collection; if you prefer, the card may be waived within the collection window.',
+        'Should the graded value exceed the maximum declared value for the chosen tier, PSA will move the card to the appropriate higher tier and charge the difference. We will contact you to explain and notify you of the difference payable; if you prefer, the card may be waived within the collection window.',
       riskTitle: 'Before you submit',
       riskItems: [
         {
@@ -1212,11 +1227,11 @@ export const en = {
         },
         {
           title: 'Upcharge',
-          body: 'A high grade may take a card above its tier limit, in which case PSA charges the difference to the higher tier. we will contact you to explain; if you accept, the difference is collected on collection, or you may waive the card.',
+          body: 'A high grade may take a card above its tier limit, in which case PSA charges the difference to the higher tier. We will notify you of the difference payable, or you may waive the card.',
         },
         {
           title: 'Collection window',
-          body: 'The fourteen-day collection window begins on the day we notify you that your slabs are ready at POKU. Cards remaining uncollected after that period are treated as abandoned; we will send a written notice, and fees already paid are not refundable.',
+          body: 'When graded cards return to Hong Kong, we inspect their condition before notifying you. The fourteen-day collection window begins on the day of that notice. Cards remaining uncollected after that period are treated as abandoned; we will send a written notice, and fees already paid are not refundable.',
         },
       ],
       turnaroundFootnote:
@@ -1227,7 +1242,7 @@ export const en = {
   psaGradingTrack: {
     badge: 'Progress lookup',
     title: 'Track PSA grading submission',
-    subtitle: 'Enter your registered phone number and reference code.',
+    subtitle: 'Enter your registered phone number and reference code. Batch progress is also available in the iOS app.',
     formPanelLabel: 'Locate batch',
     formPanelPart: '01',
     formIntro: '',
@@ -1483,7 +1498,7 @@ export const en = {
         num: '03',
         heading: 'PSA grading submission',
         body: [
-          'PSA grading submission is completed face to face at POKU. Walk-in drop-off is accepted during published venue hours; no website appointment is required. Raw cards are not accepted by mail. The customer brings the cards to the partner venue, where the cards are collected. After collection, we perform a visual pre-grade. The customer later opens a private link, verifies with the last four digits of the recorded phone number and a Cloudflare human check, marks each card GO or NO-GO, and signs electronically. Signing locks the pre-grade. Staff convert GO cards into a regular grading order afterwards. The pre-grade itself is free.',
+          'PSA grading submission is completed face to face at POKU. Walk-in drop-off is accepted during published venue hours; no website appointment is required. Raw cards are not accepted by mail. The customer brings the cards to the partner venue for drop-off. We check the card count and perform a free visual pre-grade, then return a report with photographs of the raw cards. The customer later opens a private link, verifies with the last four digits of the recorded phone number and a Cloudflare human check, marks each card GO or NO-GO, and signs electronically. Signing locks the pre-grade. Once the customer confirms, we issue a payment confirmation; after payment, GO cards are formally placed in a batch for PSA. Batch progress may be followed on the website or in the iOS app. The pre-grade itself is free.',
           'Service tiers follow only the pricing table published on the PSA grading submission page: Value Bulk, Value, Standard, Priority, Express, Super Express, Premier, and Reholder. Fees and declared-value limits are those shown on that table at the time of drop-off.',
           'Final grades are set by PSA. We do not guarantee a score. A pre-grade and any grade discussion after collection are references only. They are not a promise of a PSA 10 or of any other result.',
         ],
@@ -1492,17 +1507,17 @@ export const en = {
         num: '04',
         heading: 'Fees and payment',
         body: [
-          'Fees for PSA grading submission are collected on the day of drop-off. We may adjust the final price because of the service relationship between the parties; where an adjustment applies, we confirm the final amount.',
-          'If PSA issues an upcharge because a card grades above the declared-value limit of the chosen tier, two options are available. The customer may pay the difference between the original tier fee and the higher tier at pickup; if an adjustment is involved, we confirm the final amount. Alternatively, within the pickup window the customer may waive the card.',
+          'No PSA grading submission fee is payable on the day of drop-off. After the customer confirms which cards to submit, we issue a payment confirmation and the customer pays the confirmed amount; the cards are then formally placed in a batch. We may adjust the final price because of the service relationship between the parties; where an adjustment applies, we confirm the final amount.',
+          'If PSA issues an upcharge because a card grades above the declared-value limit of the chosen tier, two options are available. The customer may pay the difference between the original tier fee and the higher tier after we notify them; if an adjustment is involved, we confirm the final amount. Alternatively, within the pickup window the customer may waive the card.',
           'Should PSA change its own charges, service list, or processing times, we may revise the published fees accordingly. Fees are charged in line with the pricing table at drop-off, unless a later PSA change or an upcharge requires a different amount.',
-          'After a pre-grade is converted to an order, the customer uploads payment proof on the private pre-grade link or the track page. Staff confirm payment after reviewing the proof. Collection instructions may change and are shown on those pages.',
+          'After we issue the payment confirmation, the customer uploads payment proof on the private pre-grade link or the track page. Staff confirm payment after reviewing the proof, and the cards are then placed in a batch. Collection instructions may change and are shown on those pages.',
         ],
       },
       {
         num: '05',
         heading: 'Storage and pickup',
         body: [
-          'Returned PSA slabs are stored by us. The fourteen-day pickup window starts when we begin notifying the customer, by WhatsApp or email, that the cards are ready. It does not start from the PSA return date alone.',
+          'When graded cards return to Hong Kong, we inspect their condition and then store them. The fourteen-day pickup window starts when we notify the customer, by WhatsApp or email, that the cards are ready. It does not start from the PSA return date alone.',
           'Handover is arranged at POKU. We hold the cards and, within fourteen days after the pickup notice is issued, arrange return at that partner venue.',
           'If the cards are not collected within those fourteen days, they are treated as abandoned. We send an abandonment notice. Fees already paid are not refunded.',
           'NO-GO cards, cancelled drop-offs, and cards that are not converted stay at the original drop-off shop. The customer collects each returnable card there within thirty days after confirmation or cancellation. Graded slabs from a converted order still follow the fourteen-day pickup after the ready notice.',
