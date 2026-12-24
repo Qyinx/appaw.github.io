@@ -38,6 +38,8 @@ import buyingRawOnlineEn from './content/en/buying-raw-cards-online';
 import cardConditionTermsEn from './content/en/card-condition-terms-explained';
 import surfaceScratchesEn from './content/en/surface-scratches-on-slabs';
 import magneticVsScrewDownEn from './content/en/magnetic-vs-screw-down-cases';
+import cardThickness35ptEn from './content/en/card-thickness-35pt-vs-thicker-cases';
+import protectingAutographPatchEn from './content/en/protecting-autograph-and-patch-cards';
 import choose35ptZh from './content/zh/choose-35pt-slab-protector';
 import uvProtectionZh from './content/zh/uv-protection-graded-cards';
 import psa10CenteringZh from './content/zh/psa-10-centering-requirements';
@@ -78,6 +80,8 @@ import buyingRawOnlineZh from './content/zh/buying-raw-cards-online';
 import cardConditionTermsZh from './content/zh/card-condition-terms-explained';
 import surfaceScratchesZh from './content/zh/surface-scratches-on-slabs';
 import magneticVsScrewDownZh from './content/zh/magnetic-vs-screw-down-cases';
+import cardThickness35ptZh from './content/zh/card-thickness-35pt-vs-thicker-cases';
+import protectingAutographPatchZh from './content/zh/protecting-autograph-and-patch-cards';
 
 export const GUIDE_SLUGS = [
   'choose-35pt-slab-protector',
@@ -119,6 +123,8 @@ export const GUIDE_SLUGS = [
   'card-condition-terms-explained',
   'surface-scratches-on-slabs',
   'magnetic-vs-screw-down-cases',
+  'card-thickness-35pt-vs-thicker-cases',
+  'protecting-autograph-and-patch-cards',
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
@@ -167,6 +173,8 @@ export const GUIDE_REGISTRY: GuideRegistryEntry[] = [
   { slug: 'card-condition-terms-explained', published: '2026-12-22', updated: '2026-12-22' },
   { slug: 'surface-scratches-on-slabs', published: '2026-12-23', updated: '2026-12-23' },
   { slug: 'magnetic-vs-screw-down-cases', published: '2026-12-23', updated: '2026-12-23' },
+  { slug: 'card-thickness-35pt-vs-thicker-cases', published: '2026-12-24', updated: '2026-12-24' },
+  { slug: 'protecting-autograph-and-patch-cards', published: '2026-12-24', updated: '2026-12-24' },
 ];
 
 const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
@@ -210,6 +218,8 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'card-condition-terms-explained': cardConditionTermsEn,
     'surface-scratches-on-slabs': surfaceScratchesEn,
     'magnetic-vs-screw-down-cases': magneticVsScrewDownEn,
+    'card-thickness-35pt-vs-thicker-cases': cardThickness35ptEn,
+    'protecting-autograph-and-patch-cards': protectingAutographPatchEn,
   },
   zh: {
     'choose-35pt-slab-protector': choose35ptZh,
@@ -251,6 +261,8 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'card-condition-terms-explained': cardConditionTermsZh,
     'surface-scratches-on-slabs': surfaceScratchesZh,
     'magnetic-vs-screw-down-cases': magneticVsScrewDownZh,
+    'card-thickness-35pt-vs-thicker-cases': cardThickness35ptZh,
+    'protecting-autograph-and-patch-cards': protectingAutographPatchZh,
   },
 };
 

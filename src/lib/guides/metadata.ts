@@ -401,6 +401,22 @@ const GUIDE_KEYWORDS: Partial<Record<GuideSlug, string[]>> = {
     '一觸式磁吸卡殼',
     '裸卡硬殼點揀',
   ],
+  'card-thickness-35pt-vs-thicker-cases': [
+    '35PT vs thicker card cases which thickness',
+    'card thickness points 35pt 55pt 100pt holder',
+    'patch card case thickness guide',
+    '35PT 卡殼厚度點揀',
+    '厚卡 patch 卡殼',
+    '卡片厚度 pt 點量',
+  ],
+  'protecting-autograph-and-patch-cards': [
+    'protecting autograph cards from fading',
+    'patch relic card storage protection',
+    'signed card sleeve display UV',
+    '簽名卡保護褪色',
+    'patch 卡存放',
+    '簽名卡卡套展示',
+  ],
 };
 
 function guideOgImage(guide: GuideContent): string {

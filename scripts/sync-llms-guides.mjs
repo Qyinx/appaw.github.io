@@ -89,6 +89,10 @@ const TOPICS = {
     'Surface scratches on slabs — protector vs case vs card surface marks, what acrylic polishing can and cannot fix, and when reholdering is the honest answer',
   'magnetic-vs-screw-down-cases':
     'Magnetic cases vs screw-down cases — opening speed, pressure evenness, thickness fit, surface risk, display and storage, and choosing by what happens next',
+  'card-thickness-35pt-vs-thicker-cases':
+    '35PT vs thicker cases — measuring card thickness in points, patch and thick-stock cards, too-tight vs too-loose holders, and choosing toploader or magnetic case thickness',
+  'protecting-autograph-and-patch-cards':
+    'Protecting autograph and patch cards — signature fading from light and contact, on-card vs sticker autographs, patch window edges, sleeve materials, display and storage',
 };
 
 const registry = readFileSync(registryPath, 'utf8');
