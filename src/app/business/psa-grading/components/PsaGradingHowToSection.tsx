@@ -1,14 +1,12 @@
 'use client';
 
 import { ArrowRight, MapPin, Search } from 'iconoir-react';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import LocalLink from '@/components/LocalLink';
 import { renderGuideParagraph } from '@/lib/guides/parseParagraphLinks';
 
-import { PSA_HOW_TO_SCENES } from '@/lib/grading/how-to-scenes';
 import { PSA_DROP_OFF_SECTION_HREF } from '@/lib/grading/psa-booking';
 import type { Translations } from '@/i18n/en';
-import PsaGradingHowToScrollBackground from './PsaGradingHowToScrollBackground';
 import PsaGradingWorkflowTimeline from './PsaGradingWorkflowTimeline';
 
 type HowToCopy = Translations['psaGradingPage']['howTo'];
@@ -23,15 +21,6 @@ type Props = {
 };
 
 export default function PsaGradingHowToSection({ badge, hero, howTo, aeo }: Props) {
-  const [scrollLinked, setScrollLinked] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)');
-    const sync = () => setScrollLinked(mq.matches);
-    sync();
-    mq.addEventListener('change', sync);
-    return () => mq.removeEventListener('change', sync);
-  }, []);
 
   const heroBlock = (
     <header className="how-to-scroll-section__hero">
@@ -84,38 +73,20 @@ export default function PsaGradingHowToSection({ badge, hero, howTo, aeo }: Prop
   return (
     <section
       id="how-to"
-      className={`how-to-scroll-section scroll-chapter !border-t-0${scrollLinked ? '' : ' how-to-scroll-section--static'}`}
+      className="scroll-chapter !border-t-0 psa-howto"
       aria-labelledby="how-to-title"
-      style={{
-        ['--how-to-scene-count' as string]: PSA_HOW_TO_SCENES.length,
-        ['--how-to-rail-progress' as string]: '0',
-      }}
     >
-      <div className="how-to-scroll-section__hero-band bg-surface-bg border-b border-border-default">
-        <div className="container-custom">{heroBlock}</div>
+      <div className="bg-surface-bg border-b border-border-default">
+        <div className="container-custom psa-howto__hero">{heroBlock}</div>
       </div>
-
-      <div className="how-to-scroll-section__stage">
-        <div className="how-to-scroll-section__bg" aria-hidden="true">
-          <PsaGradingHowToScrollBackground />
-          <div className="how-to-scroll-section__scrim" />
-        </div>
-
-        <div className="how-to-scroll-section__foreground">
-          <div className="container-custom how-to-scroll-section__content">
-            <div className="how-to-scroll-section__workflow">
-              <h2 className="chapter-title how-to-scroll-section__workflow-title">
-                {howTo.title}
-              </h2>
-              {howTo.subtitle ? (
-                <p className="how-to-scroll-section__workflow-intro text-sm md:text-base text-text-secondary leading-relaxed max-w-2xl">
-                  {howTo.subtitle}
-                </p>
-              ) : null}
-              <PsaGradingWorkflowTimeline copy={howTo} scrollLinked={scrollLinked} />
-            </div>
-          </div>
-        </div>
+      <div className="container-custom psa-howto__workflow">
+        <h2 className="chapter-title">{howTo.title}</h2>
+        {howTo.subtitle ? (
+          <p className="text-sm md:text-base text-text-secondary leading-relaxed max-w-2xl psa-howto__intro">
+            {howTo.subtitle}
+          </p>
+        ) : null}
+        <PsaGradingWorkflowTimeline copy={howTo} />
       </div>
     </section>
   );

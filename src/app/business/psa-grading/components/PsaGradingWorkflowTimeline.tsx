@@ -1,79 +1,122 @@
 'use client';
 
-import { ArrowRight } from 'iconoir-react';
-import React from 'react';
+import { ArrowLeft, ArrowRight } from 'iconoir-react';
+import React, { useCallback, useRef, useState } from 'react';
 import LocalLink from '@/components/LocalLink';
-
 import type { Translations } from '@/i18n/en';
 
 type HowToCopy = Translations['psaGradingPage']['howTo'];
 
-type Props = {
-  copy: HowToCopy;
-  /** Enables scroll-scrub active-step classes (pinned how-to section). */
-  scrollLinked?: boolean;
-};
+/**
+ * Interactive PSA submission stepper.
+ * Desktop: step list (left) + detail panel (right, sticky).
+ * Mobile: horizontal step chips + detail below. All step copy stays in
+ * the DOM (inactive panels use `hidden`) for indexing and no-JS reading
+ * of the active panel.
+ */
+export default function PsaGradingWorkflowTimeline({ copy }: { copy: HowToCopy }) {
+  const [active, setActive] = useState(0);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const total = copy.steps.length;
 
-export default function PsaGradingWorkflowTimeline({ copy, scrollLinked = false }: Props) {
-  const listClass = scrollLinked
-    ? 'grading-workflow-timeline__list grading-workflow-timeline__list--scroll-linked'
-    : 'grading-workflow-timeline__list';
+  const select = useCallback(
+    (index: number, focus = false) => {
+      const next = Math.max(0, Math.min(total - 1, index));
+      setActive(next);
+      if (focus) tabRefs.current[next]?.focus();
+    },
+    [total],
+  );
+
+  const onKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      select(active + 1, true);
+    } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      select(active - 1, true);
+    }
+  };
 
   return (
-    <div className={`grading-workflow-timeline${scrollLinked ? ' grading-workflow-timeline--scroll-linked' : ''}`}>
-      {scrollLinked ? (
-        <div className="grading-workflow-timeline__track" aria-hidden="true">
-          <span className="grading-workflow-timeline__track-line" />
-          <span className="grading-workflow-timeline__track-fill" />
-        </div>
-      ) : null}
+    <div className="psa-stepper">
+      <div
+        className="psa-stepper__progress"
+        role="progressbar"
+        aria-valuemin={1}
+        aria-valuemax={total}
+        aria-valuenow={active + 1}
+        aria-label={`${copy.stepLabel} ${active + 1} / ${total}`}
+      >
+        <span style={{ width: `${((active + 1) / total) * 100}%` }} />
+      </div>
 
-      <ol className={listClass} aria-label={copy.title}>
-        {copy.steps.map((step, index) => {
-          const stepNum = index + 1;
-          const isLast = index === copy.steps.length - 1;
-
-          return (
-            <li
-              key={step.title}
-              data-step-index={index}
-              className={`grading-workflow-timeline__item${isLast ? ' grading-workflow-timeline__item--last' : ''}${scrollLinked && index === 0 ? ' grading-workflow-timeline__item--active' : ''}`}
-              aria-current={scrollLinked && index === 0 ? 'step' : undefined}
-            >
-              <div className="grading-workflow-timeline__rail" aria-hidden="true">
-                <span className="grading-workflow-timeline__node" />
-              </div>
-
-              <div className="grading-workflow-timeline__content panel">
-                <span className="grading-workflow-timeline__index font-mono" aria-hidden="true">
-                  {String(stepNum).padStart(2, '0')}
+      <div className="psa-stepper__layout">
+        <ol className="psa-stepper__list" aria-label={copy.title} onKeyDown={onKeyDown}>
+          {copy.steps.map((step, index) => (
+            <li key={step.title}>
+              <button
+                type="button"
+                ref={(el) => {
+                  tabRefs.current[index] = el;
+                }}
+                className={`psa-stepper__tab${index === active ? ' is-active' : ''}${index < active ? ' is-done' : ''}`}
+                aria-current={index === active ? 'step' : undefined}
+                aria-controls={`psa-step-panel-${index}`}
+                onClick={() => select(index)}
+              >
+                <span className="psa-stepper__num font-mono" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
                 </span>
-                <p className="grading-workflow-timeline__step-label font-mono text-xs uppercase tracking-wide text-text-muted">
-                  {copy.stepLabel} {stepNum}
-                </p>
-                <h3 className="grading-workflow-timeline__title font-display font-bold text-text-primary text-lg md:text-xl tracking-tight">
-                  {step.title}
-                </h3>
-                <p className="grading-workflow-timeline__tagline font-mono text-xs uppercase tracking-wide text-text-muted">
-                  {step.tagline}
-                </p>
-                <p className="grading-workflow-timeline__body text-sm text-text-secondary leading-relaxed">
-                  {step.body}
-                </p>
-              </div>
+                <span className="psa-stepper__tab-title">{step.title}</span>
+              </button>
             </li>
-          );
-        })}
-      </ol>
+          ))}
+        </ol>
 
-      <div className="grading-workflow-timeline__footer">
-        <LocalLink
-          href="/business/psa-grading/track"
-          className="inline-flex items-center gap-2 text-sm font-medium text-accent-secondary hover:underline min-h-[44px]"
-        >
-          <span>{copy.trackLink}</span>
-          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-        </LocalLink>
+        <div className="psa-stepper__panels">
+          {copy.steps.map((step, index) => (
+            <article
+              key={step.title}
+              id={`psa-step-panel-${index}`}
+              className="psa-stepper__panel panel"
+              hidden={index !== active}
+            >
+              <p className="font-mono text-xs uppercase tracking-wide text-text-muted">
+                {copy.stepLabel} {index + 1} / {total} · {step.tagline}
+              </p>
+              <h3 className="psa-stepper__panel-title font-display">{step.title}</h3>
+              <p className="psa-stepper__panel-body">{step.body}</p>
+            </article>
+          ))}
+
+          <div className="psa-stepper__nav">
+            <button
+              type="button"
+              className="btn btn-secondary min-h-[44px]"
+              disabled={active === 0}
+              onClick={() => select(active - 1)}
+            >
+              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              <span>{copy.stepLabel} {active}</span>
+            </button>
+            {active < total - 1 ? (
+              <button
+                type="button"
+                className="btn btn-primary min-h-[44px]"
+                onClick={() => select(active + 1)}
+              >
+                <span>{copy.stepLabel} {active + 2}</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            ) : (
+              <LocalLink href="/business/psa-grading/track" className="btn btn-primary min-h-[44px]">
+                <span>{copy.trackLink}</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </LocalLink>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );
