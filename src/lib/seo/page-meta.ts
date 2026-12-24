@@ -8,14 +8,14 @@ export const PAGE_META: Record<string, LocaleMeta> = {
   '/': HOME_SEO,
   '/about': {
     en: {
-      title: 'About Appaw Store – Hong Kong PSA Card Protectors & Trading',
+      title: 'About Appaw Store – Hong Kong PSA Card Protectors & Grading',
       description:
-        'Appaw Store is a Hong Kong-based brand specialising in PSA UV glass protectors and TCG graded card trading. Tempered UV-blocking glass, N52 magnetic cases ship to 100+ countries.',
+        'Appaw Store makes UV glass protectors for PSA and CGC slabs and handles face-to-face PSA grading submission in Hong Kong. Overseas orders via Etsy.',
     },
     zh: {
-      title: '關於 Appaw Store – 香港鑑定卡保護殼及卡牌交易',
+      title: '關於 Appaw Store – 香港鑑定卡保護殼及 PSA 代送評級',
       description:
-        'Appaw Store 是香港鑑定卡保護殼品牌，提供磁吸防UV Slab 保護殼及 TCG 鑑定卡交易服務。>95% 抗 UV 強化玻璃、N52 磁吸，全球付運。',
+        'Appaw Store 提供磁吸防UV鑑定卡保護殼與 PSA 代送評級。抗UV強化玻璃、N52 磁吸閉合；海外訂單經 Etsy 寄送。',
     },
   },
   '/products/psa-protectors': {
@@ -26,11 +26,11 @@ export const PAGE_META: Record<string, LocaleMeta> = {
     en: {
       title: 'Services – Graded Slab Protector & PSA Submission',
       description:
-        'Explore Appaw Store services: premium graded slab UV glass protectors and PSA grading submission at POKU, Causeway Bay.',
+        'Appaw Store services: graded slab UV glass protectors, and PSA grading submission at POKU in Causeway Bay.',
     },
     zh: {
       title: '服務 – 鑑定卡保護殼及 PSA評級代送鑑定 | Appaw Store',
-      description: 'Appaw Store 服務：磁吸防UV鑑定卡保護殼，以及銅鑼灣 POKU PSA評級代送鑑定。',
+      description: 'Appaw Store 服務：磁吸防UV鑑定卡保護殼，以及銅鑼灣 POKU 的 PSA 代送評級。',
     },
   },
   '/tools/card-centering': {
@@ -40,22 +40,22 @@ export const PAGE_META: Record<string, LocaleMeta> = {
   '/privacy': {
     en: {
       title: 'Privacy Policy | Appaw Store',
-      description: 'Learn how Appaw Store collects, uses, and protects your data.',
+      description: 'How Appaw Store collects, uses, and protects data, including analytics and purchases handled through Etsy and Carousell.',
     },
     zh: {
       title: '私隱政策 | Appaw Store',
-      description: '了解 Appaw Store 如何收集、使用及保護您的資料。',
+      description: '了解 Appaw Store 如何收集、使用及保護資料。',
     },
   },
   '/support': {
     en: {
       title: 'Support – Card Centering Tools | Appaw Store',
       description:
-        'Get help with the Card Centering Tools iOS app. Contact Appaw Store by email or WhatsApp.',
+        'Help with the Card Centering Tools iOS and Android app. Contact Appaw Store by email or WhatsApp.',
     },
     zh: {
       title: '支援 – 卡牌置中 | Appaw Store',
-      description: '「卡牌置中」iOS App 支援頁。以電郵或 WhatsApp 聯絡 Appaw Store。',
+      description: '「卡牌置中」iOS／Android App 支援頁。以電郵或 WhatsApp 聯絡 Appaw Store。',
     },
   },
   '/terms': {
@@ -66,17 +66,17 @@ export const PAGE_META: Record<string, LocaleMeta> = {
     },
     zh: {
       title: '服務條款 | Appaw Store',
-      description: 'Appaw Store 服務條款，說明 PSA評級代送鑑定、於 POKU 繳費、保管與取件，以及鑑定卡保護殼。',
+      description: 'Appaw Store 服務條款，說明 PSA 代送評級、於 POKU 繳費、保管與取件，以及鑑定卡保護殼。',
     },
   },
   '/collection': {
     en: {
       title: 'My Collection — Track Graded Cards & Portfolios | Appaw Store',
-      description: 'Add, organize and value your graded card collection. Track buy prices, grades, and cert numbers.',
+      description: 'Catalogue and value a graded card collection. Record buy prices, grades, and cert numbers in one place.',
     },
     zh: {
       title: '我的收藏 — 鑑定卡管理工具 | Appaw Store',
-      description: '整理及追蹤鑑定卡收藏。記錄買入價、評級、證書編號及投資組合。',
+      description: '整理鑑定卡收藏，記錄買入價、PSA、BGS 及 CGC 評級、證書編號與掛牌價，並按組合分類。',
     },
   },
 };

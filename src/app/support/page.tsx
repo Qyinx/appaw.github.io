@@ -12,7 +12,7 @@ const APP_NAME = 'Card Centering Tools';
 const FAQS = [
   {
     q: 'What does Card Centering Tools do?',
-    a: 'Card Centering Tools measures trading-card centering on your iPhone or Android phone and can look up PSA submissions you consign through Appaw Store. Centering photos stay on your device.',
+    a: 'Card Centering Tools measures card centering on an iPhone or Android phone, and can look up PSA submissions made through Appaw Store. Centering photos stay on the device.',
   },
   {
     q: 'How do I contact support?',
@@ -74,8 +74,8 @@ export default function SupportPage() {
       <section className="section-padding bg-surface-bg overflow-x-clip">
         <div className="container-custom max-w-3xl min-w-0">
           <p className="text-text-secondary text-lg leading-relaxed mb-10">
-            Need help with centering measurement, Track lookups, or anything else in the app? Reach us
-            below — we usually reply within one business day.
+            For centering measurement, Track lookups, or anything else in the app, the contact details are
+            below. Replies usually arrive within one business day.
           </p>
 
           <div className="mb-10">
@@ -104,8 +104,8 @@ export default function SupportPage() {
                 Chinese, Cantonese
               </p>
               <p className="pt-2 border-t border-border-default">
-                When you write in, include your device model and OS version plus a short description of the
-                issue. Screenshots help if measurement or Track looks wrong.
+                A device model, OS version, and a short description of the issue help us look into it sooner.
+                A screenshot helps where a measurement or Track result looks wrong.
               </p>
             </div>
           </div>
@@ -147,9 +147,9 @@ export default function SupportPage() {
               </li>
               <li>
                 <LocalLink href="/business/psa-grading/track" className="text-accent-link hover:underline">
-                  PSA grading track
+                  Track a PSA submission
                 </LocalLink>
-                {' — '}look up PSA grading submission batches on the web
+                {' — '}check submission batches on the web
               </li>
             </ul>
           </div>

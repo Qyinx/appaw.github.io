@@ -241,7 +241,7 @@ export const zhCenteringMetadata = zhRouteMetadata(centeringMetadataBase, '/tool
 
 const privacyMetadataBase: Metadata = {
   title: { absolute: 'Privacy Policy | Appaw Store' },
-  description: 'Learn how Appaw Store collects, uses, and protects your data. We use Google Analytics 4 for site analytics. Purchases are handled securely through Etsy and Carousell.',
+  description: 'How Appaw Store collects, uses, and protects data. Site analytics use Google Analytics 4. Purchases are handled through Etsy and Carousell.',
   alternates: { canonical: '/privacy/' },
   robots: { index: true, follow: true },
 };
@@ -249,7 +249,7 @@ const privacyMetadataBase: Metadata = {
 export const privacyMetadata = withLocaleAlternates(privacyMetadataBase, '/privacy/');
 export const zhPrivacyMetadata = zhRouteMetadata(privacyMetadataBase, '/privacy/', {
   title: '私隱政策 | Appaw Store',
-  description: '了解 Appaw Store 如何收集、使用及保護您的資料。網站分析使用 Google Analytics 4；購買透過 Etsy 及 Carousell 安全處理。',
+  description: 'Appaw Store 如何收集、使用及保護資料。網站分析使用 Google Analytics 4；購買經 Etsy 及 Carousell 處理。',
 });
 
 const supportMetadataBase: Metadata = {
@@ -279,36 +279,36 @@ export const termsMetadata = withLocaleAlternates(termsMetadataBase, '/terms/');
 export const zhTermsMetadata = zhRouteMetadata(termsMetadataBase, '/terms/', {
   title: '服務條款 | Appaw Store',
   description:
-    'Appaw Store 服務條款，說明 PSA評級代送鑑定、於 POKU 繳費、保管與取件，以及鑑定卡保護殼安排。',
+    'Appaw Store 服務條款，說明 PSA 代送評級、於 POKU 繳費、保管與取件，以及鑑定卡保護殼。',
 });
 
 const aboutMetadataBase: Metadata = {
   title: 'About Appaw Store – Hong Kong PSA Card Protectors & Grading',
   description:
-    'Appaw Store is a Hong Kong-based brand specialising in PSA UV glass protectors and face-to-face PSA grading submission. Tempered UV-blocking glass, N52 magnetic cases ship to 100+ countries. Learn our story.',
+    'Appaw Store makes UV glass protectors for PSA and CGC slabs — tempered UV-blocking glass, metal frame, N52 magnetic closure — and handles face-to-face PSA grading submission in Hong Kong. Overseas orders via Etsy.',
   keywords: ['Appaw Store', 'about Appaw Store', 'Appaw Store Hong Kong'],
   alternates: { canonical: '/about/' },
   openGraph: {
     title: 'About Appaw Store – Hong Kong PSA Card Protectors & Grading',
-    description: 'Hong Kong-based brand crafting premium PSA UV glass protectors and PSA grading submission at POKU. Tempered UV-blocking glass, N52 magnets, ships to 100+ countries.',
+    description: 'UV glass protectors for PSA and CGC slabs, and face-to-face PSA grading submission at POKU in Causeway Bay. Overseas orders via Etsy.',
     url: 'https://appaw.store/about/',
     type: 'website',
-    images: [{ url: '/images/og-image.png', width: 1200, height: 630, alt: 'About Appaw Store – Premium Card Protection & PSA Grading' }],
+    images: [{ url: '/images/og-image.png', width: 1200, height: 630, alt: 'About Appaw Store – Graded Card Protection and PSA Grading Submission' }],
   },
-  twitter: { card: 'summary_large_image', title: 'About Appaw Store – Hong Kong PSA Card Protectors & Grading', description: 'Hong Kong-based brand crafting premium PSA UV glass protectors and face-to-face PSA grading submission.', images: ['/images/og-image.png'] },
+  twitter: { card: 'summary_large_image', title: 'About Appaw Store – Hong Kong PSA Card Protectors & Grading', description: 'UV glass protectors for graded slabs, and face-to-face PSA grading submission in Hong Kong.', images: ['/images/og-image.png'] },
 };
 
 export const aboutMetadata = withLocaleAlternates(aboutMetadataBase, '/about/');
 export const zhAboutMetadata = zhRouteMetadata(aboutMetadataBase, '/about/', {
   title: '關於 Appaw Store – 香港鑑定卡保護殼及 PSA評級代送鑑定',
   description:
-    'Appaw Store 是香港鑑定卡保護殼品牌，提供磁吸防UV Slab 保護殼及 PSA評級代送鑑定。>95% 抗 UV 強化玻璃、N52 磁吸，全球付運。',
+    'Appaw Store 提供磁吸防UV鑑定卡保護殼與 PSA 代送評級。抗UV強化玻璃、N52 磁吸閉合；海外訂單經 Etsy 寄送。'
 });
 
 const collectionMetadataBase: Metadata = {
   title: { absolute: 'My Collection — Track Graded Cards & Portfolios | Appaw Store' },
   description:
-    'Add, organize and value your graded card collection. Track buy prices, PSA/BGC grades, cert numbers, and listing prices in portfolios — free private dashboard.',
+    'Catalogue and value a graded card collection. Record buy prices, PSA, BGS and CGC grades, cert numbers, and listing prices in private portfolios.',
   keywords: [
     'card collection manager',
     'manage trading card collection',
@@ -323,7 +323,7 @@ const collectionMetadataBase: Metadata = {
   openGraph: {
     title: 'My Collection — Track Graded Cards & Portfolios | Appaw Store',
     description:
-      'Catalogue PSA, BGS, and CGC slabs with buy prices, cert numbers, and portfolios. Free private collection dashboard.',
+      'Catalogue PSA, BGS, and CGC slabs with buy prices, cert numbers, and portfolios, kept private to your account.',
     url: 'https://appaw.store/collection/',
     type: 'website',
     images: [
@@ -331,7 +331,7 @@ const collectionMetadataBase: Metadata = {
         url: '/images/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Appaw Store My Collection — graded card inventory dashboard',
+        alt: 'Appaw Store My Collection — graded card inventory',
       },
     ],
   },
@@ -339,7 +339,7 @@ const collectionMetadataBase: Metadata = {
     card: 'summary_large_image',
     title: 'My Collection — Track Graded Cards & Portfolios | Appaw Store',
     description:
-      'Track buy prices, grades, and cert numbers for your PSA, BGS, and CGC slabs in one private dashboard.',
+      'Buy prices, grades, and cert numbers for PSA, BGS, and CGC slabs, kept in one private collection.',
     images: ['/images/og-image.png'],
   },
 };
@@ -397,13 +397,13 @@ export const businessMetadata = withLocaleAlternates(businessMetadataBase, '/bus
 export const zhBusinessMetadata = zhRouteMetadata(businessMetadataBase, '/business/', {
   title: { absolute: '服務 – 鑑定卡保護殼及 PSA評級代送鑑定 | Appaw Store' },
   description:
-    'Appaw Store 服務：磁吸防UV鑑定卡保護殼，以及銅鑼灣 POKU PSA評級代送鑑定。',
+    'Appaw Store 服務：磁吸防UV鑑定卡保護殼，以及銅鑼灣 POKU 的 PSA 代送評級。',
 });
 
 const cardTradingMetadataBase: Metadata = {
   title: 'Card Trading Discontinued | Appaw Store',
   description:
-    'Appaw Store no longer offers card trading or consignment. Browse graded slab protectors and PSA grading submission instead.',
+    'Card trading and consignment have ended at Appaw Store. Graded slab protectors and PSA grading submission remain available.'
   robots: { index: false, follow: false },
 };
 
@@ -411,7 +411,7 @@ export const cardTradingMetadata = withLocaleAlternates(cardTradingMetadataBase,
 export const zhCardTradingMetadata = zhRouteMetadata(cardTradingMetadataBase, '/business/card-trading/', {
   title: '卡牌交易服務已停止 | Appaw Store',
   description:
-    'Appaw Store 已停止卡牌交易及寄賣服務。請改為瀏覽鑑定卡保護殼或 PSA評級代送鑑定。',
+    'Appaw Store 已停止卡牌交易及寄賣服務。歡迎瀏覽鑑定卡保護殼，或了解 PSA 代送評級。',
 });
 
 const cardTradingSellMetadataBase: Metadata = {
@@ -565,7 +565,7 @@ export const zhPsaGradingAdvisorMetadata = zhRouteMetadata(
 export const zhCollectionMetadata = zhRouteMetadata(collectionMetadataBase, '/collection/', {
   title: { absolute: '我的收藏 — 鑑定卡管理工具 | Appaw Store' },
   description:
-    '整理及追蹤鑑定卡收藏。記錄買入價、PSA/BGS 評級、證書編號及掛牌價，並以投資組合分類管理——免費私人儀表板。',
+    '整理鑑定卡收藏，記錄買入價、PSA、BGS 及 CGC 評級、證書編號與掛牌價，並按組合分類。收藏內容只供帳戶本人查閱。',
 });
 
 export const zhCollectionAuthMetadata = zhRouteMetadata(collectionAuthMetadataBase, '/collection/auth/', {
@@ -574,7 +574,7 @@ export const zhCollectionAuthMetadata = zhRouteMetadata(collectionAuthMetadataBa
 
 export const zhCollectionListMetadata = zhRouteMetadata(collectionListMetadataBase, '/collection/list/', {
   title: '我的收藏 | Appaw Store',
-  description: '管理您的個人鑑定卡收藏。',
+  description: '管理個人鑑定卡收藏。',
 });
 
 export const zhNewCardMetadata = zhRouteMetadata(newCardMetadataBase, '/collection/card/new/', {

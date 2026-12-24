@@ -72,13 +72,13 @@ export default function PrivacyPage() {
               This analytics data is aggregated and anonymised. Separately, some site features collect limited
               details you choose to submit — for example a registered phone number and reference number on the
               PSA grading track page, and partner-shop pre-grade
-              drop-off records. We do not use analytics tools to harvest your name or email from ordinary browsing.
+              drop-off records. Analytics tools are not used to collect names or email addresses from ordinary browsing.
             </p>
 
             <h3 className="text-base font-semibold text-text-primary mb-2">Automatically collected data (Microsoft Clarity)</h3>
             <p className="text-text-secondary text-sm leading-relaxed mb-4">
-              We partner with Microsoft Clarity to capture how you use and interact with our website through
-              behavioral metrics, heatmaps, and session replay to improve our products and website experience.
+              Microsoft Clarity records how visitors use the website, through behavioural metrics, heatmaps,
+              and session replay. The recordings show where pages can be improved.
               Clarity may collect:
             </p>
             <ul className="list-disc list-inside space-y-1 text-text-secondary text-sm mb-4">
@@ -88,9 +88,8 @@ export default function PrivacyPage() {
               <li>Referral source and approximate geographic location</li>
             </ul>
             <p className="text-text-secondary text-sm leading-relaxed mb-6">
-              Website usage data is captured using first- and third-party cookies and other tracking technologies
-              to determine page popularity and online activity. We use this information for site optimization
-              and to understand how visitors navigate our content. For more information about how Microsoft
+              Usage data is captured with first- and third-party cookies and similar technologies. It shows
+              which pages are read and how visitors move through the site, and it guides site optimisation. For more information about how Microsoft
               collects and uses your data, see the{' '}
               <a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noopener noreferrer" className="text-accent-link hover:underline">
                 Microsoft Privacy Statement
@@ -102,17 +101,18 @@ export default function PrivacyPage() {
               If you contact us via WhatsApp (+852-9285-1189) or email (support@appaw.store), we receive
               the contact details and message content you choose to share. If you use the PSA grading track
               page, you submit a registered phone number and reference number to look up your batch. If you
-              leave cards for a pre-grade after drop-off, we store the phone number, customer name, card photos, visual notes, GO or
-              NO-GO choices, electronic signature, confirmation time, IP address, and browser user agent. After a
-              converted order, we also store payment-proof files you upload. Pre-grade records are kept for sixty
-              days after drop-off, and longer while a returnable card is still uncollected. This information is used
-              solely to respond to your enquiry, provide tracking, complete the pre-grade, or facilitate a transaction.
+              leave cards for a pre-grade after drop-off, we store the phone number, customer name, card photos,
+              visual notes, GO or NO-GO choices, electronic signature, confirmation time, IP address, and browser
+              user agent. Where a pre-grade becomes an order, uploaded payment-proof files are stored as well.
+              Pre-grade records are kept for sixty days after drop-off, and longer while a returnable card is
+              still uncollected. This information is used only to answer an enquiry, provide tracking, complete
+              the pre-grade, or complete an order or submission.
             </p>
 
             <h3 className="text-base font-semibold text-text-primary mb-2">Card Centering Tools mobile app</h3>
             <p className="text-text-secondary text-sm leading-relaxed mb-4">
               The <strong>Card Centering Tools</strong> app (卡牌置中), provided by Appaw Store Limited, measures
-              trading-card centering on your device and can track PSA submissions you consign through Appaw Store.
+              card centering on the device, and can track PSA submissions made through Appaw Store.
             </p>
             <ul className="list-disc list-inside space-y-1 text-text-secondary text-sm mb-4">
               <li>
@@ -120,7 +120,7 @@ export default function PrivacyPage() {
               </li>
               <li>
                 If you use Track, the phone number you enter is sent to Appaw&apos;s grading API only to find your
-                Appaw Store consignments. It is not used for advertising.
+                submissions held with Appaw Store. It is not used for advertising.
               </li>
               <li>
                 After a successful lookup, graded-scan images may be shown and cached on the device. On-device data
@@ -128,7 +128,7 @@ export default function PrivacyPage() {
                 Settings (that action also wipes the scan cache).
               </li>
               <li>
-                The app shows non-personalized banner ads through <strong>Google AdMob</strong>. It does not
+                The app shows non-personalised banner ads through <strong>Google AdMob</strong>. It does not
                 access the device advertising identifier (IDFA), and it does not use data to track you across
                 other companies&apos; apps and websites. See{' '}
                 <a
@@ -151,8 +151,8 @@ export default function PrivacyPage() {
             <p className="text-text-secondary text-sm leading-relaxed mb-6">
               Our website and the Card Centering Tools app are not directed at children under 13, and we do
               not knowingly collect personal data from children under 13. Ads in the app are configured as
-              non-child-directed. If you believe a child has provided us personal data, contact us and we
-              will delete it.
+              non-child-directed. Where a child has provided personal data, a message to us is enough and the
+              data will be deleted.
             </p>
 
             <h3 className="text-base font-semibold text-text-primary mb-2">Purchase data</h3>
@@ -161,8 +161,8 @@ export default function PrivacyPage() {
               <a href="https://appawstore.etsy.com" target="_blank" rel="noopener noreferrer" className="text-accent-link hover:underline">Etsy</a>{' '}
               or{' '}
               <a href="https://www.carousell.com.hk/u/appaw.store/" target="_blank" rel="noopener noreferrer" className="text-accent-link hover:underline">Carousell</a>.
-              We do not process or store payment information on this website. Please refer to each
-              platform&apos;s privacy policy for how your purchase data is handled.
+              Payment information is neither processed nor stored on this website. Each platform&apos;s privacy
+              policy explains how purchase data is handled there.
             </p>
           </div>
 
@@ -177,12 +177,12 @@ export default function PrivacyPage() {
               <li>Review session replays and heatmaps to identify usability issues</li>
             </ul>
             <p className="text-text-secondary text-sm leading-relaxed mb-4">
-              Contact information you share is used only to respond to enquiries and facilitate transactions.
+              Contact information is used only to answer enquiries and to complete orders and submissions.
               Phone numbers and graded-scan images used in Card Centering Tools are used only for Appaw Store
               submission tracking and display.
             </p>
             <p className="text-text-secondary text-sm leading-relaxed">
-              In the mobile app, Google AdMob shows non-personalized banner ads. Those ads are not used to
+              In the mobile app, Google AdMob shows non-personalised banner ads. Those ads are not used to
               track you across other companies&apos; apps and websites. We do not sell or rent your personal data.
             </p>
           </div>
@@ -202,10 +202,10 @@ export default function PrivacyPage() {
                 <tbody className="divide-y divide-border-default">
                   {[
                     { name: 'Google Analytics 4', purpose: 'Website analytics', url: 'https://policies.google.com/privacy', label: 'google.com/policies' },
-                    { name: 'Microsoft Clarity', purpose: 'Session replay, heatmaps, and behavioral analytics', url: 'https://www.microsoft.com/privacy/privacystatement', label: 'microsoft.com/privacy' },
-                    { name: 'Google AdMob', purpose: 'Non-personalized banner ads in the Card Centering Tools mobile app', url: 'https://policies.google.com/privacy', label: 'google.com/policies' },
+                    { name: 'Microsoft Clarity', purpose: 'Session replay, heatmaps, and behavioural analytics', url: 'https://www.microsoft.com/privacy/privacystatement', label: 'microsoft.com/privacy' },
+                    { name: 'Google AdMob', purpose: 'Non-personalised banner ads in the Card Centering Tools mobile app', url: 'https://policies.google.com/privacy', label: 'google.com/policies' },
                     { name: 'Etsy', purpose: 'E-commerce platform', url: 'https://www.etsy.com/legal/privacy', label: 'etsy.com/legal/privacy' },
-                    { name: 'Carousell', purpose: 'Secondary marketplace', url: 'https://support.carousell.com/hc/en-us/articles/360000045203', label: 'carousell.com/privacy' },
+                    { name: 'Carousell', purpose: 'Online marketplace', url: 'https://support.carousell.com/hc/en-us/articles/360000045203', label: 'carousell.com/privacy' },
                     { name: 'WhatsApp (Meta)', purpose: 'Customer contact', url: 'https://www.whatsapp.com/legal/privacy-policy', label: 'whatsapp.com/legal' },
                   ].map((row) => (
                     <tr key={row.name} className="hover:bg-surface-raised transition-colors">
@@ -261,7 +261,7 @@ export default function PrivacyPage() {
               by Google. Microsoft Clarity session recordings and related analytics data are retained
               according to Microsoft&apos;s data retention policies (typically up to 30 days for session
               replays).               Contact data shared via WhatsApp or email is retained only as long as necessary
-              to fulfil your enquiry or complete a transaction. Partner-shop pre-grade records are
+              to answer an enquiry or complete an order or submission. Partner-shop pre-grade records are
               kept for sixty days after drop-off, and longer while a returnable card is still uncollected.
             </p>
           </div>

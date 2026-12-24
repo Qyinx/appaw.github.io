@@ -17,7 +17,7 @@ const org = organizationJsonLd({
   alternateName: 'APPAW',
   url: 'https://appaw.store',
   logo: brandLogoImageObject,
-  description: 'Hong Kong-based brand founded in 2024 by passionate collectors. We manufacture premium PSA UV glass protectors and provide face-to-face PSA grading submission at POKU, Causeway Bay.',
+  description: 'Hong Kong brand founded in 2024. Appaw Store makes UV glass protectors for PSA and CGC slabs and handles face-to-face PSA grading submission at POKU, Causeway Bay. Overseas orders via Etsy.',
   slogan: 'Protect What Matters. Display What You Love.',
   foundingDate: '2024',
   foundingLocation: { '@type': 'Place', name: 'Hong Kong' },
@@ -48,15 +48,15 @@ const org = organizationJsonLd({
 const aboutFaqJsonLd = faqJsonLd([
   {
     q: 'What is Appaw Store?',
-    a: 'Appaw Store is a Hong Kong-based brand founded in 2024 by passionate card collectors. We design and sell premium PSA UV glass protectors — tempered UV-blocking glass, metal frame, and N52 magnetic closure for PSA graded cards — and provide face-to-face PSA grading submission at POKU in Causeway Bay.',
+    a: 'Appaw Store is a Hong Kong brand founded in 2024. We make UV glass protectors for graded slabs — tempered UV-blocking glass, a metal frame, and an N52 magnetic closure — and handle face-to-face PSA grading submission at POKU in Causeway Bay.',
   },
   {
     q: 'When was Appaw Store founded and where is it based?',
-    a: 'Appaw Store was founded in 2024 and is based in Hong Kong. Our PSA UV glass protectors ship worldwide to the US, UK, Hong Kong, Singapore, and Taiwan. PSA grading submission is face-to-face at POKU in Causeway Bay.',
+    a: 'Appaw Store was founded in 2024 and is based in Hong Kong. Overseas orders via Etsy. PSA grading submission is face-to-face at POKU in Causeway Bay.',
   },
   {
     q: 'Where can I verify Appaw Store reviews and ratings?',
-    a: 'You can verify independent customer reviews and ratings on our Etsy shop at appawstore.etsy.com and on Carousell Hong Kong at carousell.com.hk/u/appaw.store. Both platforms host verified buyer reviews for our PSA UV glass protectors.',
+    a: 'Customer reviews sit with the platforms where orders are placed: our Etsy shop at appawstore.etsy.com and Carousell Hong Kong at carousell.com.hk/u/appaw.store.',
   },
   {
     q: 'What languages does Appaw Store support?',
@@ -68,7 +68,7 @@ const aboutFaqJsonLd = faqJsonLd([
   },
   {
     q: 'Do you still offer card trading or consignment?',
-    a: 'No. Appaw Store has discontinued card trading and consignment. Current services are graded slab UV glass protectors and PSA grading submission at POKU.',
+    a: 'No. Card trading and consignment have ended. What remains is the graded slab UV glass protector range and PSA grading submission at POKU.',
   },
 ]);
 

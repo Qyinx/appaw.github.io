@@ -50,7 +50,7 @@ export function buildPsaProtectorsStructuredData(locale: PsaProtectorsLocale) {
     description:
       locale === 'zh'
         ? PRODUCT_NAME.zh.metaDescription
-        : '35PT magnetic graded card protector with tempered UV-blocking glass and N52 closure for PSA and CGC graded cards. Fits standard 35PT slabs including Pokemon, sports cards, and MTG.',
+        : '35PT magnetic graded card protector with tempered UV-blocking glass and N52 closure for PSA and CGC graded cards. Fits standard 35PT slabs including Pokémon, sports cards, and MTG.',
     image: [
       `${SITE_ORIGIN}/images-optimized/describe/sell%205.png`,
       `${SITE_ORIGIN}/images-optimized/describe/sell%201.png`,

@@ -72,7 +72,7 @@ export default function AboutPage() {
                 href="/business"
                 className="inline-flex items-center gap-2 text-accent-brand font-semibold text-sm group"
               >
-                <span>See Our Products</span>
+                <span>See our services</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-150" />
               </LocalLink>
             </Reveal>
