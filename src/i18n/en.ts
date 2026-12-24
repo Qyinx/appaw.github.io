@@ -1098,7 +1098,7 @@ export const en = {
           items: [
             {
               q: 'How much does PSA grading cost in Hong Kong?',
-              a: 'Fees depend on the service tier and the number of cards. Fees are payable only after you confirm submission on our payment confirmation; we handle the pre-grade, tier selection, submission to PSA and progress updates. The table on this page sets out each tier, ready to review before you drop off.',
+              a: 'Submissions are handled under the default Value tier at HKD 420 per card; there is no tier to choose. Fees are payable only after you confirm submission on our payment confirmation; we handle the pre-grade, submission to PSA and progress updates. Other tiers are shown for reference only.',
             },
             {
               q: 'Will a reholder change the grade?',
@@ -1114,7 +1114,7 @@ export const en = {
             },
             {
               q: 'When are fees collected for PSA grading submission?',
-              a: 'No fee is payable on the day of drop-off. The pre-grade report, with raw-card photographs, is returned to you first; once you confirm which cards to submit, we issue a payment confirmation, and after payment the cards enter a batch. POKU is the partner venue; we handle the pre-grade, tier selection, submission to PSA and progress updates. Because of that service arrangement, we may adjust the final price, and the adjusted figure is the amount payable.',
+              a: 'No fee is payable on the day of drop-off. The pre-grade report, with raw-card photographs, is returned to you first; once you confirm which cards to submit, we issue a payment confirmation, and after payment the cards enter a batch. POKU is the partner venue; we handle the pre-grade, submission to PSA and progress updates. Because of that service arrangement, we may adjust the final price, and the adjusted figure is the amount payable.',
             },
             {
               q: 'When should I collect my cards after they return?',
@@ -1215,7 +1215,7 @@ export const en = {
         'Value Bulk: PSA quota is limited, so fifty places each month are reserved for returning clients.',
       totalCostTitle: 'Fees at a glance',
       totalCostBody:
-        'Fees in the table are per card and include the initial inspection, submission supplies, and return shipping to POKU. No fee is payable at drop-off; fees are payable only after you confirm submission on our payment confirmation; we handle the pre-grade, tier selection, submission to PSA and progress updates. Each tier carries a maximum declared value, shown in the table, and we will help you choose the tier that comfortably covers your card. Should PSA grade the card above that limit, PSA will charge the difference, and we will contact you to explain, as set out below. The table in place on your drop-off date applies.',
+        'Fees in the table are per card and include the initial inspection, submission supplies, and return shipping to POKU. No fee is payable at drop-off; fees are payable only after you confirm submission on our payment confirmation; we handle the pre-grade, submission to PSA and progress updates. Submissions run under the default Value tier; there is no tier to choose, and other tiers are shown for reference only. Should PSA grade the card above that limit, PSA will charge the difference, and we will contact you to explain, as set out below. The table in place on your drop-off date applies.',
       upchargeTitle: 'Declared value and upcharges',
       upchargeBody:
         'Should the graded value exceed the maximum declared value for the chosen tier, PSA will move the card to the appropriate higher tier and charge the difference. We will contact you to explain and notify you of the difference payable; if you prefer, the card may be waived within the collection window.',
