@@ -5,7 +5,7 @@ const guide: GuideContent = {
   title: 'PSA vs CGC vs BGS: Which Grader Suits Your Card?',
   badge: 'Grader Choice',
   lead:
-    'For most trading cards you plan to resell, PSA is the safest default because its slabs have the deepest pool of buyers. CGC suits collectors who value a clear holder and detailed label information, while BGS suits cards that might earn subgrades worth showing off, including the rare Black Label. The right choice depends on the card, the likely grade, and who will buy it next.',
+    'For most cards you may resell, PSA is the safest default: its slabs have the deepest pool of buyers. CGC suits collectors who value a clear holder and a detailed label. BGS suits very strong cards whose subgrades are worth showing, including the rare Black Label. The card, the likely grade and the next buyer decide.',
   metaDescription:
     'PSA vs CGC vs BGS compared: resale liquidity, subgrades, Black Label, holder quality and which grader suits Pokémon, One Piece and sports cards.',
   published: '2026-12-13',
@@ -58,16 +58,16 @@ const guide: GuideContent = {
       paragraphs: [
         'CGC makes sense when the card is staying with you. Many collectors prefer the clear holder and tidy label for display, and a Pristine 10 provides a stricter highest grade than a standard Gem Mint 10. Just accept that resale comparisons may be thinner, so a CGC copy can take longer to price with confidence.',
         'BGS makes sense when the card itself is the argument. Subgrades show exactly where a card lost marks, which helps when centering is excellent but one corner keeps it from a 10. The Black Label, awarded when every subgrade is a 10, is genuinely rare and can command a large premium, but planning a submission around it involves considerable uncertainty: most strong cards still fall short.',
-        'Whichever holder you choose, we recommend protecting it afterwards. A scuffed slab can detract from the grade, so a [magnetic graded slab protector](/products/psa-protectors/) is worth considering for standard 35PT PSA and CGC holders (thicker BGS holders need a case made for their dimensions), together with storage away from direct sun.',
+        'Whichever holder you choose, protect it afterwards. A scuffed slab can detract from the grade, so a [magnetic graded slab protector](/products/psa-protectors/) is worth considering for standard 35PT PSA and CGC holders (thicker BGS holders need a case made for their dimensions), together with storage away from direct sun.',
       ],
     },
     {
       id: 'decide-with-numbers',
       title: 'Decide with sold prices, not opinions',
       paragraphs: [
-        'Before submitting, we recommend looking up recent completed sales of the same card in PSA, CGC and BGS holders at the grade you realistically expect, not the grade you hope for. If PSA copies sell often and the others rarely appear, that liquidity gap is real data. If BGS copies with strong subgrades clearly outprice PSA copies of your card, that is data too.',
+        'Before submitting, look up recent completed sales of the same card in PSA, CGC and BGS holders at the grade you realistically expect, not the grade you hope for. If PSA copies sell often and the others rarely appear, that liquidity gap is real data. If BGS copies with strong subgrades clearly outprice PSA copies of your card, that is data too.',
         'Then assess the card carefully. Measure centering against the [PSA 10 centering requirements](/guides/psa-10-centering-requirements/), inspect corners and edges under bright light, and look for print lines or surface marks. The grader cannot change the underlying condition of a card that does not meet the standard for a 10.',
-        'Hong Kong collectors submitting to PSA can walk in and complete intake face to face at POKU during published hours; no appointment is needed. POKU handles the venue and collects payment, while Appaw Store runs PSA grading submission, preliminary condition checks and follow-up.',
+        'If those sold prices point to PSA, the next step is a preliminary check of the card itself, before any fee is paid.',
       ],
     },
   ],
@@ -90,8 +90,8 @@ const guide: GuideContent = {
     },
   ],
   cta: {
-    title: 'Submitting from Hong Kong?',
-    body: 'Appaw Store runs PSA grading submission with face-to-face intake at POKU in Causeway Bay, including a preliminary check of centering, corners and surface before your cards are batched. POKU handles the venue and collects payment; Appaw handles the submission and follow-up.',
+    title: 'Decided on PSA?',
+    body: 'Bring the card to POKU in Causeway Bay during published hours; no appointment is needed. We will check centering, corners and surface with you before it joins a PSA batch, so the decision rests on the card in hand, not on hope.',
     primary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
     secondary: { label: 'Which cards are worth grading', href: '/guides/which-cards-worth-psa-grading/' },
   },

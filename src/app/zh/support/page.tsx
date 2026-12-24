@@ -12,7 +12,7 @@ const APP_NAME = '卡牌置中（Card Centering Tools）';
 const FAQS = [
   {
     q: '卡牌置中 App 有甚麼功能？',
-    a: '卡牌置中可於 iPhone 或 Android 手機本機量度卡牌置中，亦可查詢經 Appaw Store 代送的 PSA 鑑定進度。置中相片只留在裝置上，不會上傳至我們的伺服器。',
+    a: '卡牌置中可在 iPhone 或 Android 手機上量度卡牌置中，亦可查詢經我們辦理的 PSA 代送評級進度。置中相片只存於裝置內，不會上載。',
   },
   {
     q: '如何聯絡支援？',
@@ -20,7 +20,7 @@ const FAQS = [
   },
   {
     q: '私隱政策在哪裏？',
-    a: '請參閱 appaw.store/zh/privacy，了解網站與卡牌置中 App 如何處理資料，包括本機相片、進度查詢及 AdMob 廣告。',
+    a: '詳情見 appaw.store/zh/privacy，內容包括網站及卡牌置中 App 的資料處理、本機相片、進度查詢及 AdMob 廣告。',
   },
   {
     q: '如何清除裝置上的進度查詢資料？',
@@ -74,7 +74,7 @@ export default function ZhSupportPage() {
       <section className="section-padding bg-surface-bg overflow-x-clip">
         <div className="container-custom max-w-3xl min-w-0">
           <p className="text-text-secondary text-lg leading-relaxed mb-10">
-            如對置中量度、進度查詢或其他 App 功能有疑問，請以下列方式聯絡我們——通常於一個工作天內回覆。
+            置中量度、進度查詢或其他 App 功能如有查詢，歡迎以下列方式聯絡。我們通常於一個工作天內回覆。
           </p>
 
           <div className="mb-10">
@@ -102,7 +102,7 @@ export default function ZhSupportPage() {
                 <span className="font-semibold text-text-primary">語言：</span> 英文、繁體中文、廣東話
               </p>
               <p className="pt-2 border-t border-border-default">
-                來信時請附上裝置型號、系統版本與問題簡述；若量度或進度顯示異常，截圖會更有幫助。
+                查詢時附上裝置型號、系統版本及問題簡述，有助跟進；量度或進度顯示異常時，亦可附上截圖。
               </p>
             </div>
           </div>
@@ -126,7 +126,7 @@ export default function ZhSupportPage() {
             <ul className="list-disc list-inside space-y-2 text-text-secondary text-sm">
               <li>
                 <LocalLink href="/privacy" className="text-accent-link hover:underline">
-                  私隱保護政策
+                  私隱政策
                 </LocalLink>
                 {' — '}網站與 App 如何處理資料
               </li>
@@ -134,7 +134,7 @@ export default function ZhSupportPage() {
                 <LocalLink href="/terms" className="text-accent-link hover:underline">
                   服務條款
                 </LocalLink>
-                {' — '}Appaw Store 服務（包括 PSA評級代送）
+                {' — '}我們的服務，包括 PSA 代送評級
               </li>
               <li>
                 <LocalLink href="/tools/card-centering" className="text-accent-link hover:underline">
@@ -144,9 +144,9 @@ export default function ZhSupportPage() {
               </li>
               <li>
                 <LocalLink href="/business/psa-grading/track" className="text-accent-link hover:underline">
-                  PSA評級進度查詢
+                  PSA 代送評級進度查詢
                 </LocalLink>
-                {' — '}於網頁查詢 Appaw Store 代送批次
+                {' — '}於網頁查詢代送批次進度
               </li>
             </ul>
           </div>

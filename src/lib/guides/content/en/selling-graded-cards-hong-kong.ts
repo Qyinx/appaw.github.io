@@ -2,10 +2,10 @@ import type { GuideContent } from '../../types';
 
 const guide: GuideContent = {
   slug: 'selling-graded-cards-hong-kong',
-  title: 'Selling Graded Cards in Hong Kong: Channels Compared Honestly',
+  title: 'Selling Graded Cards in Hong Kong: Channels, Fees and Speed Compared',
   badge: 'Collector Guide',
   lead:
-    'There is no single best place to sell a graded card in Hong Kong — there is a trade-off between price, speed, fees and effort, and each channel sits at a different point on it. A shop pays today but buys at wholesale; an online listing may reach the right buyer but takes time and carries platform risk. This guide compares the realistic options so you can choose deliberately.',
+    'There is no single best place to sell a graded card in Hong Kong — there is a trade-off between price, speed, fees and effort, and each channel sits at a different point on it. A shop pays today but buys at wholesale; an online listing may reach the right buyer but takes time and carries platform risk. This guide compares the realistic options so the choice is deliberate.',
   metaDescription:
     'Selling graded cards in Hong Kong compared: local shops, card shows, online marketplaces, overseas auctions and direct sales — fees, speed, pricing from sold comps and safe handover.',
   published: '2026-12-21',
@@ -31,7 +31,9 @@ const guide: GuideContent = {
       title: 'The channels, compared',
       paragraphs: [
         'Local card shops are the speed option. You walk in with the slab and walk out with cash or bank transfer, but a shop must resell at a profit, so expect a wholesale offer below recent sold prices — how far below depends on how fast the shop thinks it can move the card. It is a fair trade when certainty and immediacy matter more than the last slice of price.',
-        'Selling directly to other collectors, through local listings and community channels, keeps more of the price but costs your time: photographing, answering questions, arranging meet-ups, and filtering out time-wasters and scammers. Card shows and shop consignment-style arrangements sit in between — someone else’s foot traffic, for a fee or a margin. Overseas marketplaces and auction houses offer the widest reach for higher-value or niche slabs, in exchange for platform fees, shipping, currency conversion and a longer wait for payment. Check current fees and seller terms on each platform before listing, as they change.',
+        'Selling directly to other collectors, through local listings and community channels, keeps more of the price but costs your time: photographing, answering questions, arranging meet-ups, and filtering out time-wasters and scammers.',
+        'Card shows and consignment arrangements offered by some shops sit in between: someone else’s foot traffic, for a fee or a margin. For clarity, we do not buy cards or take them on consignment; the channels in this guide are options elsewhere in the market.',
+        'Overseas marketplaces and auction houses offer the widest reach for higher-value or niche slabs, in exchange for platform fees, shipping, currency conversion and a longer wait for payment. Check current fees and seller terms on each platform before listing, as they change.',
       ],
       table: {
         headers: ['Channel', 'Speed', 'Price vs sold comps', 'Main cost'],
@@ -45,9 +47,9 @@ const guide: GuideContent = {
     },
     {
       id: 'listing-well',
-      title: 'Listing well: photos, cert and honest description',
+      title: 'Listing well: photos, cert and an accurate description',
       paragraphs: [
-        'Wherever you list, the same basics decide whether serious buyers engage: clear front and back photographs in diffused light, a readable label and cert number so buyers can verify the slab, and an honest note of any case scratches or flaws. The technique is covered in [how to photograph graded slabs for listings](/guides/photograph-graded-slabs-for-listings/).',
+        'Wherever you list, the same basics decide whether serious buyers engage: clear front and back photographs in diffused light, a readable label and cert number so buyers can verify the slab, and a clear note of any scratches or flaws on the holder. The technique is covered in [how to photograph graded slabs for listings](/guides/photograph-graded-slabs-for-listings/).',
         'State the exact card — set, number, language version, grade — in the title, because buyers search by those terms. Price with the sold evidence in mind and decide in advance how much room you will leave for negotiation; a listing priced far above recent sales mostly collects silence.',
       ],
     },
@@ -64,7 +66,7 @@ const guide: GuideContent = {
       title: 'Deciding: match the channel to the card and the deadline',
       paragraphs: [
         'A practical way to decide: if you need cash this week, take the shop offer and accept the wholesale margin as the price of speed. If the card is popular and you can wait a little, list it locally and keep more of the price. If it is scarce, high-value or niche, price the overseas routes properly — fees and shipping included — before assuming local is cheaper.',
-        'And if the honest answer is that you do not need to sell, storage and insurance deserve the same deliberate thought as selling; [insurance and storage for high-value slabs](/guides/insurance-storage-high-value-slabs/) covers that side. Selling well is mostly deciding what you are optimising for before the first offer arrives.',
+        'If you do not need to sell, storage and insurance deserve the same deliberate thought as selling; [insurance and storage for high-value slabs](/guides/insurance-storage-high-value-slabs/) covers that side. Selling well is mostly deciding what you are optimising for before the first offer arrives.',
       ],
     },
   ],
@@ -87,8 +89,8 @@ const guide: GuideContent = {
     },
   ],
   cta: {
-    title: 'Submitting more cards before you sell?',
-    body: 'Appaw Store runs PSA grading submission with face-to-face intake at POKU in Causeway Bay, including a preliminary check of centering, corners and surface before your cards are batched. POKU handles the venue and collects payment; Appaw handles the submission and follow-up.',
+    title: 'Grading before a sale?',
+    body: 'We do not buy or consign cards. Where grading is part of your selling plan, we offer PSA grading submission with face-to-face intake at POKU in Causeway Bay and a preliminary condition check before cards are batched; the sale itself remains yours to arrange through the channels above.',
     primary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
     secondary: { label: 'Photographing slabs for listings', href: '/guides/photograph-graded-slabs-for-listings/' },
   },

@@ -8,7 +8,7 @@ export const en = {
     business: 'Services',
     psaProtector: 'Graded Slab Protector',
     collection: 'My Collection',
-    cardTrading: 'Card Trading',
+    cardTrading: 'Trading (ended)',
     psaGrading: 'PSA Grading Submission',
     centeringTool: 'Centering Tool',
     guides: 'Guides',
@@ -21,14 +21,14 @@ export const en = {
   home: {
     hero: {
       badge: 'Graded Card Protection',
-      title: 'Display your collection, beautifully protected.',
+      title: 'Preserved within. Presented before you.',
       headlineLines: [
-        { text: 'Display with care.', accent: true },
-        { text: 'Protect what you collect.', accent: false },
+        { text: 'Preserved within.', accent: true },
+        { text: 'Presented before you.', accent: false },
       ],
       h1Keyword: 'Graded Card Protectors & PSA Submission in Hong Kong',
-      subtitle: 'UV glass, N52 magnets, 35PT PSA and CGC fit. Designed in Hong Kong.',
-      description: 'Appaw Store offers UV glass protectors and face-to-face PSA grading submission to help collectors protect and manage their collections.',
+      subtitle: 'Tempered UV glass. N52 magnets. Made for standard 35PT PSA and CGC holders.',
+      description: 'Within tempered UV glass, a graded card is guarded against light and display scratches, yet remains on view. PSA grading submission is handled face to face in Causeway Bay.',
       cta: 'Shop the Collection',
       shopUrl: 'https://appawstore.etsy.com/',
       learnMore: 'PSA Grading',
@@ -46,7 +46,7 @@ export const en = {
       },
       secondaryNav: 'More from Appaw',
       trustRibbon: [
-        { value: 'HK', label: 'Designed in Hong Kong' },
+        { value: '74 g', label: 'Protector weight' },
         { value: '>95%', label: 'UV Block' },
         { value: 'N52', label: 'Magnetic Closure' },
         { value: '35PT', label: 'PSA / CGC Fit' },
@@ -66,7 +66,7 @@ export const en = {
         fit: '35PT PSA',
       },
       featureFocus: {
-        uv: 'Blocks harmful light. Preserves holo, chrome, and vintage card color.',
+        uv: 'Blocks harmful light. Preserves holo, chrome and vintage card colour.',
         magnets: 'N52 neodymium closure, with a precise, dust-proof seal.',
         fit: 'Standard 35PT PSA and CGC slab compatibility.',
       },
@@ -81,7 +81,7 @@ export const en = {
         compatibility: { hint: 'Standard 35PT PSA and CGC slab compatibility.' },
         material: { hint: 'Metal frame helps absorb shock on impact.' },
         uvProtection: { hint: 'Blocks harmful light to preserve holo and chrome.' },
-        origin: { hint: 'Designed in Hong Kong. Overseas orders via Etsy.' },
+        origin: { hint: 'Overseas orders via Etsy.' },
       },
       rows: {
         product: 'Product',
@@ -98,17 +98,17 @@ export const en = {
         weightValue: '74 g',
         dimensions: 'Dimensions',
         dimensionsValue: '8.7 × 14.2 × 0.98 cm',
-        origin: 'Origin & Shipping',
-        originValue: 'Designed in Hong Kong · Overseas via Etsy',
+        origin: 'Shipping',
+        originValue: 'Overseas orders via Etsy.',
       },
     },
     features: {
       badge: 'Why UV Glass',
       title: 'The case for UV glass',
-      subtitle: 'For collectors who wish to display their cards with confidence.',
+      subtitle: 'Display and preservation need not be a choice.',
       quality: {
         title: 'UV Protection',
-        description: 'Tempered UV-blocking glass blocks harmful light to preserve holo, chrome, and vintage graded card color.',
+        description: 'Tempered UV-blocking glass blocks harmful light, helping holo, chrome and vintage cards keep their colour.',
       },
       trust: {
         title: 'Metal Frame Protection',
@@ -121,14 +121,14 @@ export const en = {
     },
     cta: {
       title: 'For your next display',
-      description: 'Whether you are protecting a collection or submitting cards for PSA grading, we would be pleased to assist.',
+      description: 'Choose a protector for display, or bring cards to POKU for PSA grading submission.',
       button: 'Shop the Collection',
       shopUrl: 'https://appawstore.etsy.com/',
     },
     services: {
       badge: 'Services',
       title: 'Services for Collectors',
-      subtitle: 'From UV glass protection to PSA grading submission, Appaw Store accompanies each stage of collecting.',
+      subtitle: 'Protect the collection. Submit with care. Measure before you decide. Keep a record of every card.',
       protector: {
         badge: 'UV Protection',
         subtitle: 'Tempered UV glass protection and clean display presentation for your PSA graded cards.',
@@ -144,7 +144,7 @@ export const en = {
       centering: {
         badge: 'Centering',
         title: 'Centering Analyzer',
-        description: 'Measure raw or graded slab photographs, and consider PSA 10 margins before deciding on submission.',
+        description: 'Measure centering from a photograph of a raw card or graded slab, then decide whether to submit.',
         cta: 'Measure Centering',
       },
       psaGrading: {
@@ -157,24 +157,24 @@ export const en = {
       guidesLink: 'Guides on slab fit, UV storage, centering, and regrade vs reholder',
       guidesCta: 'Read Guides',
       trading: {
-        badge: 'Graded Card Trading',
-        title: 'The Current Selection',
-        subtitle: 'Buy, sell, and consign PSA & CGC graded cards in Hong Kong.',
-        description: 'Curated PSA & CGC graded cards. Pokémon, sports cards, and MTG.',
-        cta: 'Browse Marketplace',
+        badge: 'Notice',
+        title: 'Card trading has ended',
+        subtitle: 'We no longer buy, sell or consign graded cards.',
+        description: 'UV glass protectors and PSA grading submission remain available.',
+        cta: 'Read the notice',
       },
     },
     tradingPreview: {
-      badge: 'Trading Desk',
-      title: 'The Current Selection',
-      description: 'Curated PSA & CGC graded cards. Pokémon, sports cards, and MTG.',
+      badge: 'Notice',
+      title: 'Card trading has ended',
+      description: 'We no longer buy, sell or consign graded cards.',
       features: [
-        'PSA & CGC graded cards available',
-        'Prices stated clearly',
-        'Consignment & brokerage services',
-        'Secure transactions with buyer protection',
+        'No new card purchases, sales or consignments',
+        'Existing arrangements: contact us on WhatsApp',
+        'UV glass protectors remain available',
+        'PSA grading submission remains available',
       ],
-      cta: 'Browse Marketplace',
+      cta: 'Read the notice',
     },
   },
 
@@ -184,27 +184,27 @@ export const en = {
     subtitle: 'Graded slab protectors and PSA submission in Hong Kong',
     story: {
       title: 'Our Story',
-      content: 'Appaw Store opened in Hong Kong in 2024. We sell magnetic UV glass graded-slab protectors (tempered glass, metal frame, N52 magnets) sized for standard 35PT PSA and CGC holders. For grading, drop-off is face to face at 1/F, 522 Jaffe Road, Causeway Bay (POKU, formerly 138 Arena): POKU handles the floor and payment; Appaw Store collects the cards, pre-grades after collection, forwards to PSA, and tracks.',
+      content: 'We opened in Hong Kong in 2024. First, an object: a magnetic UV glass protector for graded cards — tempered glass, a metal frame and N52 magnets, sized for standard 35PT PSA and CGC holders — so a collection can be displayed and kept. And a service: PSA grading submission, face to face at 1/F, 522 Jaffe Road, Causeway Bay (POKU, formerly 138 Arena), where we collect the cards, pre-grade after collection, forward them to PSA, and track progress. The approach is the same in both: specifications, pricing and steps are published in full, for you to check before you decide.',
       founderName: 'Appaw Store',
       founderRole: 'Founded 2024 · Hong Kong',
     },
     mission: {
       title: 'Our Mission',
-      content: 'Supply UV glass graded-slab protectors, and run face-to-face PSA grading submission at POKU.',
+      content: 'Every card displayed with care, and every submission made clear.',
     },
     values: {
       title: 'Our Values',
       quality: {
         title: 'Quality First',
-        description: 'Protector specs and submission steps stay tied to public, checkable facts, with no inflated claims.',
+        description: 'Protector specifications and submission steps are published in full, without inflated claims.',
       },
       integrity: {
-        title: 'Checkable Facts',
+        title: 'Published Facts',
         description: 'Submission pricing and venue address are published for verification.',
       },
       passion: {
         title: 'Collector-run',
-        description: 'The team collects too; intake and pickup steps stay checkable.',
+        description: 'The team collects too. Intake and pickup follow the steps published here.',
       },
       service: {
         title: 'Clear Roles',
@@ -216,7 +216,7 @@ export const en = {
       title: 'Two things, kept distinct',
       description: 'Protectors and PSA grading submission each have a defined scope.',
       facts: {
-        hk: { label: 'Hong Kong', body: 'Designed and operated in Hong Kong for local collectors first.' },
+        hk: { label: 'Hong Kong', body: 'Operated in Hong Kong, serving local collectors first.' },
         arena: { label: 'POKU', body: 'Face-to-face PSA intake and pickup at Causeway Bay with our partner venue. Formerly known as 138 Arena.' },
         protector: { label: 'UV Glass Protector', body: 'Tempered UV glass, metal frame, and N52 magnets, sized for standard 35PT PSA/CGC slabs.' },
         market: { label: 'Collection tools', body: 'Free collection manager and centering tool for collectors who track and screen cards.' },
@@ -231,10 +231,10 @@ export const en = {
     hero: {
       line1: 'Protect.',
       line2Collect: 'Collect.',
-      line2Trade: 'Trade.',
+      line2Trade: 'Display.',
       line2Grade: 'Grade.',
       psaProtectorPill: 'Graded Slab Protector',
-      cardTradingPill: 'Card Trading',
+      cardTradingPill: 'Trading (ended)',
       psaGradingPill: 'PSA Grading',
     },
     service01Label: 'Service 01: Protection',
@@ -250,31 +250,31 @@ export const en = {
     },
     cardProtector: {
       title: 'Graded Slab UV Glass Protector',
-      description: 'Tempered UV glass protection with clean display presentation, engineered for standard 35PT PSA and CGC graded slabs.',
+      description: 'Tempered UV glass protection with a clean display finish, made for standard 35PT PSA and CGC graded slabs.',
       whatsappOrder: 'Hello, I would like to enquire about ordering a Graded Slab UV Glass Protector.',
-      teaserLine: 'See full specs, colors, and pricing on our product page.',
+      teaserLine: 'Full specifications, colours and pricing are on the product page.',
       startingPrice: 'Recommended Price',
-      shippingInfo: 'Hong Kong rates · overseas via Etsy',
+      shippingInfo: 'Hong Kong rates · Overseas orders via Etsy.',
       chips: ['Tempered UV Glass', '>95% UV Block', 'N52 Magnets', '35PT PSA Fit'],
       compatibilityHeading: 'Compatibility',
       fitsLabel: 'Fits',
       notFitsLabel: 'Does Not Fit',
       pricing: {
-        singleNote: 'Single color',
-        gradientNote: 'Gradient color',
+        singleNote: 'Single colour',
+        gradientNote: 'Gradient colour',
       },
       pillars: [
         {
           title: 'UV Protection',
-          description: 'Tempered UV-blocking glass preserves the vibrant colors of your chrome, holo, and vintage cards by blocking harmful light.',
+          description: 'Tempered UV-blocking glass blocks harmful light, helping chrome, holo and vintage cards keep their colour.',
         },
         {
           title: 'Metal Frame Protection',
           description: 'A rigid metal frame acts as a bumper, absorbing shock and helping keep your slab safe.',
         },
         {
-          title: 'The "Click" of Quality',
-          description: 'The magnetic closure provides a secure, dust-proof seal, while remaining easy to open by hand.',
+          title: 'Magnetic Closure',
+          description: 'The magnets hold a dust-proof seal, and the case still opens easily by hand.',
         },
       ],
       features: [
@@ -282,10 +282,10 @@ export const en = {
         'Frame: Metal frame (Rigid & Impact Resistant)',
         'Closure: Strong Magnetic Seal (N52 Magnets – No screws needed)',
         'Interior: Precision fit with soft buffer zone to prevent scratching',
-        'Build: A reassuring weight in the hand',
+        'Weight: 74 g',
       ],
       compatibility: {
-        fits: 'Standard 35PT PSA Graded Slabs (Pokemon, Sports, MTG), CGC Slabs Compatible',
+        fits: 'Standard 35PT PSA graded slabs (Pokémon, sports, MTG); CGC slabs also fit',
         notFits: 'Thick memorabilia/jersey cards, BGS or TAG slabs',
         note: 'Protector only; the PSA card shown is not included.',
       },
@@ -293,18 +293,18 @@ export const en = {
       shopUrl: 'https://appawstore.etsy.com/',
     },
     cardTrading: {
-      title: 'TCG Trading & Brokerage',
-      description: 'A considered marketplace for graded trading cards. Whether you are seeking a particular piece or placing part of a collection for sale, each transaction is handled with care and transparency. Consignment is arranged mainly at POKU, with listings also appearing on partner marketplaces.',
-      badge: 'Trading Desk',
-      featureTitles: ['Buy & Sell', 'Price Appraisal', 'Consignment', 'Authenticity Check'],
-      chips: ['Flat 5% commission', 'PSA & CGC', 'HK Face-to-Face', 'POKU consignment'],
+      title: 'Card trading and consignment have ended',
+      description: 'We no longer buy, sell or consign graded cards, and no new consignments are accepted. For an existing arrangement, contact us on WhatsApp. UV glass protectors and PSA grading submission continue as before.',
+      badge: 'Notice',
+      featureTitles: ['Trading ended', 'Consignment ended', 'Existing arrangements', 'Current services'],
+      chips: ['Ended', 'No new consignments', 'WhatsApp for existing arrangements', 'Protectors & PSA submission'],
       features: [
-        'Buy & sell PSA/CGC graded Pokémon, sports, and MTG cards',
-        'Consignment at POKU, flat 5% of the sale price, including listing and payment fees',
-        'Professional price appraisal based on real-time market data',
-        'Secure transactions with full buyer/seller protection',
+        'Card purchases and sales have ended',
+        'Consignment has ended; no new cards are accepted',
+        'Existing arrangements continue on their agreed terms',
+        'Protectors and PSA grading submission remain available',
       ],
-      cta: 'View the Marketplace',
+      cta: 'Read the notice',
       stats: {
         cardsTraded: 'Cards Traded',
         avgRating: 'Avg. Rating',
@@ -312,14 +312,14 @@ export const en = {
       },
     },
     sell: {
-      acceptanceTitle: 'What We Accept',
+      acceptanceTitle: 'No new cards are accepted',
       acceptanceCriteria: [
-        'PSA and CGC graded Pokémon, sports, and MTG cards',
-        'BGS and TAG graded cards accepted for consignment',
-        'Other TCGs considered on a case-by-case basis',
-        'All cards subject to authenticity inspection',
+        'Card trading has ended',
+        'Consignment has ended',
+        'Existing arrangements continue on their agreed terms',
+        'Questions about an existing arrangement: WhatsApp us',
       ],
-      paymentRulesTitle: 'Consignment Rules',
+      paymentRulesTitle: 'Existing arrangements',
     },
     faq: {
       seeAllLink: 'See all product FAQs',
@@ -327,14 +327,14 @@ export const en = {
     finalCta: {
       protectorLabel: 'Graded Slab Protector',
       protectorHeading: 'Protect Your Collection',
-      tradingLabel: 'Card Trading',
-      tradingHeading: 'The Marketplace',
+      tradingLabel: 'Card trading',
+      tradingHeading: 'Service ended',
       gradingLabel: 'PSA Grading Submission',
       gradingHeading: 'Submit Cards Face to Face',
     },
     cta: {
-      title: 'We would be pleased to assist',
-      description: 'Whether you are considering a UV glass protector or PSA grading submission at POKU, you are welcome to contact us.',
+      title: 'Questions are welcome',
+      description: 'For a UV glass protector, or PSA grading submission at POKU, contact us on WhatsApp or by email.',
       whatsapp: 'WhatsApp Us',
       email: 'Email Us',
     },
@@ -356,7 +356,7 @@ export const en = {
       badge: 'Collector Guide',
       title: 'How to choose a 35PT graded card case',
       body: [
-        'Designed in Hong Kong for TCG collectors who display slabs at home, shows, or POKU. The N52 magnetic closure swaps cards in seconds with no screws. Check centering before you grade, then protect the returned slab for long-term display.',
+        'For TCG collectors who display slabs at home, at shows, or at POKU. The N52 magnetic closure swaps cards in seconds, with no screws. Check centering before you grade, then protect the returned slab for long-term display.',
       ],
       fullGuideLink: 'Read the full 35PT slab case guide',
       guideLinks: [
@@ -372,7 +372,7 @@ export const en = {
       badge: 'Collector Notes',
       title: 'The Graded Card Protector',
       body: [
-        '35PT PSA slab protector for Hong Kong collectors: tempered UV-blocking glass (>95%), metal frame, N52 magnets. Fits standard PSA and CGC holders. HK$60 single / HK$80 gradient. Third-party product, not made by PSA. The outer case takes display scratches so the factory PSA slab does not.',
+        '35PT PSA slab protector for Hong Kong collectors: tempered UV-blocking glass (>95%), metal frame, N52 magnets. Fits standard PSA and CGC holders. HK$60 single / HK$80 gradient. Third-party product, not made by PSA. The outer case takes display scratches so the PSA holder does not.',
       ],
     },
     featuresBadge: 'Details',
@@ -418,10 +418,10 @@ export const en = {
       sizeDesc: 'Width × Length × Height',
       weight: 'Weight',
       weightValue: '74 g',
-      weightDesc: 'Lightweight & portable',
+      weightDesc: 'Easy to carry',
       materials: 'Materials',
       materialsValue: 'Tempered UV Glass & Metal Frame',
-      materialsDesc: 'Considered construction',
+      materialsDesc: 'Glass and metal',
       uvProtection: 'UV Protection',
       uvProtectionValue: '> 95%',
       uvProtectionDesc: 'Blocks harmful UV rays',
@@ -477,12 +477,12 @@ export const en = {
       subtitle: 'Details to consider before ordering',
       items: [
         {
-          q: 'Is this a PSA magnetic case?',
-          a: 'It is a third-party magnetic graded slab case designed to fit standard 35PT PSA and CGC holders, the type of product collectors mean when they search "PSA magnetic case." It is not manufactured or sold by PSA. Appaw Store\'s Graded Slab UV Glass Protector uses N52 magnetic closure and tempered UV-blocking glass.',
+          q: 'Is this protector made by PSA?',
+          a: 'It is a third-party magnetic graded slab case designed to fit standard 35PT PSA and CGC holders, the type of product collectors mean when they search "PSA magnetic case." It is not manufactured or sold by PSA. Our Graded Slab UV Glass Protector uses N52 magnetic closure and tempered UV-blocking glass.',
         },
         {
-          q: 'Does it fit all PSA and CGC graded slabs?',
-          a: 'The protector is engineered for standard 35PT PSA and CGC graded slabs, such as Pokémon, sports cards, and MTG. It does not fit thick PSA memorabilia/jersey cards, half-pound slabs, or BGS/TAG slabs.',
+          q: 'Does it fit all PSA and CGC holders?',
+          a: 'The protector is made for standard 35PT PSA and CGC graded slabs, such as Pokémon, sports cards and MTG. It does not fit thick PSA memorabilia or jersey cards, oversized slabs, or BGS and TAG slabs.',
         },
         {
           q: 'How does the magnetic closure work?',
@@ -506,7 +506,7 @@ export const en = {
         },
         {
           q: 'What are the shipping rates?',
-          a: 'For Hong Kong delivery, the buyer pays shipping: HK$40 under HK$600, and free at HK$600 or above (Hong Kong only). For overseas shipping, prices and terms, see the latest details in our [Etsy shop](https://appawstore.etsy.com/).',
+          a: 'For Hong Kong delivery, the buyer pays shipping: HK$40 under HK$600, and free at HK$600 or above (Hong Kong only). Overseas orders via Etsy. Prices and terms are in our [Etsy shop](https://appawstore.etsy.com/).',
         },
         {
           q: 'What is the return policy after I receive a protector?',
@@ -518,95 +518,95 @@ export const en = {
 
   // Card Trading Guide & FAQ
   tradingGuide: {
-    badge: 'Buy & Consign',
-    title: 'How buying and consignment work',
-    subtitle: 'WhatsApp to buy. Consign at POKU for a flat 5% of the sale price (listing and payment fees included).',
+    badge: 'Notice',
+    title: 'Card trading and consignment have ended',
+    subtitle: 'We no longer buy, sell or consign graded cards. Existing arrangements continue on their agreed terms.',
     buyTab: 'Buying',
-    sellTab: 'Selling',
+    sellTab: 'Consignment',
     buy: {
-      title: 'How to buy a card',
+      title: 'Buying has ended',
       rules: [
         {
-          heading: 'Enquire via WhatsApp',
-          body: 'You are welcome to send the card name and your offer via WhatsApp at +852-9285-1189. We will confirm availability and agree the final price with you.',
+          heading: 'No new sales',
+          body: 'Graded cards are no longer offered for sale, and offers are not accepted.',
         },
         {
-          heading: 'Payment',
-          body: 'Pay via Cash, FPS, or Wise (HKD settlement). For in-person meetups in Hong Kong, payment is made at handover. For international orders, payment is required before shipping.',
+          heading: 'Existing orders',
+          body: 'An order already agreed continues on its agreed terms. Questions about an existing order: WhatsApp +852-9285-1189.',
         },
         {
-          heading: 'Collection',
-          body: 'In Hong Kong, your card may be collected in person. For overseas enquiries, please contact us on WhatsApp; delivery options and terms are confirmed individually.',
+          heading: 'Current services',
+          body: 'UV glass protectors remain available. Overseas orders via Etsy. PSA grading submission continues at POKU, Causeway Bay.',
         },
       ],
       faq: {
         title: 'Frequently Asked Questions',
         items: [
           {
-            q: 'Where can we meet for a card transaction in Hong Kong?',
-            a: 'Card trading meetups are usually at POKU (partner venue), 1/F, 522 Jaffe Road, Causeway Bay. WhatsApp +852-9285-1189 to confirm a time.',
+            q: 'Where did card transactions take place in Hong Kong?',
+            a: 'Card trading has ended, so no new meetups are arranged. For an existing arrangement, WhatsApp +852-9285-1189.',
           },
           {
-            q: 'What payment methods do you accept when buying graded cards?',
-            a: 'Payment is accepted by cash, FPS (Faster Payment System) or Wise (HKD settlement) at handover. Credit cards, bank transfers and instalments are not accepted at present.',
+            q: 'What payment methods were accepted for card purchases?',
+            a: 'Card sales have ended. Payment for an existing arrangement follows the terms already agreed.',
           },
           {
             q: 'Can someone else collect the card on my behalf?',
-            a: 'For security, payment and collection are completed by the same person, and we are unable to release cards to a third party.',
+            a: 'Card trading has ended. Collection under an existing arrangement follows the terms already agreed.',
           },
           {
-            q: 'Do you offer postal delivery for card purchases or consignments?',
-            a: 'Hong Kong face-to-face meetup in Causeway Bay is preferred for high-value cards. For overseas enquiries, message us on WhatsApp; availability and terms are confirmed case by case.',
+            q: 'Was postal delivery offered for card purchases or consignments?',
+            a: 'Card trading has ended, and cards are no longer sent out for sale. Overseas protector orders via Etsy.',
           },
         ],
       },
     },
     sell: {
-      title: 'How to consign a card',
+      title: 'Consignment has ended',
       rules: [
         {
-          heading: 'Deliver to POKU',
-          body: 'Consignment is handled by POKU, 1/F, 522 Jaffe Road, Causeway Bay. Check Instagram @poku.hk for hours and the latest intake details. High-value cards: face-to-face preferred.',
+          heading: 'No new consignments',
+          body: 'Consignment has ended. No new cards are accepted for consignment at POKU or elsewhere.',
         },
         {
-          heading: 'Flat 5% Commission',
-          body: 'Commission is a flat 5% of the final sale price. This already includes listing fees and payment-processor fees. Deducted from proceeds at sale. Confirm the latest terms with POKU.',
+          heading: 'Existing consignments',
+          body: 'A consignment already agreed continues on its agreed terms, including the commission already confirmed for that card.',
         },
         {
-          heading: 'Quarterly Stocktake',
-          body: 'Every three months, we will contact you to confirm whether you wish to continue the listing. If we do not hear from you within two months of that notice, ownership of the card will be considered transferred to Appaw Store.',
+          heading: 'Return of unsold cards',
+          body: 'To arrange the return of an unsold card under an existing consignment, contact us on WhatsApp at +852-9285-1189.',
         },
         {
-          heading: 'Adjusting Your Price',
-          body: 'You are welcome to request a price change at any time. Updates are reflected within 48 hours, or sooner where a buyer has expressed interest.',
+          heading: 'Price changes',
+          body: 'Price changes are no longer offered, as consignment has ended. Existing arrangements follow their agreed terms.',
         },
         {
-          heading: 'Authenticity Check',
-          body: 'All submitted cards undergo an authenticity inspection. We reserve the right to decline cards where authenticity cannot be confirmed.',
+          heading: 'Questions',
+          body: 'Questions about an existing consignment: WhatsApp +852-9285-1189.',
         },
       ],
       faq: {
         title: 'Frequently Asked Questions',
         items: [
           {
-            q: 'What grading companies do you accept for card consignment?',
-            a: 'We currently accept PSA, BGS, and TAG graded cards for consignment. Other grading companies may be considered on a case-by-case basis.',
+            q: 'Which grading companies were accepted for consignment?',
+            a: 'Consignment has ended, and no cards are now accepted for consignment.',
           },
           {
-            q: 'How is the card consignment commission rate determined?',
-            a: 'A flat 5% of the final sale price. This includes listing fees and payment-processor charges. Deducted at sale. Confirm the latest rate with POKU (Instagram @poku.hk, 1/F, 522 Jaffe Road, Causeway Bay).',
+            q: 'How was the consignment commission calculated?',
+            a: 'Consignment has ended. Commission on an existing consignment follows the terms already agreed for that card.',
           },
           {
             q: 'Can I get my unsold consigned card back?',
-            a: 'Yes, you may request your card back at any time after it has been listed for 14 days. We can arrange a face-to-face handback in Hong Kong, or return it via delivery; shipping costs are borne by the card owner.',
+            a: 'Yes. Contact us on WhatsApp at +852-9285-1189 to arrange the return of an unsold card under an existing consignment.',
           },
           {
             q: 'What happens if my card fails the authenticity check?',
-            a: 'We will notify you promptly and return the card at your next visit. No fee is charged for a declined submission.',
+            a: 'Consignment has ended, and no new cards are accepted, so no new authenticity checks are carried out.',
           },
           {
-            q: 'Can I change the listing price after submitting my card?',
-            a: 'Yes. You can request a price update at any time. Changes go live within 48 hours, or sooner if a buyer has already expressed interest.',
+            q: 'Could the listing price be changed after submission?',
+            a: 'Consignment has ended, and listings are no longer updated. Existing arrangements follow their agreed terms.',
           },
         ],
       },
@@ -615,20 +615,20 @@ export const en = {
 
   // Card Trading Marketplace
   cardMarketplace: {
-    badge: 'Marketplace',
-    title: 'HK graded card marketplace',
-    aeoAnswer: 'Appaw Store lists PSA, BGS, CGC, and TAG graded trading cards for sale in Hong Kong. Buy over WhatsApp with face-to-face meetup in Causeway Bay; overseas enquiries confirmed case by case. Consignment is handled by POKU at a flat 5% of the sale price, including listing and payment-processor fees.',
-    subtitle: 'PSA / BGS / CGC / TAG · WhatsApp · consign at 5%',
+    badge: 'Notice',
+    title: 'Card trading has ended',
+    aeoAnswer: 'Appaw Store no longer buys, sells or consigns graded cards. Existing arrangements continue on their agreed terms. UV glass protectors and PSA grading submission in Hong Kong remain available. Overseas orders via Etsy.',
+    subtitle: 'Trading and consignment have ended',
     hero: {
-      statsAvailable: 'Cards in stock',
+      statsAvailable: 'Listings kept for reference',
       statsPsa: 'PSA graded',
       statsHkLabel: 'HK Only',
-      statsHk: 'Face-to-face verified',
-      explore: 'Explore',
+      statsHk: 'Trading ended',
+      explore: 'Read the notice',
       linkProtectors: 'Graded Slab Protectors',
       linkCentering: 'Centering Tool',
-      linkBuyingGuide: 'Buying Guide',
-      linkConsign: 'Consign a Card',
+      linkBuyingGuide: 'Trading notice',
+      linkConsign: 'Trading notice',
     },
     searchPlaceholder: 'Search name, set, number…',
     loadingLabel: 'Loading cards…',
@@ -672,13 +672,13 @@ export const en = {
       cert: 'Cert #',
       language: 'Language',
       price: 'Listed Price',
-      inquire: 'WhatsApp to buy',
+      inquire: 'WhatsApp us',
       viewDetails: 'View Details',
       sold: 'Sold',
       soldOut: 'Sold',
-      soldDescription: 'This card has sold. Message us on WhatsApp if you want something similar.',
-      askSimilar: 'Ask about similar cards',
-      similarItems: 'Browse Similar Items',
+      soldDescription: 'Card trading has ended. This listing is kept for reference only.',
+      askSimilar: 'WhatsApp us',
+      similarItems: 'Current services',
     },
     modal: {
       details: 'Card Details',
@@ -717,50 +717,50 @@ export const en = {
       nameAZ: 'Name: A–Z',
     },
     ctaBanner: {
-      title: 'Seeking a particular card?',
-      description: 'You are welcome to tell us what you are seeking on WhatsApp, and we will check current and similar listings.',
+      title: 'An existing arrangement?',
+      description: 'Card trading and consignment have ended. For an arrangement already agreed, contact us on WhatsApp.',
       button: 'WhatsApp us',
     },
     whyAppaw: {
       badge: 'Why Appaw',
       title: 'Built for collectors',
       titleAccent: 'in Hong Kong.',
-      subtitle: 'Clear consign terms, verified handovers, and protectors designed for graded slabs.',
+      subtitle: 'Protectors, PSA grading submission, and tools for organising a collection.',
       pillars: [
         {
           title: 'UV glass protectors',
-          body: 'Listings pair well with our 35PT UV glass protectors: tempered >95% UV-blocking glass and N52 neodymium closure.',
+          body: '35PT UV glass protectors with tempered >95% UV-blocking glass and N52 neodymium closure.',
           linkText: 'View protectors',
         },
         {
-          title: 'Face-to-face in HK',
-          body: 'Hong Kong meetups are in person. Both parties inspect the slab at handover, with no anonymous drop-offs.',
+          title: 'PSA grading submission',
+          body: 'Drop off in person at POKU, Causeway Bay, and track each batch online.',
           linkText: null,
         },
         {
-          title: 'Flat 5% consignment',
-          body: 'POKU handles consignment. Commission is a flat 5% of the sale price, including listing and payment-processor fees. Confirm terms on Instagram @poku.hk.',
-          linkText: 'See commission details',
+          title: 'Trading has ended',
+          body: 'We no longer buy, sell or consign graded cards. Existing arrangements continue on their agreed terms.',
+          linkText: 'Read the notice',
         },
         {
-          title: 'Cert numbers shown',
-          body: 'We list PSA, BGS, CGC, and TAG slabs with cert numbers so you can verify before you buy.',
+          title: 'Collection tools',
+          body: 'Record slabs with cert numbers, and measure centering before deciding whether to submit.',
           linkText: null,
         },
       ],
     },
     detail: {
-      backToMarketplace: 'Back to Marketplace',
+      backToMarketplace: 'Back to the notice',
       shareLink: 'Share Link',
       copyLink: 'Copy Link',
       linkCopied: 'Link Copied!',
       viewPage: 'View full page',
     },
     inProgress: {
-      badge: 'In Progress',
-      title: 'The Marketplace, in preparation',
+      badge: 'Notice',
+      title: 'Card trading has ended',
       description:
-        'We are preparing an online gallery of graded cards. We invite you to return shortly; in the meantime, you are welcome to contact us on WhatsApp.',
+        'We no longer buy, sell or consign graded cards. For an existing arrangement, contact us on WhatsApp.',
       whatsapp: 'Contact Us on WhatsApp',
       dismiss: 'Close',
     },
@@ -769,7 +769,7 @@ export const en = {
       signIn: 'Sign in to continue',
       deniedTitle: 'Staff listings only',
       deniedBody:
-        'Public marketplace listings are limited to @appaw.store accounts. To consign a card, contact POKU, which handles consignment at a flat 5% of the sale price (listing and payment fees included).',
+        'Card trading and consignment have ended, and public listings are closed. This page is for staff records only.',
       arenaCta: 'POKU on Instagram',
       arenaAddress: '1/F, 522 Jaffe Road, Causeway Bay',
       loadError: 'Could not load your cards.',
@@ -777,10 +777,10 @@ export const en = {
       openCollection: 'Open collection',
       listPrice: 'List price',
       listed: 'Listed',
-      unlist: 'Remove from marketplace',
-      list: 'List on marketplace',
+      unlist: 'Remove listing',
+      list: 'List card',
       saving: 'Saving…',
-      hint: 'Set a list price, then list. Cards go into a public Marketplace portfolio. Backend also requires @appaw.store.',
+      hint: 'Staff only. Set a list price, then list. The backend also requires an @appaw.store account.',
     },
   },
 
@@ -793,7 +793,7 @@ export const en = {
     aeo: {
       title: 'How do I submit cards for PSA grading submission in Hong Kong?',
       answer:
-        'Hong Kong TCG collectors drop off raw or sleeved cards in person at POKU in Causeway Bay during published venue hours; no appointment is needed. If you have not yet decided between going yourself to the official PSA Hong Kong Submission Center in Tsim Sha Tsui and using a local in-person drop-off in Causeway Bay, see [PSA Hong Kong Submission Center vs local proxy](/guides/psa-hk-submission-center-vs-proxy/). After the cards are collected, Appaw pre-grades condition and offers a reference view of whether submission is worthwhile; for a principles-based check of whether a card is worth submitting, see [which cards are worth submitting to PSA](/guides/which-cards-worth-psa-grading/). We confirm your PSA service tier, handle proxy submission, and provide a reference code to track batch progress online.',
+        'Hong Kong TCG collectors drop off raw or sleeved cards in person at POKU in Causeway Bay during published venue hours; no appointment is needed. If you have not yet decided between going yourself to the official PSA Hong Kong Submission Center in Tsim Sha Tsui and using a local in-person drop-off in Causeway Bay, see [PSA Hong Kong Submission Center vs local proxy](/guides/psa-hk-submission-center-vs-proxy/). After the cards are collected, we pre-grade condition and offer a reference view of whether submission is worthwhile; for a principles-based check of whether a card is worth submitting, see [which cards are worth submitting to PSA](/guides/which-cards-worth-psa-grading/). We confirm your PSA service tier, handle proxy submission, and provide a reference code to track batch progress online.',
     },
     whoThisIsFor: {
       title: 'Who this service is for',
@@ -821,7 +821,7 @@ export const en = {
       // SEO FROZEN (2026-10-29): changing the H1 triggers Google re-evaluation and weeks of ranking fluctuation. Confirm with owner before editing.
       title: 'PSA Grading in Hong Kong',
       definition:
-        'In-person PSA grading submission at POKU, Causeway Bay (partner venue). Walk in during published hours; no appointment is needed. POKU handles the venue and payment; Appaw Store handles the service and follow-up: collection, pre-grade after the cards are received, tier, shipping to PSA, and tracking. Final grades are set by PSA; we do not guarantee scores.',
+        'In-person PSA grading submission at POKU, Causeway Bay (partner venue). Walk in during published hours; no appointment is needed. We handle the service and follow-up: collection, pre-grade after the cards are received, tier, shipping to PSA, and tracking. Final grades are set by PSA; we do not guarantee scores.',
       ctaBook: 'Drop off at POKU',
       ctaTrack: 'Track progress',
       ctaAdvisor: 'Condition advice',
@@ -844,7 +844,7 @@ export const en = {
       badge: 'After collection',
       title: 'A preliminary condition review',
       body:
-        'After the cards are collected, we pre-grade centring and obvious flaws, together with basic surface care where appropriate. That review is offered as guidance rather than a promise of any grade; where a card appears unsuited to submission, we will share our view candidly.',
+        'After the cards are collected, we pre-grade centering and obvious flaws, with basic surface care where appropriate. The review is guidance, not a promise of any grade. Where a card looks unsuited to submission, we will say so plainly.',
       cta: 'Read condition advice',
     },
     advisorPage: {
@@ -852,16 +852,16 @@ export const en = {
     },
     advisor: {
       badge: 'Condition advice',
-      title: 'Considered advice, before your cards travel',
+      title: 'Advice before your cards travel',
       lead:
-        'Sending cards to PSA is straightforward; the more considered question is whether the fee and the wait are well matched to the condition of the card. Our role is to help you weigh that decision carefully before the batch leaves Hong Kong.',
+        'Is this card worth the wait? Sending cards to PSA is straightforward; the harder question is whether the fee and the wait suit the condition of the card. We help you weigh that before the batch leaves Hong Kong, and the decision remains yours.',
       items: [
         {
           title: 'A careful review of condition',
-          body: 'We review surface, corners, edges and centring with you, so that you can decide with confidence before committing to a tier fee.',
+          body: 'We review surface, corners, edges and centering with you, so the decision comes before the tier fee.',
         },
         {
-          title: 'Candid advice, including when to wait',
+          title: 'Plain advice, including when to wait',
           body: 'Where a flaw makes a strong grade unlikely, we will say so plainly. We would rather you kept both the card and the fee than submit a card unlikely to reward the wait.',
         },
         {
@@ -871,10 +871,10 @@ export const en = {
       ],
     },
     trust: {
-      badge: 'With complete transparency',
+      badge: 'How it works',
       title: 'Every step, clear from the outset',
       lead:
-        'Before you leave your cards with us, three things are there for you to confirm: our venue at POKU, 1/F, 522 Jaffe Road, Causeway Bay; the reference code on your receipt; and live batch status online. POKU looks after the venue and payment, while Appaw Store looks after the service and follow-up.',
+        'Three things to check before you leave cards with us: the venue, POKU at 1/F, 522 Jaffe Road, Causeway Bay; the reference code on your receipt; and the batch status online. We look after the service and follow-up.',
       items: [
         {
           title: 'In person, for peace of mind',
@@ -925,7 +925,7 @@ export const en = {
       bookCta: 'Drop off at POKU',
       trackCta: 'Track progress',
       emptyTitle: 'No open intake right now',
-      emptyBody: 'Drop off at POKU during published hours. We open the next BAT after the cards are collected.',
+      emptyBody: 'Drop off at POKU during published hours. A new batch is opened once cards are collected.',
       emptyCta: 'Drop off at POKU',
       loading: 'Loading batches…',
       error: 'Could not load batch board.',
@@ -956,7 +956,7 @@ export const en = {
       questionsWhatsApp: 'WhatsApp us',
       bookingNotes: [
         'Walk in during published venue hours; no appointment is needed.',
-        'Fees are payable at POKU on the day of drop-off, in line with the table in place on that day.',
+        'Fees are collected on the day of drop-off, in line with the table in place on that day; we handle the pre-grade, submission to PSA and progress updates.',
         'Venue hours are published on Instagram @poku.hk. Questions may be sent on WhatsApp.',
       ],
     },
@@ -974,7 +974,7 @@ export const en = {
           attribution: 'POKU team',
         },
         {
-          body: 'Track each batch with your registered phone number and reference number.',
+          body: 'Track each batch with your registered phone number and reference code.',
           attribution: 'PSA grading submission',
         },
         {
@@ -1030,27 +1030,27 @@ export const en = {
           label: 'Drop-off',
           items: [
             {
-              q: 'How do I hand in my cards?',
-              a: 'Cards are handed in in person at POKU in Causeway Bay; there is no need to post them to the United States yourself. POKU is the drop-off point, and Appaw looks after submission and follow-up.',
+              q: 'How does drop-off work?',
+              a: 'Cards are handed in in person at POKU in Causeway Bay; there is no need to post them to the United States yourself. POKU is the drop-off point, and we look after submission and follow-up.',
             },
             {
-              q: 'Can Hong Kong TCG cards be submitted to PSA?',
-              a: 'Yes. Pokémon TCG (PTCG), One Piece, MTG, and sports cards in raw or sleeved form are accepted at POKU through Appaw PSA grading submission.',
+              q: 'Which TCG cards can be submitted to PSA from Hong Kong?',
+              a: 'Yes. Pokémon TCG (PTCG), One Piece, MTG, and sports cards in raw or sleeved form are accepted at POKU through our PSA grading submission service.',
             },
             {
-              q: 'Do I need to book a drop-off?',
+              q: 'Do I need an appointment to drop off cards?',
               a: 'No. Walk in to POKU, Causeway Bay, during published venue hours and bring your cards. After collection, we pre-grade the cards; you later review that pre-grade on a private link.',
             },
             {
-              q: 'Where is Causeway Bay PSA / POKU PSA drop-off and pickup?',
-              a: 'Drop-off and pickup both take place at POKU (formerly 138 Arena), 1/F, 522 Jaffe Road, Causeway Bay — the partner venue. POKU handles venue operations and charging; Appaw Store handles the service and follow-up. Venue hours are published on Instagram @poku.hk.',
+              q: 'Where is the Causeway Bay PSA drop-off and pickup point?',
+              a: 'Drop-off and pickup both take place at POKU (formerly 138 Arena), 1/F, 522 Jaffe Road, Causeway Bay — the partner venue. We handle the service and follow-up. Venue hours are published on Instagram @poku.hk.',
             },
             {
-              q: 'Is face-to-face PSA submission required? Can I mail raw cards?',
+              q: 'Must PSA submission be in person, or can I post raw cards?',
               a: 'Drop-off and collection take place in person at POKU in Causeway Bay. For the safety of your cards, we are unable to accept raw cards by post.',
             },
             {
-              q: 'Are any types of cards NOT accepted for submission?',
+              q: 'Which cards are not accepted for PSA submission?',
               a: 'Metal cards, oversized Jumbo cards, unofficial fan-made cards, severely torn items, and non-card memorabilia are not accepted. High-value rare cards are fully supported—simply select the matching declared-value tier. Feel free to ask us on WhatsApp before you drop off if you have unusual items.',
             },
           ],
@@ -1060,19 +1060,19 @@ export const en = {
           label: 'Tracking your batch',
           items: [
             {
-              q: 'How long does grading take?',
+              q: 'How long does PSA grading submission take from Hong Kong?',
               a: 'It depends on the level and how quickly PSA is working. The page shows an estimate, not a promised date.',
             },
             {
-              q: 'How do I track my submission?',
+              q: 'How do I check my PSA submission progress?',
               a: 'Progress may be followed on the Track page with your registered phone number together with your reference code. Both are needed, so that your submission remains private.',
             },
             {
-              q: 'If one visit includes more than one service tier from the published pricing table, such as Priority and Express, how do I track them?',
-              a: 'Each service tier on the published pricing table, including Standard, Priority, and Express, is processed as its own BAT batch because turnaround differs by plan. Use the same registered phone number and the reference number for each batch to check progress separately.',
+              q: 'If one drop-off includes different tiers, such as Priority and Express, how do I track each one?',
+              a: 'Each service tier on the published pricing table, including Standard, Priority, and Express, is processed as its own BAT batch because turnaround differs by plan. Use the same registered phone number and the reference code for each batch to check progress separately.',
             },
             {
-              q: 'What do the timeline steps mean?',
+              q: 'What do the tracking statuses mean?',
               a: '"Card Recorded at POKU" is intake. "Submitted to PSA" means your batch left for PSA. Middle steps sync from PSA. "Ready for Pickup at POKU" means slabs are back.',
             },
           ],
@@ -1083,43 +1083,43 @@ export const en = {
           items: [
             {
               q: 'How much does PSA grading cost in Hong Kong?',
-              a: 'Fees depend on the service tier and the number of cards, and are set out in the table on this page. You are most welcome to review them before you drop off.',
+              a: 'Fees depend on the service tier and the number of cards. Fees are collected on the day of drop-off; we handle the pre-grade, tier selection, submission to PSA and progress updates. The table on this page sets out each tier, ready to review before you drop off.',
             },
             {
               q: 'Will a reholder change the grade?',
-              a: 'It is for a scuffed or cracked slab, or a label problem. It usually replaces the case only. Grading again is separate. PSA decides the grade.',
+              a: 'It is for a scuffed or cracked holder, or a label problem. It usually replaces the holder only, and the grade stays. Grading again is separate. PSA decides the grade.',
             },
             {
               q: 'What does PTCG / PSA Value grading submission cost in Hong Kong?',
-              a: 'Full fees are on the pricing table on this page. Value is HKD 420 per card, with a max declared value of USD 500 and ~75–85 day turnaround. Value Bulk is HKD 350 with ~90–110 day turnaround, reserved for returning clients with a monthly quota of 50. Fees are collected at POKU. The table on the drop-off date applies.',
+              a: 'Full fees are on the pricing table on this page. Value is HKD 420 per card, with a max declared value of USD 500 and ~75–85 day turnaround. Value Bulk is HKD 350 with ~90–110 day turnaround, reserved for returning clients with a monthly quota of 50. Fees are collected on the day of drop-off; we handle the pre-grade, submission to PSA and progress updates. The table in place on the drop-off date applies.',
             },
             {
               q: 'What does PTCG / PSA Standard grading submission cost in Hong Kong?',
-              a: 'Full fees are on the pricing table on this page. Standard is HKD 560 for 1–4 cards and HKD 550 for 5+ through 3 Oct 2026; HKD 580 per card from 4 Oct 2026 through 20 Dec 2026; from 21 Dec 2026 it is HKD 610 per card. Fees are collected at POKU. The table on the drop-off date applies.',
+              a: 'Full fees are on the pricing table on this page. Standard is HKD 560 for 1–4 cards and HKD 550 for 5+ through 3 Oct 2026; HKD 580 per card from 4 Oct 2026 through 20 Dec 2026; from 21 Dec 2026 it is HKD 610 per card. Fees are collected on the day of drop-off; we handle the pre-grade, submission to PSA and progress updates. The table in place on the drop-off date applies.',
             },
             {
-              q: 'Where is payment collected for PSA grading submission?',
-              a: 'Fees for PSA grading submission are collected at POKU, which operates the venue and handles charging. Appaw Store provides the service and the follow-up. Because of that service arrangement, Appaw Store may adjust the final price, and the adjusted figure is the amount payable.',
+              q: 'When are fees collected for PSA grading submission?',
+              a: 'Fees are collected on the day of drop-off at POKU, the partner venue. We handle the pre-grade, tier selection, submission to PSA and progress updates. Because of that service arrangement, we may adjust the final price, and the adjusted figure is the amount payable.',
             },
             {
-              q: 'When can I pick up my cards?',
-              a: 'After PSA returns the graded slabs, Appaw Store keeps them in its custody. When tracking shows that the cards are ready for pickup at POKU, Appaw Store notifies you by WhatsApp or email. The fourteen-day collection window starts on the date that notice is issued, not from the PSA return date alone. Collection is then arranged at POKU, the partner venue where handover takes place.',
+              q: 'When should I collect my cards after they return?',
+              a: 'After PSA returns the graded slabs, we hold them for collection. When tracking shows that the cards are ready for pickup at POKU, we notify you by WhatsApp or email. The fourteen-day collection window starts on the date that notice is issued, not from the PSA return date alone. Collection is then arranged at POKU, the partner venue where handover takes place.',
             },
             {
-              q: 'What happens if I do not pick up within 14 days?',
-              a: 'If the cards remain uncollected after the fourteen days that run from Appaw Store\'s pickup notice, they are treated as abandoned. Appaw Store then sends a written abandonment notice. Fees already paid are not refunded.',
+              q: 'What happens if cards are not collected within 14 days?',
+              a: 'If the cards remain uncollected after the fourteen days that run from our pickup notice, they are treated as abandoned. We then send a written abandonment notice. Fees already paid are not refunded.',
             },
             {
-              q: 'Why does PSA upcharge?',
-              a: 'Each service tier on the published pricing table carries a maximum declared value. If a card receives a high grade, such as a PSA 10, or if its market value after grading exceeds that limit, PSA charges an upcharge equal to the difference between the original tier fee and the higher tier that now applies. Appaw Store then contacts you with the two options set out in the next question.',
+              q: 'Why does PSA charge an upcharge?',
+              a: 'Each service tier on the published pricing table carries a maximum declared value. If a card receives a high grade, such as a PSA 10, or if its market value after grading exceeds that limit, PSA charges an upcharge equal to the difference between the original tier fee and the higher tier that now applies. We then contact you to explain the difference and the two options set out in the next question; if you choose to pay, the difference is collected on collection.',
             },
             {
-              q: 'What can I do if one of my cards gets upcharged?',
+              q: 'What happens if one of my cards is upcharged?',
               a: {
-                intro: 'When PSA issues an upcharge, Appaw Store contacts you with two options.',
+                intro: 'When PSA issues an upcharge, we contact you with two options.',
                 options: [
-                  'Pay the difference between the original tier fee and the higher tier that now applies. That difference is paid to POKU at pickup. If an adjustment is involved, Appaw Store confirms the final amount.',
-                  'Within the pickup window that runs from Appaw Store\'s notice, waive the card.',
+                  'Pay the difference between the original tier fee and the higher tier that now applies. That difference is collected at pickup. If an adjustment is involved, we confirm the final amount.',
+                  'Within the pickup window that runs from our notice, waive the card.',
                 ],
               },
             },
@@ -1130,23 +1130,23 @@ export const en = {
           label: 'Advisor approach',
           items: [
             {
-              q: 'How does Appaw differ from a courier service?',
+              q: 'How does Appaw differ from a forwarding-only grading service?',
               a: 'Our role extends beyond coordinating submissions to PSA. After the cards are collected, we pre-grade condition and whether submission is worthwhile; where a flaw makes a strong grade unlikely, we will candidly suggest waiting. Final grades are set by PSA.',
             },
             {
-              q: 'When might you suggest waiting?',
+              q: 'When would we suggest waiting before submitting?',
               a: 'Where the pre-grade after collection reveals an obvious crease, tear or severe whitening — or where an item is metal, jumbo-sized, unofficial or not a card at all — we may suggest waiting, or explain why we are unable to accept it. Those comments are offered as guidance, and are not a PSA grade.',
             },
             {
               q: 'Is Appaw a PSA Authorized Dealer?',
-              a: 'No. Appaw Store is not a PSA Authorized Dealer and is not an official PSA partner. POKU is the partner venue for floor and payment. Appaw Store provides PSA grading submission and follow-up. Final grades are set by PSA.',
+              a: 'No. We are not a PSA Authorized Dealer and is not an official PSA partner. POKU is the partner venue. We provide PSA grading submission and follow-up. Final grades are set by PSA.',
             },
             {
-              q: 'Do you guarantee a PSA 10?',
+              q: 'Does following our advice guarantee a PSA 10?',
               a: 'No. Final grades are determined exclusively by PSA graders. Our preliminary inspection and basic cleaning help filter avoidable risks before you pay the tier fee, but any grade discussion is a reference and not a guarantee.',
             },
             {
-              q: 'What happens after I get a PSA 10 back?',
+              q: 'After receiving a PSA 10, how should I sell it if I choose to?',
               a: 'Collect the slab at POKU as usual. For display and storage, use a Graded Slab UV Glass Protector.',
             },
           ],
@@ -1155,7 +1155,7 @@ export const en = {
     },
     cta: {
       title: 'We look forward to welcoming you at POKU',
-      body: 'POKU in Causeway Bay is the drop-off point. We handle submission and follow-up. After that, track the batch with the registered phone number and reference number. PSA decides the grade.',
+      body: 'POKU in Causeway Bay is the drop-off point. We handle submission and follow-up. Track the batch with your registered phone number and reference code. PSA decides the grade.',
       book: 'Drop off at POKU',
       track: 'Track submission',
       guide: 'PSA grading standards',
@@ -1193,26 +1193,26 @@ export const en = {
         'Required submission supplies',
         'Round-trip shipping (to POKU)',
       ],
-      footnote1: 'Fees may be adjusted in line with PSA policy; the table in place on your drop-off date applies.',
+      footnote1: 'Should PSA adjust its pricing policy, we will revise the table accordingly. Fees are collected on the day of drop-off, in line with the table in place on that day.',
       footnote2:
-        'Should the graded value exceed the maximum declared value for the chosen tier, PSA will move the card to the appropriate higher tier and charge the difference.',
+        'Should the graded value exceed the maximum declared value for the chosen tier, PSA will move the card to the appropriate higher tier and charge the difference. we will contact you to explain; the difference is collected on collection.',
       footnoteValueBulk:
-        'Value Bulk: in view of PSA quota limits, fifty places each month are reserved for returning clients, with our thanks for their continued support.',
+        'Value Bulk: PSA quota is limited, so fifty places each month are reserved for returning clients.',
       totalCostTitle: 'Fees at a glance',
       totalCostBody:
-        'Fees in the table are per card and include the initial inspection, submission supplies, and return shipping to POKU, payable at POKU on the day of drop-off. Each tier carries a maximum declared value, shown in the table; we recommend choosing the tier that comfortably covers your card. Should PSA grade the card above that limit, an upcharge will apply, as explained below. The table in place on your drop-off date applies.',
+        'Fees in the table are per card and include the initial inspection, submission supplies, and return shipping to POKU. Fees are collected on the day of drop-off; we handle the pre-grade, tier selection, submission to PSA and progress updates. Each tier carries a maximum declared value, shown in the table, and we will help you choose the tier that comfortably covers your card. Should PSA grade the card above that limit, PSA will charge the difference, and we will contact you to explain, as set out below. The table in place on your drop-off date applies.',
       upchargeTitle: 'Declared value and upcharges',
       upchargeBody:
-        'Should the graded value exceed the maximum declared value for the chosen tier, PSA will move the card to the appropriate higher tier and charge the difference. We will contact you first: the difference may be settled on collection, or, if you prefer, the card may be waived within the collection window.',
+        'Should the graded value exceed the maximum declared value for the chosen tier, PSA will move the card to the appropriate higher tier and charge the difference. we will contact you to explain: if you accept, the difference is collected on collection; if you prefer, the card may be waived within the collection window.',
       riskTitle: 'Before you submit',
       riskItems: [
         {
           title: 'Loss or damage',
-          body: 'Drop-off and collection take place in person at POKU; for the safety of your cards, we are unable to accept raw cards by post. If you are considering submitting a high-value card, you are most welcome to contact us on WhatsApp before you drop off, and we will be pleased to explain the arrangements for your declared value.',
+          body: 'Drop-off and collection take place in person at POKU. For the safety of your cards, raw cards are not accepted by post. For a high-value card, contact us on WhatsApp before drop-off and we will explain the arrangements for your declared value.',
         },
         {
           title: 'Upcharge',
-          body: 'A high grade may take a card above its tier limit, in which case PSA charges the difference to the higher tier. You may settle the difference on collection, or waive the card.',
+          body: 'A high grade may take a card above its tier limit, in which case PSA charges the difference to the higher tier. we will contact you to explain; if you accept, the difference is collected on collection, or you may waive the card.',
         },
         {
           title: 'Collection window',
@@ -1227,7 +1227,7 @@ export const en = {
   psaGradingTrack: {
     badge: 'Progress lookup',
     title: 'Track PSA grading submission',
-    subtitle: 'Enter the registered phone number and reference number.',
+    subtitle: 'Enter your registered phone number and reference code.',
     formPanelLabel: 'Locate batch',
     formPanelPart: '01',
     formIntro: '',
@@ -1237,7 +1237,7 @@ export const en = {
     backToHub: 'Back to PSA grading submission',
     certNote: {
       certTitle: 'Official PSA cert lookup',
-      certBody: 'To check a PSA certificate number, use PSA’s official Cert Verification. This page tracks Appaw submission progress, not PSA.com cert records.',
+      certBody: 'To check a PSA certificate number, use PSA’s official Cert Verification. This page tracks your submission progress with us, not PSA.com cert records.',
       certLink: 'PSA Cert Verification',
       authenticityTitle: 'A note on certificate checks',
       authenticityBody: 'Replica holders may copy genuine certificate numbers, so an online match alone is not proof of authenticity.',
@@ -1252,7 +1252,7 @@ export const en = {
     form: {
       phoneLabel: 'Phone number',
       phonePlaceholder: '+852 9123 4567',
-      phoneHelper: 'Your registered phone number; for numbers outside Hong Kong, please include the country code (for example +81…).',
+      phoneHelper: 'Your registered phone number. For numbers outside Hong Kong, include the country code, for example +81…',
       refLabel: 'Reference code',
       refPlaceholder: 'BAT-XXXX-XX-XXX-N',
       refHelper: 'The BAT- prefix is already in place; simply add or paste the remaining characters, or paste the full code.',
@@ -1263,7 +1263,7 @@ export const en = {
       fillDemo: 'Fill demo credentials',
       fillDemoShort: 'Use demo',
       notFoundTitle: 'No submission found',
-      notFoundBody: 'Please check that the phone number and reference code match your registration. If you would like a hand, contact us on WhatsApp and we will be pleased to help.',
+      notFoundBody: 'Check that the phone number and reference code match your registration. If they still do not match, contact us on WhatsApp.',
       retryLookup: 'Try again',
       pricingLink: 'PSA service tiers & fees',
       turnstileMissingKey: 'Security check is not configured. Try again later.',
@@ -1467,15 +1467,15 @@ export const en = {
         num: '01',
         heading: 'Parties and roles',
         body: [
-          'Appaw Store Limited, trading as Appaw Store, provides PSA grading submission, follow-up with the customer, and related collector services. POKU in Causeway Bay is the partner venue for face-to-face work.',
-          'POKU is responsible for venue operations and for collecting payment. Appaw Store is responsible for the service itself and for follow-up. Because of that service relationship, Appaw Store may adjust the final price payable on a drop-off.',
+          'Appaw Store Limited, trading as Appaw Store ("we" or "us"), provides PSA grading submission, follow-up with the customer, and related collector services. POKU in Causeway Bay is the partner venue for face-to-face work.',
+          'We are responsible for the service itself and for follow-up. Because of that service relationship, we may adjust the final price payable on a drop-off.',
         ],
       },
       {
         num: '02',
         heading: 'Website',
         body: [
-          'The website at appaw.store is operated by Appaw Store. By using the site you agree to these terms and to the privacy policy. The site publishes information about products and services for PSA grading submission, including walk-in drop-off at POKU, and provides tracking for submitted batches, together with related tools.',
+          'The website at appaw.store is operated by us. By using the site you agree to these terms and to the privacy policy. The site publishes information about products and services for PSA grading submission, including walk-in drop-off at POKU, and provides tracking for submitted batches, together with related tools.',
           'Content on the site may be updated from time to time. The version that appears when you use a page is the one that applies to that visit, unless a later notice says otherwise.',
         ],
       },
@@ -1483,18 +1483,18 @@ export const en = {
         num: '03',
         heading: 'PSA grading submission',
         body: [
-          'PSA grading submission is completed face to face at POKU. Walk-in drop-off is accepted during published venue hours; no website appointment is required. Raw cards are not accepted by mail. The customer brings the cards to the partner venue, where the cards are collected. After collection, Appaw performs a visual pre-grade. The customer later opens a private link, verifies with the last four digits of the recorded phone number and a Cloudflare human check, marks each card GO or NO-GO, and signs electronically. Signing locks the pre-grade. Staff convert GO cards into a regular grading order afterwards. The pre-grade itself is free.',
+          'PSA grading submission is completed face to face at POKU. Walk-in drop-off is accepted during published venue hours; no website appointment is required. Raw cards are not accepted by mail. The customer brings the cards to the partner venue, where the cards are collected. After collection, we perform a visual pre-grade. The customer later opens a private link, verifies with the last four digits of the recorded phone number and a Cloudflare human check, marks each card GO or NO-GO, and signs electronically. Signing locks the pre-grade. Staff convert GO cards into a regular grading order afterwards. The pre-grade itself is free.',
           'Service tiers follow only the pricing table published on the PSA grading submission page: Value Bulk, Value, Standard, Priority, Express, Super Express, Premier, and Reholder. Fees and declared-value limits are those shown on that table at the time of drop-off.',
-          'Final grades are set by PSA. Appaw Store does not guarantee a score. A pre-grade and any grade discussion after collection are references only. They are not a promise of a PSA 10 or of any other result.',
+          'Final grades are set by PSA. We do not guarantee a score. A pre-grade and any grade discussion after collection are references only. They are not a promise of a PSA 10 or of any other result.',
         ],
       },
       {
         num: '04',
         heading: 'Fees and payment',
         body: [
-          'Money for PSA grading submission is collected at POKU. Appaw Store may adjust the final price because of the service relationship between the parties. Where an adjustment applies, Appaw Store confirms the amount and POKU collects it.',
-          'If PSA issues an upcharge because a card grades above the declared-value limit of the chosen tier, two options are available. The customer may pay the difference between the original tier fee and the higher tier at pickup. That difference is paid to POKU; if an adjustment is involved, Appaw Store confirms the final amount. Alternatively, within the pickup window the customer may waive the card.',
-          'Published fees can change when PSA changes its own charges, service list, or processing times. The figures on the pricing table at drop-off apply unless a later PSA change or an upcharge requires a different amount.',
+          'Fees for PSA grading submission are collected on the day of drop-off. We may adjust the final price because of the service relationship between the parties; where an adjustment applies, we confirm the final amount.',
+          'If PSA issues an upcharge because a card grades above the declared-value limit of the chosen tier, two options are available. The customer may pay the difference between the original tier fee and the higher tier at pickup; if an adjustment is involved, we confirm the final amount. Alternatively, within the pickup window the customer may waive the card.',
+          'Should PSA change its own charges, service list, or processing times, we may revise the published fees accordingly. Fees are charged in line with the pricing table at drop-off, unless a later PSA change or an upcharge requires a different amount.',
           'After a pre-grade is converted to an order, the customer uploads payment proof on the private pre-grade link or the track page. Staff confirm payment after reviewing the proof. Collection instructions may change and are shown on those pages.',
         ],
       },
@@ -1502,9 +1502,9 @@ export const en = {
         num: '05',
         heading: 'Storage and pickup',
         body: [
-          'Returned PSA slabs are stored by Appaw Store. The fourteen-day pickup window starts when Appaw Store begins notifying the customer, by WhatsApp or email, that the cards are ready. It does not start from the PSA return date alone.',
-          'Handover is arranged at POKU. Appaw Store holds the cards and, within fourteen days after the pickup notice is issued, arranges return at that partner venue.',
-          'If the cards are not collected within those fourteen days, they are treated as abandoned. Appaw Store sends an abandonment notice. Fees already paid are not refunded.',
+          'Returned PSA slabs are stored by us. The fourteen-day pickup window starts when we begin notifying the customer, by WhatsApp or email, that the cards are ready. It does not start from the PSA return date alone.',
+          'Handover is arranged at POKU. We hold the cards and, within fourteen days after the pickup notice is issued, arrange return at that partner venue.',
+          'If the cards are not collected within those fourteen days, they are treated as abandoned. We send an abandonment notice. Fees already paid are not refunded.',
           'NO-GO cards, cancelled drop-offs, and cards that are not converted stay at the original drop-off shop. The customer collects each returnable card there within thirty days after confirmation or cancellation. Graded slabs from a converted order still follow the fourteen-day pickup after the ready notice.',
         ],
       },
@@ -1520,9 +1520,9 @@ export const en = {
         num: '07',
         heading: 'Liability',
         body: [
-          'PSA sets grades and controls its own pipeline. Appaw Store is not liable for the grade PSA assigns, or for delays inside PSA\'s system.',
+          'PSA sets grades and controls its own pipeline. We are not liable for the grade PSA assigns, or for delays inside PSA\'s system.',
           'Shipping from Hong Kong to PSA is arranged as part of the submission. Turnaround times published on the site are estimates and are not a guarantee. The clock does not start until PSA enters the order into its grading system.',
-          'Venue hours at POKU are set by the venue and published on Instagram @poku.hk. Appaw Store does not control those hours.',
+          'Venue hours at POKU are set by the venue and published on Instagram @poku.hk. We do not control those hours.',
         ],
       },
       {
@@ -1536,7 +1536,7 @@ export const en = {
         num: '09',
         heading: 'Changes',
         body: [
-          'Appaw Store may update these terms from time to time. The date at the top of this page is the date of the latest revision. Continued use of the website or of the services after a change means you accept the updated terms. These terms were last updated on 21 December 2026.',
+          'We may update these terms from time to time. The date at the top of this page is the date of the latest revision. Continued use of the website or of the services after a change means you accept the updated terms. These terms were last updated on 21 December 2026.',
         ],
       },
     ],
@@ -1598,7 +1598,7 @@ export const en = {
     buyInStore: 'Buy in store at POKU',
     buyInStoreDesc: '1/F, 522 Jaffe Road, Causeway Bay',
     buyOnEtsy: 'Buy on Etsy',
-    buyOnEtsyDesc: 'Overseas orders via Etsy',
+    buyOnEtsyDesc: 'Overseas orders via Etsy.',
     buyOnCarousell: 'Buy on Carousell',
     buyOnCarousellDesc: 'Order on Carousell for Hong Kong delivery',
     orderWhatsApp: 'Order via WhatsApp',
@@ -1655,7 +1655,7 @@ export const en = {
       featuresSection: {
         badge: 'Capabilities',
         title: 'Designed for collectors',
-        subtitle: 'A considered way to manage a graded card collection in one place.',
+        subtitle: 'A clear way to manage a graded card collection in one place.',
       },
       preview: {
         label: 'Dashboard Preview',
@@ -1732,8 +1732,8 @@ export const en = {
       new: 'New',
       makePublic: 'Make this portfolio public',
       publicForSale: 'Public for sale',
-      publicForSaleHint: 'Share a link to your active listings with prices and cert numbers. Buy prices stay private. Official marketplace listings require an @appaw.store account.',
-      publicForSaleStaffOnly: 'Storefront public listings are for @appaw.store accounts. For consignment, use POKU (flat 5%).',
+      publicForSaleHint: 'Share a link to your active listings with prices and cert numbers. Buy prices stay private.',
+      publicForSaleStaffOnly: 'Storefront public listings are for @appaw.store accounts. Our consignment service has ended.',
       create: 'Create Portfolio',
       creating: 'Creating…',
       shareLink: 'Copy link',
@@ -1933,7 +1933,7 @@ export const en = {
       },
       {
         q: 'Can I check centering on a graded slab photo?',
-        a: 'Yes. Switch to Graded slab mode. Align guides on the card face inside the holder, not the plastic edge. Use Adjust image for tilt and glare. Flat scans through the case work best.',
+        a: 'Yes. Switch to Graded slab mode. Align guides on the card face inside the holder, not the holder edge. Use Adjust image for tilt and glare. Flat scans through the holder work best.',
       },
     ],
     tool: {
@@ -1942,7 +1942,7 @@ export const en = {
           PSA10: { label: 'PSA 10', short: 'Gem Mint', hint: 'Centering within 55/45. Gem Mint range.' },
           PSA9: { label: 'PSA 9', short: 'Mint', hint: 'Centering within 60/40. Mint range.' },
           PSA8: { label: 'PSA 8', short: 'NM-MT', hint: 'Centering within 65/35. Near Mint–Mint range.' },
-          Below: { label: '< PSA 8', short: 'Off-center', hint: 'Centering exceeds 65/35. Likely below PSA 8.' },
+          Below: { label: '< PSA 8', short: 'Off-centre', hint: 'Centering exceeds 65/35. Likely below PSA 8.' },
         },
         BGS: {
           BGS10Black: {
@@ -1958,19 +1958,19 @@ export const en = {
           BGS95: { label: 'BGS 9.5', short: 'Gem Mint', hint: '60/40 on this side. Gem Mint range.' },
           BGS9: { label: 'BGS 9', short: 'Mint', hint: '65/35 on this side. Mint range.' },
           BGS85: { label: 'BGS 8.5', short: 'NM-MT+', hint: '70/30 on this side. Near Mint–Mint+ range.' },
-          Below: { label: '< BGS 8.5', short: 'Off-center', hint: 'Exceeds BGS 8.5 centering tolerance on this side.' },
+          Below: { label: '< BGS 8.5', short: 'Off-centre', hint: 'Exceeds BGS 8.5 centering tolerance on this side.' },
         },
         SGC: {
           SGC10: { label: 'SGC 10', short: 'Gem Mint', hint: 'Front 55/45. Gem Mint range.' },
           SGC95: { label: 'SGC 9.5', short: 'Mint+', hint: 'Front 60/40. Mint+ range.' },
           SGC9: { label: 'SGC 9', short: 'Mint', hint: 'Front 65/35. Mint range.' },
-          Below: { label: '< SGC 9', short: 'Off-center', hint: 'Exceeds SGC 9 centering tolerance.' },
+          Below: { label: '< SGC 9', short: 'Off-centre', hint: 'Exceeds SGC 9 centering tolerance.' },
         },
         CGC: {
           CGC10: { label: 'CGC 10', short: 'Pristine', hint: 'Front 55/45. Pristine range.' },
           CGC95: { label: 'CGC 9.5', short: 'Gem Mint', hint: 'Front 60/40. Gem Mint range.' },
           CGC9: { label: 'CGC 9', short: 'Mint', hint: 'Front 65/35. Mint range.' },
-          Below: { label: '< CGC 9', short: 'Off-center', hint: 'Exceeds CGC 9 centering tolerance.' },
+          Below: { label: '< CGC 9', short: 'Off-centre', hint: 'Exceeds CGC 9 centering tolerance.' },
         },
       },
       gradingCompanyLabel: 'Grading standard',
@@ -2034,14 +2034,14 @@ export const en = {
       guideModeBorder: 'Border',
       guideModeBoth: 'Both',
       trustpilotReviewLabel: 'Rate Appaw Store',
-      trustpilotRateShort: 'We would welcome your review on Trustpilot.',
+      trustpilotRateShort: 'Reviews on Trustpilot are welcome.',
       imageFilterLabel: 'Blemish filter',
       imageFilterOff: 'Normal',
       imageFilterContrast: 'High contrast',
       imageFilterInvert: 'Invert',
       imageFilterRelief: 'Relief',
       imageFilterCycle: 'Cycle blemish filter',
-      imageFilterOffHint: 'Natural color. No filter applied.',
+      imageFilterOffHint: 'Natural colour. No filter applied.',
       imageFilterContrastHint: 'High contrast. Heightened tones reveal edge wear and subtle surface marks.',
       imageFilterInvertHint: 'Invert. Flips light and dark to reveal whitening, stains, and holo scratches.',
       imageFilterReliefHint: 'Relief. Embossed grayscale lifts print ridges and border edges for surface checks.',
@@ -2078,7 +2078,7 @@ export const en = {
       photoModeSlab: 'Graded slab',
       verdicts: {
         regradeCandidate: {
-          label: 'Regrading may be considered',
+          label: 'Regrade candidate',
           hint: 'Centering sits in Gem Mint range. Check corners and surface before paying regrade fees.',
         },
         borderlineRegrade: {
@@ -2111,7 +2111,7 @@ export const en = {
         },
         {
           title: 'Straighten the photo',
-          body: 'Phone angles skew margins. Tap Adjust in the bottom center. Set zoom and H/V tilt until the card edges match the frame, not the slab plastic. Dragging guides closes Adjust so you can see the card.',
+          body: 'Phone angles skew margins. Tap Adjust at the bottom centre. Set zoom and H/V tilt until the card edges match the frame, not the holder. Dragging guides closes Adjust so you can see the card.',
         },
         {
           title: 'Align edge and border guides',
@@ -2150,9 +2150,9 @@ export const en = {
       gradingServiceAfter: '.',
       whyMattersTitle: 'Why card centering matters',
       whyMattersP1:
-        'Graders assess corners, edges, surface and centering. Of these, centering is the one quality that may be measured from a photograph before submission fees are paid. Even with sharp corners and a clean surface, uneven borders may limit a card to PSA 8 or 9, and the difference between PSA 9 and PSA 10 can materially affect value. Measuring the margins first is a prudent preliminary check.',
+        'Graders assess corners, edges, surface and centering. Centering is the one quality that can be measured from a photograph, before any submission fee is paid. Sharp corners and a clean surface are not enough on their own: uneven borders can limit a card to PSA 8 or 9, and the gap between PSA 9 and PSA 10 can matter greatly to value. Measure the margins first.',
       whyMattersBeforeProtector:
-        'Once you\u2019ve confirmed a card is well centred and worth grading, protect it on its way to and from the grader with a ',
+        'Once a card is well centred and worth grading, protect it on its way to and from the grader with a ',
       protectorLink: 'PSA UV glass protector',
       whyMattersBeforeTrading: ', or drop off cards for ',
       tradingLink: 'PSA grading submission',
@@ -2168,7 +2168,7 @@ export const en = {
       },
       slabWorkflowTitle: 'How to measure centering on a graded slab photo',
       slabWorkflowIntro:
-        'Slab plastic adds glare and skew. Use Adjust image and corner loupes so guides sit on the card inside the holder, not the outer case edge.',
+        'The holder adds glare and skew. Use Adjust image and corner loupes so guides sit on the card inside the holder, not the outer edge.',
       slabSteps: [
         {
           title: 'Photograph straight-on',
@@ -2176,7 +2176,7 @@ export const en = {
         },
         {
           title: 'Open Adjust image',
-          body: 'Tap Adjust in the bottom center. Correct keystone with zoom, rotate, and H/V tilt. The mini plot shows cream edge and red border alignment. Dragging guides dismisses the sheet.',
+          body: 'Tap Adjust at the bottom centre. Correct keystone with zoom, rotate, and H/V tilt. The mini plot shows cream edge and red border alignment. Dragging guides dismisses the sheet.',
         },
         {
           title: 'Match corner curves',
@@ -2195,9 +2195,9 @@ export const en = {
       regradeAeoAnswer:
         'Reholder keeps your grade and swaps a damaged case. Regrade reopens every subgrade and can drop the label. On a flat slab photo, check centering first. Gem Mint margins with a PSA 9 label may justify the fee. Sound case, acceptable centering: reholder only.',
       regradeP1:
-        'A frequent misunderstanding arises where only the holder has failed. Reholder replaces the shell and preserves the grade, whereas regrading submits the card to full assessment again under current standards.',
+        'The common mix-up is a damaged holder. Reholder replaces the holder and preserves the grade. Regrading submits the card to full assessment again, under current standards.',
       regradeP2:
-        'Listings on eBay, Carousell and at shows are rarely accompanied by flat scans. Centering is the one aspect that may be screened from photographs in advance. Where margins already fall outside PSA 8 tolerance, regrading is unlikely to justify the fee, even if the holder appears sound.',
+        'Listings on eBay, Carousell and at shows rarely come with flat scans. Centering is the one aspect that can be screened from photographs in advance. Where margins already fall outside PSA 8 tolerance, regrading is unlikely to justify the fee, even if the holder looks sound.',
       regradeGuideLink: 'PSA regrade vs reholder: full decision guide',
       referencesTitle: 'References & further reading',
       referencesExternalLabel: 'Official grading standards',

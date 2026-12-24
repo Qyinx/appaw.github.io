@@ -5,7 +5,7 @@ const guide: GuideContent = {
   title: 'Raw vs Graded Cards: How to Decide Before You Submit or Buy',
   badge: 'Grading Decisions',
   lead:
-    'Raw or graded is not a question of which is "better". A raw card keeps the upside and the flexibility; a graded card buys certainty, liquidity and protection. The right choice depends on the card, the likely grade, and what you plan to do with it.',
+    'Raw or graded is not a question of which is "better". A raw card keeps the upside and the flexibility; a graded card offers certainty, liquidity and protection. The right choice depends on the card, the likely grade, and what you plan to do with it.',
   metaDescription:
     'Raw vs graded cards explained: when to submit, when to keep raw, and when to buy graded instead, using sold prices, condition checks and total cost.',
   published: '2026-12-14',
@@ -23,7 +23,7 @@ const guide: GuideContent = {
       title: 'The short answer: price all three outcomes first',
       paragraphs: [
         'Before submitting or buying, look up recent sold prices for the same card in three states: raw, graded 9 and graded 10. Those three numbers frame the whole decision. If the 9 price comfortably covers the raw value plus grading and shipping, submitting is low-risk. If only the 10 price makes the maths work, the outcome depends on achieving the top grade. If a graded copy already sells for little more than raw plus fees, buying graded is usually the calmer route.',
-        'We recommend using sold prices rather than asking prices. Listings show what sellers hope for; completed sales show what buyers actually paid. For the gap between grades, see our guide to the [PSA 9 vs PSA 10 price gap](/guides/psa-9-vs-psa-10-price-gap/).',
+        'Use sold prices rather than asking prices. Listings show what sellers hope for; completed sales show what buyers actually paid. For the gap between grades, see our guide to the [PSA 9 vs PSA 10 price gap](/guides/psa-9-vs-psa-10-price-gap/).',
       ],
       bridge: 'With the numbers in hand, four questions settle most cases.',
       subsections: [
@@ -60,7 +60,8 @@ const guide: GuideContent = {
       id: 'buying-graded',
       title: 'Buying graded instead of submitting',
       paragraphs: [
-        'New collectors often assume submitting their own raw card is always cheaper than buying a slab. It is not, once you count the copies that grade 9 or lower, the fees, and the waiting time. Buying a graded 9 of a modern card frequently costs less than the all-in cost of producing one yourself, and you know exactly what you are getting.',
+        'New collectors often assume submitting their own raw card is always cheaper than buying a slab. It is not, once you count the copies that grade 9 or lower, the fees, and the waiting time.',
+        'Buying a graded 9 of a modern card frequently costs less than the all-in cost of producing one yourself, and you know exactly what you are getting.',
         'The exception is the card you already own and have inspected carefully. If your copy is genuinely centred, clean and sharp, submitting converts your inspection skill into value. That is a skill worth building slowly, starting with cards where a 9 outcome would not hurt.',
       ],
     },
@@ -68,7 +69,8 @@ const guide: GuideContent = {
       id: 'common-mistakes',
       title: 'Common mistakes',
       paragraphs: [
-        'The most expensive mistake is grading on hope: submitting every new pull without checking centering or sold prices, then discovering the 9 sells for less than the fees. The second is the opposite, keeping a genuinely valuable, grade-worthy card raw in a flimsy sleeve, where one drop or a humid summer can reduce its value. Raw does not mean unprotected; we recommend a proper sleeve, toploader or magnetic case, stored away from heat and humidity.',
+        'The most expensive mistake is grading on hope: submitting every new pull without checking centering or sold prices, then discovering the 9 sells for less than the fees. The second is the opposite, keeping a genuinely valuable, grade-worthy card raw in a flimsy sleeve, where one drop or a humid summer can reduce its value.',
+        'Raw does not mean unprotected. Use a proper sleeve, toploader or magnetic case, stored away from heat and humidity.',
         'A third mistake is treating the label as the collection. A slab certifies condition; it does not make a card you do not like worth owning. Decide whether you want the card first, then decide raw or graded. Whichever you choose, protect the result: a [magnetic graded slab protector](/products/psa-protectors/) for slabs, and quality sleeves for raw cards.',
       ],
     },
@@ -92,8 +94,8 @@ const guide: GuideContent = {
     },
   ],
   cta: {
-    title: 'Submitting from Hong Kong?',
-    body: 'Appaw Store runs PSA grading submission with face-to-face intake at POKU in Causeway Bay, including a preliminary check of centering, corners and surface before your cards are batched. POKU handles the venue and collects payment; Appaw handles the submission and follow-up.',
+    title: 'Still deciding between raw and graded?',
+    body: 'Bring the card to POKU in Causeway Bay and we will look at centering, corners and surface with you before any fee is paid. If the likely grade does not support submitting, keeping it raw remains a perfectly sound outcome.',
     primary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
     secondary: { label: 'Which cards are worth grading', href: '/guides/which-cards-worth-psa-grading/' },
   },

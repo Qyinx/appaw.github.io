@@ -51,7 +51,7 @@ export const PRODUCT_NAME = {
     seoH1: '35PT 鑑定卡保護殼｜香港 PSA卡殼',
     metaTitle: '香港 PSA卡殼｜35PT 鑑定卡保護殼 | Appaw Store',
     metaDescription:
-      '香港 PSA卡殼／鑑定卡保護殼，夾標準 35PT PSA 與 CGC 鑑定卡。防UV玻璃、N52 磁吸。單色 HK$60，漸層 HK$80。銅鑼灣 POKU（合作場地）取貨。',
+      '香港 PSA卡殼／鑑定卡保護殼，夾標準 35PT PSA 與 CGC 鑑定卡。防UV玻璃、N52 磁吸。單色 HK$60，漸變色 HK$80。銅鑼灣 POKU（合作場地）取貨。',
   },
   shop: {
     en: 'POKU, 1/F, 522 Jaffe Road, Causeway Bay, Hong Kong',
@@ -98,12 +98,12 @@ export const HOME_SEO = {
   en: {
     title: 'Graded Card Protectors, Hong Kong – Appaw Store',
     description:
-      'Premium UV glass graded card protectors for 35PT PSA & CGC slabs, plus face-to-face PSA grading submission in Hong Kong. Tempered UV-blocking glass, N52 magnetic closure.',
+      'UV glass graded card protectors for 35PT PSA and CGC slabs, with face-to-face PSA grading submission in Hong Kong. Tempered UV-blocking glass and an N52 magnetic closure.',
   },
   zh: {
     title: 'Appaw Store 香港｜PSA卡殼・鑑定卡殼・PSA卡保護殼',
     description:
-      '香港設計 PSA卡殼、鑑定卡殼及 PSA卡保護殼，以磁吸防UV鑑定卡保護殼守護 PSA 與 CGC 鑑定卡，採用抗UV強化玻璃與 N52 磁吸閉合。另提供免費卡牌置中工具與 PSA 代送評級；香港藏家可於銅鑼灣 POKU（合作場地）交收。代送評級由 Appaw 負責服務及跟進，POKU 負責場務及收費。',
+      'PSA卡殼、鑑定卡殼及 PSA卡保護殼，適用於標準 35PT PSA 與 CGC 鑑定卡。抗UV強化玻璃，N52 磁吸閉合。另設免費卡牌置中工具與 PSA 代送評級，可於銅鑼灣 POKU（合作場地）當面交卡；服務與跟進由 Appaw 負責。',
   },
 } as const;
 
@@ -129,7 +129,7 @@ export const CENTERING_SEO = {
     title: '免費卡牌置中工具 & PSA 10 分析器 | Appaw Store',
     h1: '免費卡牌置中工具 & PSA 10 分析器',
     description:
-      '免費卡牌置中工具，適用 PTCG、運動卡及 TCG。量度裸卡或鑑定卡照片，對照 PSA 10 邊距（正面 55/45）。瀏覽器即用，無需上傳。',
+      '免費卡牌置中工具，適用 PTCG、運動卡及 TCG。量度裸卡或鑑定卡照片，對照 PSA 10 邊距（正面 55/45）。瀏覽器即用，毋須上載。',
     webAppName: '卡牌置中工具 & PSA 10 分析器',
     featureList: [
       'PSA 10 置中計算器',
@@ -147,12 +147,12 @@ export const PSA_GRADING_SEO = {
   en: {
     title: 'PSA Grading in Hong Kong | HKTCG | Appaw Store',
     description:
-      'The price table on this page lists each PSA grading level in Hong Kong, with a time estimate. Hand cards in at POKU in Causeway Bay, and Appaw Store follows the submission from there. POKU handles the venue and payment. PSA decides the grade.',
+      'The price table on this page lists each PSA grading level in Hong Kong, with a time estimate. Hand cards in at POKU in Causeway Bay, and Appaw Store follows the submission from there. PSA decides the grade.',
     h1Keyword: 'PSA Grading in Hong Kong',
     webAppName: 'PSA Grading Submission Tracker',
     trackTitle: 'Track PSA Grading Submission | Appaw Store',
     trackDescription:
-      'Look up your batch with the registered phone number and reference number. Appaw follows up; POKU handles venue and payment.',
+      'Look up your batch with the registered phone number and reference number. Appaw follows up on each batch.',
     featureList: [
       'Status lookup by registered phone number and reference number',
       'Timeline from POKU intake through PSA grading',
@@ -165,7 +165,7 @@ export const PSA_GRADING_SEO = {
   zh: {
     title: '香港PSA鑑定｜HKTCG | Appaw Store',
     description:
-      '本頁價目列出各檔收費與預計時間。可到銅鑼灣 POKU 當面交卡，其後進度由 Appaw Store 跟進。POKU 負責場務及收費，最終分數由 PSA 決定。',
+      '本頁價目列出各檔收費與預計時間。可到銅鑼灣 POKU 當面交卡，其後進度由 Appaw Store 跟進，最終分數由 PSA 決定。',
     h1Keyword: '香港PSA鑑定',
     webAppName: 'PSA 代送評級進度查詢',
     trackTitle: '查詢 PSA 代送評級進度｜線上追蹤 | Appaw Store',
@@ -187,7 +187,7 @@ export const PSA_GRADING_ADVISOR_SEO = {
   en: {
     title: 'Why Appaw Is a PSA Grading Advisor | Appaw Store',
     description:
-      'High-value PSA grading submission advice at POKU: condition-first screening mindset, honest pause recommendations, tier guidance, and transparent tracking.',
+      'PSA grading submission advice at POKU, starting with the card itself: when to pause, which service level fits, and tracking that stays open to check.',
     h1Keyword: 'High-value grading advisor, not a logistics handoff',
     breadcrumb: 'Grading advisor',
     lastUpdated: '2026-08-05',
@@ -195,7 +195,7 @@ export const PSA_GRADING_ADVISOR_SEO = {
   zh: {
     title: '高價值鑑定顧問定位｜PSA 代送評級 | Appaw Store',
     description:
-      '說明 Appaw 如何以卡況為先協助判斷是否值得送評：暫緩建議、服務等級討論，以及透明進度追蹤。',
+      '送評之前，先評估卡況是否值得提交。本頁說明 Appaw 如何判斷一張卡是否值得送評、何時建議暫緩、如何選擇服務等級，以及如何查閱進度。',
     h1Keyword: '高價值鑑定顧問，而非單純的物流中介',
     breadcrumb: '鑑定顧問',
     lastUpdated: '2026-08-05',
