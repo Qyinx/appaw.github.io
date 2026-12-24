@@ -5,7 +5,7 @@ const guide: GuideContent = {
   title: '送給鑑定卡收藏家的聖誕禮物：應節卡與實用選擇',
   badge: '禮物指南',
   lead:
-    '送給鑑定卡收藏家的合適聖誕禮物，很少是市面上最貴的鑑定卡。它應該配合對方已經收藏的系列、保護已有的收藏，或讓對方好好欣賞一張心愛的卡。以下按收禮者類型及預算列出選擇，介紹值得認識的應節卡，並說明哪些禮物通常令人失望。',
+    '送給鑑定卡收藏家的合適聖誕禮物，很少是市面上最貴的鑑定卡。它應該配合對方已經收藏的系列、保護已有的收藏，或讓對方好好欣賞一張心愛的卡。以下依收禮者類型及預算列出選擇，介紹值得認識的應節卡，並說明哪些禮物通常令人失望。',
   metaDescription:
     '送給鑑定卡收藏家的聖誕禮物建議：應節寶可夢卡、UV 鑑定卡保護殼、展示、儲存、預早送評、鑑定完成後送出，以及甚麼不應買。',
   published: '2026-12-17',
@@ -44,7 +44,7 @@ const guide: GuideContent = {
       paragraphs: [
         '冬天或聖誕主題卡，是少數即使您不知道他們確切心願清單也同樣合適的卡牌禮物，因為圖案本身帶出節日氣氛。最知名的例子是寶可夢 Holiday Calendar 的雪花印章 Holiday Calendar Pikachu，編號 SWSH153。日本冬天與聖誕主題卡同樣值得留意：應節圖案、拆禮物時有清楚的故事，而且看來是專為十二月挑選，而非從通用暢銷清單隨手拿來。',
         '盡可能讓角色配合他們的收藏——一張他們已經收藏的寶可夢應節卡，勝過一張他們不收藏的更知名卡牌。',
-        '其他值得認識的應節例子包括 151 Holiday Calendar 雪花印 Pikachu、雪花印 Pikachu ex、日版 Mega Symphonia 的冬天造型 Delibird 全圖罕有卡，以及札幌雪祭推廣的 Sapporo\'s Pikachu。它們的價格相差甚遠，正因如此這個主題成立：可按預算選卡，而非勉強預算去遷就一張名卡。',
+        '其他值得認識的應節例子包括 151 Holiday Calendar 雪花印 Pikachu、雪花印 Pikachu ex、日版 Mega Symphonia 的冬天造型 Delibird 全圖罕有卡，以及札幌雪祭推廣的 Sapporo\'s Pikachu。它們的價格相差甚遠，正因如此這個主題成立：可在預算之內選卡，而非勉強預算去遷就一張名卡。',
         '以下卡圖只供辨認；來源：PriceCharting 的 [Pikachu SWSH153](https://www.pricecharting.com/game/pokemon-promo/pikachu-snowflake-stamp-swsh153)、[Pikachu Holiday Calendar 25](https://www.pricecharting.com/game/pokemon-scarlet-&-violet-151/pikachu-holiday-calendar-25)、[Pikachu ex 雪花印](https://www.pricecharting.com/game/pokemon-paldea-evolved/pikachu-ex-snowflake-stamp-63)、[Delibird 74](https://www.pricecharting.com/game/pokemon-japanese-mega-symphonia/delibird-74) 與 [Sapporo\'s Pikachu](https://www.pricecharting.com/game/pokemon-japanese-promo/sapporo%27s-pikachu-5sm-p)。',
         '關於價格，值得留意一點。SWSH153 的 PSA 10 標示價格所依據的成交宗數甚少，因此單一高價數字不代表該卡可靠地以該金額成交，更不代表您需要在聖誕前匆忙以該價購入。',
         '建議查閱近期成交紀錄，並留意任何引述價格背後實際有多少宗成交；如最高評級價格偏高，不妨選擇較低評級、狀況良好的裸卡，或另一張應節卡。任何因十二月而價格似乎跳升的應節卡都適用同一謹慎原則：季節需求真實存在，但不是多付錢的理由。',
@@ -97,7 +97,7 @@ const guide: GuideContent = {
   ],
   cta: {
     title: '預早送評，鑑定完成後送出',
-    body: '送評的處理時間以月計，如欲於聖誕送出鑑定卡，宜提早數月安排。準備好之後，歡迎到銅鑼灣 POKU 當面交卡，Appaw Store 會先作初步卡況檢視，再安排加入批次；待鑑定完成、卡片返回後，便可親手送出。',
+    body: '送評的處理時間以月計，如欲於聖誕送出鑑定卡，宜提早數月安排。準備好之後，歡迎到銅鑼灣 POKU 當面交卡，我們會先作初步卡況檢視，再安排加入批次；待鑑定完成、卡片返回後，便可親手送出。',
     primary: { label: 'PSA 代送評級', href: '/zh/business/psa-grading/' },
     secondary: { label: '哪些卡值得送評', href: '/zh/guides/which-cards-worth-psa-grading/' },
   },

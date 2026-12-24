@@ -100,7 +100,7 @@ const guide: GuideContent = {
   ],
   cta: {
     title: '抽到值得送評的卡？',
-    body: '繳付評級費用前，應檢視卡況，並查閱近期成交價。若數字支持送評，歡迎到銅鑼灣 POKU 當面交卡，Appaw Store 會先初步檢視置中、邊角與表面狀況，再安排加入批次。',
+    body: '繳付評級費用前，應檢視卡況，並查閱近期成交價。若數字支持送評，歡迎到銅鑼灣 POKU 當面交卡，我們會先初步檢視置中、邊角與表面狀況，再安排加入批次。',
     primary: { label: 'PSA 代送評級', href: '/zh/business/psa-grading/' },
     secondary: { label: '香港 TCG 送評指南', href: '/zh/guides/hong-kong-tcg-grading-guide/' },
   },

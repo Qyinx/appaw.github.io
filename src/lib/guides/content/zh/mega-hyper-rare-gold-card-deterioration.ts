@@ -79,7 +79,7 @@ const guide: GuideContent = {
         '如已持有英文版 PSA 鑑定卡，標籤上的等級維持不變。不過，送交 Grade Review 或 Reholder 前，宜慎重考慮：兩項服務均涉及 PSA 重新檢視卡牌，並按當時狀況評估；如果金面自評級後已有變化，結果未必理想。[PSA Review 與取出重送比較](/zh/guides/psa-review-vs-crack/)和[PSA Reholder 指南](/zh/guides/psa-reholder-guide/)載有有關服務的一般運作說明。',
         '就此九張卡而言，如封裝完好，維持原狀通常是較穩妥的選擇。',
         '另須留意：PSA Guarantee 不涵蓋製造缺陷，所以已評級的卡日後出現斑塊，不屬 Guarantee 的賠償範圍。了解此點，可避免因以為高等級等於就所有日後變化獲得保障，而付出過高溢價。',
-        '按卡現時的金面狀況決定是否購入，今次停收便屬已知事實，而非日後才發現的問題。',
+        '視乎卡現時的金面狀況，決定是否購入，今次停收便屬已知事實，而非日後才發現的問題。',
       ],
     },
   ],
@@ -103,7 +103,7 @@ const guide: GuideContent = {
   ],
   cta: {
     title: '不肯定有關卡是否九張之一？',
-    body: '計劃送評前，應按上表核對系列編號：PSA 現時不接受這九張英文版卡，即使送出亦不會獲評級。日版及其他卡牌不受影響；如欲送評，歡迎到銅鑼灣 POKU，Appaw Store 會先與您檢視卡況，再安排加入批次。',
+    body: '計劃送評前，應對照上表核對系列編號：PSA 現時不接受這九張英文版卡，即使送出亦不會獲評級。日版及其他卡牌不受影響；如欲送評，歡迎到銅鑼灣 POKU，我們會先與您檢視卡況，再安排加入批次。',
     primary: { label: 'PSA 代送評級', href: '/zh/business/psa-grading/' },
     secondary: { label: '香港 TCG 鑑定指南', href: '/zh/guides/hong-kong-tcg-grading-guide/' },
   },

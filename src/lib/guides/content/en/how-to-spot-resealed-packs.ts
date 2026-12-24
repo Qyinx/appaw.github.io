@@ -99,7 +99,7 @@ const guide: GuideContent = {
   ],
   cta: {
     title: 'Pulled a card worth grading?',
-    body: 'Check its condition and recent sold prices before paying any grading fee. If the numbers support submitting, Appaw Store offers face-to-face intake at POKU in Causeway Bay, with a preliminary check of centering, corners and surface before the card joins a batch.',
+    body: 'Check its condition and recent sold prices before paying any grading fee. If the numbers support submitting, we offer face-to-face intake at POKU in Causeway Bay, with a preliminary check of centering, corners and surface before the card joins a batch.',
     primary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
     secondary: { label: 'Hong Kong TCG grading guide', href: '/guides/hong-kong-tcg-grading-guide/' },
   },

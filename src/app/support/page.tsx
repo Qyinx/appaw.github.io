@@ -12,7 +12,7 @@ const APP_NAME = 'Card Centering Tools';
 const FAQS = [
   {
     q: 'What does Card Centering Tools do?',
-    a: 'Card Centering Tools measures card centering on an iPhone or Android phone, and can look up PSA submissions made through Appaw Store. Centering photos stay on the device.',
+    a: 'Card Centering Tools measures card centering on an iPhone or Android phone, and can look up PSA submissions made through us. Centering photos stay on the device.',
   },
   {
     q: 'How do I contact support?',
@@ -137,7 +137,7 @@ export default function SupportPage() {
                 <LocalLink href="/terms" className="text-accent-link hover:underline">
                   Terms of Service
                 </LocalLink>
-                {' — '}Appaw Store services, including PSA grading submission
+                {' — '}our services, including PSA grading submission
               </li>
               <li>
                 <LocalLink href="/tools/card-centering" className="text-accent-link hover:underline">

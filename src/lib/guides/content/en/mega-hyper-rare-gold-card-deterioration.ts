@@ -103,7 +103,7 @@ const guide: GuideContent = {
   ],
   cta: {
     title: 'Unsure whether your card is one of the nine?',
-    body: 'Check the set number against the list above before planning a submission: PSA is not accepting the nine English cards, so sending one in will not produce a grade. Japanese versions and other cards are unaffected, and Appaw Store can check those with you at POKU in Causeway Bay before a batch is formed.',
+    body: 'Check the set number against the list above before planning a submission: PSA is not accepting the nine English cards, so sending one in will not produce a grade. Japanese versions and other cards are unaffected, and we can check those with you at POKU in Causeway Bay before a batch is formed.',
     primary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
     secondary: { label: 'Hong Kong TCG grading guide', href: '/guides/hong-kong-tcg-grading-guide/' },
   },

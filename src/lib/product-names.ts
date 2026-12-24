@@ -103,7 +103,7 @@ export const HOME_SEO = {
   zh: {
     title: 'Appaw Store 香港｜PSA卡殼・鑑定卡殼・PSA卡保護殼',
     description:
-      'PSA卡殼、鑑定卡殼及 PSA卡保護殼，適用於標準 35PT PSA 與 CGC 鑑定卡。抗UV強化玻璃，N52 磁吸閉合。另設免費卡牌置中工具與 PSA 代送評級，可於銅鑼灣 POKU（合作場地）當面交卡；服務與跟進由 Appaw 負責，場地及收費由 POKU 負責。',
+      'PSA卡殼、鑑定卡殼及 PSA卡保護殼，適用於標準 35PT PSA 與 CGC 鑑定卡。抗UV強化玻璃，N52 磁吸閉合。另設免費卡牌置中工具與 PSA 代送評級，可於銅鑼灣 POKU（合作場地）當面交卡；服務與跟進由 Appaw 負責。',
   },
 } as const;
 
@@ -147,12 +147,12 @@ export const PSA_GRADING_SEO = {
   en: {
     title: 'PSA Grading in Hong Kong | HKTCG | Appaw Store',
     description:
-      'The price table on this page lists each PSA grading level in Hong Kong, with a time estimate. Hand cards in at POKU in Causeway Bay, and Appaw Store follows the submission from there. POKU handles the venue and payment. PSA decides the grade.',
+      'The price table on this page lists each PSA grading level in Hong Kong, with a time estimate. Hand cards in at POKU in Causeway Bay, and Appaw Store follows the submission from there. PSA decides the grade.',
     h1Keyword: 'PSA Grading in Hong Kong',
     webAppName: 'PSA Grading Submission Tracker',
     trackTitle: 'Track PSA Grading Submission | Appaw Store',
     trackDescription:
-      'Look up your batch with the registered phone number and reference number. Appaw follows up; POKU handles venue and payment.',
+      'Look up your batch with the registered phone number and reference number. Appaw follows up on each batch.',
     featureList: [
       'Status lookup by registered phone number and reference number',
       'Timeline from POKU intake through PSA grading',
@@ -165,7 +165,7 @@ export const PSA_GRADING_SEO = {
   zh: {
     title: '香港PSA鑑定｜HKTCG | Appaw Store',
     description:
-      '本頁價目列出各檔收費與預計時間。可到銅鑼灣 POKU 當面交卡，其後進度由 Appaw Store 跟進。POKU 負責場地及收費，最終分數由 PSA 決定。',
+      '本頁價目列出各檔收費與預計時間。可到銅鑼灣 POKU 當面交卡，其後進度由 Appaw Store 跟進，最終分數由 PSA 決定。',
     h1Keyword: '香港PSA鑑定',
     webAppName: 'PSA 代送評級進度查詢',
     trackTitle: '查詢 PSA 代送評級進度｜線上追蹤 | Appaw Store',

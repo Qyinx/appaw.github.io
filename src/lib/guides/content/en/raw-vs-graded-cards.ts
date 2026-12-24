@@ -95,7 +95,7 @@ const guide: GuideContent = {
   ],
   cta: {
     title: 'Still deciding between raw and graded?',
-    body: 'Bring the card to POKU in Causeway Bay and Appaw Store will look at centering, corners and surface with you before any fee is paid. If the likely grade does not support submitting, keeping it raw remains a perfectly sound outcome.',
+    body: 'Bring the card to POKU in Causeway Bay and we will look at centering, corners and surface with you before any fee is paid. If the likely grade does not support submitting, keeping it raw remains a perfectly sound outcome.',
     primary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
     secondary: { label: 'Which cards are worth grading', href: '/guides/which-cards-worth-psa-grading/' },
   },

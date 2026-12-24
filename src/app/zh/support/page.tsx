@@ -12,7 +12,7 @@ const APP_NAME = '卡牌置中（Card Centering Tools）';
 const FAQS = [
   {
     q: '卡牌置中 App 有甚麼功能？',
-    a: '卡牌置中可在 iPhone 或 Android 手機上量度卡牌置中，亦可查詢經 Appaw Store 辦理的 PSA 代送評級進度。置中相片只存於裝置內，不會上載。',
+    a: '卡牌置中可在 iPhone 或 Android 手機上量度卡牌置中，亦可查詢經我們辦理的 PSA 代送評級進度。置中相片只存於裝置內，不會上載。',
   },
   {
     q: '如何聯絡支援？',
@@ -134,7 +134,7 @@ export default function ZhSupportPage() {
                 <LocalLink href="/terms" className="text-accent-link hover:underline">
                   服務條款
                 </LocalLink>
-                {' — '}Appaw Store 服務，包括 PSA 代送評級
+                {' — '}我們的服務，包括 PSA 代送評級
               </li>
               <li>
                 <LocalLink href="/tools/card-centering" className="text-accent-link hover:underline">
@@ -146,7 +146,7 @@ export default function ZhSupportPage() {
                 <LocalLink href="/business/psa-grading/track" className="text-accent-link hover:underline">
                   PSA 代送評級進度查詢
                 </LocalLink>
-                {' — '}於網頁查詢 Appaw Store 代送批次
+                {' — '}於網頁查詢代送批次進度
               </li>
             </ul>
           </div>

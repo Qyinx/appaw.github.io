@@ -112,15 +112,15 @@ export default function PrivacyPage() {
             <h3 className="text-base font-semibold text-text-primary mb-2">Card Centering Tools mobile app</h3>
             <p className="text-text-secondary text-sm leading-relaxed mb-4">
               The <strong>Card Centering Tools</strong> app (卡牌置中), provided by Appaw Store Limited, measures
-              card centering on the device, and can track PSA submissions made through Appaw Store.
+              card centering on the device, and can track PSA submissions made through us.
             </p>
             <ul className="list-disc list-inside space-y-1 text-text-secondary text-sm mb-4">
               <li>
                 Photos you take or choose for centering stay on the device and are not uploaded to our servers.
               </li>
               <li>
-                If you use Track, the phone number you enter is sent to Appaw&apos;s grading API only to find your
-                submissions held with Appaw Store. It is not used for advertising.
+                If you use Track, the phone number you enter is sent to our grading API only to find your
+                submissions held with us. It is not used for advertising.
               </li>
               <li>
                 After a successful lookup, graded-scan images may be shown and cached on the device. On-device data
@@ -178,7 +178,7 @@ export default function PrivacyPage() {
             </ul>
             <p className="text-text-secondary text-sm leading-relaxed mb-4">
               Contact information is used only to answer enquiries and to complete orders and submissions.
-              Phone numbers and graded-scan images used in Card Centering Tools are used only for Appaw Store
+              Phone numbers and graded-scan images used in Card Centering Tools are used only for our
               submission tracking and display.
             </p>
             <p className="text-text-secondary text-sm leading-relaxed">

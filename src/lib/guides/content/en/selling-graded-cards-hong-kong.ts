@@ -32,7 +32,7 @@ const guide: GuideContent = {
       paragraphs: [
         'Local card shops are the speed option. You walk in with the slab and walk out with cash or bank transfer, but a shop must resell at a profit, so expect a wholesale offer below recent sold prices — how far below depends on how fast the shop thinks it can move the card. It is a fair trade when certainty and immediacy matter more than the last slice of price.',
         'Selling directly to other collectors, through local listings and community channels, keeps more of the price but costs your time: photographing, answering questions, arranging meet-ups, and filtering out time-wasters and scammers.',
-        'Card shows and consignment arrangements offered by some shops sit in between: someone else’s foot traffic, for a fee or a margin. For clarity, Appaw Store does not buy cards or take them on consignment; the channels in this guide are options elsewhere in the market.',
+        'Card shows and consignment arrangements offered by some shops sit in between: someone else’s foot traffic, for a fee or a margin. For clarity, we do not buy cards or take them on consignment; the channels in this guide are options elsewhere in the market.',
         'Overseas marketplaces and auction houses offer the widest reach for higher-value or niche slabs, in exchange for platform fees, shipping, currency conversion and a longer wait for payment. Check current fees and seller terms on each platform before listing, as they change.',
       ],
       table: {
@@ -90,7 +90,7 @@ const guide: GuideContent = {
   ],
   cta: {
     title: 'Grading before a sale?',
-    body: 'Appaw Store does not buy or consign cards. Where grading is part of your selling plan, we offer PSA grading submission with face-to-face intake at POKU in Causeway Bay and a preliminary condition check before cards are batched; the sale itself remains yours to arrange through the channels above.',
+    body: 'We do not buy or consign cards. Where grading is part of your selling plan, we offer PSA grading submission with face-to-face intake at POKU in Causeway Bay and a preliminary condition check before cards are batched; the sale itself remains yours to arrange through the channels above.',
     primary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
     secondary: { label: 'Photographing slabs for listings', href: '/guides/photograph-graded-slabs-for-listings/' },
   },

@@ -95,7 +95,7 @@ const guide: GuideContent = {
   ],
   cta: {
     title: '仍在考慮裸卡或鑑定卡？',
-    body: '歡迎攜卡到銅鑼灣 POKU，Appaw Store 會在收取任何費用之前，與您一同檢視置中、邊角與表面狀況。如預期分數未支持送評，保留裸卡同樣是合理的決定。',
+    body: '歡迎攜卡到銅鑼灣 POKU，我們會在收取任何費用之前，與您一同檢視置中、邊角與表面狀況。如預期分數未支持送評，保留裸卡同樣是合理的決定。',
     primary: { label: 'PSA 代送評級', href: '/zh/business/psa-grading/' },
     secondary: { label: '哪些卡牌值得送評', href: '/zh/guides/which-cards-worth-psa-grading/' },
   },

@@ -460,7 +460,7 @@ export const CUSTOMER_COPY = {
     confirmTitle: '確認您的決定',
     goSubmit: 'GO・送評',
     nogoReturn: 'NO GO・取回',
-    byBand: '按級別',
+    byBand: '依級別',
     bandCol: '級別',
     totalCards: (n: number) => `合共 ${n} 張`,
     confirmEach: '逐項確認後繼續',

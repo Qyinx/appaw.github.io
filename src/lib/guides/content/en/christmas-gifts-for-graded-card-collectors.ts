@@ -97,7 +97,7 @@ const guide: GuideContent = {
   ],
   cta: {
     title: 'Grade it in good time, then give it',
-    body: 'Grading takes months rather than weeks, so to give a graded card at Christmas, allow several months. When you are ready, Appaw Store offers face-to-face intake at POKU in Causeway Bay, with a preliminary check before the card joins a batch; once grading is complete and the card is back, it is ready to give in person.',
+    body: 'Grading takes months rather than weeks, so to give a graded card at Christmas, allow several months. When you are ready, we offer face-to-face intake at POKU in Causeway Bay, with a preliminary check before the card joins a batch; once grading is complete and the card is back, it is ready to give in person.',
     primary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
     secondary: { label: 'Which cards are worth PSA grading', href: '/guides/which-cards-worth-psa-grading/' },
   },

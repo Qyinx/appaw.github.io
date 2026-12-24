@@ -91,7 +91,7 @@ const guide: GuideContent = {
   ],
   cta: {
     title: 'Decided on PSA?',
-    body: 'Bring the card to POKU in Causeway Bay during published hours; no appointment is needed. Appaw Store will check centering, corners and surface with you before it joins a PSA batch, so the decision rests on the card in hand, not on hope.',
+    body: 'Bring the card to POKU in Causeway Bay during published hours; no appointment is needed. We will check centering, corners and surface with you before it joins a PSA batch, so the decision rests on the card in hand, not on hope.',
     primary: { label: 'PSA grading submission', href: '/business/psa-grading/' },
     secondary: { label: 'Which cards are worth grading', href: '/guides/which-cards-worth-psa-grading/' },
   },

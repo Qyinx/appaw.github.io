@@ -25,7 +25,7 @@ export function storeJsonLd() {
     name: 'Appaw Store',
     legalName: 'Appaw Store Limited',
     alternateName: ['Appaw', 'APPAW Store'],
-    description: 'Hong Kong brand for 35PT PSA/CGC slab protectors and PSA grading submission. Face-to-face work at partner venue POKU: venue and payment by POKU; service and follow-up by Appaw.',
+    description: 'Hong Kong brand for 35PT PSA/CGC slab protectors and PSA grading submission. Face-to-face drop-off at partner venue POKU in Causeway Bay, with service and follow-up by Appaw.',
     slogan: 'Protect What Matters. Display What You Love.',
     foundingDate: '2024',
     url: SITE_ORIGIN,

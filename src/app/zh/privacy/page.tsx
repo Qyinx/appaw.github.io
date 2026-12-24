@@ -80,12 +80,12 @@ export default function ZhPrivacyPage() {
           <h3 className="text-base font-semibold text-text-primary mb-2">卡牌置中（Card Centering Tools）手機應用程式</h3>
           <p className="text-text-secondary text-sm leading-relaxed mb-4">
             <strong>卡牌置中（Card Centering Tools）</strong>由 Appaw Store Limited 提供，可於本機量度卡牌置中，
-            亦可查詢經 Appaw Store 辦理的 PSA 代送評級進度。
+            亦可查詢經我們辦理的 PSA 代送評級進度。
           </p>
           <ul className="list-disc list-inside space-y-1 text-text-secondary text-sm mb-4">
             <li>用於量度的相機／相簿照片只留在本機，不會上載至我們的伺服器。</li>
             <li>
-              若使用「追蹤」功能，輸入的電話號碼只會傳送至 Appaw 評級 API，以查找您於 Appaw Store 的送評批次，
+              若使用「追蹤」功能，輸入的電話號碼只會傳送至 Appaw 評級 API，以查找您的送評批次，
               不會用於廣告。
             </li>
             <li>
@@ -151,7 +151,7 @@ export default function ZhPrivacyPage() {
             <li>檢視工作階段重播與熱圖，找出可用性問題</li>
           </ul>
           <p className="text-text-secondary text-sm leading-relaxed mb-4">
-            聯絡資料只用於回覆查詢，以及完成訂單與送評。卡牌置中 App 中的電話號碼與評級掃描圖，只供查詢及顯示 Appaw Store 的送評進度。
+            聯絡資料只用於回覆查詢，以及完成訂單與送評。卡牌置中 App 中的電話號碼與評級掃描圖，只供查詢及顯示您的送評進度。
           </p>
           <p className="text-text-secondary text-sm leading-relaxed">
             在手機 App 內，Google AdMob 顯示非個人化橫幅廣告。這些廣告不會用以跨其他公司的 App 或網站追蹤使用者。我們不會出售或出租您的個人資料。
@@ -187,7 +187,7 @@ export default function ZhPrivacyPage() {
           <h2 className="text-2xl font-bold font-display text-text-primary mb-4">資料保留及您的權利</h2>
           <p className="text-text-secondary text-sm leading-relaxed mb-4">
             Google Analytics 4 資料保留 14 個月，期後由 Google 自動刪除。Microsoft Clarity 工作階段錄影及相關分析資料
-            按 Microsoft 的保留政策保存（工作階段重播一般最多 30 日）。經 WhatsApp 或電郵分享的聯絡資料，
+            依照 Microsoft 的保留政策保存（工作階段重播一般最多 30 日）。經 WhatsApp 或電郵分享的聯絡資料，
             以及進度查詢／預約所需資料，只於處理查詢或完成訂單及送評所需期間保留。合作店預評紀錄於收卡後保存六十日；如仍有卡未取回，則保留至取回為止。
           </p>
           <p className="text-text-secondary text-sm leading-relaxed mb-2">您有權：</p>

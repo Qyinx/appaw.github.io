@@ -565,7 +565,7 @@ export const zhPsaGradingAdvisorMetadata = zhRouteMetadata(
 export const zhCollectionMetadata = zhRouteMetadata(collectionMetadataBase, '/collection/', {
   title: { absolute: '我的收藏 — 鑑定卡管理工具 | Appaw Store' },
   description:
-    '整理鑑定卡收藏，記錄買入價、PSA、BGS 及 CGC 評級、證書編號與掛牌價，並按組合分類。收藏內容只供帳戶本人查閱。',
+    '整理鑑定卡收藏，記錄買入價、PSA、BGS 及 CGC 評級、證書編號與掛牌價，並分組分類。收藏內容只供帳戶本人查閱。',
 });
 
 export const zhCollectionAuthMetadata = zhRouteMetadata(collectionAuthMetadataBase, '/collection/auth/', {
