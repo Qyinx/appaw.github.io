@@ -403,7 +403,7 @@ export const zhBusinessMetadata = zhRouteMetadata(businessMetadataBase, '/busine
 const cardTradingMetadataBase: Metadata = {
   title: 'Card Trading Discontinued | Appaw Store',
   description:
-    'Card trading and consignment have ended at Appaw Store. Graded slab protectors and PSA grading submission remain available.'
+    'Card trading and consignment have ended at Appaw Store. Graded slab protectors and PSA grading submission remain available.',
   robots: { index: false, follow: false },
 };
 
