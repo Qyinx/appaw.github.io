@@ -93,6 +93,10 @@ const TOPICS = {
     '35PT vs thicker cases — measuring card thickness in points, patch and thick-stock cards, too-tight vs too-loose holders, and choosing toploader or magnetic case thickness',
   'protecting-autograph-and-patch-cards':
     'Protecting autograph and patch cards — signature fading from light and contact, on-card vs sticker autographs, patch window edges, sleeve materials, display and storage',
+  'vintage-cards-grading-checks':
+    'Vintage cards: extra checks before grading — what counts as vintage, period printing and cutting, surface, corners, back and centering, authenticity and repair signs, grading versus keeping raw',
+  'modern-chase-cards-grading-timing':
+    'Modern chase cards: grading timing strategy — release attention, supply and population growth, grading now versus waiting, condition pre-checks, cost and time, keeping versus selling',
 };
 
 const registry = readFileSync(registryPath, 'utf8');

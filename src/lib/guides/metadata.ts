@@ -417,6 +417,22 @@ const GUIDE_KEYWORDS: Partial<Record<GuideSlug, string[]>> = {
     'patch 卡存放',
     '簽名卡卡套展示',
   ],
+  'vintage-cards-grading-checks': [
+    'vintage cards checks before grading',
+    'vintage card recolouring trimming signs',
+    'should I grade vintage pokemon cards',
+    '舊卡送評前檢查',
+    'vintage 卡補色裁邊',
+    '舊卡值得送評嗎',
+  ],
+  'modern-chase-cards-grading-timing': [
+    'modern chase cards grading timing',
+    'grade new pokemon card now or wait',
+    'psa population low new card',
+    '現代熱門卡送評時機',
+    '新卡即刻送評定等',
+    'PSA population 增長',
+  ],
 };
 
 function guideOgImage(guide: GuideContent): string {

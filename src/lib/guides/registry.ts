@@ -40,6 +40,8 @@ import surfaceScratchesEn from './content/en/surface-scratches-on-slabs';
 import magneticVsScrewDownEn from './content/en/magnetic-vs-screw-down-cases';
 import cardThickness35ptEn from './content/en/card-thickness-35pt-vs-thicker-cases';
 import protectingAutographPatchEn from './content/en/protecting-autograph-and-patch-cards';
+import vintageCardsGradingEn from './content/en/vintage-cards-grading-checks';
+import modernChaseTimingEn from './content/en/modern-chase-cards-grading-timing';
 import choose35ptZh from './content/zh/choose-35pt-slab-protector';
 import uvProtectionZh from './content/zh/uv-protection-graded-cards';
 import psa10CenteringZh from './content/zh/psa-10-centering-requirements';
@@ -82,6 +84,8 @@ import surfaceScratchesZh from './content/zh/surface-scratches-on-slabs';
 import magneticVsScrewDownZh from './content/zh/magnetic-vs-screw-down-cases';
 import cardThickness35ptZh from './content/zh/card-thickness-35pt-vs-thicker-cases';
 import protectingAutographPatchZh from './content/zh/protecting-autograph-and-patch-cards';
+import vintageCardsGradingZh from './content/zh/vintage-cards-grading-checks';
+import modernChaseTimingZh from './content/zh/modern-chase-cards-grading-timing';
 
 export const GUIDE_SLUGS = [
   'choose-35pt-slab-protector',
@@ -125,6 +129,8 @@ export const GUIDE_SLUGS = [
   'magnetic-vs-screw-down-cases',
   'card-thickness-35pt-vs-thicker-cases',
   'protecting-autograph-and-patch-cards',
+  'vintage-cards-grading-checks',
+  'modern-chase-cards-grading-timing',
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
@@ -175,6 +181,8 @@ export const GUIDE_REGISTRY: GuideRegistryEntry[] = [
   { slug: 'magnetic-vs-screw-down-cases', published: '2026-12-23', updated: '2026-12-23' },
   { slug: 'card-thickness-35pt-vs-thicker-cases', published: '2026-12-24', updated: '2026-12-24' },
   { slug: 'protecting-autograph-and-patch-cards', published: '2026-12-24', updated: '2026-12-24' },
+  { slug: 'vintage-cards-grading-checks', published: '2026-12-25', updated: '2026-12-25' },
+  { slug: 'modern-chase-cards-grading-timing', published: '2026-12-25', updated: '2026-12-25' },
 ];
 
 const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
@@ -220,6 +228,8 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'magnetic-vs-screw-down-cases': magneticVsScrewDownEn,
     'card-thickness-35pt-vs-thicker-cases': cardThickness35ptEn,
     'protecting-autograph-and-patch-cards': protectingAutographPatchEn,
+    'vintage-cards-grading-checks': vintageCardsGradingEn,
+    'modern-chase-cards-grading-timing': modernChaseTimingEn,
   },
   zh: {
     'choose-35pt-slab-protector': choose35ptZh,
@@ -263,6 +273,8 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'magnetic-vs-screw-down-cases': magneticVsScrewDownZh,
     'card-thickness-35pt-vs-thicker-cases': cardThickness35ptZh,
     'protecting-autograph-and-patch-cards': protectingAutographPatchZh,
+    'vintage-cards-grading-checks': vintageCardsGradingZh,
+    'modern-chase-cards-grading-timing': modernChaseTimingZh,
   },
 };
 
