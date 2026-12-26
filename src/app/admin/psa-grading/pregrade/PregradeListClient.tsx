@@ -57,7 +57,8 @@ function nextStep(row: PregradeRecord) {
 const PHONE_HINT = 'Use an 8-digit HK mobile, or international number with country code, e.g. +86 138 0013 8000.';
 
 /** Queue list shows last 4 digits only; full number stays in the record. */
-function maskPhone(phone: string) {
+function maskPhone(phone: string | undefined) {
+  if (!phone) return '';
   const digits = phone.replace(/\D/g, '');
   if (digits.length <= 4) return phone;
   return `•••• ${digits.slice(-4)}`;
