@@ -60,16 +60,6 @@ export default function PsaGradingBookSection({ copy, dropOffAddress, hoursNote 
                   <p className="text-xs text-text-muted">{hoursNote}</p>
                 </div>
 
-                <a
-                  href={PSA_DROP_OFF_MAPS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm text-accent-secondary hover:underline min-h-[44px]"
-                >
-                  <span>{copy.directionsLink}</span>
-                  <OpenNewWindow className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
-
                 <ul className="space-y-1.5 text-sm text-text-secondary leading-relaxed list-disc list-inside">
                   {copy.bookingNotes.map((note) => (
                     <li key={note}>{note}</li>
@@ -84,6 +74,7 @@ export default function PsaGradingBookSection({ copy, dropOffAddress, hoursNote 
                 >
                   <MapPin className="w-4 h-4" aria-hidden="true" />
                   <span>{copy.ctaBook}</span>
+                  <OpenNewWindow className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
 
                 <p className="text-xs text-text-muted">

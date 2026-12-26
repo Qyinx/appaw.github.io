@@ -209,7 +209,7 @@ export default function PsaPricingTable({ copy }: Props) {
   const historyRows = getPsaPricingRows('through-2026-10-03');
 
   return (
-    <div className="space-y-3">
+    <div className="psa-pricing space-y-3">
       <div
         className="panel overflow-x-auto"
         role="region"

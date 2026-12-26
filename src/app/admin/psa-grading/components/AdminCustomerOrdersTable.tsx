@@ -6,9 +6,8 @@ import { parseServicePlanLabel } from '@/lib/grading/admin-types';
 import { formatHkd } from '@/lib/grading/admin-format';
 import BatchReferenceLink from './BatchReferenceLink';
 import CustomerOrderLink from './CustomerOrderLink';
-import OpsChip from './OpsChip';
-import OrderPickedUpButton from './OrderPickedUpButton';
 import ServicePlanBadge from './ServicePlanBadge';
+import ops from './ops.module.css';
 
 type Props = {
   orders: AdminCustomerOrder[];
@@ -37,6 +36,21 @@ function paymentForOrder(
   return paymentMap[orderId] ?? paymentMap[String(orderId)];
 }
 
+function formatRelative(iso: string): string {
+  const ms = Date.parse(iso);
+  if (!Number.isFinite(ms)) return '—';
+  const diff = Date.now() - ms;
+  const abs = Math.abs(diff);
+  const mins = Math.round(abs / 60000);
+  const label =
+    mins < 1 ? 'just now'
+    : mins < 60 ? `${mins}m`
+    : mins < 1440 ? `${Math.round(mins / 60)}h`
+    : mins < 43200 ? `${Math.round(mins / 1440)}d`
+    : `${Math.round(mins / 43200)}mo`;
+  return label === 'just now' ? label : diff >= 0 ? `${label} ago` : `in ${label}`;
+}
+
 function isFullyPaid(summary: AdminPaymentSummary | undefined): boolean {
   if (!summary || summary.totalCount === 0) return false;
   return summary.paidCount >= summary.totalCount;
@@ -50,28 +64,31 @@ function PaymentCell({
   display: 'amounts' | 'unpaid';
 }) {
   if (!summary || summary.totalCount === 0) {
-    return <span className="text-text-muted text-sm">—</span>;
+    return <span className={ops.cellMuted}>—</span>;
   }
   const unpaid = summary.totalCount - summary.paidCount;
   if (display === 'unpaid') {
-    if (unpaid <= 0) {
-      return <span className="text-sm text-accent-success">All paid</span>;
-    }
-    return (
-      <span className="text-sm text-accent-warn tabular-nums">
-        {unpaid} unpaid
-      </span>
-    );
+    // No money amounts for roles without payment-money access.
+    if (unpaid <= 0) return <span className={ops.badgeOk}>All paid</span>;
+    return <span className={ops.badgeWarn}>⚠ {unpaid} unpaid</span>;
   }
+  const outstanding = Math.max(0, summary.totalCostSum - summary.receivedCostSum);
   return (
-    <div className="flex flex-col gap-0.5 min-w-0">
-      <span className="font-medium text-text-primary tabular-nums font-mono text-sm whitespace-nowrap">
+    <>
+      <span className={ops.payMain}>
         {formatHkd(summary.receivedCostSum)} / {formatHkd(summary.totalCostSum)}
       </span>
-      <span className="text-text-secondary text-xs tabular-nums">
-        {summary.paidCount}/{summary.totalCount} paid
+      {outstanding > 0 || unpaid > 0 ? (
+        <span className={ops.badgeRow}>
+          <span className={ops.badgeWarn}>
+            ⚠ {outstanding > 0 ? `${formatHkd(outstanding)} unpaid` : `${unpaid} unpaid`}
+          </span>
+        </span>
+      ) : null}
+      <span className={ops.cellSub}>
+        {summary.paidCount}/{summary.totalCount} cards paid
       </span>
-    </div>
+    </>
   );
 }
 
@@ -87,40 +104,46 @@ export default function AdminCustomerOrdersTable({
   onTogglePickedUp,
   onMarkAllPaid,
 }: Props) {
+  const showActionsColumn = showPickedUpColumn || Boolean(onMarkAllPaid);
   const colCount =
-    6 +
+    5 +
     (showBatchColumn ? 1 : 0) +
     (showPaymentColumn ? 1 : 0) +
-    (showPickedUpColumn ? 1 : 0);
+    (showActionsColumn ? 1 : 0);
+
+  // minWidth = colgroup sum, else fixed layout compresses columns
+  // below their nowrap headers (UPDATED clipped at the old 980).
+  const tableMinWidth =
+    92 + 210 + 110 + 70 + 112 +
+    (showBatchColumn ? 190 : 0) +
+    (showPaymentColumn ? 200 : 0) +
+    (showActionsColumn ? 250 : 0);
 
   return (
-    <div className="overflow-x-auto max-h-[70vh] overflow-y-auto min-w-0 max-w-full">
-      <table className="w-full text-sm min-w-[960px]">
+    <div className={ops.tableWrap}>
+      <table className={ops.table} style={{ minWidth: tableMinWidth }}>
+        <colgroup>
+          <col style={{ width: 92 }} />
+          <col style={{ width: 210 }} />
+          {showBatchColumn ? <col style={{ width: 190 }} /> : null}
+          <col style={{ width: 110 }} />
+          <col style={{ width: 70 }} />
+          {showPaymentColumn ? <col style={{ width: 200 }} /> : null}
+          {showActionsColumn ? <col style={{ width: 250 }} /> : null}
+          <col style={{ width: 112 }} />
+        </colgroup>
         <thead>
-          <tr className="text-left border-b border-border-default">
-            <th className="sticky top-0 z-[1] py-2 pr-3 bg-surface-panel whitespace-nowrap">
-              Customer Order ID
-            </th>
-            {showBatchColumn && (
-              <th className="sticky top-0 z-[1] py-2 pr-3 bg-surface-panel whitespace-nowrap">
-                Batch ref
-              </th>
-            )}
-            <th className="sticky top-0 z-[1] py-2 pr-3 bg-surface-panel">Plan</th>
-            <th className="sticky top-0 z-[1] py-2 pr-3 bg-surface-panel min-w-[8rem]">Customer</th>
-            <th className="sticky top-0 z-[1] py-2 pr-3 bg-surface-panel whitespace-nowrap">Phone</th>
-            <th className="sticky top-0 z-[1] py-2 pr-3 bg-surface-panel">Cards</th>
-            {showPaymentColumn && (
-              <th className="sticky top-0 z-[1] py-2 pr-3 bg-surface-panel whitespace-nowrap">
-                {paymentDisplay === 'unpaid' ? 'Unpaid' : 'Payment'}
-              </th>
-            )}
-            {showPickedUpColumn && (
-              <th className="sticky top-0 z-[1] py-2 pr-3 bg-surface-panel">Pickup</th>
-            )}
-            <th className="sticky top-0 z-[1] py-2 pr-2 bg-surface-panel whitespace-nowrap">
-              Updated
-            </th>
+          <tr>
+            <th>Order</th>
+            <th>Customer</th>
+            {showBatchColumn ? <th>Batch</th> : null}
+            <th>Plan</th>
+            <th className={ops.num}>Cards</th>
+            {showPaymentColumn ? (
+              <th>{paymentDisplay === 'unpaid' ? 'Unpaid' : 'Payment'}</th>
+            ) : null}
+            {showActionsColumn ? <th className={ops.actionsHead}>Actions</th> : null}
+            <th>Updated</th>
           </tr>
         </thead>
         <tbody>
@@ -128,81 +151,74 @@ export default function AdminCustomerOrdersTable({
             const summary = paymentForOrder(paymentMap, order.id);
             const fullyPaid = isFullyPaid(summary);
             return (
-              <tr key={order.id} className="border-b border-border-default/70 align-top">
-                <td className="py-2.5 pr-3 font-mono text-xs whitespace-nowrap">
+              <tr key={order.id}>
+                <td>
                   <CustomerOrderLink orderId={order.id} />
                 </td>
-                {showBatchColumn && (
-                  <td className="py-2.5 pr-3 whitespace-nowrap">
+                <td title={order.customerName}>
+                  <span className={ops.cellMain}>{order.customerName}</span>
+                  <span className={ops.cellSub}>{order.phoneNumber}</span>
+                </td>
+                {showBatchColumn ? (
+                  <td>
                     <BatchReferenceLink referenceCode={order.batchReferenceCode} />
                   </td>
-                )}
-                <td className="py-2.5 pr-3">
+                ) : null}
+                <td>
                   <ServicePlanBadge plan={parseServicePlanLabel(order.batchReferenceCode)} />
                 </td>
-                <td className="py-2.5 pr-3 max-w-[12rem] truncate" title={order.customerName}>
-                  {order.customerName}
-                </td>
-                <td className="py-2.5 pr-3 font-mono text-xs whitespace-nowrap">{order.phoneNumber}</td>
-                <td className="py-2.5 pr-3 tabular-nums">{order.itemCount}</td>
-                {showPaymentColumn && (
-                  <td className="py-2.5 pr-3">
-                    <div className="flex items-start gap-2 min-w-0">
-                      <PaymentCell summary={summary} display={paymentDisplay} />
+                <td className={ops.num}>{order.itemCount}</td>
+                {showPaymentColumn ? (
+                  <td>
+                    <PaymentCell summary={summary} display={paymentDisplay} />
+                  </td>
+                ) : null}
+                {showActionsColumn ? (
+                  <td>
+                    <span className={ops.actions}>
                       {paymentDisplay === 'amounts' && onMarkAllPaid && !fullyPaid ? (
-                        <OpsChip
-                          tone="settle"
-                          mode="action"
-                          size="sm"
-                          label="Mark every card on this order as paid"
-                          onAction={() => onMarkAllPaid(order.id)}
-                        />
+                        <button
+                          type="button"
+                          className={ops.btnSmall}
+                          title="Mark every card on this order as paid"
+                          onClick={() => void onMarkAllPaid(order.id)}
+                        >
+                          Mark all paid
+                        </button>
                       ) : null}
-                      {paymentDisplay === 'amounts' && onMarkAllPaid && fullyPaid ? (
-                        <OpsChip
-                          tone="paid"
-                          mode="toggle"
-                          size="sm"
-                          pressed
-                          disabled
-                          label="All cards paid"
-                          onToggle={() => undefined}
-                        />
+                      {showPickedUpColumn && onTogglePickedUp ? (
+                        <button
+                          type="button"
+                          className={order.pickedUp ? ops.btnSmallDone : ops.btnSmall}
+                          title={
+                            order.pickedUp && order.pickedUpAt
+                              ? `Picked up ${new Date(order.pickedUpAt).toLocaleString()} — click to undo`
+                              : undefined
+                          }
+                          onClick={() => void onTogglePickedUp(order.id, !order.pickedUp)}
+                        >
+                          {order.pickedUp ? '✓ Picked up' : 'Mark picked up'}
+                        </button>
+                      ) : showPickedUpColumn ? (
+                        <span className={order.pickedUp ? ops.badgeOk : ops.badge}>
+                          {order.pickedUp ? 'Picked up' : 'Awaiting pickup'}
+                        </span>
                       ) : null}
-                    </div>
+                    </span>
                   </td>
-                )}
-                {showPickedUpColumn && (
-                  <td className="py-2.5 pr-3">
-                    {onTogglePickedUp ? (
-                      <OrderPickedUpButton
-                        size="compact"
-                        pickedUp={Boolean(order.pickedUp)}
-                        pickedUpAt={order.pickedUpAt}
-                        onToggle={(next) => onTogglePickedUp(order.id, next)}
-                      />
-                    ) : (
-                      <OpsChip
-                        tone="pickup"
-                        mode="toggle"
-                        size="sm"
-                        pressed={Boolean(order.pickedUp)}
-                        disabled
-                        label={order.pickedUp ? 'Picked up' : 'Awaiting pickup'}
-                        onToggle={() => undefined}
-                      />
-                    )}
-                  </td>
-                )}
-                <td className="py-2.5 pr-2 text-text-muted text-xs whitespace-nowrap">
-                  {new Date(order.updatedAt).toLocaleString()}
+                ) : null}
+                <td
+                  className={ops.cellMuted}
+                  title={new Date(order.updatedAt).toLocaleString()}
+                >
+                  {formatRelative(order.updatedAt)}
                 </td>
               </tr>
             );
           })}
           {!loading && orders.length === 0 && (
             <tr>
-              <td colSpan={colCount} className="py-6 text-center text-text-muted">
+              <td colSpan={colCount} className={ops.emptyCell}>
                 {emptyMessage}
               </td>
             </tr>

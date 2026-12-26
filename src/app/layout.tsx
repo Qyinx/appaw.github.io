@@ -2,8 +2,10 @@ import type { Viewport } from 'next';
 import Script from 'next/script';
 import {
   Archivo,
+  Cormorant_Garamond,
   IBM_Plex_Mono,
   Noto_Sans_TC,
+  Noto_Serif_TC,
 } from 'next/font/google';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { SiteShell, Footer } from '@/components/layout';
@@ -32,14 +34,29 @@ const archivo = Archivo({
 
 const notoSansTc = Noto_Sans_TC({
   subsets: ['latin'],
-  weight: ['400', '500', '700'],
+  weight: ['300', '400', '500', '600', '700'],
   variable: '--font-noto-sans-tc',
+  display: 'swap',
+});
+
+const notoSerifTc = Noto_Serif_TC({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '900'],
+  variable: '--font-noto-serif-tc',
+  display: 'swap',
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-cormorant', 
   display: 'swap',
 });
 
 const ibmPlexMono = IBM_Plex_Mono({
   subsets: ['latin'],
-  weight: ['400', '500'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-ibm-plex-mono',
   display: 'swap',
 });
@@ -56,6 +73,8 @@ export const viewport: Viewport = {
 const fontVariables = [
   archivo.variable,
   notoSansTc.variable,
+  notoSerifTc.variable,
+  cormorant.variable,
   ibmPlexMono.variable,
 ].join(' ');
 

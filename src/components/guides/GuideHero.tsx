@@ -12,6 +12,7 @@ type GuideHeroProps = {
   published?: string;
   author?: string;
   updatedLabel?: string;
+  publishedLabel?: string;
   heroImage?: string;
 };
 
@@ -24,11 +25,12 @@ export default function GuideHero({
   published,
   author,
   updatedLabel = 'Updated',
+  publishedLabel = 'Published',
   heroImage,
 }: GuideHeroProps) {
   const metaParts = [readTime];
   if (author) metaParts.push(author);
-  if (published) metaParts.push(`Published ${published}`);
+  if (published) metaParts.push(`${publishedLabel} ${published}`);
   metaParts.push(`${updatedLabel} ${updated}`);
 
   return (

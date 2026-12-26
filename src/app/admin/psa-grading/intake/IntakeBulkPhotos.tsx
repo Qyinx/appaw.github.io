@@ -48,6 +48,7 @@ export type IntakeBulkPhotosProps = {
   disabled?: boolean;
   namesInvalid?: boolean;
   photosInvalid?: boolean;
+  showPhotoWarnings?: boolean;
   blockingReason?: string;
   onSlotsChange: React.Dispatch<React.SetStateAction<IntakePhotoSlot[]>>;
   onNamesChange: React.Dispatch<React.SetStateAction<IntakeNameMap>>;
@@ -94,6 +95,7 @@ function AutoGrowName({
   unnamed,
   duplicate,
   onChange,
+  onBlur,
 }: {
   cardNumber: number;
   value: string;
@@ -101,6 +103,7 @@ function AutoGrowName({
   unnamed: boolean;
   duplicate: boolean;
   onChange: (value: string) => void;
+  onBlur?: () => void;
 }) {
   const ref = useRef<HTMLTextAreaElement>(null);
 
@@ -130,6 +133,7 @@ function AutoGrowName({
       aria-label={`Card ${cardNumber} name`}
       aria-invalid={unnamed || duplicate || undefined}
       onChange={(event) => onChange(event.target.value)}
+      onBlur={onBlur}
       className={`w-full resize-none overflow-hidden whitespace-pre-wrap break-words border bg-surface-bg px-1.5 py-1 text-[12px] leading-snug min-h-[44px] text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-link ${
         unnamed || duplicate ? 'border-accent-danger' : 'border-border-default'
       }`}
@@ -159,6 +163,7 @@ const IntakeBulkPhotos = React.forwardRef<IntakeBulkPhotosHandle, IntakeBulkPhot
       disabled = false,
       namesInvalid = false,
       photosInvalid = false,
+      showPhotoWarnings = false,
       blockingReason = '',
       onSlotsChange,
       onNamesChange,
@@ -192,6 +197,8 @@ const IntakeBulkPhotos = React.forwardRef<IntakeBulkPhotosHandle, IntakeBulkPhot
     const namesReasonId = useId();
     const importedDriveIdsRef = useRef<Set<string>>(new Set());
     const [driveImportedCount, setDriveImportedCount] = useState(0);
+    const [touchedNameCards, setTouchedNameCards] = useState<ReadonlySet<number>>(new Set());
+    const [namesBulkTouched, setNamesBulkTouched] = useState(false);
 
     const totalCards = cardCountFromSlots(slots);
     const bounds = useMemo(
@@ -199,6 +206,12 @@ const IntakeBulkPhotos = React.forwardRef<IntakeBulkPhotosHandle, IntakeBulkPhot
       [totalCards, page, pageSize],
     );
     const filled = filledNameCount(names, totalCards);
+    // Prefilled names can outnumber the photo cards (continued draft, or
+    // photos deleted after naming). Count them separately so the Named
+    // tally always reconciles with the names actually present.
+    const prefilledWithoutPhotos = Object.entries(names).filter(
+      ([card, name]) => Number(card) > totalCards && name.trim(),
+    ).length;
     const dupes = useMemo(() => duplicateNameCards(names, totalCards), [names, totalCards]);
     const fit = fitScreen && frontOnly;
     const rangeStart = scope === 'page' ? bounds.startCard : 1;
@@ -381,6 +394,7 @@ const IntakeBulkPhotos = React.forwardRef<IntakeBulkPhotosHandle, IntakeBulkPhot
           pasteRef.current?.focus();
           return;
         }
+        setNamesBulkTouched(true);
         onNamesChange(applyPasteNames(names, parsePsaPaste(text), rangeStart, rangeEnd));
         showToast('Names pasted from clipboard.');
       } catch {
@@ -409,8 +423,19 @@ const IntakeBulkPhotos = React.forwardRef<IntakeBulkPhotosHandle, IntakeBulkPhot
 
       const colCount = clampCols(cols);
       const rows = Math.ceil(list.length / colCount);
-      const cellW = 540;
-      const cellH = 750;
+      // AI vision downscales the whole collage, so each card needs enough
+      // pixels of its own: 1080x1500 per card (was 540x750). Cap the total
+      // canvas so a large page cannot exhaust memory or the clipboard.
+      const targetCellW = 1080;
+      const targetCellH = 1500;
+      const maxCanvasPixels = 40_000_000;
+      const budgetScale = Math.min(
+        1,
+        Math.sqrt(maxCanvasPixels / (colCount * targetCellW * rows * targetCellH)),
+      );
+      const cellW = Math.round(targetCellW * budgetScale);
+      const cellH = Math.round(targetCellH * budgetScale);
+      const badgeScale = cellW / 540;
       const canvas = document.createElement('canvas');
       canvas.width = colCount * cellW;
       canvas.height = rows * cellH;
@@ -419,6 +444,8 @@ const IntakeBulkPhotos = React.forwardRef<IntakeBulkPhotosHandle, IntakeBulkPhot
         showToast('Canvas not supported.');
         return;
       }
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -431,7 +458,8 @@ const IntakeBulkPhotos = React.forwardRef<IntakeBulkPhotosHandle, IntakeBulkPhot
         });
         const x = (i % colCount) * cellW;
         const y = Math.floor(i / colCount) * cellH;
-        const scale = Math.min((cellW - 12) / img.width, (cellH - 12) / img.height);
+        const inset = Math.round(12 * badgeScale);
+        const scale = Math.min((cellW - inset) / img.width, (cellH - inset) / img.height);
         ctx.drawImage(
           img,
           x + (cellW - img.width * scale) / 2,
@@ -440,22 +468,33 @@ const IntakeBulkPhotos = React.forwardRef<IntakeBulkPhotosHandle, IntakeBulkPhot
           img.height * scale,
         );
         ctx.fillStyle = '#111';
-        ctx.fillRect(x + 8, y + 8, 102, 42);
+        ctx.fillRect(
+          x + Math.round(8 * badgeScale),
+          y + Math.round(8 * badgeScale),
+          Math.round(102 * badgeScale),
+          Math.round(42 * badgeScale),
+        );
         ctx.fillStyle = '#ffd600';
-        ctx.font = 'bold 26px sans-serif';
-        ctx.fillText(list[i].badge, x + 16, y + 38);
+        ctx.font = `bold ${Math.round(26 * badgeScale)}px sans-serif`;
+        ctx.fillText(
+          list[i].badge,
+          x + Math.round(16 * badgeScale),
+          y + Math.round(38 * badgeScale),
+        );
       }
 
       try {
         const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
         if (!blob) throw new Error('Collage failed');
         await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-        showToast(`Copied page ${bounds.page + 1} collage (#${bounds.startCard}–#${bounds.endCard}). Paste into Gemini.`);
+        showToast(
+          `Copied page ${bounds.page + 1} collage (#${bounds.startCard}–#${bounds.endCard}, ${canvas.width}×${canvas.height}). Paste into Gemini.`,
+        );
       } catch {
         const opened = window.open('');
         if (opened) {
           opened.document.write(
-            `<img src="${canvas.toDataURL('image/jpeg', 0.92)}" style="max-width:100%" alt="Intake collage"/>`,
+            `<img src="${canvas.toDataURL('image/jpeg', 0.95)}" style="max-width:100%" alt="Intake collage"/>`,
           );
         }
         showToast('Clipboard image blocked. Opened the collage in a new tab.');
@@ -691,7 +730,7 @@ const IntakeBulkPhotos = React.forwardRef<IntakeBulkPhotosHandle, IntakeBulkPhot
           </div>
         )}
 
-        {hasOddLeftover(slots) && (
+        {showPhotoWarnings && hasOddLeftover(slots) && (
           <p className="text-sm text-accent-danger" role="alert">
             Photo count is odd. Add the missing back, or delete the leftover photo.
           </p>
@@ -730,6 +769,13 @@ const IntakeBulkPhotos = React.forwardRef<IntakeBulkPhotosHandle, IntakeBulkPhot
                   const name = names[cardNumber] || '';
                   const unnamed = isFront && !name.trim();
                   const duplicate = isFront && dupes.has(cardNumber);
+                  // Red states wait until this card's name was touched, names
+                  // were bulk-edited, or a save was attempted (namesInvalid),
+                  // so prefilled drafts do not open covered in errors.
+                  const nameWarningsLive =
+                    namesInvalid || namesBulkTouched || touchedNameCards.has(cardNumber);
+                  const showUnnamed = unnamed && nameWarningsLive;
+                  const showDuplicate = duplicate && nameWarningsLive;
                   return (
                     <div
                       key={slot.id}
@@ -791,16 +837,24 @@ const IntakeBulkPhotos = React.forwardRef<IntakeBulkPhotosHandle, IntakeBulkPhot
                       </div>
                       {isFront && (
                         <>
-                          <p className={`text-[12px] ${unnamed && namesInvalid ? 'text-accent-danger' : 'text-text-secondary'}`}>
+                          <p className={`text-[12px] ${showUnnamed || showDuplicate ? 'text-accent-danger' : 'text-text-secondary'}`}>
                             {unnamed ? 'Unnamed' : duplicate ? 'Duplicate name' : 'Named'}
                           </p>
                           <AutoGrowName
                             cardNumber={cardNumber}
                             value={name}
                             disabled={disabled}
-                            unnamed={unnamed && namesInvalid}
-                            duplicate={duplicate}
+                            unnamed={showUnnamed}
+                            duplicate={showDuplicate}
                             onChange={(value) => onNamesChange(setCardName(names, cardNumber, value))}
+                            onBlur={() =>
+                              setTouchedNameCards((current) => {
+                                if (current.has(cardNumber)) return current;
+                                const next = new Set(current);
+                                next.add(cardNumber);
+                                return next;
+                              })
+                            }
                           />
                         </>
                       )}
@@ -836,6 +890,12 @@ const IntakeBulkPhotos = React.forwardRef<IntakeBulkPhotosHandle, IntakeBulkPhot
               </div>
               <p className="text-sm font-semibold tabular-nums text-text-primary">
                 Named {filled} / {totalCards}
+                {prefilledWithoutPhotos > 0 ? (
+                  <span className="font-normal text-text-secondary">
+                    {' '}
+                    (+{prefilledWithoutPhotos} prefilled without photos)
+                  </span>
+                ) : null}
               </p>
             </div>
             <label htmlFor={pasteId} className={labelClass}>
@@ -854,6 +914,7 @@ const IntakeBulkPhotos = React.forwardRef<IntakeBulkPhotosHandle, IntakeBulkPhot
                   : 'Upload photos first'
               }
               onChange={(event) => {
+                setNamesBulkTouched(true);
                 onNamesChange(applyPasteNames(names, parsePsaPaste(event.target.value), rangeStart, rangeEnd));
               }}
               onPaste={() => showToast('Names pasted.')}
@@ -865,6 +926,7 @@ const IntakeBulkPhotos = React.forwardRef<IntakeBulkPhotosHandle, IntakeBulkPhot
               disabled={disabled || totalCards === 0}
               onClick={() => {
                 if (!window.confirm('Clear names for this range?')) return;
+                setNamesBulkTouched(true);
                 onNamesChange(clearNamesInRange(names, rangeStart, rangeEnd));
                 showToast('Names cleared.');
               }}

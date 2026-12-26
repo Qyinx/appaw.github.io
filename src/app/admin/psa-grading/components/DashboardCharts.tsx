@@ -20,6 +20,7 @@ import {
   unsettledCountSplit,
   unsettledMoneySplit,
 } from '@/lib/grading/admin-dashboard-stats';
+import ops from './ops.module.css';
 
 type Props = {
   batches: AdminBatch[];
@@ -29,13 +30,13 @@ type Props = {
   showMoneyAmounts?: boolean;
 };
 
-const AXIS = { fill: 'var(--color-text-muted)', fontSize: 11 };
+const AXIS = { fill: 'var(--color-text-muted)', fontSize: 13 };
 const GRID = { stroke: 'var(--color-border-default)', strokeOpacity: 0.5 };
 const TOOLTIP_STYLE = {
   backgroundColor: 'var(--color-surface-panel)',
   border: '1px solid var(--color-border-default)',
   color: 'var(--color-text-primary)',
-  fontSize: 12,
+  fontSize: 13,
 };
 
 function ChartPanel({
@@ -48,14 +49,17 @@ function ChartPanel({
   children: React.ReactNode;
 }) {
   return (
-    <section className="panel p-4 space-y-3 min-h-[280px] min-w-0 overflow-hidden">
-      <div className="min-w-0">
-        <h3 className="text-sm font-semibold text-text-primary truncate">{title}</h3>
-        <p className="text-xs text-text-muted mt-0.5 truncate">{subtitle}</p>
+    <section className={ops.panel}>
+      <div className={ops.panelHead}>
+        <div>
+          <h3 className={ops.panelTitle}>{title}</h3>
+          <p className={ops.panelHint}>{subtitle}</p>
+        </div>
       </div>
-      {/* min-w-0 + absolute chart: ResponsiveContainer must get a real width on resize */}
-      <div className="relative h-[220px] w-full min-w-0">
-        <div className="absolute inset-0 min-w-0">{children}</div>
+      <div className={ops.panelBody}>
+        <div className={ops.chartBox}>
+          <div className={ops.chartBoxInner}>{children}</div>
+        </div>
       </div>
     </section>
   );
@@ -101,13 +105,13 @@ export default function DashboardCharts({
   const throughput = useMemo(() => approximateThroughputMonths(orders), [orders]);
 
   return (
-    <div className="grid gap-3 min-w-0 lg:grid-cols-3">
+    <div className={ops.chartGrid}>
       <ChartPanel title="Batches by stage" subtitle="Current pipeline position">
         <ResponsiveContainer width="100%" height="100%" debounce={50}>
           <BarChart data={stageData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
             <CartesianGrid {...GRID} vertical={false} />
             <XAxis dataKey="shortLabel" tick={AXIS} axisLine={false} tickLine={false} interval={0} />
-            <YAxis allowDecimals={false} tick={AXIS} axisLine={false} tickLine={false} width={28} />
+            <YAxis allowDecimals={false} tick={AXIS} axisLine={false} tickLine={false} width={36} />
             <Tooltip
               contentStyle={TOOLTIP_STYLE}
               formatter={(value) => [value ?? 0, 'Batches']}
@@ -124,13 +128,13 @@ export default function DashboardCharts({
       {showMoneyAmounts ? (
         <ChartPanel
           title="Unsettled money"
-          subtitle="Outstanding HKD by unpaid-queue rules"
+          subtitle="By unpaid-queue rules"
         >
           <ResponsiveContainer width="100%" height="100%" debounce={50}>
             <BarChart data={moneyData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
               <CartesianGrid {...GRID} vertical={false} />
               <XAxis dataKey="key" tick={AXIS} axisLine={false} tickLine={false} />
-              <YAxis tick={AXIS} axisLine={false} tickLine={false} width={44} />
+              <YAxis tick={AXIS} axisLine={false} tickLine={false} width={56} />
               <Tooltip
                 contentStyle={TOOLTIP_STYLE}
                 formatter={(value) => [`HKD ${Number(value ?? 0).toLocaleString()}`, 'Outstanding']}
@@ -148,9 +152,9 @@ export default function DashboardCharts({
             <BarChart data={unpaidCountData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
               <CartesianGrid {...GRID} vertical={false} />
               <XAxis dataKey="key" tick={AXIS} axisLine={false} tickLine={false} />
-              <YAxis allowDecimals={false} tick={AXIS} axisLine={false} tickLine={false} width={28} />
+              <YAxis allowDecimals={false} tick={AXIS} axisLine={false} tickLine={false} width={36} />
               <Tooltip contentStyle={TOOLTIP_STYLE} />
-              <Legend wrapperStyle={{ fontSize: 12 }} />
+              <Legend wrapperStyle={{ fontSize: 13 }} />
               <Bar dataKey="orders" name="Orders" fill="var(--color-accent-warn)" radius={[2, 2, 0, 0]} />
               <Bar dataKey="cards" name="Cards" fill="var(--color-accent-brand)" radius={[2, 2, 0, 0]} />
             </BarChart>
@@ -166,9 +170,9 @@ export default function DashboardCharts({
           <LineChart data={throughput} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
             <CartesianGrid {...GRID} vertical={false} />
             <XAxis dataKey="label" tick={AXIS} axisLine={false} tickLine={false} />
-            <YAxis allowDecimals={false} tick={AXIS} axisLine={false} tickLine={false} width={28} />
+            <YAxis allowDecimals={false} tick={AXIS} axisLine={false} tickLine={false} width={36} />
             <Tooltip contentStyle={TOOLTIP_STYLE} />
-            <Legend wrapperStyle={{ fontSize: 12 }} />
+            <Legend wrapperStyle={{ fontSize: 13 }} />
             <Line
               type="monotone"
               dataKey="customers"

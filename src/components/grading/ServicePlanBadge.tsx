@@ -59,7 +59,7 @@ export default function ServicePlanBadge({
       title={withCode}
       aria-label={accessibleName}
       data-plan={plan}
-      className={`inline-flex items-center text-xs font-medium px-1.5 py-0.5 border whitespace-nowrap ${
+      className={`inline-flex max-w-full shrink items-center overflow-hidden text-ellipsis align-middle text-xs font-medium leading-snug px-1.5 py-0.5 border whitespace-nowrap box-border ${
         plan === 'PRE3' ? 'font-semibold' : ''
       } ${neutral ? 'text-text-primary border-border-strong bg-transparent' : ''} ${className}`}
       style={

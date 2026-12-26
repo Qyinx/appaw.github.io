@@ -14,7 +14,7 @@ type GuideMidCtaProps = {
 export default function GuideMidCta({ cta, label = 'Next step' }: GuideMidCtaProps) {
   return (
     <aside
-      className="guide-mid-cta panel p-6 md:p-8 border-l-[3px] border-l-accent-secondary my-10"
+      className="guide-mid-cta panel p-6 md:p-8 my-10"
       aria-label={cta.title}
     >
       <p className="section-label mb-3 text-accent-secondary">{label}</p>
@@ -23,7 +23,7 @@ export default function GuideMidCta({ cta, label = 'Next step' }: GuideMidCtaPro
       <div className="flex flex-wrap gap-3">
         <LocalLink
           href={cta.primary.href}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-accent-cta text-accent-cta-ink border border-accent-cta font-semibold text-sm hover:opacity-90 transition-opacity duration-150"
+          className="btn btn-primary"
         >
           {cta.primary.label}
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -31,7 +31,7 @@ export default function GuideMidCta({ cta, label = 'Next step' }: GuideMidCtaPro
         {cta.secondary ? (
           <LocalLink
             href={cta.secondary.href}
-            className="inline-flex items-center gap-2 px-4 py-2 border border-border-strong text-text-primary font-semibold text-sm hover:bg-surface-raised transition-colors duration-150"
+            className="btn btn-secondary"
           >
             {cta.secondary.label}
           </LocalLink>

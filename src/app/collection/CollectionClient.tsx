@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useLocalizedPath } from '@/hooks/useLocalizedPath';
 import { useAuth0 } from '@auth0/auth0-react';
 import { CollectionLoadingSkeleton } from './components/CollectionLoadingSkeleton';
+import { useLanguage } from '@/context/LanguageContext';
 import {
   type CollectorCard,
   type Portfolio,
@@ -22,6 +23,7 @@ import { useCollectionAuth } from './hooks/useCollectionAuth';
 export default function CollectionClient() {
   const router = useRouter();
   const localize = useLocalizedPath();
+  const { language } = useLanguage();
   const {
     isAuthenticated,
     isLoading: auth0Loading,
@@ -267,7 +269,7 @@ export default function CollectionClient() {
     return (
       <div className="min-h-dvh bg-surface-bg collection-workspace page-blueprint">
         <div className="workspace-canvas container-tool py-8">
-          <CollectionLoadingSkeleton variant="ledger" rows={8} label="Loading collection" />
+          <CollectionLoadingSkeleton variant="ledger" rows={8} label={language === 'zh' ? '正在載入收藏' : 'Loading collection'} />
         </div>
       </div>
     );
@@ -279,7 +281,7 @@ export default function CollectionClient() {
     return (
       <div className="min-h-dvh bg-surface-bg collection-workspace page-blueprint">
         <div className="workspace-canvas container-tool py-8">
-          <CollectionLoadingSkeleton variant="ledger" rows={4} label="Redirecting" />
+          <CollectionLoadingSkeleton variant="ledger" rows={4} label={language === 'zh' ? '正在重新導向' : 'Redirecting'} />
         </div>
       </div>
     );

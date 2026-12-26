@@ -286,7 +286,7 @@ export default function TrackResultsPanel({
     setInvoiceMessage('');
     try {
       const invoice = await exportCustomerOrderInvoicePdf(invoiceDetail);
-      setInvoiceMessage(`Invoice downloaded: ${invoice.filename}`);
+      setInvoiceMessage(language === 'zh' ? `收據已下載：${invoice.filename}` : `Invoice downloaded: ${invoice.filename}`);
     } catch (e) {
       setInvoiceError(e instanceof Error ? e.message : String(e));
     } finally {
@@ -326,11 +326,11 @@ export default function TrackResultsPanel({
             <div className="grading-track-results__meta-grid">
               <div className="grading-track-results__meta-item min-w-0">
                 <span className="grading-track-results__status-label">
-                  {copy.expectedLabel ?? 'Est. turnaround'}
+                  {copy.expectedLabel ?? (language === 'zh' ? '預計週轉' : 'Est. turnaround')}
                 </span>
                 <p className="grading-track-results__status-value font-mono tabular-nums">
                   {turnaroundDays
-                    ? (copy.expectedValue ?? '{days} business days').replace(
+                    ? (copy.expectedValue ?? (language === 'zh' ? '{days} 個工作天' : '{days} business days')).replace(
                         '{days}',
                         turnaroundDays,
                       )
@@ -339,7 +339,7 @@ export default function TrackResultsPanel({
               </div>
               <div className="grading-track-results__meta-item min-w-0">
                 <span className="grading-track-results__status-label">
-                  {copy.lastSyncedLabel ?? 'Last updated'}
+                  {copy.lastSyncedLabel ?? (language === 'zh' ? '最後更新' : 'Last updated')}
                 </span>
                 <p className="grading-track-results__status-value font-mono tabular-nums">
                   {lastSyncedLabel}
@@ -386,13 +386,23 @@ export default function TrackResultsPanel({
                 disabled={!invoiceDetail || exportingInvoice}
                 title={
                   invoiceDetail
-                    ? 'Download English A4 invoice PDF'
-                    : 'Invoice unavailable — complete a new lookup'
+                    ? language === 'zh'
+                      ? '下載英文 A4 收據 PDF'
+                      : 'Download English A4 invoice PDF'
+                    : language === 'zh'
+                      ? '收據暫時未能下載 — 請重新查詢'
+                      : 'Invoice unavailable — complete a new lookup'
                 }
                 className="btn btn-secondary grading-track-results__action-btn"
               >
                 <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
-                {exportingInvoice ? 'Generating PDF…' : 'Download Invoice'}
+                {exportingInvoice
+                  ? language === 'zh'
+                    ? '正在產生 PDF…'
+                    : 'Generating PDF…'
+                  : language === 'zh'
+                    ? '下載收據'
+                    : 'Download Invoice'}
               </button>
               <button
                 type="button"

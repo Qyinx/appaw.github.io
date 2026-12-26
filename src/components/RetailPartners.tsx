@@ -48,14 +48,14 @@ export default function RetailPartners() {
     {
       href: CAROUSELL_URL,
       label: t.shopOptions?.buyOnCarousell ?? 'Buy on Carousell',
-      desc: t.shopOptions?.buyOnCarousellDesc ?? 'Hong Kong · Best for local buyers',
+      desc: t.shopOptions?.buyOnCarousellDesc ?? 'Hong Kong orders via Carousell',
       color: '#00CBA0',
       icon: <CarousellIcon className="h-4 w-auto" />,
     },
     {
       href: WA_URL,
       label: t.shopOptions?.orderWhatsApp ?? 'Order via WhatsApp',
-      desc: t.shopOptions?.orderWhatsAppDesc ?? 'Direct order · Fastest response',
+      desc: t.shopOptions?.orderWhatsAppDesc ?? 'Direct order via WhatsApp',
       color: '#25D366',
       icon: <FontAwesomeIcon icon={faWhatsapp} className="w-5 h-5" />,
     },
@@ -79,7 +79,7 @@ export default function RetailPartners() {
             {t.retailPartners?.title ?? 'Purchase Channels'}
           </h2>
           <p className="text-text-secondary text-sm md:text-base leading-relaxed whitespace-pre-line">
-            {t.retailPartners?.subtitle ?? 'Choose your preferred way to shop'}
+            {t.retailPartners?.subtitle ?? 'Purchase options, in store and online'}
           </p>
         </div>
 

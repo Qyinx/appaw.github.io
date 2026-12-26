@@ -12,7 +12,7 @@ type GuideCtaProps = {
 
 export default function GuideCta({ cta }: GuideCtaProps) {
   return (
-    <section className="panel p-8 md:p-10 border-l-[3px] border-l-accent-brand" aria-labelledby="guide-cta">
+    <section className="panel p-8 md:p-10" aria-labelledby="guide-cta">
       <h2 id="guide-cta" className="text-xl md:text-2xl font-bold font-display text-text-primary mb-3">
         {cta.title}
       </h2>
@@ -20,7 +20,7 @@ export default function GuideCta({ cta }: GuideCtaProps) {
       <div className="flex flex-wrap gap-3">
         <LocalLink
           href={cta.primary.href}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-accent-cta text-accent-cta-ink border border-accent-cta font-semibold text-sm hover:opacity-90 transition-opacity duration-150"
+          className="btn btn-primary"
         >
           {cta.primary.label}
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -28,7 +28,7 @@ export default function GuideCta({ cta }: GuideCtaProps) {
         {cta.secondary ? (
           <LocalLink
             href={cta.secondary.href}
-            className="inline-flex items-center gap-2 px-5 py-2.5 border border-border-strong text-text-primary font-semibold text-sm hover:bg-surface-raised transition-colors duration-150"
+            className="btn btn-secondary"
           >
             {cta.secondary.label}
           </LocalLink>

@@ -15,7 +15,7 @@ const UI = {
     badge: 'Collector Guides',
     title: 'Slab Protection & Grading Guides',
     subtitle:
-      'Real cert numbers, UV tests, and centering math. Skip the wrong step and you pay for it twice.',
+      'Cert numbers, UV tests and centering calculations, set out step by step.',
     indexLabel: 'Guide Index',
     articleCount: (n: number) => `${n} articles`,
     read: 'Read guide',
@@ -24,7 +24,7 @@ const UI = {
     badge: '收藏指南',
     title: '鑑定卡保護與置中指南',
     subtitle:
-      '真實證書編號、UV 實測、置中公式。做錯一步，鑑定費用與溢價可能一併蒙受損失。',
+      '證書編號、UV 實測與置中公式，逐項說明。',
     indexLabel: '指南索引',
     articleCount: (n: number) => `${n} 篇`,
     read: '閱讀指南',

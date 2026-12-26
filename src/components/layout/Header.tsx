@@ -182,7 +182,7 @@ export default function Header() {
       data-chrome="sheet"
     >
       <div className="site-header__sheet">
-      <div className="max-w-7xl mx-auto px-[var(--space-page-x)]">
+      <div className="container-custom">
         <div className="flex items-center justify-between gap-2 min-w-0 h-[var(--site-header-height)] relative z-10">
 
           <LocalLink href="/" className="flex shrink-0 items-center gap-2 sm:gap-3 group min-w-0">

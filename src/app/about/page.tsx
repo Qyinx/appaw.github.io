@@ -11,7 +11,8 @@ import Reveal, { MotionStagger } from '@/components/ui/Reveal';
 import { useHeroMount, useRevealOnScroll } from '@/hooks/useRevealOnScroll';
 
 export default function AboutPage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const zh = language === 'zh';
   const heroMounted = useHeroMount();
 
   const storyReveal = useRevealOnScroll<HTMLElement>();
@@ -33,7 +34,7 @@ export default function AboutPage() {
       <section className="relative min-h-[55vh] flex items-center overflow-hidden bg-surface-bg pt-20 border-b border-border-default">
         <div className="container-custom py-24">
           <MotionStagger visible={heroMounted} className="max-w-3xl">
-            <p className="section-label mb-8 motion-stagger-item">Our Story</p>
+            <p className="section-label mb-8 motion-stagger-item">{zh ? '我們的故事' : 'Our Story'}</p>
             <h1 className="motion-stagger-item text-4xl md:text-5xl lg:text-6xl font-display font-bold leading-tight text-text-primary mb-6">
               {t.about.title}
             </h1>
@@ -50,7 +51,7 @@ export default function AboutPage() {
         <div className="container-custom">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <Reveal visible={storyReveal.visible} dir="left">
-              <p className="section-label mb-5">Who We Are</p>
+              <p className="section-label mb-5">{zh ? '關於我們' : 'Who We Are'}</p>
               <h2 className="text-4xl md:text-5xl font-bold font-display text-text-primary leading-[1.1] mb-6">
                 {t.about.story.title}
               </h2>
@@ -70,9 +71,9 @@ export default function AboutPage() {
 
               <LocalLink
                 href="/business"
-                className="inline-flex items-center gap-2 text-accent-brand font-semibold text-sm group"
+                className="btn btn-secondary"
               >
-                <span>See our services</span>
+                <span>{zh ? '查看服務' : 'See our services'}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-150" />
               </LocalLink>
             </Reveal>
@@ -89,8 +90,8 @@ export default function AboutPage() {
                   />
                 </div>
                 <div className="text-center border-t border-border-default pt-5">
-                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-text-muted">Established</p>
-                  <p className="text-text-primary text-sm font-semibold mt-1">Appaw Store · Hong Kong</p>
+                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-text-muted">{zh ? '成立於' : 'Established'}</p>
+                  <p className="text-text-primary text-sm font-semibold mt-1">{zh ? 'Appaw Store · 香港' : 'Appaw Store · Hong Kong'}</p>
                 </div>
               </div>
             </Reveal>
@@ -102,7 +103,7 @@ export default function AboutPage() {
       <section ref={missionReveal.ref} className="section-padding bg-surface-panel border-b border-border-default overflow-hidden">
         <div className="container-custom">
           <Reveal visible={missionReveal.visible} dir="up" className="max-w-3xl mx-auto text-center">
-            <p className="section-label mb-10 justify-center">Our Mission</p>
+            <p className="section-label mb-10 justify-center">{zh ? '我們的使命' : 'Our Mission'}</p>
             <h2 className="text-4xl md:text-5xl font-bold font-display text-text-primary leading-[1.1] mb-8">
               {t.about.mission.title}
             </h2>
@@ -117,7 +118,7 @@ export default function AboutPage() {
       <section ref={valuesReveal.ref} className="section-padding border-b border-border-default overflow-hidden">
         <div className="container-custom">
           <Reveal visible={valuesReveal.visible} dir="up" className="max-w-xl mb-16">
-            <p className="section-label mb-5">What Drives Us</p>
+            <p className="section-label mb-5">{zh ? '我們所重視的' : 'What Drives Us'}</p>
             <h2 className="text-4xl md:text-5xl font-bold font-display text-text-primary leading-[1.1]">
               {t.about.values.title}
             </h2>

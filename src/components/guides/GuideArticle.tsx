@@ -65,7 +65,7 @@ export default function GuideArticle({ slug }: GuideArticleProps) {
           <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{ui.backToGuides}</span>
         </LocalLink>
-        <h1 className="min-w-0 truncate text-xs font-semibold text-text-primary sm:text-sm">{guide.title}</h1>
+        <p className="min-w-0 truncate text-xs font-semibold text-text-primary sm:text-sm">{guide.title}</p>
       </div>
     ),
   });
@@ -81,6 +81,7 @@ export default function GuideArticle({ slug }: GuideArticleProps) {
         published={guide.published}
         author={locale === 'zh' ? 'Appaw Store 團隊' : 'Appaw Store'}
         updatedLabel={locale === 'zh' ? '最後更新' : 'Updated'}
+        publishedLabel={locale === 'zh' ? '發佈' : 'Published'}
         heroImage={guide.heroImage}
       />
 

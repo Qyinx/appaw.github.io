@@ -38,7 +38,7 @@ export default function CollectionPage() {
     <>
       <StructuredData data={[webApp, breadcrumb, collectionHowTo]} />
       <div className="sr-only">
-        <h1>Manage Your Graded Card Collection</h1>
+        <p>Manage Your Graded Card Collection</p>
         <p>
           Appaw Collection Manager is a free tool to catalogue PSA, BGS, and CGC graded trading cards.
           Log buy prices, cert numbers, grades, listing prices, and sold status. Group cards into public

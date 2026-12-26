@@ -34,8 +34,8 @@ export const zh: Translations = {
       shopUrl: 'https://www.carousell.com.hk/u/appaw.store/',
       learnMore: 'PSA 代送評級',
       trustIndicators: {
-        uvProtection: '抗 UV 防護',
-        n52Magnets: 'N52 強力磁吸',
+        uvProtection: '抗 UV',
+        n52Magnets: 'N52 磁吸',
         antiFadeGlass: '防褪色玻璃',
       },
       productShowcase: {
@@ -45,7 +45,7 @@ export const zh: Translations = {
         chipMagnets: 'N52 磁鐵',
         chipAntiFade: '防褪色技術',
       },
-      secondaryNav: '探索更多 Appaw 服務',
+      secondaryNav: '探索更多服務',
       trustRibbon: [
         { value: '74 克', label: '保護殼重量' },
         { value: '>95%', label: '抗紫外線' },
@@ -121,8 +121,8 @@ export const zh: Translations = {
       },
     },
     cta: {
-      title: '為收藏添置合適的保護',
-      description: '為收藏選一款保護殼，或親臨 POKU 交卡辦理 PSA 代送評級。',
+      title: '為收藏選配保護',
+      description: '為收藏選一款保護殼，或前往 POKU 交卡辦理 PSA 代送評級。',
       button: '瀏覽選購',
       shopUrl: 'https://www.carousell.com.hk/u/appaw.store/',
     },
@@ -170,7 +170,7 @@ export const zh: Translations = {
       title: '卡牌交易已停',
       description: '我們已停止買賣及寄賣鑑定卡。',
       features: [
-        '不再接受新的買賣或寄賣',
+        '已停止接受新的買賣或寄賣',
         '現有安排：歡迎經 WhatsApp 查詢',
         '防 UV 保護殼照常提供',
         'PSA 代送評級照常提供',
@@ -185,7 +185,7 @@ export const zh: Translations = {
     subtitle: '香港鑑定卡保護殼與 PSA 代送評級',
     story: {
       title: '品牌故事',
-      content: '我們於 2024 年在香港成立。先是一件實物：磁吸防 UV 鑑定卡保護殼，強化玻璃、金屬邊框、N52 磁吸，適用於標準 35PT PSA 及 CGC 鑑定卡，讓珍藏可以展示，亦可以安放。其次是一項服務：PSA 代送評級於銅鑼灣謝斐道 522 號 1/F（POKU，前稱 138 Arena）當面交收，我們負責點收、收妥後預評、轉送及進度跟進。兩者做法相同——規格、價目與流程公開列明，供您核對後再作決定。',
+      content: '我們於 2024 年在香港成立。先是一件實物：磁吸防 UV 鑑定卡保護殼，強化玻璃、金屬邊框、N52 磁吸，適用於標準 35PT PSA 及 CGC 鑑定卡，讓珍藏可以展示，亦可以安放。其次是一項服務：PSA 代送評級於銅鑼灣謝斐道 522 號 1/F（POKU，前稱 138 Arena）當面交收，我們負責點收、收妥後預評、轉送及進度跟進。兩者做法相同——規格、價目與流程公開列明，供核對後再作決定。',
       founderName: 'Appaw Store 團隊',
       founderRole: '創立於 2024 年 · 香港',
     },
@@ -196,7 +196,7 @@ export const zh: Translations = {
     values: {
       title: '核心價值',
       quality: {
-        title: '品質為先',
+        title: '品質',
         description: '保護殼規格與 PSA 代送評級流程以可核對的公開資料為準，不誇大功效。',
       },
       integrity: {
@@ -204,12 +204,12 @@ export const zh: Translations = {
         description: 'PSA 代送評級價目與場地地址均公開可驗證。',
       },
       passion: {
-        title: '收藏同源',
+        title: '藏家視角',
         description: '團隊本身亦是藏家，交收與取件流程以可核對為原則。',
       },
       service: {
-        title: '權責清楚',
-        description: '保護殼、PSA 代送評級與 與 POKU 的分工已列明，以供對照。',
+        title: '分工清楚',
+        description: '保護殼、PSA 代送評級，以及與 POKU 的分工，均已列明，以供對照。',
       },
     },
     trust: {
@@ -220,7 +220,7 @@ export const zh: Translations = {
         hk: { label: '香港', body: '於本港營運，主要服務本地收藏者。' },
         arena: { label: 'POKU', body: '與合作場地於銅鑼灣當面收件及取件。前稱 138 Arena。' },
         protector: { label: '防UV玻璃保護殼', body: '強化防UV玻璃、金屬邊框、N52磁吸，適用於標準 35PT PSA/CGC 鑑定卡。' },
-        market: { label: '收藏工具', body: '提供免費收藏庫與卡牌置中工具，方便追蹤與篩選卡牌。' },
+        market: { label: '收藏工具', body: '收藏庫與卡牌置中工具免費提供，方便記錄與篩選卡牌。' },
       },
     },
   },
@@ -254,7 +254,7 @@ export const zh: Translations = {
       description:
         '結合防 UV 強化玻璃與剛性金屬邊框，適用於標準 35PT PSA 及 CGC 鑑定卡，搭配 N52 磁吸設計，提供穩妥的展示與防護。',
       whatsappOrder: '您好，我有興趣訂購磁吸防 UV 鑑定卡保護殼。',
-      teaserLine: '詳細規格、配色選擇及價格資訊，請參閱產品專頁。',
+      teaserLine: '規格、配色與價格，見產品專頁。',
       startingPrice: '建議售價',
       shippingInfo: '香港寄送 · 海外訂單經 Etsy 寄送。',
       chips: ['強化防 UV 玻璃', '>95% 紫外線阻隔', 'N52 磁吸', '適用於標準 35PT PSA'],
@@ -282,14 +282,14 @@ export const zh: Translations = {
       features: [
         '鏡片規格：防 UV 強化玻璃（高透光度、防黃化褪色）',
         '邊框材質：金屬邊框（剛性高，有助吸收衝擊）',
-        '閉合機制：N52 釹磁鐵密封（無須繁瑣螺絲）',
+        '閉合機制：N52 釹磁鐵密封（無須螺絲）',
         '內部設計：貼合鑑定卡，設柔軟緩衝區防刮',
         '重量：74 克',
       ],
       compatibility: {
         fits: '標準 35PT PSA 鑑定卡（含寵物小精靈（寶可夢）、運動卡、MTG 等）；CGC 鑑定卡亦適用',
         notFits: '加厚實物卡/球衣卡、BGS 或 TAG 鑑定卡',
-        note: '本商品僅為保護殼，不包含圖片展示之 PSA 鑑定卡。',
+        note: '此為保護殼，不包括圖片所示的 PSA 鑑定卡。',
       },
       cta: '瀏覽選購',
       shopUrl: 'https://www.carousell.com.hk/u/appaw.store/',
@@ -314,7 +314,7 @@ export const zh: Translations = {
       },
     },
     sell: {
-      acceptanceTitle: '不再接受新卡',
+      acceptanceTitle: '已停止接受新卡',
       acceptanceCriteria: [
         '卡牌交易已停',
         '寄賣已停',
@@ -350,9 +350,9 @@ export const zh: Translations = {
     heroCta: '瀏覽配色與售價 ↓',
     centeringCrossLink: {
       badge: '送評前實用工具',
-      title: '送評前先測置中',
-      body: '可用免費置中計算器測量邊距比例，對照 PSA 10 標準作初步評估。評級完成後，再考慮以防 UV 玻璃保護殼作長期保存。',
-      cta: '使用免費置中計算器',
+      title: '送評前量度置中',
+      body: '置中計算器免費提供，可量度邊距比例，對照 PSA 10 標準作初步評估。評級完成後，再考慮以防 UV 玻璃保護殼作長期保存。',
+      cta: '使用置中計算器',
     },
     hkGuide: {
       badge: '香港藏家實用指南',
@@ -377,19 +377,19 @@ export const zh: Translations = {
         '香港 35PT PSA卡殼：防 UV 強化玻璃（>95%）、金屬邊框、N52 磁吸，適用於標準 PSA／CGC 鑑定卡。單色 HK$60、漸變色 HK$80。第三方產品，非 PSA 官方。外層保護殼承受展示刮痕，減少 PSA 鑑定公司封裝的磨損。',
       ],
     },
-    featuresBadge: '功能解析',
+    featuresBadge: '設計說明',
     featuresTitle: '設計細節',
     carousel: {
       paused: '已暫停輪播',
       autoPlaying: '自動播放中',
     },
     fitGuideBadge: '適用指南',
-    featuresSubtitle: '點擊下方各項特點，了解更多設計細節',
-    compatibilityTitle: '兼容性確認',
-    compatibilitySubtitle: '確認鑑定卡是否適用',
-    compatible: '兼容',
-    notCompatible: '無法兼容',
-    note: '提示',
+    featuresSubtitle: '選取各項特點，查看設計細節',
+    compatibilityTitle: '適用範圍',
+    compatibilitySubtitle: '查看鑑定卡是否適用',
+    compatible: '適用',
+    notCompatible: '不適用',
+    note: '說明',
     fitGuide: {
       panelTitle: '適用的鑑定卡規格',
       thicknessLabel: '適用厚度',
@@ -397,10 +397,10 @@ export const zh: Translations = {
       thicknessDesc: '標準 PSA / CGC 鑑定卡規格',
       cavityLabel: '外徑尺寸',
       cavityValue: '8.7 × 14.2 cm',
-      verifyLabel: '適用驗證',
-      verdictPass: '通過驗證',
-      verdictFail: '規格不符',
-      verdictNote: '重點提示',
+      verifyLabel: '適用情況',
+      verdictPass: '適用',
+      verdictFail: '不適用',
+      verdictNote: '說明',
       passRows: [
         { id: 'PSA-35PT', label: '標準 PSA 鑑定卡' },
         { id: 'CGC-STD', label: '標準 CGC 鑑定卡' },
@@ -420,7 +420,7 @@ export const zh: Translations = {
       sizeDesc: '寬度 × 長度 × 厚度',
       weight: '產品重量',
       weightValue: '74 g',
-      weightDesc: '手感紮實卻輕便易攜',
+      weightDesc: '手感紮實，攜帶輕便',
       materials: '主要材質',
       materialsValue: '抗 UV 強化玻璃搭配金屬邊框',
       materialsDesc: '金屬邊框配強化玻璃',
@@ -435,9 +435,9 @@ export const zh: Translations = {
       closureDesc: '免工具拆裝，穩固防塵',
     },
     colorVariants: {
-      badge: '多元配色',
-      title: '展現個人風格',
-      subtitle: '提供多款配色，可視乎展示需求選擇',
+      badge: '配色',
+      title: '選擇合適配色',
+      subtitle: '多款配色，可按展示需要選擇',
       pickColor: '挑選顏色',
       note: '圖片顏色只供參考，實物顏色可能因熒幕顯示及生產批次有些微差異。',
       colors: {
@@ -452,7 +452,7 @@ export const zh: Translations = {
       },
       pricing: {
         label: '建議售價',
-        suggestedBadge: '推薦價',
+        suggestedBadge: '港幣定價',
         gradient: '漸變色系列',
         single: '純色系列',
         note: '上方顯示為建議零售價（港幣計算），運費及衍生稅項另計。'
@@ -460,11 +460,11 @@ export const zh: Translations = {
     },
     ctaBadge: '選購保護殼',
     faqStats: {
-      questionsAnswered: '個常見疑問已解答',
+      questionsAnswered: '個常見問題',
       uvBlocked: '紫外線阻隔率',
       magnetGrade: '磁體等級',
-      weight: '輕巧重量',
-      colors: '質感配色',
+      weight: '重量',
+      colors: '配色選擇',
     },
     ctaTitle: '為鑑定卡加裝保護殼',
     ctaSubtitle: '防 UV 強化玻璃與 N52 磁吸，適用於標準 35PT PSA／CGC 鑑定卡。',
@@ -475,8 +475,8 @@ export const zh: Translations = {
     },
     faq: {
       badge: '常見問題',
-      title: '客戶常見問題解答',
-      subtitle: '訂購前須知',
+      title: '常見問題',
+      subtitle: '訂購前參考',
       items: [
         {
           q: '這款保護殼是否 PSA 官方產品？',
@@ -484,11 +484,11 @@ export const zh: Translations = {
         },
         {
           q: '是否適用於所有 PSA 及 CGC 鑑定卡？',
-          a: '此款保護殼適用於標準 35PT 的 PSA 及 CGC 鑑定卡，例如寶可夢卡、運動卡及 MTG。加厚的實物卡、球衣卡，以及 BGS、TAG 等其他公司的鑑定卡，均無法裝入。',
+          a: '此款保護殼適用於標準 35PT 的 PSA 及 CGC 鑑定卡，例如寶可夢卡、運動卡及 MTG。加厚的實物卡、球衣卡，以及 BGS、TAG 等其他公司的鑑定卡，均不適用。',
         },
         {
           q: '磁吸設計是否穩固？',
-          a: '本產品採用高強度 N52 釹磁鐵，無須螺絲或卡扣即可穩固密合。日常展示或攜帶均安全，同時保留徒手拆開換卡的便利。',
+          a: '保護殼採用 N52 釹磁鐵，無須螺絲或卡扣即可密合，日常展示或攜帶時保持穩固，亦可徒手拆開換卡。',
         },
         {
           q: '防紫外線（UV）效果如何？',
@@ -496,7 +496,7 @@ export const zh: Translations = {
         },
         {
           q: '磁鐵會否影響或損壞卡片？',
-          a: '一般不會。N52 磁鐵內嵌於金屬邊框，不會直接接觸 PSA 鑑定公司封裝或封裝內的卡片；在正常使用距離下，磁場對一般卡牌一般屬安全。',
+          a: '一般不會。N52 磁鐵內嵌於金屬邊框，不會直接接觸 PSA 鑑定公司封裝或封裝內的卡片；在正常使用距離下，磁場一般不會影響卡牌。',
         },
         {
           q: '保護殼的尺寸及重量是多少？',
@@ -512,7 +512,7 @@ export const zh: Translations = {
         },
         {
           q: '收貨後如保護殼有問題，可否退貨？',
-          a: '顧客收貨後十四日內，如鑑定卡保護殼出現任何問題，可以退貨。退貨運費由買方承擔。',
+          a: '收貨後十四日內，如保護殼有任何問題，可安排退貨；退貨運費由買方承擔。',
         },
       ],
     },
@@ -530,7 +530,7 @@ export const zh: Translations = {
       rules: [
         {
           heading: '1. 不再出售卡牌',
-          body: '鑑定卡已不再出售，亦不接受出價。',
+          body: '鑑定卡已停止出售，亦不再接受出價。',
         },
         {
           heading: '2. 現有訂單',
@@ -568,7 +568,7 @@ export const zh: Translations = {
       rules: [
         {
           heading: '1. 不再接受寄賣',
-          body: '寄賣已停。POKU 及其他地點均不再接受新的寄賣卡。',
+          body: '寄賣已停，POKU 及其他地點均已停止接受新的寄賣卡。',
         },
         {
           heading: '2. 現有寄賣',
@@ -659,10 +659,10 @@ export const zh: Translations = {
         low: '< 5',
       },
       gradeRangeHints: {
-        gem: '完美品相 10',
+        gem: '10 分品相',
         high: '高分評級 8–9.5',
         mid: '中等評級 5–7.5',
-        low: '入門收藏低於 5',
+        low: '5 分以下',
       },
     },
     card: {
@@ -705,7 +705,7 @@ export const zh: Translations = {
     },
     emptyState: {
       title: '暫無符合的卡牌',
-      description: '歡迎調整篩選條件，或以其他關鍵字搜尋。',
+      description: '可調整篩選條件，或以其他關鍵字搜尋。',
       reset: '重設篩選',
     },
     resultsCount: '張卡牌',
@@ -724,7 +724,7 @@ export const zh: Translations = {
       button: 'WhatsApp 聯絡',
     },
     whyAppaw: {
-      badge: '為何選擇 Appaw',
+      badge: '我們的服務',
       title: '為香港藏家而設',
       titleAccent: '清楚、可驗證。',
       subtitle: '保護殼、PSA 代送評級，以及整理收藏的工具。',
@@ -768,7 +768,7 @@ export const zh: Translations = {
     sellPage: {
       title: '上架卡牌',
       signIn: '登入以繼續',
-      deniedTitle: '只限職員上架',
+      deniedTitle: '職員專用',
       deniedBody:
         '卡牌交易及寄賣已停，公開上架已關閉。此頁只供職員紀錄。',
       arenaCta: 'POKU Instagram',
@@ -781,7 +781,7 @@ export const zh: Translations = {
       unlist: '移除上架',
       list: '上架卡牌',
       saving: '儲存中…',
-      hint: '只供職員使用。先設定掛牌價，再上架。後台同樣只限 @appaw.store 帳戶。',
+      hint: '只供職員使用。上架前先設定掛牌價；後台只限 @appaw.store 帳戶。',
     },
   },
 
@@ -794,16 +794,16 @@ export const zh: Translations = {
     aeo: {
       title: '在香港如何將 TCG 卡牌送交 PSA 評級？',
       answer:
-        '本港 TCG 收藏者可於 POKU 營業時間內，直接前往銅鑼灣謝斐道 522 號 1/F（POKU）當面交卡，無須預約。卡片可為裸卡，或已套上卡套。若尚未決定自行前往尖沙咀官方收件中心，或交由本店於銅鑼灣代送，可參閱 [香港 PSA 送評：官方收件中心還是本地代送？](/guides/psa-hk-submission-center-vs-proxy/)。收妥卡片後，我們會作預評，作為是否提交的參考；判斷原則見 [哪些卡值得送交 PSA 評級](/guides/which-cards-worth-psa-grading/)。其後會確認適合的 PSA 服務等級，代為寄送，並提供參考編號，以便於網上查閱進度。',
+        '本港 TCG 收藏者可於 POKU 營業時間內，直接前往銅鑼灣謝斐道 522 號 1/F（POKU）當面交卡，無須預約。卡片可為裸卡，或已套上卡套。若尚未決定自行前往尖沙咀官方收件中心，或交由我們於銅鑼灣代送，可參閱 [香港 PSA 送評：官方收件中心還是本地代送？](/guides/psa-hk-submission-center-vs-proxy/)。收妥卡片後，我們會作預評，作為是否提交的參考；判斷方式見 [哪些卡值得送交 PSA 評級](/guides/which-cards-worth-psa-grading/)。其後我們會確認適合的 PSA 服務等級，代為寄送，並提供參考編號，以便於網上查閱進度。',
     },
     whoThisIsFor: {
       title: '這項服務適合誰？',
       body:
-        '適合身在香港，想將寵物小精靈（寶可夢） TCG、One Piece、運動卡或 MTG 送交 PSA 評級的收藏家。交收於銅鑼灣謝斐道 522 號 1/F（POKU）當面辦理，營業時間內直接前往即可，無須預約。收妥卡片後會作預評，並可協助確認合適的服務等級。送評前建議先用免費置中工具初步篩選；若預評發現卡況明顯無法達到目標分數，我們會說明相關風險。',
+        '適合身在香港，想將寵物小精靈（寶可夢） TCG、One Piece、運動卡或 MTG 送交 PSA 評級的藏家。交收於銅鑼灣謝斐道 522 號 1/F（POKU）當面辦理，營業時間內直接前往即可，無須預約。收妥卡片後會作預評，並可協助確認合適的服務等級。送評前可先以置中工具作初步量度；若預評發現卡況明顯未達目標分數，我們會說明有關情況。',
     },
     dropOff: {
       title: '當面收件地點',
-      hoursNote: '詳細營業時間請參考 Instagram @poku.hk 公告。',
+      hoursNote: '營業時間見 Instagram @poku.hk 公告。',
     },
     relatedReading: {
       title: '實用延伸閱讀',
@@ -825,7 +825,7 @@ export const zh: Translations = {
         '我們與銅鑼灣 POKU 合作提供 PSA 代送評級，負責服務及跟進，將寶可夢、One Piece、運動卡或 MTG 送交美國 PSA，並協助挑選合適的服務等級。可於營業時間內直接前往交卡，無須預約。每批訂單附獨立追蹤編號，可於網上查閱進度。卡片返回香港後，我們會通知取件。收妥卡片後會作預評，以協助判斷是否值得提交（最終評級分數由 PSA 決定，我們無法保證分數）。',
       ctaBook: '前往 POKU 交卡',
       ctaTrack: '查詢進度',
-      ctaAdvisor: '了解 Appaw 卡況顧問服務',
+      ctaAdvisor: '了解卡況顧問服務',
       facts: [
         { label: '服務費', value: '每張 HKD 350 起' },
         { label: 'Value 預計需時', value: '約 75–85 個工作天' },
@@ -845,7 +845,7 @@ export const zh: Translations = {
       badge: '收妥後預評',
       title: '卡況初步評估說明',
       body:
-        '卡片收妥後，我們會作預評，檢視置中比例與明顯瑕疵，並可作基本表面清潔。評估只供參考，並非分數承諾；若卡況不適合提交，我們會直接說明，建議暫緩。',
+        '卡片收妥後，我們會作預評，檢視置中比例與明顯瑕疵，並可作基本表面清潔。評估供參考之用，不作分數承諾；如卡況不適合提交，我們會說明原因，並建議暫緩。',
       cta: '了解卡況判斷',
     },
     advisorPage: {
@@ -855,19 +855,19 @@ export const zh: Translations = {
       badge: '卡況顧問',
       title: '送評之前，先評估卡況',
       lead:
-        '一張卡，是否值得等候數月？將卡片送往美國 PSA 並不困難，真正要衡量的是費用與等候時間，是否與卡況相稱。明顯瑕疵若在送出前未有察覺，分數可能低於預期。卡片離開香港之前，我們會先檢視這些風險，供您決定。',
+        '一張卡，是否值得等候數月？將卡片送往美國 PSA 並不困難，真正要衡量的是費用與等候時間，是否與卡況相稱。明顯瑕疵若在送出前未有察覺，分數可能低於預期。卡片離開香港之前，我們會先檢視這些情況，供作決定。',
       items: [
         {
           title: '檢視卡況的常見要點',
-          body: '我們會逐一檢視表面刮痕、邊角白邊、邊緣平整度與置中比例。支付費用之前，我們會整理評估結果，供您判斷是否值得提交。',
+          body: '我們會逐一檢視表面刮痕、邊角白邊、邊緣平整度與置中比例。付款前，我們會整理評估結果，供判斷是否值得提交。',
         },
         {
-          title: '不適合提交時會明確說明',
-          body: '如果卡片有明顯瑕疵，例如壓痕，以致高分機會甚低，我們會清楚說明，並建議暫緩提交，省卻不必要的費用。',
+          title: '不適合提交時會說明原因',
+          body: '如果卡片有明顯瑕疵，例如壓痕，以致高分機會甚低，我們會說明情況，並建議暫緩提交，省卻不必要開支。',
         },
         {
-          title: '視乎卡況與時間，挑選合適方案',
-          body: '若卡況相對理想，我們會參考卡片市值和您可接受的等候時間，說明 Value、Standard、Priority、Express 等方案的費用與處理時間差異，再由客人決定是否選用較高方案。若鑑定公司封裝有磨損但評級仍合適，亦可選 Reholder（換殼）。',
+          title: 'Value 方案，統一安排',
+          body: '送評統一以 Value 方案安排，每張 HKD 420，毋須另行挑選方案；價目表所列其他方案僅供參考。若鑑定公司封裝有磨損但評級仍合適，亦可選 Reholder（換殼）。',
         },
       ],
     },
@@ -879,11 +879,11 @@ export const zh: Translations = {
       items: [
         {
           title: '當面交收，安心託付',
-          body: '送評與取回鑑定卡，均於銅鑼灣謝斐道 522 號 1/F（POKU）當面辦理。為減低運送途中遺失或損毀的風險，我們不接受以郵寄方式提交裸卡。',
+          body: '送評與取回鑑定卡，均於銅鑼灣謝斐道 522 號 1/F（POKU）當面辦理。為減低運送途中遺失或損毀的風險，裸卡以當面交收為準，不經郵寄提交。',
         },
         {
           title: '憑參考編號查看進度',
-          body: '每個 PSA 服務方案均獲獨立參考編號。查詢時須同時輸入登記的電話號碼與參考編號；單憑電話無法查看他人批次，以保障隱私。',
+          body: '每個 PSA 服務方案均獲獨立參考編號。查詢時須同時輸入登記的電話號碼與參考編號；單憑電話不能查看他人批次，以保障私隱。',
         },
         {
           title: '每一步，清晰可查',
@@ -917,16 +917,16 @@ export const zh: Translations = {
         returning: '評級進行中或卡片正在寄回香港',
         pickup: '可至 POKU 取件',
       },
-      closesIn: '距離截單剩 {days} 天 {hours} 小時',
-      closesInHours: '距離截單剩 {hours} 小時 {minutes} 分鐘',
-      closesInMinutes: '即將截單：剩 {minutes} 分鐘',
+      closesIn: '距截單尚餘 {days} 天 {hours} 小時',
+      closesInHours: '距截單尚餘 {hours} 小時 {minutes} 分鐘',
+      closesInMinutes: '即將截單，尚餘 {minutes} 分鐘',
       intakeClosed: '本輪收件已截止',
       noCutoff: '目前未設定截止日',
       closingSoon: '即將截單',
       bookCta: '前往 POKU 交卡',
       trackCta: '查詢進度',
-      emptyTitle: '目前暫無開放中的 PSA 代送評級批次',
-      emptyBody: '可於 POKU 營業時間內直接前往交卡；卡片收妥後，我們會設立新的批次（BAT）。',
+      emptyTitle: '目前未有開放收件的批次',
+      emptyBody: '可於 POKU 營業時間內直接前往交卡；卡片收妥後，我們會開立新批次。',
       emptyCta: '前往 POKU 交卡',
       loading: '正在載入批次資料…',
       error: '未能載入批次進度。',
@@ -946,19 +946,19 @@ export const zh: Translations = {
       checklistItems: [
         '可於 POKU 營業時間內直接前往交卡，無須預約。',
         '帶同卡牌及聯絡電話；途中建議先以卡套保護，以免刮傷或跌損。',
-        '卡片收妥後會作預評，其後以私人連結供查閱。收據請妥善保存；查詢進度時，輸入登記的電話號碼與參考編號即可。',
+        '卡片收妥後會作預評，其後以私人連結供查閱。收據宜妥善保存；查詢進度時，輸入登記的電話號碼與參考編號即可。',
       ],
       locationTitle: '收件地點：POKU',
       renameNotice: '前稱 138 Arena。',
       directionsLink: '查看 Google 路線圖',
       mapIframeTitle: '銅鑼灣 POKU 交卡地點地圖',
-      ctaBook: '開啟 POKU 地圖',
+      ctaBook: '前往 POKU 交卡',
       questionsPrefix: '如有任何疑問，歡迎聯絡我們',
       questionsWhatsApp: 'WhatsApp 查詢',
       bookingNotes: [
-        '可於營業時間內直接前往交卡，無須預約。詳細營業時間請參考 Instagram @poku.hk。',
+        '可於營業時間內直接前往交卡，無須預約。營業時間見 Instagram @poku.hk。',
         '帶同卡牌（途中建議先以卡套保護）及聯絡電話。',
-        '費用於交卡當日收取，以交卡當日價目表為準；預評、送交 PSA 及進度跟進，則由我們負責。',
+        '費用於預評報告確認送評後收取，以確認當日價目表為準；預評、送交 PSA 及進度跟進，則由我們負責。',
       ],
     },
     mobileSticky: {
@@ -971,7 +971,7 @@ export const zh: Translations = {
       next: '下一則',
       items: [
         {
-          body: '送評與取件一律於銅鑼灣謝斐道 522 號 1/F（POKU）當面辦理，不接受郵寄裸卡。',
+          body: '送評與取件均於銅鑼灣謝斐道 522 號 1/F（POKU）當面辦理，裸卡不經郵寄提交。',
           attribution: 'POKU 營運團隊',
         },
         {
@@ -1005,7 +1005,7 @@ export const zh: Translations = {
         {
           title: 'PSA 鑑定中',
           tagline: 'PSA 鑑定進行中',
-          body: 'PSA 負責研究、給分、裝殼與品管。相關進度會同步至 Appaw 查詢系統。',
+          body: 'PSA 負責研究、給分、裝殼與品管。進度會同步至查詢系統。',
         },
         {
           title: '通知取件',
@@ -1015,10 +1015,10 @@ export const zh: Translations = {
       ],
     },
     faq: {
-      badge: '解開疑惑',
+      badge: '常見問題',
       title: 'PSA 代送評級常見問題（FAQ）',
       subtitle: '交卡、進度與費用的常見問題。',
-      statLabel: '個常見問答',
+      statLabel: '個常見問題',
       quickLinks: {
         title: '快速導航',
         book: '前往交卡',
@@ -1040,7 +1040,7 @@ export const zh: Translations = {
             },
             {
               q: '交卡是否需要預約？',
-              a: '無須預約。可於銅鑼灣謝斐道 522 號 1/F（POKU）營業時間內直接前往交卡。本服務只接受當面交收。卡片收妥後會作預評，其後以私人連結供查閱。',
+              a: '無須預約。可於銅鑼灣謝斐道 522 號 1/F（POKU）營業時間內直接前往交卡。交收以當面辦理為準。卡片收妥後會作預評，其後以私人連結供查閱。',
             },
             {
               q: '銅鑼灣 PSA 代送評級交收地點位於何處？',
@@ -1048,11 +1048,11 @@ export const zh: Translations = {
             },
             {
               q: 'PSA 代送評級是否必須親身交卡？可否郵寄裸卡？',
-              a: '交收均須當面辦理。送評與取回鑑定卡，均於銅鑼灣謝斐道 522 號 1/F（POKU）當面辦理；為減低運送途中遺失或損毀的風險，我們不接受以郵寄方式提交裸卡。',
+              a: '交收以當面辦理為準。送評與取回鑑定卡，均於銅鑼灣謝斐道 522 號 1/F（POKU）辦理；為減低運送途中遺失或損毀的風險，裸卡不經郵寄提交。',
             },
             {
               q: '甚麼類型的卡牌不接受送評？',
-              a: '主要不接受金屬卡、巨幅超大卡（Jumbo Cards）、非官方自製卡、嚴重撕裂損毀卡，以及非卡牌類紀念品。若為極高價值的稀有卡牌，請選取相應的申報價值等級。如對特殊卡款有疑問，交卡前可經 WhatsApp 查詢。',
+              a: '以下類別一般不在接受之列：金屬卡、巨幅超大卡（Jumbo Cards）、非官方自製卡、嚴重撕裂損毀卡，以及非卡牌類紀念品。極高價值的稀有卡牌，可選取相應的申報價值等級。如對特殊卡款有疑問，交卡前歡迎經 WhatsApp 查詢。',
             },
           ],
         },
@@ -1066,11 +1066,11 @@ export const zh: Translations = {
             },
             {
               q: '如何查詢送評進度？',
-              a: '在「查詢進度」頁面，輸入登記的電話號碼及參考編號。為保護隱私，兩項資訊必須完全吻合才能查詢，我們也不會在電話中透露客戶資料。',
+              a: '在「查詢進度」頁面，輸入登記的電話號碼及參考編號。兩項資料須與登記紀錄相符，方可查詢；電話中我們不會透露客戶資料，以保障私隱。',
             },
             {
               q: '同一次交卡如包括不同方案（例如 Priority 與 Express），進度應如何查詢？',
-              a: '價目表上列明的各項方案，例如 Standard、Priority 與 Express，處理速度並不相同，因此會分入不同的 BAT 批次。請以同一個電話號碼，分別輸入各批次的參考編號，查詢各自進度。',
+              a: '價目表上列明的各項方案，例如 Standard、Priority 與 Express，處理速度並不相同，因此會分入不同的 BAT 批次。以同一個電話號碼，分別輸入各批次的參考編號，即可查詢各自進度。',
             },
             {
               q: '追蹤系統的狀態各代表甚麼？',
@@ -1084,35 +1084,35 @@ export const zh: Translations = {
           items: [
             {
               q: '香港 PSA 鑑定收費如何計算？',
-              a: '收費按所選方案及卡牌數量計算，費用於交卡當日收取；預評、挑選方案、送交 PSA 及進度跟進，則由我們負責。本頁價目表列出各方案收費，歡迎交卡前先行查閱。',
+              a: '收費以 Value 方案每張 HKD 420 按卡牌數量計算，於預評報告確認送評後收取；預評、送交 PSA 及進度跟進，則由我們負責。本頁價目表列出各方案收費，交卡前可先查閱。',
             },
             {
               q: '換殼會否改動分數？',
-              a: '鑑定公司封裝刮花或破裂，才須考慮換殼。換殼一般只更換封裝，不會改動原有分數。若希望重新評級，則須另行安排送評。最終分數由 PSA 決定。',
+              a: '鑑定公司封裝刮花或破裂時，可考慮換殼。換殼一般只更換封裝，不會改動原有分數。若希望重新評級，則須另行安排送評。最終分數由 PSA 決定。',
             },
             {
               q: 'PTCG PSA 代送評級價錢：PSA Value 香港收費是多少？',
-              a: '完整收費見本頁價目表。Value 方案為每張 HKD 420，最高申報價值 USD 500，預估工期約 75–85 日；Value Bulk 為每張 HKD 350，預估工期約 90–110 日，每月 50 個名額保留予回購客戶。費用於交卡當日收取，我們負責預評、送交 PSA 及進度跟進；實際收費以交卡當日價目表為準。',
+              a: '完整收費見本頁價目表。Value 方案為每張 HKD 420，最高申報價值 USD 500，預估工期約 75–85 日；Value Bulk 為每張 HKD 350，預估工期約 90–110 日，每月 50 個名額保留予回購客戶。費用於預評報告確認送評後收取，我們負責預評、送交 PSA 及進度跟進；實際收費以確認當日價目表為準。',
             },
             {
               q: 'PTCG PSA 代送評級價錢：PSA Standard 香港收費是多少？',
-              a: '完整收費見本頁價目表。Standard 方案至 2026 年 10 月 3 日為 1–4 張 HKD 560、5 張或以上 HKD 550；2026 年 10 月 4 日至 12 月 20 日為每張 HKD 580；2026 年 12 月 21 日起為每張 HKD 610。費用於交卡當日收取，我們負責預評、送交 PSA 及進度跟進；實際收費以交卡當日價目表為準。',
+              a: '完整收費見本頁價目表。Standard 方案至 2026 年 10 月 3 日為 1–4 張 HKD 560、5 張或以上 HKD 550；2026 年 10 月 4 日至 12 月 20 日為每張 HKD 580；2026 年 12 月 21 日起為每張 HKD 610。費用於預評報告確認送評後收取，我們負責預評、送交 PSA 及進度跟進；實際收費以確認當日價目表為準。',
             },
             {
               q: 'PSA 代送評級費用於何時收取？',
-              a: 'PSA 代送評級費用於交卡當日收取。POKU 為合作場地；我們負責預評、挑選方案、送交 PSA 及進度跟進。基於雙方的服務安排，我們可調整最終應付金額，顧客以調整後的金額繳付。',
+              a: 'PSA 代送評級費用於預評報告確認送評後收取。POKU 為合作場地；我們負責預評、送交 PSA 及進度跟進。基於雙方的服務安排，我們可調整最終應付金額，顧客以調整後的金額繳付。',
             },
             {
               q: '卡片返回香港後，應於何時取件？',
-              a: '鑑定卡由 PSA 交還後，由我們保管。系統顯示可於 POKU 取件後，我們會以 WhatsApp 或電郵發出取件通知。十四日取件期限由發出該通知當日起計，並非單純以 PSA 交還日期起算。客人須於該十四日內前往合作場地 POKU 取回卡片。',
+              a: '鑑定卡由 PSA 交還後，由我們保管。系統顯示可於 POKU 取件後，我們會以 WhatsApp 或電郵發出取件通知。十四日取件期限由發出該通知當日起計，並非單純以 PSA 交還日期起算。請於該十四日內前往合作場地 POKU 取回卡片。',
             },
             {
               q: '如十四日內未取回卡片，會如何處理？',
-              a: '若我們發出取件通知後十四日內仍未取回卡片，該批卡片將視作放棄。我們其後會發出通知，已繳費用不予退還。',
+              a: '如取件通知發出後十四日內仍未取回，該批卡片將視作放棄，已繳費用不予退還；我們會就此發出通知。',
             },
             {
               q: 'PSA 為何收取附加費（upcharge）？',
-              a: '價目表所列各方案均設最高申報價值上限。若卡片評級後獲得高分（例如 PSA 10），或其市值超出該上限，PSA 會按原方案與較高方案的收費差額收取附加費。我們收到通知後會聯絡客人，說明差額及下一題所述的兩項選擇；如選擇繳付，差額於取件時收取。',
+              a: '價目表所列各方案均設最高申報價值上限。若卡片評級後獲得高分（例如 PSA 10），或其市值超出該上限，PSA 會按原方案與較高方案的收費差額收取附加費。我們收到通知後會聯絡客人，說明差額與可選的處理方式；如選擇繳付，差額於取件時收取。',
             },
             {
               q: '如其中一張卡被收取附加費，應如何處理？',
@@ -1132,19 +1132,19 @@ export const zh: Translations = {
           items: [
             {
               q: 'Appaw 與一般代寄評級服務有何不同？',
-              a: '我們的工作不止於代為寄送。卡片收妥後，我們會作預評：如卡況未如理想、高分機會不高，我們會直接建議暫緩，省卻不必要的費用；如卡況理想，我們會協助選擇合適的方案。最終分數由 PSA 決定。',
+              a: '除了代為寄送，卡片收妥後我們亦會作預評：如卡況未如理想、高分機會不高，我們會建議暫緩，省卻不必要開支；如卡況理想，我們會協助選擇合適的方案。最終分數由 PSA 決定。',
             },
             {
               q: '甚麼情況下會建議暫緩送評？',
-              a: '若收妥後預評可見明顯壓痕、撕裂、嚴重白邊、金屬卡、巨幅超大卡、非官方自製卡或非卡牌類紀念品，我們會建議暫緩或不接受提交。預評的卡況討論只供參考，並不構成 PSA 分數承諾。',
+              a: '若收妥後預評可見明顯壓痕、撕裂、嚴重白邊、金屬卡、巨幅超大卡、非官方自製卡或非卡牌類紀念品，我們會建議暫緩，或未能接受提交。預評的卡況討論供參考之用，不構成 PSA 分數承諾。',
             },
             {
               q: 'Appaw 是否 PSA 官方授權經銷商？',
-              a: '不是。我們並非 PSA Authorized Dealer，亦非 PSA 官方合作夥伴。POKU 為合作場地；我們負責 PSA 代送評級服務及跟進。最終評級由 PSA 決定。',
+              a: '我們並非 PSA Authorized Dealer，亦非 PSA 官方合作夥伴。POKU 為合作場地；我們負責 PSA 代送評級服務及跟進。最終評級由 PSA 決定。',
             },
             {
               q: '依照我們的建議送評，是否保證取得 PSA 10？',
-              a: '沒有人能保證分數。我們能協助的，是在卡片收妥後的預評中指出肉眼可見、明顯不利高分的瑕疵，作為是否提交的參考。任何分數預估僅屬經驗分享，最終評級由 PSA 決定。',
+              a: '分數由 PSA 決定，我們無法預先保證。卡片收妥後，我們會在預評中指出肉眼可見、明顯不利高分的瑕疵，作為是否提交的參考；任何分數預估只屬經驗分享。',
             },
             {
               q: '取得 PSA 10 後如擬出售，應如何處理？',
@@ -1164,7 +1164,7 @@ export const zh: Translations = {
       questionsWhatsApp: 'WhatsApp 查詢',
     },
     pricing: {
-      badge: '透明收費',
+      badge: '收費',
       title: 'PSA 服務方案與價目',
       tableLabel: 'PSA 代送評級價目表',
       scheduleTabsLabel: '價目時段',
@@ -1181,22 +1181,22 @@ export const zh: Translations = {
       colMaxValue: '最高申報價值限制',
       colTurnaround: '預估等待時間',
       ctaBook: '前往 POKU 交卡',
-      bookFooter: '準備好前往 POKU 交卡？',
+      bookFooter: '前往 POKU 交卡',
       listPriceLabel: '原價 {price}',
       feeFrom: '{price} 起',
       feeDependsOnPlan: '視乎方案而定',
       feeTier1to4: '{price} · 1–4 張',
       feeTier5plus: '{price} · 5 張或以上',
       days: '約 {days} 個工作天',
-      includedTitle: '價格已包含',
+      includedTitle: '費用包括',
       includedItems: ['初步檢驗', '送評所需耗材', '來回運費（至 POKU）'],
-      footnote1: '※ 如 PSA 調整收費政策，我們會相應修訂價目表。費用於交卡當日收取，以交卡當日價目表為準。',
+      footnote1: '※ 如 PSA 調整收費政策，我們會相應修訂價目表。費用於預評報告確認送評後收取，以確認當日價目表為準。',
       footnote2: '※ 如鑑定後價值超出所選方案的最高申報價值上限，PSA 將升級方案並收取差額（upcharge）；我們會聯絡客人說明，差額於取件時收取。',
       footnoteValueBulk:
-        '※ Value Bulk：因 PSA 配額限制，每月 50 個名額優先保留予回購客戶，以感謝長期支持。',
+        '※ Value Bulk：因 PSA 配額限制，每月 50 個名額優先保留予回購客戶。',
       totalCostTitle: '費用總覽',
       totalCostBody:
-        '價目表所列費用以每張卡計算，已包括初步檢驗、送評所需耗材及來回運費（至 POKU）。費用於交卡當日收取；預評、挑選方案、送交 PSA 及進度跟進，則由我們負責。各方案均設最高申報價值上限（見價目表），我們會參考卡片價值，協助您選擇合適方案。如鑑定後價值超出上限，PSA 將收取方案差額（upcharge），我們會聯絡客人說明，詳見下文。收費以交卡當日價目表為準。',
+        '價目表所列費用以每張卡計算，已包括初步檢驗、送評所需耗材及來回運費（至 POKU）。費用於預評報告確認送評後收取；預評、送交 PSA 及進度跟進，則由我們負責。送評統一以 Value 方案安排，各方案均設最高申報價值上限（見價目表），其他方案僅供參考。如鑑定後價值超出上限，PSA 將收取方案差額（upcharge），我們會聯絡客人說明，詳見下文。收費以確認當日價目表為準。',
       upchargeTitle: '申報價值與額外收費',
       upchargeBody:
         '如鑑定後價值超出所選方案的最高申報價值上限，PSA 會將方案升級，並收取原方案與較高方案之間的差額。我們收到通知後會聯絡客人說明：如接受，差額於取件時收取；如不接受，亦可於取件期限內放棄該卡。',
@@ -1212,7 +1212,7 @@ export const zh: Translations = {
         },
         {
           title: '逾期取件',
-          body: '十四日期限由通知鑑定卡可於 POKU 取件當日起計。逾期未取，卡將視作放棄，已繳費用不予退還。我們會先發出書面通知。',
+          body: '十四日期限由通知鑑定卡可於 POKU 取件當日起計。逾期未取的卡片將視作放棄，已繳費用不予退還；我們會先發出書面通知。',
         },
       ],
       turnaroundFootnote:
@@ -1233,7 +1233,7 @@ export const zh: Translations = {
     backToHub: '返回 PSA 代送評級',
     certNote: {
       certTitle: 'PSA 官方證書查詢',
-      certBody: '如需核對 PSA 證書編號，請前往 PSA 官方證書查詢。此頁追蹤的是經我們辦理的 PSA 代送評級進度，不是 PSA.com 的證書紀錄。',
+      certBody: '核對 PSA 證書編號，可前往 PSA 官方證書查詢。此頁顯示經我們辦理的 PSA 代送評級進度，並非 PSA.com 的證書紀錄。',
       certLink: 'PSA 官方證書查詢',
       authenticityTitle: '查得證書編號，不代表封裝必然真確',
       authenticityBody: '仿製的鑑定公司封裝或會複製真實編號；網上查得證書紀錄，本身不足以證明封裝真確。',
@@ -1248,10 +1248,10 @@ export const zh: Translations = {
     form: {
       phoneLabel: '聯絡電話',
       phonePlaceholder: '例如: +852 9123 4567',
-      phoneHelper: '輸入已登記的電話號碼，非本地號碼請加上區號 (例如+81xxxxxxxx)。',
+      phoneHelper: '輸入登記的電話號碼；非本地號碼請加區號（例如 +81xxxxxxxx）。',
       refLabel: '參考編號',
       refPlaceholder: 'BAT-XXXX-XX-XXX-N',
-      refHelper: 'BAT- 已固定。可輸入或整段貼上其餘部分（例如 2026-07-EXP-99），亦可貼上完整編號。',
+      refHelper: 'BAT- 已預先填上；可輸入其餘部分（例如 2026-07-EXP-99），亦可貼上完整編號。',
       refReceiptHint: '',
       verifying: '正在進行安全驗證，一般只需數秒…',
       submit: '查詢進度',
@@ -1259,13 +1259,13 @@ export const zh: Translations = {
       fillDemo: '使用示範帳號',
       fillDemoShort: '套用示範',
       notFoundTitle: '找不到此筆紀錄',
-      notFoundBody: '請核對電話號碼及參考編號是否與登記資料相符。如仍未能查詢，歡迎經 WhatsApp 聯絡，我們會協助查核。',
+      notFoundBody: '可先核對電話號碼及參考編號是否與登記資料相符。如仍未能查詢，歡迎經 WhatsApp 聯絡，我們會協助查核。',
       retryLookup: '再試一次',
       pricingLink: 'PSA評級代送服務方案與收費',
-      turnstileMissingKey: '安全系統驗證異常，請稍後重試。',
-      turnstileRequired: '為保障資料安全，請先完成人機驗證。',
-      turnstileFailed: '機器人驗證失敗，請再試一次。',
-      turnstileLoadError: '驗證模組載入失敗，請重新整理網頁。',
+      turnstileMissingKey: '安全驗證暫時未能完成，請稍後再試。',
+      turnstileRequired: '完成人機驗證後，即可查詢。',
+      turnstileFailed: '人機驗證未完成，請再試一次。',
+      turnstileLoadError: '驗證未能載入，請重新整理頁面。',
       lookupError: '查詢暫時未能完成，請稍後再試。',
     },
     legend: {
@@ -1274,11 +1274,11 @@ export const zh: Translations = {
         '已於 POKU 收件 — 卡牌已於香港收妥。',
         '已送交 PSA — 批次已送交 PSA。',
         'PSA 鑑定中 — PSA 進行研究、給分、裝殼與品管。',
-        '可於 POKU 取件 — 鑑定卡已返回，於通知後十四日內取件。',
+        '可於 POKU 取件 — 鑑定卡已返回，請於通知後十四日內取件。',
       ],
     },
     summaryBar: {
-      phoneLabel: '登錄電話',
+      phoneLabel: '登記電話',
       refLabel: '參考編號',
       newLookup: '查另一筆',
     },
@@ -1305,23 +1305,23 @@ export const zh: Translations = {
       expectedUnavailable: '—',
       servicePlanLabel: '申報方案',
       copyReference: '複製編號',
-      copiedReference: '已複製！',
+      copiedReference: '已複製',
       shippingTitle: '回程物流追蹤',
       carrierLabel: '負責快遞',
       trackingLabel: '包裹追蹤碼',
       copyTracking: '複製追蹤碼',
-      copiedTracking: '追蹤碼已複製！',
+      copiedTracking: '追蹤碼已複製',
       trackPackage: '前往快遞官網追蹤',
       notesTitle: '最新通知',
       lastSynced: '最後更新時間：{date}',
       lastSyncedLabel: '最後更新',
       trustpilotReview: {
         title: '這次 PSA 代送評級體驗如何？',
-        body: '花一分鐘在 Trustpilot 留下評價，幫助其他香港藏家。',
+        body: '歡迎在 Trustpilot 留下評價，與其他香港藏家分享體驗。',
       },
       relatedSubmissions: {
         title: '此電話號碼登記的其他批次',
-        switch: '點擊切換查看',
+        switch: '選取查看',
       },
       stepper: {
         currentStep: '目前階段',
@@ -1354,8 +1354,8 @@ export const zh: Translations = {
       },
       tabsLabel: '顯示切換',
       steps: {
-        appawRecorded: '卡片已抵達 POKU',
-        appawSentToPsa: '準備飛往 PSA 總部',
+        appawRecorded: '卡片已到達 POKU',
+        appawSentToPsa: '送往 PSA',
         appawPickup: '可於 POKU 取件',
         psa1: '訂單抵達',
         psa2: '訂單準備',
@@ -1367,8 +1367,8 @@ export const zh: Translations = {
         psa8: '完成中',
       },
       status: {
-        problemOrder: '訂單異常 、 請儘速聯繫客服',
-        accountingHold: '帳務問題（可能發生 Upcharge）',
+        problemOrder: '訂單出現異常，歡迎聯絡我們跟進',
+        accountingHold: '帳目待確認（可能涉及附加費）',
         gradesReady: '卡牌覆核中',
         readyForLabelReview: '準備列印高分標籤',
       },
@@ -1399,11 +1399,11 @@ export const zh: Translations = {
         toolbarCount: '{shown} / {total}',
         image: '掃描圖檔',
         noImage: '無圖片',
-        viewImage: '觀看 {name} 的高解析大圖',
+        viewImage: '查看 {name} 大圖',
         closePreview: '關閉圖片',
         frontLabel: '正面掃描圖',
         backLabel: '背面細節',
-        openCertLookup: '在新視窗查驗 PSA 官網證書 {cert}',
+        openCertLookup: '在新視窗查看 PSA 官方證書 {cert}',
       },
     },
   },
@@ -1456,7 +1456,7 @@ export const zh: Translations = {
     brLabel: '商業登記號碼',
     hongKong: '香港',
     intro:
-      '本條款說明 Appaw Store Limited 如何經網站 appaw.store 提供服務，以及如何與合作場地 POKU 分工辦理。條文涵蓋 PSA 代送評級、費用繳付、保管與取件，以及鑑定卡保護殼。顧客在交卡或訂購前，應先閱讀本條款。',
+      '本條款說明 Appaw Store Limited 如何經網站 appaw.store 提供服務，以及如何與合作場地 POKU 分工辦理。條文涵蓋 PSA 代送評級、費用繳付、保管與取件，以及鑑定卡保護殼。交卡或訂購前，歡迎先細閱本條款。',
     sections: [
       {
         num: '01',
@@ -1471,14 +1471,14 @@ export const zh: Translations = {
         heading: '網站',
         body: [
           '網站 appaw.store 由 Appaw Store 營運。使用本網站，即表示同意本條款及私隱政策。網站公布產品與服務資料、說明 PSA 代送評級於 POKU 直接交卡，並提供已提交批次的進度查詢及相關工具。',
-          '網站內容可不時更新。除非另有通知，顧客使用某頁面當時所見的版本，即適用於該次瀏覽。',
+          '網站內容或會更新；除非另有通知，以瀏覽當時所見版本為準。',
         ],
       },
       {
         num: '03',
         heading: 'PSA 代送評級',
         body: [
-          'PSA 代送評級於 POKU 當面辦理。可於公布的營業時間內直接交卡，無須網站預約。本服務不接受以郵寄方式提交裸卡。顧客須親自將卡片帶至合作場地完成點收。卡片收妥後，我們會作免費目視預評。顧客其後以私人連結開啟，輸入登記電話尾四位並完成 Cloudflare 人機驗證，再逐張選擇 GO 或 NO-GO，並以電子方式簽署。簽署後預評鎖定。職員其後才把 GO 卡轉成正式送評訂單。預評本身免費。',
+          'PSA 代送評級於 POKU 當面辦理。可於公布的營業時間內直接交卡，無須網站預約。裸卡不經郵寄提交。交卡時請親自將卡片帶到合作場地完成點收。卡片收妥後，我們會作免費目視預評。顧客其後以私人連結開啟，輸入登記電話尾四位並完成 Cloudflare 人機驗證，再逐張選擇 GO 或 NO-GO，並以電子方式簽署。簽署後，預評內容即告確定；其後職員會將 GO 卡轉為正式送評訂單。預評本身免費。',
           '服務方案僅以 PSA 代送評級頁面公布的價目表為準，包括 Value Bulk、Value、Standard、Priority、Express、Super Express、Premier 及 Reholder。收費及最高申報價值限制，以交卡當時價目表所列為準。',
           '最終評級由 PSA 決定。我們不保證分數。收妥後的預評及任何分數討論，只供參考，並不構成對 PSA 10 或其他結果的承諾。',
         ],
@@ -1487,8 +1487,8 @@ export const zh: Translations = {
         num: '04',
         heading: '費用及付款',
         body: [
-          'PSA 代送評級費用於交卡當日收取。基於雙方的服務安排，我們可調整最終應付金額；如有調整，由我們確認最終金額。',
-          '若卡片評級後的市值或分數超出所選方案的最高申報價值，PSA 可能發出加價。顧客有兩項選擇。其一，於取件時補繳原方案與較高方案之間的差額；若涉及調整，則由我們確認最終金額。其二，在取件期限內聲明放棄該卡。',
+          'PSA 代送評級費用於預評報告確認送評後收取。基於雙方的服務安排，我們可調整最終應付金額；如有調整，由我們確認最終金額。',
+          '若卡片評級後的市值或分數超出所選方案的最高申報價值，PSA 可能收取附加費。屆時可選擇於取件時補繳原方案與較高方案之間的差額（如涉及調整，由我們確認最終金額），或在取件期限內聲明放棄該卡。',
           '如 PSA 調整其收費、服務項目或處理時間，我們可相應修訂價目表上的收費。除後來因 PSA 變更或收取附加費而須另計的金額外，費用依照交卡當時的價目表收取。',
           '預評轉成正式訂單後，顧客可於私人預評連結或進度查詢頁上載付款憑證。職員核對後才確認入帳。收款說明可再調整，並以該等頁面當時顯示為準。',
         ],
@@ -1499,8 +1499,8 @@ export const zh: Translations = {
         body: [
           'PSA 交還的鑑定卡由我們保管。十四日取件期限，由我們以 WhatsApp 或電郵通知顧客可以取件當日起計，並非單純以 PSA 交還日期起算。',
           '交還地點為 POKU。我們保管卡片，並於發出取件通知後十四日內，安排於該合作場地交還。',
-          '若顧客於上述十四日內仍未取回，該批卡片將視作放棄。我們會發出通知，已繳費用不予退還。',
-          'NO-GO 卡、已取消的交卡，以及未轉成正式訂單的卡片，留在原收卡店。顧客須於確認或取消後三十日內，到該店取回。已轉單的鑑定卡，仍須於取件通知發出後十四日內取回。',
+          '如上述十四日內仍未取回，該批卡片將視作放棄，已繳費用不予退還；我們會就此發出通知。',
+          'NO-GO 卡、已取消的交卡，以及未轉成正式訂單的卡片，會留於原收卡店，請於確認或取消後三十日內到該店取回。已轉單的鑑定卡，請於取件通知發出後十四日內取回。',
         ],
       },
       {
@@ -1508,16 +1508,16 @@ export const zh: Translations = {
         heading: '鑑定卡保護殼',
         body: [
           '磁吸防 UV 鑑定卡保護殼為第三方保護殼，適用於標準 35PT 的 PSA 及 CGC 鑑定卡，並非由 PSA 製造。購買途徑包括 Etsy、Carousell、WhatsApp，以及於 POKU 取貨。',
-          '顧客收貨後十四日內，如保護殼出現任何問題，可以退貨。退貨運費由買方承擔。',
+          '收貨後十四日內，如保護殼有任何問題，可安排退貨；退貨運費由買方承擔。',
         ],
       },
       {
         num: '07',
         heading: '責任範圍',
         body: [
-          '評級由 PSA 決定，鑑定流程亦由其控制。我們不就 PSA 給予的分數，或 PSA 系統內的延誤承擔責任。',
+          '評級由 PSA 決定，鑑定流程亦由其控制。我們不承擔 PSA 分數或 PSA 系統延誤的責任。',
           '由香港送往 PSA 的付運，屬 PSA 代送評級的一部分。網站所列周轉時間僅為估計，並不構成保證。計時於 PSA 將訂單輸入其評級系統後方開始。',
-          'POKU 的營業時間由場地決定，並公布於 Instagram @poku.hk。我們並不控制該等時間。',
+          'POKU 的營業時間由場地決定，並公布於 Instagram @poku.hk；該等時間並非由我們決定。',
         ],
       },
       {
@@ -1539,10 +1539,10 @@ export const zh: Translations = {
 
   // Cookie Consent
   cookieConsent: {
-    message: '本網站使用分析 Cookie，以改善您的瀏覽體驗。',
-    privacyLink: '了解私隱政策',
+    message: '本網站使用分析 Cookie，以改善瀏覽體驗。',
+    privacyLink: '私隱政策',
     accept: '接受',
-    decline: '拒絕',
+    decline: '暫不接受',
   },
 
   // Retail Partners
@@ -1550,18 +1550,18 @@ export const zh: Translations = {
     badge: '購買渠道',
     title: '實體與線上購買渠道',
     subtitle: '到場可選購現貨。\n銅鑼灣謝斐道 522 號 1/F（POKU）。',
-    buyNow: '網上購買',
+    buyNow: '網上選購',
     orVisit: '或親臨合作場地',
     visitStore: '前往 POKU',
     visitPartner: '前往 Instagram',
     getDirections: '查看地圖',
     mapIframeTitle: '銅鑼灣 POKU 地圖',
-    directDesc: '品牌直營',
+    directDesc: '由我們直接經營',
     retailHint: '合作場地：銅鑼灣 POKU（前稱 138 Arena）',
     renameNotice: '前稱 138 Arena。',
     onlineTitle: '官方網上商店',
     retailTitle: '合作場地',
-    partnerStoresTitle: '精選經銷店舖',
+    partnerStoresTitle: '經銷店舖',
     types: {
       online: '網上購物',
       retail: '實體體驗',
@@ -1570,7 +1570,7 @@ export const zh: Translations = {
       authorized: '合作場地',
       main: '合作場地',
       partner: '經銷商',
-      official: '官方直營店',
+      official: '官方網店',
       inStock: '現貨供應',
     },
     partners: {
@@ -1588,16 +1588,16 @@ export const zh: Translations = {
 
   // Shop options dropdown
   shopOptions: {
-    chooseWhereToBuy: '選擇購買方式',
+    chooseWhereToBuy: '選購方式',
     localGroup: '本地',
     buyInStore: '到 POKU 選購現貨',
     buyInStoreDesc: '銅鑼灣謝斐道 522 號 1/F',
-    buyOnEtsy: '前往 Etsy 結帳',
+    buyOnEtsy: '前往 Etsy 選購',
     buyOnEtsyDesc: '海外訂單經 Etsy 寄送。',
     buyOnCarousell: '前往 Carousell 選購',
     buyOnCarousellDesc: '經 Carousell 下單，適合香港寄送',
     orderWhatsApp: '經 WhatsApp 訂購',
-    orderWhatsAppDesc: '留言查詢配色或下單',
+    orderWhatsAppDesc: '查詢配色或訂購',
   },
 
   // Common
@@ -1616,17 +1616,17 @@ export const zh: Translations = {
     description: '集中管理鑑定卡：建立收藏組合，記錄購入價及現有收藏。',
     openCollection: '進入收藏庫',
     signIn: '登入帳戶',
-    learnAboutSignIn: '為什麼需要登入？',
+    learnAboutSignIn: '為何需要登入？',
     landing: {
       badge: '私人收藏空間',
       titleLine1: '將心愛的鑑定卡',
       titleAccent: '整理成清楚的紀錄',
       subtitle: '收錄 PSA、BGS、CGC 鑑定卡，記錄購入成本及證書編號，分組整理收藏。',
       stats: [
-        { value: '精準追蹤', label: '購入成本分析' },
-        { value: '靈活分組', label: '收藏組合' },
-        { value: '掃描標籤', label: '自動填寫資料' },
-        { value: '私人資料', label: '資料由您掌控' },
+        { value: '成本紀錄', label: '購入成本分析' },
+        { value: '分組整理', label: '收藏組合' },
+        { value: '標籤掃描', label: '自動填寫資料' },
+        { value: '私人資料', label: '只供本人查閱' },
       ],
       howItWorks: {
         badge: '使用方式',
@@ -1634,15 +1634,15 @@ export const zh: Translations = {
         stepLabel: '步驟 {n}',
         steps: [
           {
-            title: '1. 安全登入系統',
+            title: '1. 登入帳戶',
             body: '登入帳戶後使用收藏庫。除非主動分享連結，否則收藏資料不會公開。',
           },
           {
-            title: '2. 快速新增卡牌',
-            body: '可手動輸入，或拍攝鑑定卡照片，由 AI 自動填寫評級、證書編號與卡名。',
+            title: '2. 新增卡牌',
+            body: '可手動輸入，或拍攝鑑定卡照片，AI 會填寫評級、證書編號與卡名。',
           },
           {
-            title: '3. 自由整理與追蹤',
+            title: '3. 整理與追蹤',
             body: '將卡片分入不同組合，已售出的可標記狀態，並可篩選查閱。',
           },
         ],
@@ -1650,7 +1650,7 @@ export const zh: Translations = {
       featuresSection: {
         badge: '功能概覽',
         title: '為藏家而設',
-        subtitle: '以清晰有序的方式，管理您的鑑定卡收藏。',
+        subtitle: '以清晰有序的方式，管理鑑定卡收藏。',
       },
       preview: {
         label: '收藏庫預覽',
@@ -1668,14 +1668,14 @@ export const zh: Translations = {
       aiBadge: 'AI 標籤辨識',
       privacy: {
         badge: '私隱',
-        title: '只供您本人查閱',
-        body: '我們重視您的私隱。只要您沒有主動分享公開連結，您的卡牌清單與購入成本只有您自己看得見。',
+        title: '只供本人查閱',
+        body: '我們重視私隱。除非主動分享公開連結，卡牌清單與購入成本只供本人查閱。',
         points: ['以 Auth0 登入', '資料預設不公開', '收藏紀錄可匯出備份'],
       },
       finalCta: {
         eyebrow: '開始使用',
-        title: '開始整理您的收藏',
-        subtitle: '核心功能免費提供。登入後即可新增第一張卡牌。',
+        title: '整理收藏',
+        subtitle: '核心功能免費提供，登入後即可新增第一張卡。',
       },
     },
     features: [
@@ -1685,8 +1685,8 @@ export const zh: Translations = {
       { title: 'AI 掃描辨識', body: '上載鑑定卡照片後，AI 自動辨識評級、證書編號與卡名，核對後即可儲存。' },
     ],
     cta: {
-      prompt: '整理您的收藏',
-      buttonSignIn: '登入開始使用',
+      prompt: '整理收藏',
+      buttonSignIn: '登入使用',
     },
     dropdown: {
       stored: '收藏內的卡片',
@@ -1698,8 +1698,8 @@ export const zh: Translations = {
     },
     toolbar: {
       addCard: '新增卡片',
-      addFirstCard: '新增您的第一張卡片',
-      pickCardsToAdd: '請選擇要加入的卡片',
+      addFirstCard: '新增第一張卡',
+      pickCardsToAdd: '選擇要加入的卡片',
       addCards: '將卡片加入',
       remove: '移除',
       close: '關閉',
@@ -1725,16 +1725,16 @@ export const zh: Translations = {
       addTo: '將卡片加入「{name}」',
       available: '還有 {n} 張卡片未分配',
       new: '新建',
-      makePublic: '把這個組合設為公開分享',
+      makePublic: '將此組合設為公開分享',
       publicForSale: '開放公開求售',
-      publicForSaleHint: '開啟後，持有連結者可查閱這批卡片的掛牌價與證書編號，購入價不予公開。',
-      publicForSaleStaffOnly: '店面公開上架只限 @appaw.store 帳號。寄賣服務已停止。',
+      publicForSaleHint: '開啟後，持有連結者可查閱這批卡片的掛牌價與證書編號，購入價不會顯示。',
+      publicForSaleStaffOnly: '公開上架只限 @appaw.store 帳戶；寄賣服務已停止。',
       create: '確認建立',
       creating: '建立中…',
       shareLink: '複製分享連結',
       copyLink: '複製分享連結',
       linkCopied: '連結已複製到剪貼簿。',
-      publicShareHint: '持有此網址的任何人均可瀏覽此組合（不會顯示您的購入價）。',
+      publicShareHint: '持有連結者可瀏覽此組合，購入價不會顯示。',
     },
     publicPage: {
       badge: '藏家公開展示',
@@ -1747,7 +1747,7 @@ export const zh: Translations = {
       active: '收藏中',
       sold: '已售出',
       emptyTitle: '「{name}」暫時沒有卡片',
-      emptyBody: '藏家可能仍在整理，請稍後再來查看。',
+      emptyBody: '藏家可能仍在整理，稍後可再查看。',
     },
     wts: {
       shareLabel: '分享收藏',
@@ -1757,34 +1757,34 @@ export const zh: Translations = {
       upgradeForShare: 'Foil 會籍提供社交分享功能。',
       downloadCollage: '下載拼圖',
       downloadCollageWatermarked: '下載拼圖（含水印）',
-      collageEmpty: '沒有卡片，無法產生圖片。',
-      collageFailed: '圖片產生失敗，請再試一次。',
+      collageEmpty: '未有卡片，未能產生圖片。',
+      collageFailed: '未能產生圖片，請再試一次。',
       publicBadge: '賣家公開陳列室',
       publicSubtitle: '共有 {n} 張卡牌待售',
       statsAvailable: '待售卡牌',
       contactSeller: '聯絡賣家',
-      contactMessage: '您好，我在 Appaw 上看到您分享的「{portfolio}」，請問仍然出售嗎？（來自買家 {owner} 的洽詢）',
-      contactWhatsAppLabel: '您的聯絡方式（WhatsApp）',
+      contactMessage: '您好，關於你分享的「{portfolio}」，請問仍在出售嗎？（買家 {owner} 查詢）',
+      contactWhatsAppLabel: '聯絡方式（WhatsApp）',
       contactWhatsAppPlaceholder: '例如 +852 9123 4567',
       contactWhatsAppSave: '儲存號碼',
-      contactWhatsAppHint: 'Prism 或 Aurora 會員的公開求售頁面會直接向買家顯示此號碼，方便買家聯絡您。',
+      contactWhatsAppHint: 'Prism 或 Aurora 會員的公開求售頁面會直接向買家顯示此號碼，方便買家聯絡。',
       sortLabel: '排列順序',
-      sortPrice: '照掛牌價',
-      sortGrade: '照鑑定分數',
-      sortName: '照卡片名稱',
+      sortPrice: '依掛牌價',
+      sortGrade: '依評級',
+      sortName: '依卡名',
       sortAsc: '由低到高',
       sortDesc: '由高到低',
-      showFront: '看正面',
-      showBack: '看背面',
+      showFront: '查看正面',
+      showBack: '查看背面',
       noActiveListings: '這位賣家目前沒有掛牌待售的卡片',
     },
     empty: {
       noCardsFound: '找不到相符的卡片',
       portfolioEmpty: '「{name}」暫時沒有卡片',
       noCardsYet: '尚無卡片',
-      tryDifferentSearch: '請嘗試其他關鍵字。',
-      addCardsUsingButton: '請點按上方按鈕新增卡片',
-      addYourFirstCard: '新增您的第一張卡牌',
+      tryDifferentSearch: '可嘗試其他關鍵字。',
+      addCardsUsingButton: '使用上方按鈕新增卡片',
+      addYourFirstCard: '新增第一張卡',
     },
     table: {
       card: '卡片名稱',
@@ -1804,28 +1804,28 @@ export const zh: Translations = {
     },
     settings: {
       title: '帳戶與系統設定',
-      subtitle: '管理您的個人資料及買家聯絡方式',
+      subtitle: '管理個人資料與買家聯絡方式',
       basicTitle: '基本檔案',
-      basicSubtitle: '這些資訊會顯示於您的公開分享頁面',
+      basicSubtitle: '以下資料會顯示於公開分享頁面',
       displayName: '對外顯示名稱',
       displayNamePlaceholder: '輸入公開顯示名稱',
       email: '綁定 Email',
-      emailReadOnlyHint: '基於安全考量，Email 與登入帳號綁定，無法在此修改。',
-      preferredCurrency: '慣用幣別',
-      preferredCurrencyHint: '系統的金額總計與匯率均以此幣別顯示',
-      membership: '您目前的會籍等級',
+      emailReadOnlyHint: '基於安全，電郵與登入帳戶綁定，不能在此修改。',
+      preferredCurrency: '常用貨幣',
+      preferredCurrencyHint: '金額總計與匯率以此貨幣顯示',
+      membership: '目前會籍等級',
       contactTitle: '賣家聯絡資訊',
       contactSubtitle: 'Prism 及 Aurora 會員：供買家直接聯絡',
-      whatsapp: '接單 WhatsApp',
-      whatsappPlaceholder: '請加區碼，如 +852 9123 4567',
+      whatsapp: 'WhatsApp 號碼',
+      whatsappPlaceholder: '請加區號，例如 +852 9123 4567',
       facebook: 'Facebook 專頁或個人帳號',
       facebookPlaceholder: '例如 facebook.com/your.page',
       instagram: 'Instagram 帳號',
       instagramPlaceholder: '例如 @your.handle',
-      save: '確認儲存變更',
+      save: '儲存變更',
       saved: '設定已更新 ✓',
-      saveFailed: '儲存失敗，請再試一次',
-      loadFailed: '讀取設定失敗，請重新整理。',
+      saveFailed: '未能儲存，請再試一次',
+      loadFailed: '未能讀取設定，請重新整理頁面。',
       manageContact: '編輯我的聯絡方式',
     },
     actions: {
@@ -1850,23 +1850,23 @@ export const zh: Translations = {
       markAsSold: '標記為已售出',
       scan: {
         title: 'AI 掃描自動填寫',
-        subtitle: '拍下 PSA / BGS / CGC 標籤，AI 會自動填寫其餘資料',
-        scanButton: '啟動相機掃描標籤',
+        subtitle: '拍下 PSA / BGS / CGC 標籤後，AI 會填寫其餘資料',
+        scanButton: '開啟相機掃描標籤',
         analysing: 'AI 辨識中…',
-        doneMsg: 'AI 已完成填寫，儲存前請核對內容是否正確。',
+        doneMsg: '已填寫完成，儲存前請核對內容。',
         tryAgain: '再試一次',
         rescan: '重新掃描',
-        scanFailed: 'AI 無法辨識此標籤，請改為手動輸入。',
+        scanFailed: '未能辨識此標籤，可改為手動輸入。',
       },
       saving: '資料儲存中…',
       updateCard: '儲存更新',
       addCard: '確認新增',
-      fixFollowing: '請修正以下項目：',
+      fixFollowing: '以下項目需要修正：',
       errors: {
-        nameRequired: '請輸入卡片名稱',
-        buyPriceInvalid: '購入價格只接受數字',
+        nameRequired: '輸入卡片名稱',
+        buyPriceInvalid: '購入價請以數字填寫',
         yearInvalid: '年份格式不正確',
-        gradeInvalid: '請選擇正確的評級分數',
+        gradeInvalid: '選擇評級分數',
       },
       grading: '鑑定機構評級',
       setName: '隸屬系列',
@@ -1884,12 +1884,12 @@ export const zh: Translations = {
     seo: {
       webAppName: 'Appaw 卡牌置中分析器 & PSA 10 預測工具',
       webAppDescription:
-        '只需一張照片，即可精確計算裸卡或鑑定卡的置中比例。內建傾斜校正與十字導線，可即時對照 PSA、BGS 等鑑定機構標準，協助您篩選最值得重新評級的卡牌。',
+        '以一張照片計算裸卡或鑑定卡的置中比例。內置傾斜校正與十字導線，可對照 PSA、BGS 等鑑定機構標準，協助判斷是否值得重新評級。',
       featureList: [...CENTERING_SEO.zh.featureList],
       breadcrumbHome: '首頁',
       breadcrumbTool: '卡牌置中分析器',
       howToName: 'Appaw 卡牌置中分析器使用教學',
-      howToDescription: '四個步驟，教您以照片計算任何 TCG 卡牌的置中比例，送評前先行評估。',
+      howToDescription: '四個步驟，說明如何以照片計算 TCG 卡牌置中比例，送評前先作評估。',
       howToTool: '一張由正上方拍攝的清晰卡牌照片',
     },
     faq: [
@@ -1903,7 +1903,7 @@ export const zh: Translations = {
       },
       {
         q: '如何拍攝合適的測量照片？',
-        a: '建議使用深色霧面桌面，將卡片平放並確保光源均勻。最重要的是手機鏡頭必須與卡片保持平行，由正上方拍攝；如有平板掃描器，效果最為理想。',
+        a: '建議使用深色霧面桌面，將卡片平放並確保光源均勻。手機鏡頭須與卡片保持平行，由正上方拍攝；如有平板掃描器，效果更佳。',
       },
       {
         q: '這工具是否只適用於寵物小精靈（寶可夢）卡？',
@@ -1915,7 +1915,7 @@ export const zh: Translations = {
       },
       {
         q: '這工具是否收費？',
-        a: '完全免費，開啟網頁即可使用，毋須登記。所有運算均在您的手機或電腦上完成，卡片照片不會上載至伺服器，以保障私隱。',
+        a: '免費使用，毋須登記。運算在手機或電腦上完成，卡片照片不會上載至伺服器，以保障私隱。',
       },
       {
         q: '應選擇重新評級（Regrade）還是換殼（Reholder）？',
@@ -1923,7 +1923,7 @@ export const zh: Translations = {
       },
       {
         q: '重新評級（Regrade）會否降低分數？',
-        a: '重新評級存在降分可能，不少期望由 9 分升至 10 分的卡牌，重評後分數未必提升。若工具顯示正面置中已超出 55/45，建議謹慎考慮是否重新評級。',
+        a: '重新評級存在降分可能，不少期望由 9 分升至 10 分的卡牌，重評後分數未必提升。若工具顯示正面置中已超出 55/45，宜審慎考慮是否重新評級。',
       },
       {
         q: '卡片已在 PSA 鑑定公司封裝內，可否以照片量度置中？',
@@ -1936,7 +1936,7 @@ export const zh: Translations = {
           PSA10: { label: 'PSA 10', short: 'Gem Mint', hint: '置中在 55/45 內，符合 PSA 10 標準。' },
           PSA9: { label: 'PSA 9', short: 'Mint', hint: '置中在 60/40 內，落在 PSA 9 區間。' },
           PSA8: { label: 'PSA 8', short: 'NM-MT', hint: '置中在 65/35 內，約為 PSA 8 水準。' },
-          Below: { label: '< PSA 8', short: '偏離中心', hint: '置中已超出 65/35，送評很可能低於 8 分。' },
+          Below: { label: '< PSA 8', short: '偏離中心', hint: '置中已超出 65/35，送評後分數可能低於 8 分。' },
         },
         BGS: {
           BGS10Black: {
@@ -1952,12 +1952,12 @@ export const zh: Translations = {
           BGS95: { label: 'BGS 9.5', short: 'Gem Mint', hint: '此面落在 60/40，符合 BGS 9.5 區間。' },
           BGS9: { label: 'BGS 9', short: 'Mint', hint: '此面為 65/35，落在 BGS 9 分區間。' },
           BGS85: { label: 'BGS 8.5', short: 'NM-MT+', hint: '此面為 70/30，約為 BGS 8.5 水準。' },
-          Below: { label: '< BGS 8.5', short: '超出範圍', hint: '置中已超出 BGS 8.5 的容忍範圍。' },
+          Below: { label: '< BGS 8.5', short: '超出範圍', hint: '置中已超出 BGS 8.5 的容許範圍。' },
         },
         SGC: {
           SGC10: { label: 'SGC 10', short: 'Gem Mint', hint: '正面 55/45，符合 SGC 最高標準區間。' },
           SGC95: { label: 'SGC 9.5', short: 'Mint+', hint: '正面 60/40。落在 SGC 9.5 範圍內。' },
-          SGC9: { label: 'SGC 9', short: 'Mint', hint: '正面 65/35。屬於 SGC 9 分的容差。' },
+          SGC9: { label: 'SGC 9', short: 'Mint', hint: '正面 65/35，在 SGC 9 分範圍內。' },
           Below: { label: '< SGC 9', short: '超出範圍', hint: '置中已超出 SGC 9 分範圍。' },
         },
         CGC: {
@@ -1973,7 +1973,7 @@ export const zh: Translations = {
       emptyHint: '建議使用深色背景，將卡片放平並由正上方拍攝',
       chooseImage: '從裝置選照片',
       processingPhoto: '正在讀取…',
-      uploadFailed: '無法讀取此圖檔，請改用 JPG 或 PNG 格式。',
+      uploadFailed: '未能讀取此圖檔，請改用 JPG 或 PNG。',
       tryAgain: '重新選擇',
       alignGuides: '微調對齊線',
       cornerMagnifiers: '細節放大鏡',
@@ -2073,18 +2073,18 @@ export const zh: Translations = {
       verdicts: {
         regradeCandidate: {
           label: '建議考慮重新評級',
-          hint: '若四角與表面無明顯瑕疵，此卡具備衝擊更高分數的條件。',
+          hint: '若四角與表面無明顯瑕疵，此卡有機會取得更高分數。',
         },
         borderlineRegrade: {
-          label: '邊界案例：需謹慎評估',
-          hint: '置中落在 Mint（9 分）區間。除非確信表面與邊角完好無瑕，否則不宜貿然重新評級。',
+          label: '邊界情況，宜審慎評估',
+          hint: '置中落在 Mint（9 分）區間。如表面與邊角未必完好，重新評級宜審慎。',
         },
         holdGrade: {
           label: '建議維持原狀',
           hint: '置中僅達 NM–MT 水準，重新評級升分機會不大。若只是鑑定公司封裝老化，選擇換殼（Reholder）即可。',
         },
         downgradeRisk: {
-          label: '降級風險較高',
+          label: '分數可能降低',
           hint: '置中偏差較大，未達 PSA 8 標準；重新評級後分數可能更低，建議審慎考慮。',
         },
       },
@@ -2094,39 +2094,39 @@ export const zh: Translations = {
     content: {
       h1: CENTERING_SEO.zh.h1 as string,
       lead:
-        '許多卡牌拿不到 10 分，原因不在四角不夠銳利，而是印刷置中偏斜。PSA 10 規定正面比例不能超過 55/45、背面 75/25。上載照片並調校對齊線，即可計算比例，並對照 PSA、BGS 等鑑定機構標準。寶可夢 e-Reader 卡可切換 e-Series 模式，改量上/右、下/左配對。所有運算均於裝置上完成，照片不會上載。',
+        '不少卡牌未達 10 分，原因往往不在四角，而在印刷置中偏斜。PSA 10 要求正面比例在 55/45 以內、背面 75/25 以內。上載照片並調校對齊線，即可計算比例，並對照 PSA、BGS 等鑑定機構標準。寶可夢 e-Reader 卡可切換 e-Series 模式，改量上/右、下/左配對。所有運算均於裝置上完成，照片不會上載。',
       howToTitle: 'Appaw 置中分析器使用教學',
       howToBadge: '四個步驟',
       stepLabel: '教學步驟 {n}',
       steps: [
         {
-          title: '第一步：拍攝端正的高清照片',
-          body: '使用深色啞面背景，將卡片放平，手機由正上方垂直拍攝；有平板掃描器更佳。拍好後按「上載照片」。',
+          title: '第一步：拍攝清晰照片',
+          body: '使用深色啞面背景，將卡片放平，手機由正上方垂直拍攝；如有平板掃描器，效果更佳。其後選「上載照片」。',
         },
         {
           title: '第二步：校正照片變形',
-          body: '手機拍攝難免出現梯形變形。按頁面底部中央的「校正變形照片」，以旋轉及傾斜滑動桿將卡片邊緣調校至與熒幕邊框平行。拉導線時校正面板會自動收起，以便檢視。量度鑑定卡時，以封裝內卡片是否平整為準，毋須理會封裝外層。',
+          body: '手機拍攝難免出現梯形變形。選頁面底部中央的「校正變形照片」，以旋轉與傾斜滑桿將卡片邊緣調校至與熒幕邊框平行。拖曳導線時，校正面板會自動收起。量度鑑定卡時，以封裝內卡片為準，無須理會封裝外層。',
         },
         {
           title: '第三步：框出外緣與圖框',
-          body: '拖曳畫面上的米白色圓點貼齊卡片實體邊緣，再拖曳紅色圓點貼齊內部印刷圖框。建議開啟「細節放大鏡」以提高對位精度。所有控制點均須完成定位，系統才會開始計算。',
+          body: '拖曳畫面上的米白色圓點貼齊卡片實體邊緣，再拖曳紅色圓點貼齊內部印刷圖框。建議開啟「細節放大鏡」以提高對位精度。全部控制點定位後，系統即會計算。',
         },
         {
           title: '第四步：查看百分比結果',
-          body: '完成定位後，工具會即時顯示左右與上下比例，並對照 PSA、BGS 或 CGC 標準評估等級。左上角「設定」可切換裸卡／鑑定卡模式與鑑定標準。',
+          body: '完成定位後，工具會顯示左右與上下比例，並對照 PSA、BGS 或 CGC 標準。左上角「設定」可切換裸卡／鑑定卡模式與鑑定標準。',
         },
       ],
       psaRequirementsTitle: 'PSA 10 置中要求詳解',
       psaRequirementsIntro:
-        '置中是指印刷圖案是否位於卡片正中央，越接近 50/50 越理想。PSA 於 2025 年已將 10 分的正面置中門檻調整至 55/45。送評前，建議先對照下表確認邊距比例。',
+        '置中是指印刷圖案是否位於卡片正中央，愈接近 50/50 愈理想。PSA 於 2025 年將 10 分正面置中要求定為 55/45 以內。送評前可對照下表，確認邊距比例。',
       gradeTable: {
         headers: {
           grade: '目標等級',
-          front: '正面最寬容忍極限',
-          back: '背面最寬容忍極限',
+          front: '正面容許上限',
+          back: '背面容許上限',
         },
         rows: [
-          { grade: 'PSA 10 (Gem Mint)', front: '55/45（2025 年起收緊）', back: '75/25' },
+          { grade: 'PSA 10 (Gem Mint)', front: '55/45（2025 年起）', back: '75/25' },
           { grade: 'PSA 9 (Mint)', front: '60/40', back: '90/10' },
           { grade: 'PSA 8 (NM–MT)', front: '65/35', back: '90/10' },
           { grade: 'BGS 10（黑標）', front: '50/50', back: '50/50' },
@@ -2138,7 +2138,7 @@ export const zh: Translations = {
       },
       gradeTableNote:
         '上表根據 PSA、BGS 官方公布的指引整理，鑑定機構可能調整標準。即使置中達到 50/50，四角狀況亦會影響評級結果；置中為評級考慮因素之一。',
-      centeringGuideLink: '深入了解：PSA 10 置中標準詳解',
+      centeringGuideLink: 'PSA 10 置中標準詳解',
       gradingServiceBefore: '想正式送評，可參閱 ',
       gradingServiceLink: 'PSA 代送評級服務',
       gradingServiceAfter: '。',
@@ -2147,7 +2147,7 @@ export const zh: Translations = {
         '評級涵蓋四角、邊緣、表面與置中。置中可在提交前憑照片量度。即使四角銳利，置中偏斜亦可能令評級止於 9 分；熱門卡的 9 分與 10 分，市價可相差兩至三倍。量度後，再決定是否送評。',
       whyMattersBeforeProtector: '量度後若確認卡牌置中達標並決定送評，運送途中建議使用 ',
       protectorLink: '抗 UV 磁吸玻璃保護殼',
-      whyMattersBeforeTrading: ' 加以保護。您亦可前往 ',
+      whyMattersBeforeTrading: ' 加以保護。亦可前往 ',
       tradingLink: 'PSA 代送評級',
       whyMattersAfterTrading: '（POKU 面交）。',
       follow: {
@@ -2155,7 +2155,7 @@ export const zh: Translations = {
         panelBadge: 'Channel',
         panelMeta: 'Social',
         panelTitle: '關注我們 @appaw.store',
-        panelBody: '歡迎在 Instagram 與 Threads 關注 @appaw.store。',
+        panelBody: '歡迎於 Instagram 與 Threads 關注我們。',
         instagram: 'Instagram',
         threads: 'Threads',
       },
@@ -2168,16 +2168,16 @@ export const zh: Translations = {
           body: '選擇天花燈光不會直接反射到標籤的角度，相機由卡片正上方垂直拍攝。',
         },
         {
-          title: '善用「校正變形照片」功能',
+          title: '使用「校正變形照片」',
           body: '以水平及垂直傾斜工具將照片中的卡片調校至平整，判斷以封裝內卡片為準，毋須理會封裝外層的傾斜。',
         },
         {
           title: '對準圓角的弧線',
-          body: '鑑定公司封裝邊緣常有反光干擾，請開啟放大鏡，將外緣線對準殼內卡片真正的圓角。此方法對邊緣磨損的舊卡尤其有效。',
+          body: '鑑定公司封裝邊緣常有反光干擾，開啟放大鏡，將外緣線對準封裝內卡片的圓角；邊緣磨損的舊卡尤其適用。',
         },
         {
           title: '米白線切邊，紅線切框',
-          body: '米白線須貼齊卡片裁切邊，紅線貼齊內部圖框。若兩組線重疊難以拖曳，可用上方按鈕切換為只顯示一組線，分開處理。',
+          body: '米白線貼齊卡片裁切邊，紅線貼齊內部圖框。兩組線重疊時，可用上方按鈕只顯示一組，分開調整。',
         },
         {
           title: '評估重新評級（Regrade）價值',
@@ -2186,16 +2186,16 @@ export const zh: Translations = {
       ],
       regradeTitle: '應選擇重新評級還是換殼？',
       regradeAeoAnswer:
-        '換殼（Reholder）只是更換刮花的鑑定公司封裝，原有分數不變。重新評級（Regrade）則將四角、置中等項目全部重新審核，未達要求者會被降分。先以工具量度置中：若達到 Gem Mint 水準而現有標籤為 9 分，重新評級值得考慮；若置中本已偏斜，換殼較穩妥。',
+        '換殼（Reholder）只是更換刮花的鑑定公司封裝，原有分數不變。重新評級（Regrade）則將四角、置中等項目全部重新審核，未達要求，分數可能降低。先以工具量度置中：若達到 Gem Mint 水準而現有標籤為 9 分，重新評級值得考慮；若置中本已偏斜，換殼較穩妥。',
       regradeP1:
-        '若封裝受損而誤選「重新評級」，分數或會被調低。兩者區別在於：換殼保留原有分數，重新評級則全面重新審核。',
+        '如封裝受損而選用重新評級，分數可能降低。兩者區別在於：換殼保留原有分數，重新評級則全面重新審核。',
       regradeP2:
         '網購平台或展會上的卡片照片多以手機拍攝，置中為較能憑照片先行評估的一環。若量度顯示置中偏差較大，一般不建議重新評級，換殼會較為穩妥。',
       regradeGuideLink: '進階分析：何時應重新評級，何時應換殼',
       referencesTitle: '參考資料',
       referencesExternalLabel: '三大鑑定機構官方標準',
       referencesGuidesLabel: 'Appaw 收藏指南',
-      referencesGuidesIndex: '前往所有指南文章',
+      referencesGuidesIndex: '瀏覽全部指南',
       externalSources: [
         {
           label: 'PSA 官方：Gem Mint 10 評級標準',

@@ -4,6 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import { getImagePath } from '@/lib/utils';
 import ShopNowButton from '@/components/ui/ShopNowButton';
+import { useLanguage } from '@/context/LanguageContext';
 import type { ShopOptionsLabels } from '@/components/ui/ShopNowButton';
 
 export interface ColorVariant {
@@ -73,6 +74,8 @@ export default function ColorVariantShowcase({
   onSelectColor,
   hero,
 }: ColorVariantShowcaseProps) {
+  const { language } = useLanguage();
+  const zh = language === 'zh';
   const active = colors[selectedColor];
   const slotLabel = padSlot(selectedColor, colors.length);
 
@@ -86,12 +89,12 @@ export default function ColorVariantShowcase({
         aria-atomic="true"
       >
         <div className="color-instrument__header border-b border-border-default px-3 py-2 flex items-center justify-between gap-3 bg-surface-raised">
-          <span className="font-mono text-xs text-text-muted uppercase tracking-wider">Color Spec</span>
+          <span className="font-mono text-xs text-text-muted uppercase tracking-wider">{zh ? '顏色規格' : 'Color Spec'}</span>
           <span className="font-mono text-xs text-text-secondary font-tabular tracking-widest">{slotLabel}</span>
           <span
             className={`font-mono text-xs uppercase tracking-wider ${isScanning ? 'color-sync-status' : 'text-accent-warn'}`}
           >
-            {isScanning ? 'Sync…' : 'Locked'}
+            {isScanning ? (zh ? '同步中…' : 'Sync…') : zh ? '已鎖定' : 'Locked'}
           </span>
         </div>
 
@@ -148,7 +151,7 @@ export default function ColorVariantShowcase({
               <span className="text-text-secondary font-tabular">{active.hex2.toUpperCase()}</span>
             ) : null}
             <span className="ml-auto text-text-muted uppercase tracking-wider">
-              {active.hex2 ? gradientBadge : 'Solid'}
+              {active.hex2 ? gradientBadge : zh ? '純色' : 'Solid'}
             </span>
           </div>
         </div>

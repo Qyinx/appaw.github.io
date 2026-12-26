@@ -7,13 +7,14 @@
   --surface-frame: #F4F1EA;
   --surface-bg: #F4F1EA;
   --surface-panel: #F4F1EA;
-  --surface-raised: #EBE6DC;
+  --surface-raised: #EFE9DC;
+  --paper:#F4F1EA;--paper-2:#EFE9DC;--paper-3:#E9E2D2;--ink:#111111;--ink-70:rgba(17,17,17,.7);--ink-55:rgba(17,17,17,.55);--ink-40:rgba(17,17,17,.4);--line:rgba(17,17,17,.16);--line-soft:rgba(17,17,17,.1);--accent:#F0441E;--accent-hover:#C93312;--accent-text:#C2330F;--gold:#B9975B;--gold-text:#7A5E2E;--ease:cubic-bezier(.22,.61,.21,1);/* Single container token: header, footer and page content all align to this */--container-max:1180px;--container-pad:clamp(22px,6vw,84px);--pad:var(--container-pad);--maxw:var(--container-max);
   --surface-inverse: #111111;
-  --border-default: rgba(17, 17, 17, 0.12);
+  --border-default: rgba(17,17,17,.16);
   --border-strong: rgba(17, 17, 17, 0.28);
   --text-primary: #111111;
-  --text-secondary: #5C574F;
-  --text-muted: #6B665C;
+  --text-secondary: rgba(17,17,17,.7);
+  --text-muted: rgba(17,17,17,.62); /* AA 5.09:1 on paper */
   --text-on-inverse: #F4F1EA;
   --accent-primary: #F0441E;
   --accent-cta: #F0441E;
@@ -26,6 +27,7 @@
   --accent-success: #1F7A45;
   --accent-danger: #B42318;
 
+  /* Admin / tool / full-bleed gutter only. Page container uses --container-pad. */
   --space-page-x: clamp(20px, 5vw, 48px);
   --space-section-y: clamp(72px, 12vw, 140px);
   --site-frame: 0px;
@@ -44,12 +46,15 @@
   --site-chrome-flow-height: calc(
     var(--site-frame) + var(--site-header-height) + var(--site-subheader-height, 0px)
   );
-  --radius-panel: 0;
-  --radius-control: 3px;
-  --radius-badge: 4px;
+  /* Radius system: panels/inputs 2px, buttons pill, modal 6px */
+  --radius-panel: 2px;
+  --radius-input: 2px;
+  --radius-button: 999px;
+  --radius-modal: 6px;
+  --radius-control: 999px; /* legacy alias: buttons/pills only, never inputs/modals */
+  --radius-badge: 999px;
   --border-width: 1px;
   --shadow-panel: none;
-  --shadow-press: none;
 
   --theme-color: var(--surface-bg);
 
@@ -66,12 +71,6 @@
   --motion-chapter-scrub-dur: 1;
   --motion-chapter-pin-spacing: 0;
   --motion-quote-crossfade: 320ms;
-
-  /* Header chrome */
-  --header-chrome-fill-opacity: 0.06;
-  --header-chrome-exit-dur: 280ms;
-  --header-scramble-dur-min: 550ms;
-  --header-scramble-dur-max: 750ms;
 
   /* Color variant picker transitions */
   --color-slide-dur: 340ms;
@@ -103,19 +102,7 @@
   --tool-success: #5FD68A;
   --zone-psa8: #D97706;
 
-  /* Atmosphere off by default (style.md §4) */
-  --atmosphere-grid-line: 26, 20, 14;
-  --atmosphere-grid-minor-opacity: 0;
-  --atmosphere-grid-major-opacity: 0;
-  --atmosphere-grid-minor-size: 24px;
-  --atmosphere-grid-major-size: 72px;
-  --atmosphere-vignette-color: 26, 20, 14;
-  --atmosphere-vignette-opacity: 0;
-  --atmosphere-center-glow-color: 243, 235, 218;
-  --atmosphere-center-glow-opacity: 0;
-  --atmosphere-noise-opacity: 0;
-  --atmosphere-noise-size: 128px;
-  --atmosphere-main-bg-opacity: 0;
+  /* Section hero art stays off; no noise/grid/vignette atmosphere */
   --atmosphere-secondary-bg-opacity: 0;
 }
 
@@ -198,17 +185,7 @@ html.admin-ops input[type='radio'] {
   --accent-danger: #f87171;
 
   --shadow-panel: none;
-  --shadow-press: none;
 
-  --atmosphere-grid-line: 244, 241, 234;
-  --atmosphere-grid-minor-opacity: 0;
-  --atmosphere-grid-major-opacity: 0;
-  --atmosphere-vignette-color: 18, 18, 18;
-  --atmosphere-vignette-opacity: 0;
-  --atmosphere-center-glow-color: 18, 18, 18;
-  --atmosphere-center-glow-opacity: 0;
-  --atmosphere-noise-opacity: 0;
-  --atmosphere-main-bg-opacity: 0;
   --atmosphere-secondary-bg-opacity: 0;
 }
 
@@ -289,15 +266,15 @@ html.admin-ops input[type='radio'] {
   --color-surface-frame: var(--surface-frame);
 
   /* next/font: Archivo (Latin) + Noto Sans TC (zh) + IBM Plex Mono (data) */
-  --font-sans: var(--font-archivo), 'Archivo', system-ui, sans-serif;
-  --font-display: var(--font-archivo), 'Archivo', system-ui, sans-serif;
-  --font-cjk: var(--font-noto-sans-tc), 'Noto Sans TC', 'Source Han Sans TC', 'PingFang HK', 'Microsoft JhengHei', sans-serif;
-  --font-mono: var(--font-ibm-plex-mono), 'IBM Plex Mono', ui-monospace, 'SF Mono', Consolas, monospace;
-  --font-serif: var(--font-archivo), 'Archivo', system-ui, sans-serif;
+  --font-sans: var(--font-noto-sans-tc), 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;
+  --font-display: var(--font-noto-serif-tc), 'Noto Serif TC','Songti TC','PMingLiU','MingLiU',serif;
+  --font-cjk: var(--font-noto-sans-tc), 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), 'IBM Plex Mono','SFMono-Regular',Menlo,monospace;
+  --font-serif: var(--font-noto-serif-tc), 'Noto Serif TC','Songti TC','PMingLiU','MingLiU',serif;
+  --font-latin: var(--font-cormorant), 'Cormorant Garamond',Georgia,serif;
 
   --animate-fade-in: fade-in 0.5s ease-out;
   --animate-slide-up: slide-up 0.5s ease-out;
-  --animate-cursor-blink: cursor-blink 1s step-end infinite;
   --animate-grading-ref-sweep: grading-ref-sweep 4s ease-in-out infinite;
 
   @keyframes fade-in {
@@ -313,11 +290,6 @@ html.admin-ops input[type='radio'] {
   @keyframes grading-ref-sweep {
     0% { background-position: 220% 0; }
     100% { background-position: -220% 0; }
-  }
-
-  @keyframes cursor-blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
   }
 
   @keyframes line-rise {
@@ -346,8 +318,10 @@ html {
 
 body {
   font-family: var(--font-sans);
-  font-size: 17px;
-  line-height: 1.65;
+  font-weight:300;
+  font-size: 16px;
+  line-height: 1.9;
+  letter-spacing:.02em;
   color: var(--text-primary);
   background-color: var(--surface-bg);
   background-image: none;
@@ -394,9 +368,9 @@ html[lang='zh'] h3,
 html[lang='zh-HK'] h1,
 html[lang='zh-HK'] h2,
 html[lang='zh-HK'] h3 {
-  font-family: var(--font-cjk);
-  font-weight: 700;
-  letter-spacing: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: .02em;
 }
 
 :lang(zh) body,
@@ -411,10 +385,7 @@ p {
   text-wrap: pretty;
 }
 
-::selection {
-  background: color-mix(in srgb, var(--accent-primary) 28%, transparent);
-  color: var(--text-primary);
-}
+::selection{background:var(--accent);color:var(--ink)} /* ink on vermilion 4.99:1 AA */
 
 button,
 [role="button"],
@@ -427,7 +398,7 @@ summary {
 select {
   background-color: var(--surface-raised);
   color: var(--text-primary);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-input);
 }
 
 select option {
@@ -435,14 +406,17 @@ select option {
   color: var(--text-primary);
 }
 
-/* Restrained radius on controls only — panels stay sharp */
+/* Radius system: inputs 2px, floating panels/modal 6px, buttons pill */
 input:not([type='checkbox']):not([type='radio']):not([type='range']),
-textarea,
+textarea {
+  border-radius: var(--radius-input);
+}
+
 [role='dialog'],
 [role='listbox'],
 .modal,
 .marketplace-detail-modal {
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-modal);
 }
 
 *:focus-visible {
@@ -468,32 +442,17 @@ textarea,
   top: 0.75rem;
 }
 
-/* Paper dust grain — main content only (header/footer excluded via layout) */
-.page-noise {
-  position: relative;
-  isolation: isolate;
-}
-
-.page-noise::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: var(--atmosphere-noise-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: var(--atmosphere-noise-size) var(--atmosphere-noise-size);
-}
-
 /* ── Layout utilities ── */
+/* The one page container: header, footer and content share this geometry */
 @utility container-custom {
-  max-width: 80rem;
+  max-width: var(--container-max);
   margin-left: auto;
   margin-right: auto;
-  padding-left: var(--space-page-x);
-  padding-right: var(--space-page-x);
+  padding-left: var(--container-pad);
+  padding-right: var(--container-pad);
 }
 
+/* Tool/workspace exception: narrower, denser gutter. Not for marketing pages. */
 @utility container-tool {
   max-width: 67.5rem;
   margin-left: auto;
@@ -561,41 +520,10 @@ body.pregrade-sheet-open .pregrade-focus-bar {
  * Use clip on track (and similar long sticky-tab pages) so X is still clipped
  * without killing sticky PROGRESS/CARDS.
  */
-.site-main:has(.grading-track-page) {
+.site-main:has(.grading-track-page),
+.site-main:has(.psa-grading-hub) {
   overflow-x: clip;
   overflow-y: visible;
-}
-
-/* Site-wide main atmosphere — paper grid texture under blueprint CSS layers */
-.site-main-atmosphere {
-  position: relative;
-  isolation: isolate;
-}
-
-.site-main-atmosphere::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-color: var(--surface-bg);
-  background-image: url('/images-optimized/background/bg-main-atmosphere.webp');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  opacity: var(--atmosphere-main-bg-opacity);
-}
-
-.site-main-atmosphere > * {
-  position: relative;
-  z-index: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .site-main-atmosphere::before {
-    background-attachment: scroll;
-  }
 }
 
 .site-subheader.collection-workspace-chrome__inner,
@@ -685,7 +613,7 @@ body.pregrade-sheet-open .pregrade-focus-bar {
   line-height: 1.25;
   letter-spacing: 0;
   text-transform: none;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-button);
   border: var(--border-width) solid var(--border-strong);
   background: var(--surface-raised);
   color: var(--text-primary);
@@ -722,24 +650,26 @@ body.pregrade-sheet-open .pregrade-focus-bar {
 }
 
 .btn-primary {
-  background: var(--accent-cta);
-  border-color: var(--accent-cta);
-  color: var(--accent-cta-ink);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
   box-shadow: none;
 }
 
+/* Darker vermilion hover keeps paper label at AA (4.69:1);
+   paper on brand vermilion #F0441E is only 3.35:1 */
 .btn-primary:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--accent-cta) 88%, #111111);
-  border-color: color-mix(in srgb, var(--accent-cta) 88%, #111111);
-  color: var(--accent-cta-ink);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--paper);
   transform: none;
   box-shadow: none;
 }
 
 .btn-primary:active:not(:disabled) {
-  background: color-mix(in srgb, var(--accent-cta) 78%, #111111);
-  border-color: color-mix(in srgb, var(--accent-cta) 78%, #111111);
-  color: var(--accent-cta-ink);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--paper);
   transform: scale(0.98);
   box-shadow: none;
 }
@@ -846,6 +776,11 @@ body.pregrade-sheet-open .pregrade-focus-bar {
   margin-left: 1px;
   vertical-align: text-bottom;
   background: var(--accent-warn);
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1078,7 +1013,7 @@ body.pregrade-sheet-open .pregrade-focus-bar {
 
 .text-link:hover,
 .text-link:focus-visible {
-  color: var(--accent-primary);
+  color: var(--accent-text); /* AA text vermilion; --accent is fill-only */
 }
 
 .text-link:hover::after,
@@ -1318,7 +1253,7 @@ body.pregrade-sheet-open .pregrade-focus-bar {
 
 @media (hover: hover) and (pointer: fine) {
   .site-footer__link:hover {
-    color: var(--accent-primary);
+    color: var(--accent-text);
   }
 }
 
@@ -1992,122 +1927,6 @@ body.pregrade-sheet-open .pregrade-focus-bar {
   }
 }
 
-/* Header chrome — Hermes hover tint + dither cursor + tracking expand (hermes-agent.nousresearch.com) */
-.header-chrome {
-  position: relative;
-}
-
-.header-chrome__fill {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: var(--accent-primary);
-  opacity: 0;
-  transition: opacity var(--header-chrome-exit-dur) ease;
-}
-
-.header-chrome:hover .header-chrome__fill {
-  opacity: var(--header-chrome-fill-opacity);
-  transition-duration: 0ms;
-}
-
-.header-chrome__fill--warn {
-  background: var(--accent-warn);
-}
-
-.header-chrome__content {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.1875rem;
-}
-
-.header-chrome__label {
-  font-family: var(--font-display);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  transition: color 150ms ease;
-}
-
-/* Ghost grid locks hit-target width to final label — prevents hover drop during scramble */
-.header-chrome__scramble-slot {
-  display: inline-grid;
-  align-self: center;
-}
-
-.header-chrome__scramble {
-  grid-area: 1 / 1;
-  font-family: var(--font-mono);
-  font-size: inherit;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.1em;
-  text-transform: inherit;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.header-chrome__scramble--ghost {
-  visibility: hidden;
-  pointer-events: none;
-  user-select: none;
-}
-
-.header-chrome:hover .header-chrome__label,
-.header-chrome:focus-visible .header-chrome__label {
-  color: var(--text-primary);
-}
-
-.header-chrome.text-accent-brand .header-chrome__label,
-.header-chrome.text-accent-brand:hover .header-chrome__label {
-  color: var(--accent-primary);
-}
-
-.header-chrome--tool .header-chrome__label {
-  font-family: var(--font-mono);
-  letter-spacing: 0.1em;
-}
-
-.header-chrome--tool:hover .header-chrome__label {
-  color: var(--accent-warn);
-}
-
-.header-chrome--tool.text-accent-warn .header-chrome__label {
-  color: var(--accent-warn);
-}
-
-.header-chrome--tool.text-surface-bg .header-chrome__label,
-.header-chrome--tool.text-surface-bg:hover .header-chrome__label {
-  color: var(--accent-structural);
-}
-
-.header-chrome__cursor {
-  display: block;
-  flex-shrink: 0;
-  align-self: center;
-  width: 1.2ch;
-  height: 1em;
-  margin: 0;
-  opacity: 0;
-  visibility: hidden;
-  background: repeating-conic-gradient(currentColor 0% 25%, transparent 0% 50%) 0 0 / 2px 2px;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .header-chrome:hover .header-chrome__cursor,
-  .header-chrome:focus-visible .header-chrome__cursor {
-    opacity: 1;
-    visibility: visible;
-    animation: cursor-blink 1s step-end infinite;
-  }
-}
-
-.header-chrome.btn-secondary:hover:not(:disabled) {
-  background: var(--surface-panel);
-  border-color: var(--border-strong);
-}
-
 /* Header language pill toggle — flat west column / east lantern + bounce slide */
 /* Header language toggle — same control box as .btn / hamburger (44px) */
 .header-lang-toggle {
@@ -2155,7 +1974,7 @@ body.pregrade-sheet-open .pregrade-focus-bar {
 }
 
 .header-lang-toggle:active {
-  transform: translate(2px, 2px);
+  transform: none;
 }
 
 .header-lang-toggle:focus-visible {
@@ -2279,36 +2098,15 @@ body.pregrade-sheet-open .pregrade-focus-bar {
     transition: none;
   }
 
-  .header-chrome__cursor {
-    animation: none !important;
-  }
-
-  .header-chrome__fill,
-  .header-chrome__label {
-    transition: none;
-  }
-
-  .header-chrome:hover .header-chrome__cursor {
-    opacity: 0;
-    visibility: hidden;
-    animation: none;
-  }
 }
 
-/* Hero illustration stacking — grid/vignette live in site-main-atmosphere image */
+/* Hero illustration stacking */
 .page-blueprint {
   position: relative;
   isolation: isolate;
 }
 
-.page-atmosphere-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.page-blueprint > *:not(.hero-bg-slab-art):not(.home-hero-exhibit__atmosphere):not(.page-atmosphere-layer) {
+.page-blueprint > *:not(.hero-bg-slab-art):not(.home-hero-exhibit__atmosphere) {
   position: relative;
   z-index: 1;
 }
@@ -3930,7 +3728,8 @@ header[data-chrome='sheet'],
   top: var(--site-sticky-subheader-top);
   left: 0;
   right: 0;
-  padding-inline: var(--space-page-x);
+  /* No outer gutter: inner .container-custom owns alignment with header/footer */
+  padding-inline: 0;
   background-color: var(--surface-bg);
   background-image: none;
   pointer-events: auto;
@@ -5611,8 +5410,8 @@ button.grading-track-thumb:active {
 }
 
 .grading-track-cards__search:focus-within {
-  border-color: var(--border-strong);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-primary) 25%, transparent);
+  border-color: var(--text-primary);
+  box-shadow: 0 0 0 1px var(--text-primary);
 }
 
 .grading-track-cards__search-input {
@@ -5670,7 +5469,7 @@ button.grading-track-thumb:active {
 }
 
 .grading-track-cards__select:focus-visible {
-  outline: 2px solid var(--accent-primary);
+  outline: 2px solid var(--text-primary);
   outline-offset: 2px;
 }
 
@@ -6632,7 +6431,7 @@ html.cookie-notice-visible body {
 .collection-toolbar__input:focus-visible {
   outline: none;
   border-color: var(--accent-secondary);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-secondary) 25%, transparent);
+  box-shadow: 0 0 0 2px var(--accent-secondary);
 }
 
 .collection-filter-pills {
@@ -6803,21 +6602,16 @@ html.cookie-notice-visible body {
 }
 
 .collection-action-pill--primary {
-  background: var(--accent-cta);
-  border-color: color-mix(in srgb, var(--accent-cta) 72%, #0F1419);
-  color: var(--accent-cta-ink);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
 }
 
-.collection-action-pill--primary:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--accent-cta) 88%, #0F1419);
-  border-color: #0F1419;
-  color: var(--accent-cta-ink);
-}
-
+.collection-action-pill--primary:hover:not(:disabled),
 .collection-action-pill--primary:active:not(:disabled) {
-  background: color-mix(in srgb, var(--accent-cta) 78%, #0F1419);
-  border-color: #0F1419;
-  color: var(--accent-cta-ink);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--paper);
 }
 
 .collection-action-pill--danger {
@@ -6866,7 +6660,7 @@ html.cookie-notice-visible body {
 .collection-toolbar__select:focus-visible {
   outline: none;
   border-color: var(--accent-secondary);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-secondary) 25%, transparent);
+  box-shadow: 0 0 0 2px var(--accent-secondary);
 }
 
 @media (min-width: 480px) {
@@ -7635,7 +7429,7 @@ html.cookie-notice-visible body {
 .collection-card-actions__btn:focus-visible {
   outline: none;
   border-color: var(--accent-secondary);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-secondary) 25%, transparent);
+  box-shadow: 0 0 0 2px var(--accent-secondary);
 }
 
 .collection-card-actions__btn:hover {
@@ -7794,9 +7588,9 @@ html.cookie-notice-visible body {
     'foot';
   gap: 1rem 0;
   width: 100%;
-  max-width: 80rem;
+  max-width: var(--container-max);
   margin-inline: auto;
-  padding: 1.25rem var(--space-page-x) 0;
+  padding: 1.25rem var(--container-pad) 0;
 }
 
 .home-hero-plate__kicker {
@@ -7962,7 +7756,7 @@ html.cookie-notice-visible body {
   }
 
   .home-hero-exhibit--plate .home-hero-plate {
-    padding-inline: var(--space-page-x);
+    padding-inline: var(--container-pad);
     gap: 1.25rem;
   }
 
@@ -8034,7 +7828,7 @@ html.cookie-notice-visible body {
     gap: 1.25rem 0;
     min-height: min(88dvh, 860px);
     max-width: none;
-    padding: 1.75rem 0 0 max(var(--space-page-x), calc((100% - 80rem) / 2 + var(--space-page-x)));
+    padding: 1.75rem 0 0 max(var(--container-pad), calc((100% - var(--container-max)) / 2 + var(--container-pad)));
   }
 
   .home-hero-plate__stage {
@@ -8421,7 +8215,7 @@ html.cookie-notice-visible body {
   color: var(--accent-warn);
 }
 
-/* Hero finish strip — Hermes spec-sheet + instrument slots (style.md §3.2) */
+/* Hero finish strip — spec rows + instrument slots */
 .home-hero-filmstrip {
   position: relative;
   z-index: 5;
@@ -9171,3 +8965,336 @@ html.cookie-notice-visible body {
     transform: none;
   }
 }
+
+/* ═══ 和洋折衷 editorial — sitewide override (2026-12-24) ═══
+   Paper ivory, charcoal, restrained vermilion, champagne gold,
+   Noto Serif TC headings, Cormorant latin italic, Noto Sans TC light body,
+   hairlines, generous whitespace. Marketing + shared chrome only;
+   admin/tool islands keep functional density via scoped resets below. */
+:root{
+  --font-sans:var(--font-noto-sans-tc),"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --font-cjk:var(--font-sans);
+  --font-display:var(--font-cormorant),"Cormorant Garamond",var(--font-noto-serif-tc),"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --font-serif:var(--font-display);
+  --font-latin:var(--font-cormorant),"Cormorant Garamond",Georgia,serif;
+  /* Numerals: Cormorant lining figures sit with Songti headings; IBM Plex Mono read as terminal data against the editorial style. Admin restores mono below. */
+  --font-numeric:var(--font-cormorant),"Cormorant Garamond",var(--font-noto-serif-tc),"Noto Serif TC",Georgia,serif;
+  --font-mono:var(--font-numeric);
+  --radius-panel:2px;--radius-input:2px;--radius-button:999px;--radius-modal:6px;--radius-control:999px;--radius-badge:999px;
+  --shadow-panel:none;
+  --space-section-y:clamp(88px,13vw,168px);
+}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-sans);font-weight:300;font-size:16px;line-height:1.9;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--ink)} /* ink on vermilion 4.99:1 AA */
+h1,h2,h3,.font-display,.display-heading{font-family:var(--font-display);font-weight:600;letter-spacing:.045em;line-height:1.25}
+h1{line-height:1.14}
+[lang="en"] h1,[lang="en"] h2{letter-spacing:.01em}
+.eyebrow,.section-eyebrow,.chapter-label{font-family:var(--font-mono);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--text-muted)}
+.latin-italic,.hero-en{font-family:var(--font-latin);font-style:italic;color:var(--text-secondary)}
+.container-custom{max-width:var(--container-max);margin-inline:auto;padding-inline:var(--container-pad)}
+section{scroll-margin-top:104px}
+.btn-primary,.btn-solid{background:var(--ink);color:var(--paper);border-radius:var(--radius-button);letter-spacing:.18em;font-weight:400;transition:background .4s var(--ease)}
+.btn-primary:hover,.btn-solid:hover{background:var(--accent-hover);color:var(--paper)}
+.btn-ghost,.btn-outline{border:1px solid var(--line);border-radius:var(--radius-button);background:transparent;letter-spacing:.18em}
+.btn-ghost:hover,.btn-outline:hover{border-color:var(--ink)}
+.card,.panel,.surface-panel{background:transparent;border:1px solid var(--line-soft);border-radius:var(--radius-panel);box-shadow:none}
+input,select,textarea{font-family:var(--font-sans);font-weight:300;background:rgba(255,255,255,.35);border:1px solid var(--line);border-radius:var(--radius-input)}
+/* Visible focus: 2px ink outline (gold hairline was ~2.4:1, not perceivable) */
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--text-primary);outline-offset:1px;border-color:var(--text-primary);box-shadow:none}
+input:focus,select:focus,textarea:focus{border-color:var(--text-primary)}
+/* Search field inside its own ringed wrapper: wrapper shows focus, not the field */
+.grading-track-cards__search-input:focus,.grading-track-cards__search-input:focus-visible{outline:none;border-color:transparent;box-shadow:none}
+[role='dialog'],[role='listbox'],.modal,.marketplace-detail-modal{border-radius:var(--radius-modal)}
+table{font-weight:300}th{font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--text-muted);font-weight:500}
+td,th{border-color:var(--line-soft)}
+header.site-header,header{background:rgba(244,241,234,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft);box-shadow:none}
+footer{background:var(--paper);border-top:1px solid var(--line);color:var(--ink-70)}
+footer h2,footer h3{font-family:var(--font-display)}
+a{transition:color .35s var(--ease)}a:hover{color:var(--accent-text)}
+.dark a:hover{color:var(--accent)} /* brand vermilion is AA on charcoal (4.99:1) */
+/* chapter numbering helper */
+.chapter-head{display:flex;align-items:baseline;gap:18px;border-top:1px solid var(--line);padding-top:22px}
+.chapter-head .no{font-family:var(--font-mono);font-size:11px;letter-spacing:.3em;color:var(--gold-text)}
+.vertical-label{writing-mode:vertical-rl;font-family:var(--font-display);letter-spacing:.52em;color:var(--ink-70);border-left:1px solid var(--line);padding-left:26px}
+/* admin/tool density reset: keep function, inherit palette/fonts only */
+[data-admin],.admin-shell,.tool-island{font-size:14px;line-height:1.55;letter-spacing:0}
+[data-admin] h1,[data-admin] h2,.admin-shell h1,.admin-shell h2{font-family:var(--font-sans);font-weight:500;letter-spacing:.01em}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+/* ═══ 和洋 v2: main buttons + old-style bypass fixes (2026-12-24) ═══ */
+.btn,.collection-action-pill{font-family:var(--font-sans);font-weight:400;font-size:14px;letter-spacing:.14em;min-height:52px;padding:13px 30px;border-radius:var(--radius-button);box-shadow:none}
+/* Button size scale: unlayered .btn beats Tailwind text-* utilities, so map
+   the utilities explicitly or small buttons render at full size. */
+.btn.text-xs,.collection-action-pill.text-xs,.btn.btn-sm{font-size:12.5px;letter-spacing:.1em;min-height:40px;padding:8px 18px}
+.btn.text-sm,.collection-action-pill.text-sm{font-size:13px;letter-spacing:.12em;min-height:44px;padding:10px 22px}
+.btn.text-base,.collection-action-pill.text-base{font-size:15px}
+.btn.text-lg,.collection-action-pill.text-lg,.btn.btn-lg{font-size:16px;min-height:56px;padding:15px 34px}
+.btn.font-medium,.collection-action-pill.font-medium{font-weight:500}
+.btn.font-semibold,.collection-action-pill.font-semibold{font-weight:600}
+.btn.font-bold,.collection-action-pill.font-bold{font-weight:700}
+.btn-primary,.btn-solid{background:var(--ink);border:1px solid var(--ink);color:var(--paper)}
+.btn-primary:hover:not(:disabled),.btn-solid:hover:not(:disabled),.btn-primary:active:not(:disabled),.btn-solid:active:not(:disabled){background:var(--accent-hover);border-color:var(--accent-hover);color:var(--paper)}
+.btn-secondary,.btn-ghost,.btn-outline{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn-secondary:hover:not(:disabled),.btn-ghost:hover:not(:disabled),.btn-outline:hover:not(:disabled),.btn-secondary:active:not(:disabled){background:transparent;border-color:var(--ink);color:var(--ink)}
+.btn-destructive{letter-spacing:.18em;font-weight:400;border-radius:var(--radius-button)}
+.btn-icon{padding:0;min-height:44px;border-radius:var(--radius-button)}
+.text-link{font-weight:400;letter-spacing:.14em}
+.panel,.site-header .panel,[data-shopnow-panel]{background:var(--paper);border:1px solid var(--line-soft);border-radius:var(--radius-panel);box-shadow:none}
+[data-shopnow-panel] a:hover{background:var(--paper-2)!important}
+[data-shopnow-panel] a p{font-weight:400;letter-spacing:.04em}
+.site-header .header-bar-cta{min-height:40px;padding:8px 18px;font-size:13.5px;letter-spacing:.14em}
+.site-header nav a,.site-header nav button{font-weight:400;letter-spacing:.06em}
+.header-lang-toggle{border:1px solid var(--line);border-radius:var(--radius-button);background:transparent}
+.header-lang-toggle:active{transform:none}
+.header-lang-toggle__thumb{border-radius:var(--radius-button);background:var(--paper-2)}
+.header-lang-toggle__label{font-weight:400}
+.site-header__sheet{background:transparent;border-bottom:1px solid var(--line-soft)}
+.site-subheader:not(.site-subheader--tool) .site-subheader__sheet{background:rgba(244,241,234,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
+.site-footer{border-top:1px solid var(--line)}
+.site-footer__wordmark{font-family:var(--font-display);font-weight:600;letter-spacing:.045em}
+.cookie-notice__bar{border:1px solid var(--line);box-shadow:none;border-radius:var(--radius-panel);background:var(--paper)}
+.cookie-notice__btn{min-height:44px;padding:10px 22px;letter-spacing:.08em;font-size:13px}
+.home-hero-poster{font-family:var(--font-display);font-weight:600;letter-spacing:.045em;font-stretch:normal;font-variation-settings:normal;line-height:1.14}
+.home-hero-poster__line{font-size:clamp(44px,8vw,84px)}
+.feature-index-badge[data-active='true'],.feature-slot-btn[aria-current='true']{background:var(--ink);border-color:var(--ink);color:var(--paper);border-radius:var(--radius-button);font-weight:400}
+.feature-spec-item[aria-selected='true']{box-shadow:inset 2px 0 0 var(--gold)}
+.grading-track-form .btn{letter-spacing:.08em}
+html.admin-ops .btn,html.admin-ops .collection-action-pill{font-weight:600;letter-spacing:0;min-height:42px;padding:.5625rem 1.125rem;font-size:14px}
+/* ── Numerals (2026-12-26): serif lining figures, tabular where columns align ── */
+body{font-variant-numeric:lining-nums tabular-nums}
+h1,h2,h3,.font-display,.display-heading{font-variant-numeric:lining-nums}
+/* Cormorant x-height is small: labels that were 11px mono need a step up */
+.eyebrow,.section-eyebrow,.chapter-label{font-size:12.5px;font-weight:700;letter-spacing:.3em}
+th{font-size:12.5px;font-weight:700;letter-spacing:.18em}
+.chapter-head .no{font-size:13px;font-weight:700;letter-spacing:.24em}
+/* Prices, stats, step numbers, grades: display numerals */
+.hero-stamp__stat-value,.guide-faq__stat-num,.guides-index__count,.color-variant-price,.collection-price-buy,.collection-price-list,.collection-price--sold,.collection-toolbar__count,.grading-track-cards__count,.grading-track-item-card__grade,.centering-subheader__grade-value,.spec-row__value{font-family:var(--font-numeric);font-weight:700;letter-spacing:.01em;font-variant-numeric:lining-nums tabular-nums}
+/* Tables and ledgers keep column alignment */
+table,.collection-ledger__cell--grade,.grading-track-item-card__cert-num{font-variant-numeric:lining-nums tabular-nums}
+td{font-variant-numeric:lining-nums tabular-nums}
+/* Inputs: typed digits stay in the text face, aligned */
+input,select,textarea{font-variant-numeric:lining-nums tabular-nums}
+/* Admin/tool islands: mono is functional there (cert nos, IDs) */
+html.admin-ops{--font-mono:var(--font-ibm-plex-mono),"IBM Plex Mono",monospace}
+[data-admin],.admin-shell,.tool-island{--font-mono:var(--font-ibm-plex-mono),"IBM Plex Mono",monospace}
+/* PSA pricing: fee/value cells inherit table weight 300, so set numerals explicitly */
+.psa-pricing table td{font-weight:600}
+.psa-pricing table td.font-mono,.psa-pricing table td .font-mono{font-family:var(--font-numeric);font-weight:700;font-size:17px;line-height:1.35;letter-spacing:.01em;font-variant-numeric:lining-nums tabular-nums}
+.psa-pricing table td .line-through{font-size:14px;font-weight:600}
+.psa-pricing table tbody td:last-child{font-size:15px;font-weight:600}
+/* ── Admin readability (2026-12-26): functional sans, not marketing serif/thin ──
+   Scope: .admin-shell / [data-admin] only (GradingAdminShell root + subheader).
+   Marketing pages keep the editorial serif and light body weight. */
+.admin-shell,[data-admin]{
+  --admin-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --font-display:var(--admin-font);--font-serif:var(--admin-font);--font-latin:var(--admin-font);--font-numeric:var(--admin-font);
+  font-family:var(--admin-font);font-size:15px;font-weight:400;line-height:1.55;letter-spacing:0;
+  font-variant-numeric:lining-nums tabular-nums;
+}
+.admin-shell h1,.admin-shell h2,.admin-shell h3,.admin-shell h4,.admin-shell h5,.admin-shell h6,
+[data-admin] h1,[data-admin] h2,[data-admin] h3,[data-admin] h4,[data-admin] h5,[data-admin] h6,
+.admin-shell .font-display,.admin-shell .display-heading{
+  font-family:var(--admin-font);font-weight:600;letter-spacing:0;line-height:1.3;
+}
+.admin-shell p,.admin-shell li,.admin-shell td,.admin-shell label,
+[data-admin] p,[data-admin] li,[data-admin] td,[data-admin] label{font-weight:400}
+.admin-shell .font-medium,[data-admin] .font-medium{font-weight:500}
+.admin-shell .font-semibold,[data-admin] .font-semibold{font-weight:600}
+.admin-shell .text-sm,[data-admin] .text-sm{font-size:14px;line-height:1.5}
+.admin-shell .text-xs,[data-admin] .text-xs{font-size:12.5px;line-height:1.45}
+.admin-shell input,.admin-shell select,.admin-shell textarea,
+[data-admin] input,[data-admin] select,[data-admin] textarea{
+  font-family:var(--admin-font);font-size:15px;font-weight:400;letter-spacing:0;line-height:1.45;
+}
+/* Plain admin buttons inherit size/weight from context (table row, text-xs
+   wrapper, arbitrary text-[11px]) instead of being forced to 15px. */
+.admin-shell button,[data-admin] button{
+  font-family:var(--admin-font);font-size:inherit;font-weight:inherit;letter-spacing:0;line-height:1.45;
+}
+.admin-shell .btn,[data-admin] .btn{font-family:var(--admin-font);font-size:14px;font-weight:600;letter-spacing:0;min-height:42px;padding:.5625rem 1.125rem}
+.admin-shell .btn.text-xs,[data-admin] .btn.text-xs,.admin-shell .btn.btn-sm,[data-admin] .btn.btn-sm{font-size:12.5px;min-height:36px;padding:.4375rem .875rem}
+.admin-shell .btn.text-sm,[data-admin] .btn.text-sm{font-size:13px;min-height:38px;padding:.5rem 1rem}
+.admin-shell .btn.text-base,[data-admin] .btn.text-base{font-size:15px}
+.admin-shell .btn.text-lg,[data-admin] .btn.text-lg,.admin-shell .btn.btn-lg,[data-admin] .btn.btn-lg{font-size:16px;min-height:48px;padding:.75rem 1.5rem}
+.admin-shell .eyebrow,.admin-shell .section-eyebrow,.admin-shell .chapter-label,
+[data-admin] .eyebrow,[data-admin] .section-eyebrow,[data-admin] .chapter-label{
+  font-family:var(--admin-font);font-size:12.5px;font-weight:600;letter-spacing:.04em;
+}
+/* Admin tables: readable size, headers wrap instead of truncating */
+.admin-shell table,[data-admin] table{font-family:var(--admin-font);font-size:14.5px;font-weight:400;line-height:1.5}
+.admin-shell th,[data-admin] th{
+  font-family:var(--admin-font);font-size:13px;font-weight:600;letter-spacing:.02em;
+  text-transform:none;color:var(--text-secondary);line-height:1.4;
+  white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;vertical-align:bottom;
+}
+.admin-shell th .truncate,[data-admin] th .truncate{white-space:normal;overflow:visible;text-overflow:clip}
+.admin-shell td,[data-admin] td{font-size:14.5px;vertical-align:top}
+/* Sticky admin table utility: wrap in .admin-table-scroll, add .admin-table-sticky
+   to the table. First column + header row stick; mark an actions column with
+   .admin-sticky-col-end to stick it to the right edge. */
+.admin-table-scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.admin-shell table.admin-table-sticky,[data-admin] table.admin-table-sticky{border-collapse:separate;border-spacing:0}
+.admin-shell table.admin-table-sticky thead th,[data-admin] table.admin-table-sticky thead th{
+  position:sticky;top:0;z-index:3;background:var(--surface-panel);
+}
+.admin-shell table.admin-table-sticky th:first-child,.admin-shell table.admin-table-sticky td:first-child,
+[data-admin] table.admin-table-sticky th:first-child,[data-admin] table.admin-table-sticky td:first-child,
+.admin-shell .admin-sticky-col,[data-admin] .admin-sticky-col{
+  position:sticky;left:0;z-index:2;background:var(--surface-panel);box-shadow:1px 0 0 var(--line-soft);
+}
+.admin-shell table.admin-table-sticky thead th:first-child,[data-admin] table.admin-table-sticky thead th:first-child{z-index:4}
+.admin-shell .admin-sticky-col-end,[data-admin] .admin-sticky-col-end{
+  position:sticky;right:0;z-index:2;background:var(--surface-panel);box-shadow:-1px 0 0 var(--line-soft);
+}
+.admin-shell table.admin-table-sticky thead .admin-sticky-col-end,[data-admin] table.admin-table-sticky thead .admin-sticky-col-end{z-index:4}
+
+/* ── Admin/dashboard typography unification (2026-12-26) ──
+   Scope: .admin-shell / [data-admin] / html.admin-ops only.
+   Marketing (editorial serif, light body, pill CTAs, grey warn) unchanged. */
+.admin-shell,[data-admin],html.admin-ops{
+  --admin-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  /* Remap every marketing face token to the functional admin face, so
+     .font-sans/.font-cjk utilities and var(--font-sans) component rules
+     inside admin stop falling back to light Noto Sans TC. Mono stays mono. */
+  --font-sans:var(--admin-font);--font-cjk:var(--admin-font);
+  --font-display:var(--admin-font);--font-serif:var(--admin-font);
+  --font-latin:var(--admin-font);--font-numeric:var(--admin-font);
+  /* Admin type scale */
+  --admin-text-xs:12.5px;--admin-text-sm:14px;--admin-text-base:15px;
+  --admin-text-lg:17px;--admin-text-xl:20px;--admin-text-2xl:24px;
+  --admin-title-page:clamp(24px,2.4vw,30px);--admin-title-section:19px;
+  --admin-kpi-label:12.5px;--admin-kpi-value:28px;
+  /* Admin control scale: three heights, one radius (tab pills stay pill) */
+  --admin-btn-height-sm:36px;--admin-btn-height:42px;--admin-btn-height-lg:48px;
+  --admin-btn-radius:8px;--admin-tab-height:38px;
+  /* Warn must read as warn, not muted grey: amber-800, 6.29:1 on paper.
+     --color-accent-warn redefined too: the @theme alias is computed at
+     :root, so overriding --accent-warn alone would not reach utilities. */
+  --accent-warn:#92400E;--color-accent-warn:#92400E;
+  --admin-warn-bg:color-mix(in srgb,var(--accent-warn) 10%,var(--surface-panel));
+  --admin-row-hover:color-mix(in srgb,var(--surface-raised) 65%,var(--surface-panel));
+}
+.dark .admin-shell,.dark [data-admin],html.dark.admin-ops{
+  --accent-warn:#FBBF24;--color-accent-warn:#FBBF24;
+}
+.admin-shell .font-sans,.admin-shell .font-cjk,.admin-shell .font-serif,
+.admin-shell .font-display,[data-admin] .font-sans,[data-admin] .font-cjk,
+[data-admin] .font-serif,[data-admin] .font-display,
+html.admin-ops .font-sans,html.admin-ops .font-cjk{font-family:var(--admin-font)}
+/* Weight utilities: unlayered admin element rules (p/td/label 400) beat
+   layered Tailwind utilities, so restore the full scale explicitly.
+   .font-bold was missing and rendered at 400. */
+.admin-shell .font-light,[data-admin] .font-light,html.admin-ops .font-light{font-weight:300}
+.admin-shell .font-normal,[data-admin] .font-normal,html.admin-ops .font-normal{font-weight:400}
+.admin-shell .font-medium,[data-admin] .font-medium,html.admin-ops .font-medium{font-weight:500}
+.admin-shell .font-semibold,[data-admin] .font-semibold,html.admin-ops .font-semibold{font-weight:600}
+.admin-shell .font-bold,[data-admin] .font-bold,html.admin-ops .font-bold{font-weight:700}
+.admin-shell .font-extrabold,[data-admin] .font-extrabold,html.admin-ops .font-extrabold{font-weight:800}
+.admin-shell strong,.admin-shell b,[data-admin] strong,[data-admin] b{font-weight:700}
+/* Type scale classes for dashboard headings and KPI figures */
+.admin-page-title{font-family:var(--admin-font);font-size:var(--admin-title-page);font-weight:700;line-height:1.25;letter-spacing:0;color:var(--text-primary)}
+.admin-section-title{font-family:var(--admin-font);font-size:var(--admin-title-section);font-weight:600;line-height:1.35;letter-spacing:0;color:var(--text-primary)}
+.admin-kpi-label{font-family:var(--admin-font);font-size:var(--admin-kpi-label);font-weight:600;line-height:1.4;letter-spacing:.02em;text-transform:none;color:var(--text-muted)}
+.admin-kpi-value{font-family:var(--admin-font);font-size:var(--admin-kpi-value);font-weight:700;line-height:1.15;letter-spacing:0;color:var(--text-primary);font-variant-numeric:lining-nums tabular-nums}
+.admin-shell .text-base,[data-admin] .text-base{font-size:var(--admin-text-base);line-height:1.55}
+.admin-shell .text-lg,[data-admin] .text-lg{font-size:var(--admin-text-lg);line-height:1.45}
+.admin-shell .text-xl,[data-admin] .text-xl{font-size:var(--admin-text-xl);line-height:1.4}
+.admin-shell .text-2xl,[data-admin] .text-2xl{font-size:var(--admin-text-2xl);line-height:1.35}
+.admin-shell .eyebrow,.admin-shell .section-eyebrow,.admin-shell .chapter-label,
+[data-admin] .eyebrow,[data-admin] .section-eyebrow,[data-admin] .chapter-label{text-transform:none}
+/* Tab pills: explicit 14px, normal case (marketing eyebrow/tab styles
+   uppercase with wide tracking must not leak into admin tabs) */
+.admin-shell [role='tab'],[data-admin] [role='tab'],html.admin-ops [role='tab'],
+.admin-shell .admin-tab,[data-admin] .admin-tab,
+.admin-shell .admin-tabs button,.admin-shell .admin-tabs a,
+[data-admin] .admin-tabs button,[data-admin] .admin-tabs a,
+.admin-shell .tab-pill,[data-admin] .tab-pill{
+  font-family:var(--admin-font);font-size:14px;font-weight:600;
+  letter-spacing:0;text-transform:none;line-height:1.25;min-height:var(--admin-tab-height);
+}
+.admin-shell [role='tab'][aria-selected='true'],[data-admin] [role='tab'][aria-selected='true'],
+html.admin-ops [role='tab'][aria-selected='true'],
+.admin-shell .admin-tab[aria-selected='true'],[data-admin] .admin-tab[aria-selected='true']{font-weight:700}
+/* Buttons: one height/radius system in admin (36/42/48, 8px radius).
+   line-height 1.25 keeps padding+text inside the min-height tier. */
+.admin-shell .btn,[data-admin] .btn,html.admin-ops .btn,
+.admin-shell .collection-action-pill,[data-admin] .collection-action-pill{
+  font-family:var(--admin-font);font-size:14px;font-weight:600;letter-spacing:0;
+  text-transform:none;line-height:1.25;min-height:var(--admin-btn-height);
+  padding:.5625rem 1.125rem;border-radius:var(--admin-btn-radius);
+}
+.admin-shell .btn.text-xs,[data-admin] .btn.text-xs,html.admin-ops .btn.text-xs,
+.admin-shell .btn.btn-sm,[data-admin] .btn.btn-sm,html.admin-ops .btn.btn-sm,
+.admin-shell .collection-action-pill.text-xs,[data-admin] .collection-action-pill.text-xs{
+  font-size:12.5px;min-height:var(--admin-btn-height-sm);padding:.4375rem .875rem;
+}
+.admin-shell .btn.text-sm,[data-admin] .btn.text-sm,html.admin-ops .btn.text-sm{
+  font-size:14px;min-height:var(--admin-btn-height);padding:.5625rem 1.125rem;
+}
+.admin-shell .btn.text-base,[data-admin] .btn.text-base,html.admin-ops .btn.text-base{font-size:15px}
+.admin-shell .btn.text-lg,[data-admin] .btn.text-lg,html.admin-ops .btn.text-lg,
+.admin-shell .btn.btn-lg,[data-admin] .btn.btn-lg,html.admin-ops .btn.btn-lg{
+  font-size:16px;min-height:var(--admin-btn-height-lg);padding:.75rem 1.5rem;
+}
+.admin-shell .btn.font-bold,[data-admin] .btn.font-bold,html.admin-ops .btn.font-bold{font-weight:700}
+.admin-shell .btn-icon,[data-admin] .btn-icon,html.admin-ops .btn-icon{
+  width:var(--admin-btn-height);height:var(--admin-btn-height);
+  min-width:var(--admin-btn-height);min-height:var(--admin-btn-height);
+  padding:0;border-radius:var(--admin-btn-radius);
+}
+.admin-shell .btn-icon.btn-sm,[data-admin] .btn-icon.btn-sm,html.admin-ops .btn-icon.btn-sm{
+  width:var(--admin-btn-height-sm);height:var(--admin-btn-height-sm);
+  min-width:var(--admin-btn-height-sm);min-height:var(--admin-btn-height-sm);
+}
+/* Tables: uniform cell padding and a visible row hover (sticky cells
+   carry an opaque background, so they need the hover colour explicitly) */
+.admin-shell th,[data-admin] th,html.admin-ops th{padding:.625rem .75rem}
+.admin-shell td,[data-admin] td,html.admin-ops td{padding:.75rem}
+.admin-shell tbody tr:hover,[data-admin] tbody tr:hover,html.admin-ops tbody tr:hover{background:var(--admin-row-hover)}
+.admin-shell tbody tr:hover td.admin-sticky-col,.admin-shell tbody tr:hover td.admin-sticky-col-end,
+[data-admin] tbody tr:hover td.admin-sticky-col,[data-admin] tbody tr:hover td.admin-sticky-col-end,
+.admin-shell table.admin-table-sticky tbody tr:hover td:first-child,
+[data-admin] table.admin-table-sticky tbody tr:hover td:first-child{background:var(--admin-row-hover)}
+/* Primary LINK buttons: a:hover (0,1,1) outranks .btn-primary (0,1,0)
+   and would paint the label accent-dark on the ink/accent ground. */
+.admin-shell a.btn-primary,[data-admin] a.btn-primary,
+.admin-shell a.btn-primary:hover,[data-admin] a.btn-primary:hover{color:var(--paper)}
+
+/* ── Admin P2 polish (2026-12-26): money, label floor, banners ──
+   CSS/labels only. Money must not use mono: IBM Plex Mono gives the
+   comma a full cell, reading as "HK$3, 661,100". Sans + tabular-nums
+   keeps columns aligned without the gap. Right-aligned table cells in
+   admin are money/counts, so they inherit the same treatment; IDs and
+   cert numbers stay mono because they are left-aligned. */
+.admin-money,.admin-shell td.text-right,[data-admin] td.text-right,
+.admin-shell th.text-right,[data-admin] th.text-right{
+  font-family:var(--admin-font);letter-spacing:0;text-align:right;
+  font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;
+}
+.admin-money .font-mono,.admin-shell td.text-right .font-mono,
+[data-admin] td.text-right .font-mono{font-family:var(--admin-font);letter-spacing:0}
+/* 12px floor for admin labels: arbitrary 10/11px utilities still in
+   Audit/Pregrade markup render at 12px instead of shrinking further. */
+.admin-shell .text-\[10px\],[data-admin] .text-\[10px\],
+.admin-shell .text-\[11px\],[data-admin] .text-\[11px\]{font-size:12px;line-height:1.45}
+/* Small-label contrast: muted step up inside admin only (marketing
+   keeps its editorial grey). Dark admin gets a lighter muted. */
+.admin-shell,[data-admin]{--text-muted:rgba(17,17,17,.72);--color-text-muted:rgba(17,17,17,.72)}
+.dark .admin-shell,.dark [data-admin]{--text-muted:#B8B0A4;--color-text-muted:#B8B0A4}
+.admin-shell ::placeholder,[data-admin] ::placeholder{color:rgba(17,17,17,.55);opacity:1}
+.dark .admin-shell ::placeholder,.dark [data-admin] ::placeholder{color:#A39C92}
+/* Visible field labels (replace placeholder-only labelling) */
+.admin-field-label{display:block;margin-bottom:4px;font-family:var(--admin-font);
+  font-size:12.5px;font-weight:600;line-height:1.4;letter-spacing:.02em;color:var(--text-secondary)}
+/* Severity banners: each level a distinct colour + left rule, so a
+   warning never reads as an error (or as plain muted text). */
+.admin-banner{border:1px solid;border-left-width:3px;border-radius:8px;
+  padding:10px 14px;font-size:14px;line-height:1.5}
+.admin-banner--info{color:#1D4ED8;background:#EFF6FF;border-color:#BFDBFE;border-left-color:#1D4ED8}
+.admin-banner--warn{color:#92400E;background:#FFFBEB;border-color:#FDE68A;border-left-color:#D97706}
+.admin-banner--danger{color:#991B1B;background:#FEF2F2;border-color:#FECACA;border-left-color:#B42318}
+.admin-banner--success{color:#166534;background:#F0FDF4;border-color:#BBF7D0;border-left-color:#15803D}
+.dark .admin-banner--info{color:#93C5FD;background:rgba(29,78,216,.14);border-color:rgba(147,197,253,.4);border-left-color:#60A5FA}
+.dark .admin-banner--warn{color:#FCD34D;background:rgba(217,119,6,.14);border-color:rgba(252,211,77,.4);border-left-color:#F59E0B}
+.dark .admin-banner--danger{color:#FCA5A5;background:rgba(180,35,24,.16);border-color:rgba(252,165,165,.4);border-left-color:#F87171}
+.dark .admin-banner--success{color:#86EFAC;background:rgba(21,128,61,.16);border-color:rgba(134,239,172,.4);border-left-color:#4ADE80}
+

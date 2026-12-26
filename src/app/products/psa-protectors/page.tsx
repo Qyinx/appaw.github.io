@@ -103,7 +103,7 @@ function FaqAccordion({
 }
 
 export default function PSAProtectorPage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const page = t.psaProtectorPage;
   const centeringCrossLink = page.centeringCrossLink ?? en.psaProtectorPage.centeringCrossLink;
   const hkGuide = page.hkGuide ?? en.psaProtectorPage.hkGuide;
@@ -197,7 +197,7 @@ export default function PSAProtectorPage() {
             {'fullGuideLink' in hkGuide && hkGuide.fullGuideLink ? (
               <LocalLink
                 href="/guides/choose-35pt-slab-protector/"
-                className="inline-flex items-center gap-2 mt-6 text-accent-brand font-semibold text-sm group"
+                className="text-link text-sm group mt-6"
               >
                 <span>{hkGuide.fullGuideLink}</span>
                 <ArrowRight
@@ -209,7 +209,11 @@ export default function PSAProtectorPage() {
             {'guideLinks' in hkGuide && hkGuide.guideLinks?.length ? (
               <div className="mt-10 pt-8 border-t border-border-default">
                 <p className="section-label mb-4">
-                  {'guideLinksTitle' in hkGuide ? hkGuide.guideLinksTitle : 'Related guides'}
+                  {'guideLinksTitle' in hkGuide
+                    ? hkGuide.guideLinksTitle
+                    : language === 'zh'
+                      ? '相關指南'
+                      : 'Related guides'}
                 </p>
                 <ul className="grid sm:grid-cols-2 gap-px bg-border-default border border-border-default">
                   {hkGuide.guideLinks.map((link) => (

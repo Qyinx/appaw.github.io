@@ -304,8 +304,10 @@ export default function AdminCardsTable({
     (showPlanCol ? 1 : 0) +
     1; // Paid
 
+  // +64 vs before: Paid/Upgraded columns widened so their nowrap
+  // headers fit instead of breaking mid-word (Upgraded at w-14).
   const minWidth =
-    density === 'batch' ? '760px' : density === 'order' ? '640px' : hideIdentity ? '720px' : '960px';
+    density === 'batch' ? '824px' : density === 'order' ? '704px' : hideIdentity ? '784px' : '1024px';
 
   const groups = useMemo(
     () => (groupByOrder ? groupItemsByOrder(items) : null),
@@ -610,10 +612,12 @@ export default function AdminCardsTable({
             {showCustomerCol && <th className={`${TH} w-28`}>Customer</th>}
             {showPhoneCol && <th className={`${TH} w-28`}>Phone</th>}
             {showPlanCol && <th className={`${TH} w-28`}>Plan</th>}
-            <th className={`${TH} w-14 text-center`}>Paid</th>
+            {/* Inline nowrap: globals .admin-shell th (unlayered) beats
+                Tailwind whitespace utilities + overflow-wrap:anywhere. */}
+            <th className={`${TH} w-[4.5rem] text-center`} style={{ whiteSpace: 'nowrap', overflowWrap: 'normal', wordBreak: 'normal' }}>Paid</th>
             <th className={MONEY_HEAD}>Total</th>
             <th className={MONEY_HEAD}>Received</th>
-            <th className={`${TH} w-14 text-center`}>Upgraded</th>
+            <th className={`${TH} w-[6.5rem] text-center`} style={{ whiteSpace: 'nowrap', overflowWrap: 'normal', wordBreak: 'normal' }}>Upgraded</th>
             {removable && <th className={`${TH} w-20`}>Remove</th>}
           </tr>
         </thead>

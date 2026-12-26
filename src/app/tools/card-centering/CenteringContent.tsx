@@ -67,7 +67,7 @@ function HowToSteps({
   title: string;
   stepLabel: string;
 }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const tool = t.centeringPage.tool;
   const howToSteps = centeringHowToSteps(t.centeringPage.content.steps);
   const { activeStep, getStepState, guideDismissed } = useCenteringGuide();
@@ -107,7 +107,7 @@ function HowToSteps({
       <div className={styles.howToInstrumentHeader}>
         <span className="font-sans text-sm font-semibold text-text-muted normal-case tracking-normal">{badge}</span>
         <span className="font-mono text-sm text-text-secondary font-tabular tracking-normal">
-          {String(steps.length).padStart(2, '0')} steps
+          {String(steps.length).padStart(2, '0')} {language === 'zh' ? '個步驟' : 'steps'}
         </span>
       </div>
       <div className={styles.howToHeader}>
@@ -204,14 +204,16 @@ function CenteringReferences({
   externalSources: { label: string; href: string }[];
   guideLinks: { label: string; href: string }[];
 }) {
+  const { language } = useLanguage();
+  const zh = language === 'zh';
   return (
     <section
       className={`panel p-0 overflow-hidden border-l-[3px] border-l-accent-link ${styles.contentSpecSection}`}
       aria-labelledby="centering-references"
     >
       <div className={styles.contentSectionHeader}>
-        <span className="font-sans text-sm font-semibold text-text-muted normal-case tracking-normal">Sources</span>
-        <span className="font-sans text-sm font-semibold text-accent-link normal-case tracking-normal">Links</span>
+        <span className="font-sans text-sm font-semibold text-text-muted normal-case tracking-normal">{zh ? '參考來源' : 'Sources'}</span>
+        <span className="font-sans text-sm font-semibold text-accent-link normal-case tracking-normal">{zh ? '連結' : 'Links'}</span>
       </div>
       <div className={styles.contentSectionBody}>
         <h2 id="centering-references" className={styles.contentH2}>{title}</h2>
@@ -256,7 +258,8 @@ function CenteringReferences({
 }
 
 export default function CenteringContent() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const zh = language === 'zh';
   const c = t.centeringPage.content;
 
   return (
@@ -286,8 +289,8 @@ export default function CenteringContent() {
 
       <section className={`panel p-0 overflow-hidden border-l-[3px] border-l-accent-secondary ${styles.contentSpecSection}`} aria-labelledby="psa-requirements">
         <div className={styles.contentSectionHeader}>
-          <span className="font-sans text-sm font-semibold text-text-muted normal-case tracking-normal">PSA Spec</span>
-          <span className="font-sans text-sm font-semibold text-accent-warn normal-case tracking-normal">Reference</span>
+          <span className="font-sans text-sm font-semibold text-text-muted normal-case tracking-normal">{zh ? 'PSA 規格' : 'PSA Spec'}</span>
+          <span className="font-sans text-sm font-semibold text-accent-warn normal-case tracking-normal">{zh ? '參考' : 'Reference'}</span>
         </div>
         <div className={styles.contentSectionBody}>
         <h2 id="psa-requirements" className={styles.contentH2}>{c.psaRequirementsTitle}</h2>
@@ -332,8 +335,8 @@ export default function CenteringContent() {
 
       <section className={`panel p-0 overflow-hidden border-l-[3px] border-l-accent-warn ${styles.contentSpecSection}`} aria-labelledby="slab-workflow">
         <div className={styles.contentSectionHeader}>
-          <span className="font-sans text-sm font-semibold text-text-muted normal-case tracking-normal">Slab Photo</span>
-          <span className="font-sans text-sm font-semibold text-accent-warn normal-case tracking-normal">Workflow</span>
+          <span className="font-sans text-sm font-semibold text-text-muted normal-case tracking-normal">{zh ? '鑑定卡相片' : 'Slab Photo'}</span>
+          <span className="font-sans text-sm font-semibold text-accent-warn normal-case tracking-normal">{zh ? '流程' : 'Workflow'}</span>
         </div>
         <div className={styles.contentSectionBody}>
           <h2 id="slab-workflow" className={styles.contentH2}>{c.slabWorkflowTitle}</h2>

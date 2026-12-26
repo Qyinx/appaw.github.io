@@ -3,10 +3,11 @@
 import React from 'react';
 import type { DashboardKpis } from '@/lib/grading/admin-dashboard-stats';
 import { formatHkd } from '@/lib/grading/admin-format';
+import ops from './ops.module.css';
 
 type Props = {
   kpis: DashboardKpis;
-  onSelectTab?: (tab: 'unpaid' | 'recording' | 'pickup') => void;
+  onSelectTab?: (tab: 'unpaid' | 'recording' | 'pickup' | 'all' | 'excel') => void;
   /** false = grader: show unpaid card count, not outstanding HKD. */
   showMoneyAmounts?: boolean;
 };
@@ -24,35 +25,21 @@ function KpiCard({
   onClick?: () => void;
   warn?: boolean;
 }) {
-  const className = `panel px-3 py-3 min-h-[72px] min-w-0 w-full text-left overflow-hidden ${
-    onClick ? 'hover:border-accent-brand/50 transition-colors cursor-pointer' : ''
-  } ${warn ? 'border-accent-warn/40' : ''}`;
-
+  const className = warn ? `${ops.kpi} ${ops.kpiWarn}` : ops.kpi;
   const body = (
     <>
-      <p className="text-[10px] uppercase tracking-[0.14em] text-text-secondary font-semibold truncate">
-        {label}
-      </p>
-      <p
-        className={`mt-1 text-base sm:text-lg font-semibold tabular-nums font-mono truncate ${
-          warn ? 'text-accent-warn' : 'text-text-primary'
-        }`}
-        title={value}
-      >
-        {value}
-      </p>
-      {hint ? <p className="mt-0.5 text-xs text-text-muted truncate">{hint}</p> : null}
+      <span className={ops.kpiLabel}>{label}</span>
+      <span className={ops.kpiValue} title={value}>{value}</span>
+      {hint ? <span className={ops.kpiHint}>{hint}</span> : null}
     </>
   );
-
   if (onClick) {
     return (
-      <button type="button" className={className} onClick={onClick}>
+      <button type="button" className={className} onClick={onClick} aria-label={`${label}: ${value}. ${hint ?? ''}`.trim()}>
         {body}
       </button>
     );
   }
-
   return <div className={className}>{body}</div>;
 }
 
@@ -62,7 +49,7 @@ export default function DashboardKpiStrip({
   showMoneyAmounts = true,
 }: Props) {
   return (
-    <div className="grid gap-2 grid-cols-2 md:grid-cols-3 xl:grid-cols-6 min-w-0">
+    <div className={ops.kpiGrid}>
       <KpiCard
         label="Unpaid queue"
         value={String(kpis.unpaidOrderCount)}
@@ -74,7 +61,7 @@ export default function DashboardKpiStrip({
         <KpiCard
           label="Outstanding"
           value={formatHkd(kpis.outstandingHkd)}
-          hint="Queue HKD"
+          hint="Unsettled in queue"
           warn={kpis.outstandingHkd > 0}
           onClick={onSelectTab ? () => onSelectTab('unpaid') : undefined}
         />
@@ -97,6 +84,7 @@ export default function DashboardKpiStrip({
         label="In PSA"
         value={String(kpis.inPsaBatchCount)}
         hint="Steps 1–8"
+        onClick={onSelectTab ? () => onSelectTab('all') : undefined}
       />
       <KpiCard
         label="Pickup"
@@ -109,6 +97,7 @@ export default function DashboardKpiStrip({
         value={String(kpis.excelPendingCount)}
         hint="Step 9+"
         warn={kpis.excelPendingCount > 0}
+        onClick={onSelectTab ? () => onSelectTab('excel') : undefined}
       />
     </div>
   );

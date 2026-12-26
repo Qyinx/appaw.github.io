@@ -379,13 +379,15 @@ export default function AuditAdminClient() {
           <p className="text-sm text-text-muted p-4">No audit rows match.</p>
         ) : (
           <div className="overflow-x-auto max-h-[75vh] overflow-y-auto min-w-0 max-w-full">
-            <table className="w-full text-sm min-w-[960px]">
+            <table className="w-full text-sm min-w-[1040px]">
               <thead>
                 <tr className="text-left border-b border-border-default">
                   <th className="sticky top-0 z-[1] py-2 px-3 bg-surface-panel whitespace-nowrap w-[7.5rem]">
                     When
                   </th>
-                  <th className="sticky top-0 z-[1] py-2 pr-3 bg-surface-panel whitespace-nowrap w-[5.5rem]">
+                  {/* Inline nowrap: globals .admin-shell th (unlayered)
+                      beats Tailwind whitespace-nowrap + anywhere. */}
+                  <th className="sticky top-0 z-[1] py-2 pr-3 bg-surface-panel w-[7rem]" style={{ whiteSpace: 'nowrap', overflowWrap: 'normal', wordBreak: 'normal' }}>
                     Category
                   </th>
                   <th className="sticky top-0 z-[1] py-2 pr-3 bg-surface-panel whitespace-nowrap min-w-[8rem]">
@@ -397,7 +399,7 @@ export default function AuditAdminClient() {
                   <th className="sticky top-0 z-[1] py-2 pr-3 bg-surface-panel whitespace-nowrap min-w-[9rem]">
                     Target
                   </th>
-                  <th className="sticky top-0 z-[1] py-2 pr-3 bg-surface-panel min-w-[22rem]">
+                  <th className="sticky top-0 z-[1] py-2 pr-3 bg-surface-panel min-w-[24rem]" style={{ whiteSpace: 'nowrap', overflowWrap: 'normal', wordBreak: 'normal' }}>
                     Changes
                   </th>
                 </tr>

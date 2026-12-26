@@ -5,6 +5,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Image from 'next/image';
 
 import { getImagePath } from '@/lib/utils';
+import { useLanguage } from '@/context/LanguageContext';
 
 const CAROUSEL_INTERVAL = 4000;
 
@@ -29,8 +30,21 @@ export default function ProductFeaturesShowcase({
   pausedLabel,
   autoPlayingLabel,
 }: ProductFeaturesShowcaseProps) {
+  const { language } = useLanguage();
+  const zh = language === 'zh';
   const [active, setActive] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [motionOverride, setMotionOverride] = useState(false);
+  const autoplayPaused = isPaused || (prefersReducedMotion && !motionOverride);
+
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setPrefersReducedMotion(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
   const [slideDir, setSlideDir] = useState<'left' | 'right'>('right');
   const [slideAnimated, setSlideAnimated] = useState(false);
   const prevIndex = useRef(0);
@@ -50,7 +64,6 @@ export default function ProductFeaturesShowcase({
   const goTo = useCallback(
     (i: number) => {
       navigate(i);
-      setIsPaused(false);
     },
     [navigate],
   );
@@ -64,7 +77,7 @@ export default function ProductFeaturesShowcase({
   }, [active, features.length, navigate]);
 
   useEffect(() => {
-    if (isPaused) return;
+    if (autoplayPaused) return;
     const timer = setInterval(() => {
       setActive((current) => {
         const nextIdx = (current + 1) % features.length;
@@ -75,21 +88,21 @@ export default function ProductFeaturesShowcase({
       });
     }, CAROUSEL_INTERVAL);
     return () => clearInterval(timer);
-  }, [isPaused, features.length]);
+  }, [autoplayPaused, features.length]);
 
   const slotLabel = padSlot(active, features.length);
-  const statusLabel = isPaused ? pausedLabel : autoPlayingLabel;
+  const statusLabel = autoplayPaused ? pausedLabel : autoPlayingLabel;
 
   return (
     <div className="grid lg:grid-cols-2 gap-12 items-start">
       {/* Feature index — spec rows */}
       <div className="panel p-0 overflow-hidden border-l-[3px] border-l-accent-primary">
         <div className="border-b border-border-default px-4 py-2.5 flex items-center justify-between gap-3 bg-surface-raised">
-          <span className="font-mono text-xs text-text-muted uppercase tracking-wider">Feature Index</span>
+          <span className="font-mono text-xs text-text-muted uppercase tracking-wider">{zh ? '特點索引' : 'Feature Index'}</span>
           <span className="font-mono text-xs text-text-secondary font-tabular tracking-widest">{slotLabel}</span>
         </div>
 
-        <div className="divide-y divide-border-default" role="tablist" aria-label="Product features">
+        <div className="divide-y divide-border-default" role="tablist" aria-label={zh ? '產品特點' : 'Product features'}>
           {features.map((feature, i) => {
             const isActive = active === i;
             return (
@@ -106,7 +119,7 @@ export default function ProductFeaturesShowcase({
                 }`}
               >
                 <span
-                  className="feature-index-badge font-mono text-xs font-bold border border-border-default w-11 h-11 flex items-center justify-center bg-surface-panel text-text-secondary"
+                  className="feature-index-badge rounded-full font-mono text-xs font-bold border border-border-default w-11 h-11 flex items-center justify-center bg-surface-panel text-text-secondary"
                   data-active={isActive ? 'true' : 'false'}
                   aria-hidden="true"
                 >
@@ -129,32 +142,40 @@ export default function ProductFeaturesShowcase({
             <span className="text-text-primary font-tabular">{featureId(active)}</span>
           </p>
           <p className="mt-1 text-text-secondary">
-            <span className="prompt">&gt;</span> mode {isPaused ? 'manual' : 'auto'}
-            {!isPaused && <span className="cursor" aria-hidden="true" />}
+            <span className="prompt">&gt;</span> mode {autoplayPaused ? (zh ? '手動' : 'manual') : zh ? '自動' : 'auto'}
+            {!autoplayPaused && <span className="cursor" aria-hidden="true" />}
           </p>
         </div>
 
         <div className="border-t border-border-default px-4 py-3 mt-4 flex flex-wrap items-center justify-between gap-3 bg-surface-raised">
           <button
             type="button"
-            onClick={() => setIsPaused(!isPaused)}
+            onClick={() => {
+              if (autoplayPaused) {
+                setIsPaused(false);
+                setMotionOverride(true);
+              } else {
+                setIsPaused(true);
+                setMotionOverride(false);
+              }
+            }}
             className="btn btn-secondary btn-icon"
-            aria-pressed={isPaused}
+            aria-pressed={autoplayPaused}
             aria-label={statusLabel}
           >
-            {isPaused ? <Play className="w-4 h-4" aria-hidden="true" /> : <Pause className="w-4 h-4" aria-hidden="true" />}
+            {autoplayPaused ? <Play className="w-4 h-4" aria-hidden="true" /> : <Pause className="w-4 h-4" aria-hidden="true" />}
           </button>
           <span
             className="feature-status-pill font-mono uppercase tracking-wider px-2.5 py-1 border border-border-default bg-surface-panel"
-            data-paused={isPaused ? 'true' : 'false'}
+            data-paused={autoplayPaused ? 'true' : 'false'}
           >
             {statusLabel}
           </span>
-          <div className="flex items-center gap-2" role="group" aria-label="Feature navigation">
-            <button type="button" onClick={prev} className="btn btn-secondary btn-icon" aria-label="Previous feature">
+          <div className="flex items-center gap-2" role="group" aria-label={zh ? '特點導覽' : 'Feature navigation'}>
+            <button type="button" onClick={prev} className="btn btn-secondary btn-icon" aria-label={zh ? '上一個特點' : 'Previous feature'}>
               <NavArrowLeft className="w-4 h-4" aria-hidden="true" />
             </button>
-            <button type="button" onClick={next} className="btn btn-secondary btn-icon" aria-label="Next feature">
+            <button type="button" onClick={next} className="btn btn-secondary btn-icon" aria-label={zh ? '下一個特點' : 'Next feature'}>
               <NavArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
@@ -164,11 +185,11 @@ export default function ProductFeaturesShowcase({
       {/* Instrument viewport */}
       <div className="color-instrument panel p-0 overflow-hidden" aria-live="polite" aria-atomic="true">
         <div className="color-instrument__header border-b border-border-default px-4 py-2.5 flex items-center justify-between gap-3 bg-surface-raised">
-          <span className="font-mono text-xs text-text-muted uppercase tracking-wider">Feature Spec</span>
+          <span className="font-mono text-xs text-text-muted uppercase tracking-wider">{zh ? '特點規格' : 'Feature Spec'}</span>
           <span className="font-mono text-xs text-text-secondary font-tabular tracking-widest">{slotLabel}</span>
           <span
             className="feature-status-pill font-mono uppercase tracking-wider px-2 py-0.5 border border-border-default bg-surface-panel"
-            data-paused={isPaused ? 'true' : 'false'}
+            data-paused={autoplayPaused ? 'true' : 'false'}
           >
             {statusLabel}
           </span>
@@ -217,24 +238,24 @@ export default function ProductFeaturesShowcase({
 
           <div className="mt-4 divide-y divide-border-default border border-border-default bg-surface-panel">
             <div className="spec-row px-4">
-              <span className="spec-row__label">Feature ID</span>
+              <span className="spec-row__label">{zh ? '特點編號' : 'Feature ID'}</span>
               <span className="spec-row__value font-tabular">{featureId(active)}</span>
             </div>
             <div className="px-4 py-3">
-              <span className="spec-row__label block mb-1.5">Caption</span>
+              <span className="spec-row__label block mb-1.5">{zh ? '說明' : 'Caption'}</span>
               <p className="text-sm text-text-primary leading-relaxed">{features[active]}</p>
             </div>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Select feature">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2" role="group" aria-label={zh ? '選擇特點' : 'Select feature'}>
             {images.map((_, i) => (
               <button
                 key={i}
                 type="button"
                 onClick={() => goTo(i)}
                 aria-current={active === i ? 'true' : undefined}
-                className="feature-slot-btn font-mono font-tabular border border-border-default bg-surface-panel text-text-secondary hover:border-border-strong hover:text-text-primary transition-colors duration-200"
-                aria-label={`Feature ${i + 1}: ${features[i]}`}
+                className="feature-slot-btn rounded-full font-mono font-tabular border border-border-default bg-surface-panel text-text-secondary hover:border-border-strong hover:text-text-primary transition-colors duration-200"
+                aria-label={`${zh ? '特點' : 'Feature'} ${i + 1}: ${features[i]}`}
               >
                 {String(i + 1).padStart(2, '0')}
               </button>

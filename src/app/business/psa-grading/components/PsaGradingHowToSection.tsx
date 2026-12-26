@@ -1,15 +1,13 @@
 'use client';
 
-import { ArrowRight, MapPin, Search } from 'iconoir-react';
 import React, { useEffect, useState } from 'react';
-import LocalLink from '@/components/LocalLink';
 import { renderGuideParagraph } from '@/lib/guides/parseParagraphLinks';
 
 import { PSA_HOW_TO_SCENES } from '@/lib/grading/how-to-scenes';
 import { PSA_DROP_OFF_SECTION_HREF } from '@/lib/grading/psa-booking';
+import { useLanguage } from '@/context/LanguageContext';
 import type { Translations } from '@/i18n/en';
-import PsaGradingHowToScrollBackground from './PsaGradingHowToScrollBackground';
-import PsaGradingWorkflowTimeline from './PsaGradingWorkflowTimeline';
+import PsaLogisticsFlow from './PsaLogisticsFlow';
 
 type HowToCopy = Translations['psaGradingPage']['howTo'];
 type HeroCopy = Translations['psaGradingPage']['hero'];
@@ -22,7 +20,9 @@ type Props = {
   aeo?: AeoCopy;
 };
 
-export default function PsaGradingHowToSection({ badge, hero, howTo, aeo }: Props) {
+export default function PsaGradingHowToSection({ badge, hero, aeo }: Props) {
+  const { language } = useLanguage();
+  const zh = language !== 'en';
   const [scrollLinked, setScrollLinked] = useState(false);
 
   useEffect(() => {
@@ -34,50 +34,19 @@ export default function PsaGradingHowToSection({ badge, hero, howTo, aeo }: Prop
   }, []);
 
   const heroBlock = (
-    <header className="how-to-scroll-section__hero">
-      <p className="section-label mb-3">{badge}</p>
-      <h1 id="how-to-title" className="how-to-scroll-section__hero-title">
+    <header className="how-to-scroll-section__hero" style={{paddingTop:'clamp(48px,8vh,84px)',paddingBottom:'clamp(36px,6vh,64px)',position:'relative'}}>
+      <p style={{fontFamily:'var(--font-mono)',fontSize:11,letterSpacing:'.34em',color:'var(--ink-55)',display:'flex',alignItems:'center',gap:14}}><span style={{width:34,height:1,background:'var(--accent)',display:'inline-block'}}/>{badge}{zh ? ' — Hong Kong' : ''}</p>
+      <h1 id="how-to-title" style={{fontFamily:'var(--font-serif)',fontWeight:600,fontSize:'clamp(44px,8vw,84px)',lineHeight:1.18,letterSpacing:'.04em',marginTop:24}}>
         {hero.title}
       </h1>
-      <p className="how-to-scroll-section__hero-definition text-text-secondary leading-relaxed max-w-xl psa-grading-aeo-answer">
-        {hero.definition}
-      </p>
-      <dl className="mt-6 grid grid-cols-2 lg:grid-cols-4 border border-border-default bg-surface-panel max-w-3xl">
-        {hero.facts.map((fact) => (
-          <div
-            key={fact.label}
-            className="px-4 py-3 border-border-default odd:border-r lg:border-r lg:last:border-r-0 [&:nth-child(-n+2)]:border-b lg:[&:nth-child(-n+2)]:border-b-0"
-          >
-            <dt className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-text-muted">
-              {fact.label}
-            </dt>
-            <dd className="mt-1 text-sm font-semibold text-text-primary leading-snug">
-              {fact.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <div className="flex flex-wrap gap-3 mt-4">
-        <a href={PSA_DROP_OFF_SECTION_HREF} className="btn btn-primary group min-h-[44px]">
-          <MapPin className="w-4 h-4" aria-hidden="true" />
-          <span>{hero.ctaBook}</span>
-        </a>
-        <LocalLink href="/business/psa-grading/track" className="btn btn-secondary group min-h-[44px]">
-          <Search className="w-4 h-4" aria-hidden="true" />
-          <span>{hero.ctaTrack}</span>
-          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-150" aria-hidden="true" />
-        </LocalLink>
+      <p style={{fontFamily:'var(--font-serif)',fontWeight:600,fontSize:'clamp(26px,4vw,40px)',lineHeight:1.35,letterSpacing:'.04em',marginTop:18}}>{zh ? <>珍藏，值得更透明的對待<span style={{color:'var(--accent)'}}>。</span></> : 'A collection deserves transparency.'}</p>
+      <p style={{fontFamily:'var(--font-latin)',fontStyle:'italic',fontSize:'clamp(19px,2.6vw,26px)',color:'var(--ink-55)',marginTop:'clamp(20px,3vh,32px)',letterSpacing:'.02em',lineHeight:1.5}}>From your hand, to the grader, and home again.</p>
+      <p style={{maxWidth:'34em',marginTop:'clamp(22px,3.4vh,36px)',fontSize:16.5,color:'var(--ink-70)'}}>{hero.definition}</p>
+      <div style={{display:'flex',flexWrap:'wrap',gap:14,marginTop:32}}>
+        <a href={PSA_DROP_OFF_SECTION_HREF} className="btn btn-primary min-h-[44px]"><span>{hero.ctaBook}</span><span aria-hidden="true">↓</span></a>
+        <a href="#process" className="btn btn-secondary min-h-[44px]"><span>{zh ? '細閱流程' : 'Read the process'}</span><span aria-hidden="true">↓</span></a>
       </div>
-      {aeo ? (
-        <details className="mt-5 max-w-xl">
-          <summary className="cursor-pointer text-sm font-semibold text-text-primary min-h-[44px] flex items-center">
-            {aeo.title}
-          </summary>
-          <p className="text-sm md:text-base text-text-secondary leading-relaxed psa-grading-aeo-answer pb-2">
-            {renderGuideParagraph(aeo.answer)}
-          </p>
-        </details>
-      ) : null}
+      {aeo ? (<details className="mt-8 max-w-xl"><summary className="cursor-pointer text-sm font-semibold min-h-[44px] flex items-center">{aeo.title}</summary><p className="text-sm md:text-base leading-relaxed psa-grading-aeo-answer pb-2" style={{color:'var(--ink-70)'}}>{renderGuideParagraph(aeo.answer)}</p></details>) : null}
     </header>
   );
 
@@ -95,28 +64,7 @@ export default function PsaGradingHowToSection({ badge, hero, howTo, aeo }: Prop
         <div className="container-custom">{heroBlock}</div>
       </div>
 
-      <div className="how-to-scroll-section__stage">
-        <div className="how-to-scroll-section__bg" aria-hidden="true">
-          <PsaGradingHowToScrollBackground />
-          <div className="how-to-scroll-section__scrim" />
-        </div>
-
-        <div className="how-to-scroll-section__foreground">
-          <div className="container-custom how-to-scroll-section__content">
-            <div className="how-to-scroll-section__workflow">
-              <h2 className="chapter-title how-to-scroll-section__workflow-title">
-                {howTo.title}
-              </h2>
-              {howTo.subtitle ? (
-                <p className="how-to-scroll-section__workflow-intro text-sm md:text-base text-text-secondary leading-relaxed max-w-2xl">
-                  {howTo.subtitle}
-                </p>
-              ) : null}
-              <PsaGradingWorkflowTimeline copy={howTo} scrollLinked={scrollLinked} />
-            </div>
-          </div>
-        </div>
-      </div>
+      <div id="process"><PsaLogisticsFlow /></div>
     </section>
   );
 }

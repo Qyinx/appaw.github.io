@@ -25,7 +25,6 @@ import { filterIntakeItemDraft, opsCapabilities } from '@/lib/grading/ops-capabi
 import {
   cardCountFromSlots,
   cardsReadyForSave,
-  filledNameCount,
   type IntakeNameMap,
   type IntakePhotoSlot,
 } from '@/lib/grading/intake-bulk';
@@ -36,6 +35,7 @@ import {
   readIntakeDraft,
   slotsFromDraftPhotos,
   writeIntakeDraft,
+  type IntakeDraftRecord,
 } from '@/lib/grading/intake-draft';
 import { clearDriveImportCache } from '@/lib/grading/drive-import-cache';
 import {
@@ -46,6 +46,14 @@ import {
   phoneFormatIssue,
 } from '@/lib/grading/intake-workflow';
 import IntakeBulkPhotos from './IntakeBulkPhotos';
+import { convertPregrade, fetchOpsImageBlob, getPregrade } from '@/lib/grading/pregrade-api';
+
+type PregradeHandoff = {
+  id: string;
+  publicCode: string;
+  partnerId: string;
+  goCardIds: string[];
+};
 
 const CUSTOMER_SEARCH_DEBOUNCE_MS = 350;
 const DRAFT_SAVE_DEBOUNCE_MS = 700;
@@ -66,12 +74,44 @@ function releaseSlots(slots: IntakePhotoSlot[]) {
   }
 }
 
+function summarizeDraft(draft: IntakeDraftRecord) {
+  const cards = Math.ceil(draft.photos.length / 2);
+  const named = Object.values(draft.names).filter((name) => name.trim()).length;
+  const draftPlan = parseServicePlanLabel(draft.batchReferenceCode);
+  const perCardFee =
+    draftPlan === '—' || cards === 0 ? null : getPsaFeeForCardCount(draftPlan, cards);
+  const pricingRow =
+    draftPlan === '—'
+      ? null
+      : getPsaPricingRows().find((row) => row.plan === draftPlan) ?? null;
+  const savedLabel = Number.isFinite(draft.savedAt)
+    ? new Intl.DateTimeFormat('en-GB', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      }).format(new Date(draft.savedAt))
+    : '';
+  const phoneDigits = draft.phoneNumber.replace(/\D/g, '');
+  return {
+    cards,
+    named,
+    total: perCardFee != null ? perCardFee * cards : null,
+    feeStartsFrom: Boolean(pricingRow?.feeStartsFrom),
+    savedLabel,
+    phoneEnding: phoneDigits.length >= 4 ? phoneDigits.slice(-4) : '',
+  };
+}
+
 export default function GradingIntakeClient() {
   const router = useRouter();
   const me = useOpsMe();
   const caps = useMemo(() => opsCapabilities(me), [me]);
   const searchParams = useSearchParams();
   const batchFromQuery = (searchParams.get('batch') ?? '').trim().toUpperCase();
+  const pregradeId = (searchParams.get('pregrade') ?? '').trim();
   const [batchReferenceCode, setBatchReferenceCode] = useState(batchFromQuery);
   const [batchOptions, setBatchOptions] = useState<AdminBatch[]>([]);
   const [batchesLoading, setBatchesLoading] = useState(true);
@@ -89,10 +129,19 @@ export default function GradingIntakeClient() {
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [draftReady, setDraftReady] = useState(false);
+  const [pendingDraft, setPendingDraft] = useState<IntakeDraftRecord | null>(null);
+  const [draftChoiceBusy, setDraftChoiceBusy] = useState(false);
   const [draftSavedAt, setDraftSavedAt] = useState<number | null>(null);
   const [savedClean, setSavedClean] = useState(false);
   const [saveAttempted, setSaveAttempted] = useState(false);
   const [photosResetKey, setPhotosResetKey] = useState(0);
+  const [touched, setTouched] = useState({ batch: false, customerName: false, phoneNumber: false });
+  const [interacted, setInteracted] = useState(false);
+  const [photosTouched, setPhotosTouched] = useState(false);
+  const [handoff, setHandoff] = useState<PregradeHandoff | null>(null);
+  const [handoffError, setHandoffError] = useState('');
+  const [handoffReady, setHandoffReady] = useState(!pregradeId);
+  const handoffStartedRef = useRef(false);
 
   const phoneRef = useRef<HTMLInputElement>(null);
   const batchWasValidRef = useRef(isValidBatchReferenceCode(batchFromQuery));
@@ -100,6 +149,8 @@ export default function GradingIntakeClient() {
   const slotsRef = useRef(slots);
   const skipDraftRef = useRef(false);
   const draftWriteGenRef = useRef(0);
+  const draftCheckStartedRef = useRef(false);
+  const continuedDraftRef = useRef(false);
 
   const customerNameId = useId();
   const phoneId = useId();
@@ -109,6 +160,11 @@ export default function GradingIntakeClient() {
   const phoneErrorId = useId();
   const paymentLabelId = useId();
 
+  const visibleBatchOptions = handoff
+    ? batchOptions.filter(
+        (batch) => batch.completedStepIndex === 0 && batch.partnerId === handoff.partnerId,
+      )
+    : batchOptions;
   const plan = parseServicePlanLabel(batchReferenceCode);
   const cardCount = cardCountFromSlots(slots);
   const perCardFee =
@@ -139,6 +195,32 @@ export default function GradingIntakeClient() {
       (Boolean(batchReferenceCode.trim()) && batchReferenceCode !== batchFromQuery) ||
       isPaid);
 
+  const markTouched = (field: keyof typeof touched) => {
+    setTouched((current) => (current[field] ? current : { ...current, [field]: true }));
+  };
+
+  const resetInteraction = () => {
+    setTouched({ batch: false, customerName: false, phoneNumber: false });
+    setInteracted(false);
+    setPhotosTouched(false);
+  };
+
+  const handleBatchChange = (value: string) => {
+    setInteracted(true);
+    setBatchReferenceCode(value);
+  };
+
+  const handleSlotsChange: React.Dispatch<React.SetStateAction<IntakePhotoSlot[]>> = (action) => {
+    setInteracted(true);
+    setPhotosTouched(true);
+    setSlots(action);
+  };
+
+  const handleNamesChange: React.Dispatch<React.SetStateAction<IntakeNameMap>> = (action) => {
+    setInteracted(true);
+    setNames(action);
+  };
+
   useEffect(() => {
     let cancelled = false;
     void listBatches()
@@ -157,42 +239,174 @@ export default function GradingIntakeClient() {
   }, []);
 
   useEffect(() => {
+    if (pregradeId) {
+      // Handoff mode never reads or overwrites the saved intake draft.
+      setDraftReady(true);
+      return;
+    }
+    if (draftCheckStartedRef.current) return;
+    draftCheckStartedRef.current = true;
     let cancelled = false;
     void readIntakeDraft()
       .then((draft) => {
-        if (cancelled || !draft || !draftHasContent(draft)) return;
-        skipDraftRef.current = true;
-        setBatchReferenceCode(draft.batchReferenceCode || batchFromQuery);
-        setCustomerName(draft.customerName);
-        setPhoneNumber(formatPhoneDisplay(draft.phoneNumber));
-        setIsPaid(draft.isPaid);
-        setNames(draft.names);
-        setSlots(slotsFromDraftPhotos(draft.photos));
-        setDraftSavedAt(draft.savedAt);
+        if (cancelled) return;
+        if (draft && draftHasContent(draft)) {
+          // Wait for an explicit Continue / Start new choice. The form stays
+          // unrendered meanwhile, so nothing autofocuses or validates early
+          // and autosave cannot overwrite the pending draft.
+          setPendingDraft(draft);
+          return;
+        }
+        setDraftReady(true);
       })
       .catch(() => {
         /* Draft restore is best-effort. */
-      })
-      .finally(() => {
         if (!cancelled) setDraftReady(true);
       });
     return () => {
       cancelled = true;
+      // Allow a StrictMode remount to run the check again instead of
+      // leaving the page stuck on the checking state.
+      draftCheckStartedRef.current = false;
     };
-  }, [batchFromQuery]);
+    // Run once on entry; batchFromQuery is read from the initial URL.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
+    if (!pregradeId || handoffStartedRef.current) return;
+    handoffStartedRef.current = true;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const record = await getPregrade(pregradeId);
+        const goCards = record.cards
+          .filter((card) => card.decision === 'GO' && !card.submissionItemId)
+          .sort((a, b) => a.index - b.index);
+        if (record.status !== 'confirmed' || goCards.length === 0) {
+          throw new Error(
+            record.status === 'converted'
+              ? `Pre-grade ${record.publicCode} is already converted.`
+              : `Pre-grade ${record.publicCode} is not ready to convert (status: ${record.status}).`,
+          );
+        }
+        const nextSlots: IntakePhotoSlot[] = [];
+        for (const card of goCards) {
+          for (const side of ['front', 'back'] as const) {
+            const url = side === 'front' ? card.frontUrl : card.backUrl;
+            if (!url) {
+              nextSlots.push({ id: `pregrade:${card.id}:${side}`, file: null, previewUrl: null });
+              continue;
+            }
+            const objectUrl = await fetchOpsImageBlob(url);
+            const blob = await (await fetch(objectUrl)).blob();
+            const file = new File([blob], `pregrade-${card.index}-${side}.jpg`, {
+              type: blob.type || 'image/jpeg',
+            });
+            nextSlots.push({
+              id: `pregrade:${card.id}:${side}`,
+              file,
+              previewUrl: URL.createObjectURL(file),
+            });
+            URL.revokeObjectURL(objectUrl);
+          }
+        }
+        if (cancelled) return;
+        setCustomerName(record.customerName ?? '');
+        setPhoneNumber(formatPhoneDisplay(record.phoneNumber ?? ''));
+        setSlots(nextSlots);
+        setNames({});
+        setIsPaid(false);
+        setHandoff({
+          id: record.id,
+          publicCode: record.publicCode,
+          partnerId: record.partnerId,
+          goCardIds: goCards.map((card) => card.id),
+        });
+        setMessage(
+          `Pre-grade ${record.publicCode}: ${goCards.length} GO card(s) carried over. Choose the batch and enter card names here; NO-GO cards stay on the pre-grade for pickup.`,
+        );
+      } catch (e) {
+        if (!cancelled) setHandoffError(e instanceof Error ? e.message : String(e));
+      } finally {
+        if (!cancelled) setHandoffReady(true);
+      }
+    })();
+    return () => {
+      cancelled = true;
+      handoffStartedRef.current = false;
+    };
+  }, [pregradeId]);
+
+  const continueDraft = () => {
+    if (!pendingDraft || draftChoiceBusy) return;
+    const draft = pendingDraft;
+    continuedDraftRef.current = true;
+    skipDraftRef.current = true;
+    setBatchReferenceCode(draft.batchReferenceCode || batchFromQuery);
+    setCustomerName(draft.customerName);
+    setPhoneNumber(formatPhoneDisplay(draft.phoneNumber));
+    setIsPaid(draft.isPaid);
+    setNames(draft.names);
+    setSlots(slotsFromDraftPhotos(draft.photos));
+    setDraftSavedAt(draft.savedAt);
+    setPendingDraft(null);
+    setSaveAttempted(false);
+    resetInteraction();
+    setError('');
+    setMessage('');
+    setDraftReady(true);
+  };
+
+  const startNewIntake = async () => {
+    if (!pendingDraft || draftChoiceBusy) return;
+    setDraftChoiceBusy(true);
+    draftWriteGenRef.current += 1;
+    skipDraftRef.current = true;
+    try {
+      await clearIntakeDraft();
+      await clearDriveImportCache('intake');
+    } catch {
+      /* Clearing is best-effort; the fresh form below still starts clean. */
+    }
+    releaseSlots(slots);
+    setSlots([]);
+    setNames({});
+    setCustomerName('');
+    setPhoneNumber('');
+    setCustomerMatches([]);
+    setCustomerSearchError('');
+    setCustomerSearchAttempted(false);
+    setSelectedCustomerId(null);
+    setIsPaid(false);
+    setBatchReferenceCode(batchFromQuery);
+    setSaveAttempted(false);
+    resetInteraction();
+    setError('');
+    setMessage('');
+    setDraftSavedAt(null);
+    setSavedClean(false);
+    setPhotosResetKey((key) => key + 1);
+    setPendingDraft(null);
+    setDraftChoiceBusy(false);
+    setDraftReady(true);
+  };
+
+  useEffect(() => {
+    if (!draftReady || pendingDraft || continuedDraftRef.current) return;
     if (!isValidBatchReferenceCode(batchFromQuery)) return;
     phoneRef.current?.focus();
-  }, [batchFromQuery]);
+  }, [batchFromQuery, draftReady, pendingDraft]);
 
   useEffect(() => {
     const valid = isValidBatchReferenceCode(batchReferenceCode);
     const becameValid = valid && !batchWasValidRef.current;
     batchWasValidRef.current = valid;
-    if (!becameValid || customerName.trim() || phoneNumber.trim()) return;
+    // Only advance focus when staff picked the batch themselves, not when a
+    // draft was continued or a value was prefilled.
+    if (!becameValid || !interacted || customerName.trim() || phoneNumber.trim()) return;
     phoneRef.current?.focus();
-  }, [batchReferenceCode, customerName, phoneNumber]);
+  }, [batchReferenceCode, customerName, phoneNumber, interacted]);
 
   useEffect(() => {
     slotsRef.current = slots;
@@ -206,7 +420,7 @@ export default function GradingIntakeClient() {
   );
 
   useEffect(() => {
-    if (!draftReady) return;
+    if (!draftReady || pregradeId) return;
     if (skipDraftRef.current) {
       skipDraftRef.current = false;
       return;
@@ -252,6 +466,7 @@ export default function GradingIntakeClient() {
     slots,
     draftReady,
     savedClean,
+    pregradeId,
   ]);
 
   useEffect(() => {
@@ -330,6 +545,7 @@ export default function GradingIntakeClient() {
   }, [phoneNumber]);
 
   const applyCustomer = (customer: AdminGradingCustomer) => {
+    setInteracted(true);
     const formatted = formatPhoneDisplay(customer.phoneNumber);
     appliedPhoneRef.current = formatted;
     setCustomerName(customer.customerName);
@@ -340,6 +556,7 @@ export default function GradingIntakeClient() {
   };
 
   const save = async () => {
+    if (!draftReady || pendingDraft) return;
     if (missing.reason || loading) {
       setSaveAttempted(true);
       return;
@@ -347,6 +564,53 @@ export default function GradingIntakeClient() {
 
     const cards = cardsReadyForSave(slots, names);
     if (cards.length === 0) return;
+
+    if (handoff) {
+      const frontIds = slots
+        .filter((_, index) => index % 2 === 0)
+        .map((slot) => slot.id.replace(/^pregrade:/, '').replace(/:front$/, ''));
+      const intact =
+        cards.length === handoff.goCardIds.length &&
+        frontIds.length === handoff.goCardIds.length &&
+        frontIds.every((id) => handoff.goCardIds.includes(id)) &&
+        new Set(frontIds).size === frontIds.length;
+      if (!intact) {
+        setError(
+          'The carried-over GO cards have changed. Do not add, remove or replace photos here; reopen the convert link from the pre-grade to start again.',
+        );
+        return;
+      }
+      if (
+        !window.confirm(
+          `Convert pre-grade ${handoff.publicCode} (${cards.length} GO cards) into batch ${batchReferenceCode.trim().toUpperCase()}? This creates the formal order and cannot be undone.`,
+        )
+      ) {
+        return;
+      }
+      setError('');
+      setMessage('');
+      setLoading(true);
+      try {
+        const result = await convertPregrade(handoff.id, {
+          batchReferenceCode: batchReferenceCode.trim().toUpperCase(),
+          items: cards.map((card, index) => ({
+            cardId: frontIds[index],
+            cardName: card.cardName,
+            totalCost: perCardFee,
+          })),
+        });
+        setMessage(
+          `Converted pre-grade ${handoff.publicCode}. Order ${result.orderId}, batch ${result.batchReferenceCode}.`,
+        );
+        setSavedClean(true);
+        setTimeout(() => router.push('/admin/psa-grading'), 900);
+      } catch (e) {
+        setError(e instanceof Error ? e.message : String(e));
+      } finally {
+        setLoading(false);
+      }
+      return;
+    }
 
     setError('');
     setMessage('');
@@ -411,6 +675,7 @@ export default function GradingIntakeClient() {
       setIsPaid(false);
       setSavedClean(true);
       setSaveAttempted(false);
+      resetInteraction();
       draftWriteGenRef.current += 1;
       skipDraftRef.current = true;
       await clearIntakeDraft();
@@ -443,6 +708,7 @@ export default function GradingIntakeClient() {
     setIsPaid(false);
     setBatchReferenceCode(batchFromQuery);
     setSaveAttempted(false);
+    resetInteraction();
     setError('');
     setMessage('');
     setDraftSavedAt(null);
@@ -470,15 +736,20 @@ export default function GradingIntakeClient() {
   const phoneDigits = phoneNumber.replace(/\D/g, '').length;
   const showCustomerSearchHint = phoneDigits > 0 && phoneDigits < MIN_CUSTOMER_PHONE_SEARCH;
   const phoneIssue = phoneFormatIssue(phoneNumber);
-  const showBatchError = missing.field === 'batch';
-  const showNameError = missing.field === 'customerName';
-  const showPhoneError = missing.field === 'phoneNumber' || Boolean(phoneIssue && phoneNumber.trim());
+  // Field errors wait until that field was touched (blurred) or a save was
+  // attempted, so a fresh form and a continued draft never open covered in
+  // validation errors for fields staff have not reached yet.
+  const showBatchError = (touched.batch || saveAttempted) && missing.field === 'batch';
+  const showNameError = (touched.customerName || saveAttempted) && missing.field === 'customerName';
+  const showPhoneError =
+    ((touched.phoneNumber || saveAttempted) && missing.field === 'phoneNumber') ||
+    (touched.phoneNumber && Boolean(phoneIssue && phoneNumber.trim()));
   const planLabel = plan === '—' ? null : GRADING_SERVICE_PLAN_LABELS[plan];
-  const namedCount = filledNameCount(names, cardCount);
-  const namesPartial = cardCount > 0 && namedCount > 0 && namedCount < cardCount;
-  const namesInvalid = (saveAttempted && missing.field === 'names') || namesPartial;
+  const namesInvalid = saveAttempted && missing.field === 'names';
   const photosInvalid = saveAttempted && missing.field === 'photos';
+  const showBlockingReason = interacted || saveAttempted;
   const saveBlocked = Boolean(missing.reason);
+  const pendingSummary = pendingDraft ? summarizeDraft(pendingDraft) : null;
 
   const scrollToStep = (stepId: number) => {
     const targetId =
@@ -497,12 +768,20 @@ export default function GradingIntakeClient() {
   return (
     <div className="flex w-full min-w-0 flex-col gap-3 pb-40">
       <header className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-xl font-semibold text-text-primary">New intake</h2>
+        <h2 className="text-xl font-semibold text-text-primary">
+            {handoff ? `Convert pre-grade ${handoff.publicCode}` : 'New intake'}
+          </h2>
         <div className="flex flex-wrap items-center gap-2">
           <p className="text-[12px] text-text-secondary">
-            {draftSavedAt ? `Draft saved ${formatDraftClock(draftSavedAt)}` : 'Draft autosaves on this device.'}
+            {pregradeId
+              ? 'Handoff from pre-grade. Any saved intake draft on this device is left untouched.'
+              : pendingDraft
+                ? 'Saved draft found on this device.'
+                : draftSavedAt
+                  ? `Draft saved ${formatDraftClock(draftSavedAt)}`
+                  : 'Draft autosaves on this device.'}
           </p>
-          {dirty || draftSavedAt ? (
+          {!pregradeId && draftReady && (dirty || draftSavedAt) ? (
             <button
               type="button"
               className="btn btn-secondary min-h-[44px]"
@@ -515,6 +794,84 @@ export default function GradingIntakeClient() {
         </div>
       </header>
 
+      {pregradeId && !handoffReady ? (
+        <p className="text-sm text-text-secondary" role="status">
+          Loading pre-grade GO cards…
+        </p>
+      ) : pregradeId && handoffError ? (
+        <section className="panel w-full p-3 space-y-3" aria-label="Pre-grade handoff">
+          <p className="text-sm text-accent-danger" role="alert">
+            {handoffError}
+          </p>
+          <Link
+            href={`/admin/psa-grading/pregrade/view/?id=${encodeURIComponent(pregradeId)}`}
+            className="btn btn-secondary inline-flex min-h-[44px] items-center"
+          >
+            Back to pre-grade
+          </Link>
+        </section>
+      ) : !draftReady ? (
+        pendingDraft && pendingSummary ? (
+          <section className="panel w-full p-3 space-y-3" aria-label="Saved draft">
+            <div className="space-y-1">
+              <h3 className="text-base font-semibold text-text-primary">Saved draft on this device</h3>
+              <p className="text-sm text-text-secondary">
+                Continue where you left off, or start a new intake. Starting new discards this
+                draft, including its photos and names.
+              </p>
+            </div>
+            <ul className="space-y-1 text-sm text-text-primary">
+              {pendingDraft.customerName.trim() ? (
+                <li>
+                  Customer: {pendingDraft.customerName.trim()}
+                  {pendingSummary.phoneEnding ? ` · phone ending ${pendingSummary.phoneEnding}` : ''}
+                </li>
+              ) : pendingSummary.phoneEnding ? (
+                <li>Phone ending {pendingSummary.phoneEnding}</li>
+              ) : null}
+              {pendingDraft.batchReferenceCode.trim() ? (
+                <li>
+                  Batch:{' '}
+                  <span className="font-mono">{pendingDraft.batchReferenceCode.trim()}</span>
+                </li>
+              ) : null}
+              <li>
+                {pendingDraft.photos.length} {pendingDraft.photos.length === 1 ? 'photo' : 'photos'} ·{' '}
+                {pendingSummary.cards} {pendingSummary.cards === 1 ? 'card' : 'cards'} ·{' '}
+                {pendingSummary.named} named
+                {pendingSummary.total != null
+                  ? ` · ${pendingSummary.feeStartsFrom ? 'From ' : ''}${formatHkd(pendingSummary.total)} estimate`
+                  : ''}
+                {pendingDraft.isPaid ? ' · marked paid' : ''}
+              </li>
+              {pendingSummary.savedLabel ? <li>Saved {pendingSummary.savedLabel}</li> : null}
+            </ul>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                className="btn btn-primary min-h-[44px]"
+                disabled={draftChoiceBusy}
+                onClick={continueDraft}
+              >
+                Continue draft
+              </button>
+              <button
+                type="button"
+                className="btn btn-secondary min-h-[44px]"
+                disabled={draftChoiceBusy}
+                onClick={() => void startNewIntake()}
+              >
+                {draftChoiceBusy ? 'Starting new…' : 'Start new'}
+              </button>
+            </div>
+          </section>
+        ) : (
+          <p className="text-sm text-text-secondary" role="status">
+            Checking for a saved draft…
+          </p>
+        )
+      ) : (
+        <>
       <ol className="flex flex-wrap gap-2" aria-label="Intake steps">
         {INTAKE_STEPS.map((item) => {
           const current = item.id === step;
@@ -553,18 +910,27 @@ export default function GradingIntakeClient() {
 
       <section id="intake-step-customer" className="panel w-full scroll-mt-24 p-3 space-y-2" aria-label="Customer">
         <div className="grid gap-3 lg:grid-cols-[minmax(14rem,1.4fr)_minmax(10rem,1fr)_minmax(10rem,1fr)]">
-          <div>
+          <div
+            onBlur={(event) => {
+              // Touched only once focus leaves the picker entirely, so
+              // opening the list or clicking an option shows no error.
+              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                markTouched('batch');
+              }
+            }}
+          >
             <label className={labelClass} htmlFor="intake-batch">
               Batch <span aria-hidden="true">*</span>
               <span className="sr-only">required</span>
             </label>
+            {/* No autoFocus: the picker opens its list on focus, which would
+                cover the form on entry before staff touch anything. */}
             <BatchReferencePicker
               id="intake-batch"
-              batches={batchOptions}
+              batches={visibleBatchOptions}
               value={batchReferenceCode}
-              onChange={setBatchReferenceCode}
+              onChange={handleBatchChange}
               loading={batchesLoading}
-              autoFocus={!batchFromQuery}
               invalid={showBatchError}
               describedBy={showBatchError ? batchErrorId : undefined}
             />
@@ -586,9 +952,11 @@ export default function GradingIntakeClient() {
               aria-invalid={showNameError || undefined}
               aria-describedby={showNameError ? nameErrorId : undefined}
               onChange={(e) => {
+                setInteracted(true);
                 setCustomerName(e.target.value);
                 setSelectedCustomerId(null);
               }}
+              onBlur={() => markTouched('customerName')}
               onKeyDown={(e) => {
                 if (e.key !== 'Enter' || e.nativeEvent.isComposing) return;
                 e.preventDefault();
@@ -618,10 +986,12 @@ export default function GradingIntakeClient() {
               aria-invalid={showPhoneError || undefined}
               aria-describedby={`${phoneHintId}${showPhoneError ? ` ${phoneErrorId}` : ''}`}
               onChange={(e) => {
+                setInteracted(true);
                 setPhoneNumber(e.target.value);
                 setSelectedCustomerId(null);
               }}
               onBlur={() => {
+                markTouched('phoneNumber');
                 if (!phoneNumber.trim()) return;
                 setPhoneNumber((current) => formatPhoneDisplay(current));
               }}
@@ -690,9 +1060,10 @@ export default function GradingIntakeClient() {
         disabled={loading}
         namesInvalid={namesInvalid}
         photosInvalid={photosInvalid}
-        blockingReason={missing.reason}
-        onSlotsChange={setSlots}
-        onNamesChange={setNames}
+        showPhotoWarnings={photosTouched || saveAttempted}
+        blockingReason={showBlockingReason ? missing.reason : ''}
+        onSlotsChange={handleSlotsChange}
+        onNamesChange={handleNamesChange}
       />
 
       <section id="intake-step-save" className="panel scroll-mt-24 p-3 space-y-2" aria-label="Price and payment">
@@ -725,8 +1096,11 @@ export default function GradingIntakeClient() {
               type="button"
               className="btn btn-secondary btn-intake-toggle min-h-[44px]"
               aria-pressed={!isPaid}
-              disabled={loading || !caps.canWritePayment}
-              onClick={() => setIsPaid(false)}
+              disabled={loading || !caps.canWritePayment || Boolean(handoff)}
+              onClick={() => {
+                setInteracted(true);
+                setIsPaid(false);
+              }}
             >
               {!isPaid ? (
                 <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none">
@@ -745,8 +1119,11 @@ export default function GradingIntakeClient() {
               type="button"
               className="btn btn-secondary btn-intake-toggle min-h-[44px]"
               aria-pressed={isPaid}
-              disabled={loading || !caps.canWritePayment}
-              onClick={() => setIsPaid(true)}
+              disabled={loading || !caps.canWritePayment || Boolean(handoff)}
+              onClick={() => {
+                setInteracted(true);
+                setIsPaid(true);
+              }}
             >
               {isPaid ? (
                 <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5 shrink-0" fill="none">
@@ -762,6 +1139,11 @@ export default function GradingIntakeClient() {
               Paid
             </button>
           </div>
+          {handoff ? (
+            <p className={helperClass}>
+              Payment is recorded on the formal order after conversion, not here.
+            </p>
+          ) : null}
         </div>
       </section>
 
@@ -783,15 +1165,19 @@ export default function GradingIntakeClient() {
             disabled={loading}
             aria-disabled={saveBlocked || loading || undefined}
           >
-            {loading ? 'Saving…' : 'Save intake'}
+            {loading ? 'Saving…' : handoff ? 'Convert to formal submission' : 'Save intake'}
           </button>
           <Link
-            href="/admin/psa-grading"
+            href={
+              handoff
+                ? `/admin/psa-grading/pregrade/view/?id=${encodeURIComponent(handoff.id)}`
+                : '/admin/psa-grading'
+            }
             className="inline-flex min-h-[44px] items-center px-2 text-sm text-text-secondary hover:text-text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-link"
           >
             Cancel
           </Link>
-          {missing.reason && !loading && (
+          {showBlockingReason && missing.reason && !loading && (
             <p className="text-sm text-text-primary" role="status">
               {missing.reason}
             </p>
@@ -808,6 +1194,8 @@ export default function GradingIntakeClient() {
           </p>
         )}
       </div>
+        </>
+      )}
     </div>
   );
 }

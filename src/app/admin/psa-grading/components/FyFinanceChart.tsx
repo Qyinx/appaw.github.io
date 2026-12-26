@@ -11,7 +11,15 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { formatHkd } from '@/lib/grading/admin-format';
 import type { AdminFyMonthRow } from '@/lib/grading/admin-types';
+
+type ExtremeValue = {
+  label: string;
+  series: 'Benefit' | 'Cost';
+  value: number;
+  basis: string;
+};
 
 type Props = {
   monthly: AdminFyMonthRow[];
@@ -43,6 +51,43 @@ export default function FyFinanceChart({ monthly }: Props) {
     [monthly],
   );
 
+  // A single huge month (often an extra-zero keying error) rescales the axis
+  // and flattens every other bar. Flag values far above the typical month so
+  // the compression is explained instead of looking like the rest vanished.
+  const extremes = useMemo<ExtremeValue[]>(() => {
+    const peaks = data
+      .map((row) => Math.max(row.benefitHkd, row.costHkd))
+      .filter((v) => v > 0)
+      .sort((a, b) => a - b);
+    if (peaks.length < 2) return [];
+    const mid = Math.floor(peaks.length / 2);
+    const median =
+      peaks.length % 2 ? peaks[mid] : (peaks[mid - 1] + peaks[mid]) / 2;
+    const highest = peaks[peaks.length - 1];
+    const secondHighest = peaks[peaks.length - 2];
+    return data.flatMap((row) =>
+      (
+        [
+          { label: row.label, series: 'Benefit' as const, value: row.benefitHkd },
+          { label: row.label, series: 'Cost' as const, value: row.costHkd },
+        ] satisfies Array<Omit<ExtremeValue, 'basis'>>
+      )
+        .filter(
+          (e) =>
+            e.value > 0 &&
+            ((median > 0 && e.value >= 4 * median) ||
+              (e.value === highest && secondHighest > 0 && e.value >= 5 * secondHighest)),
+        )
+        .map((e) => ({
+          ...e,
+          basis:
+            median > 0 && e.value >= 4 * median
+              ? `${(e.value / median).toFixed(1)}× the median monthly peak`
+              : `${(e.value / secondHighest).toFixed(1)}× the next-highest month`,
+        })),
+    );
+  }, [data]);
+
   if (data.length === 0) {
     return (
       <section className="panel p-4 min-w-0">
@@ -66,10 +111,21 @@ export default function FyFinanceChart({ monthly }: Props) {
             <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
               <CartesianGrid {...GRID} vertical={false} />
               <XAxis dataKey="label" tick={AXIS} axisLine={false} tickLine={false} />
-              <YAxis tick={AXIS} axisLine={false} tickLine={false} width={48} />
+              <YAxis
+                tick={AXIS}
+                axisLine={false}
+                tickLine={false}
+                width={56}
+                tickFormatter={(value: number) =>
+                  new Intl.NumberFormat('en-HK', {
+                    notation: 'compact',
+                    maximumFractionDigits: 1,
+                  }).format(value)
+                }
+              />
               <Tooltip
                 contentStyle={TOOLTIP_STYLE}
-                formatter={(value) => [`HKD ${Number(value ?? 0).toLocaleString()}`, '']}
+                formatter={(value, name) => [formatHkd(Number(value ?? 0)), name]}
               />
               <Legend wrapperStyle={{ fontSize: 12 }} />
               <Bar dataKey="benefitHkd" name="Benefit" fill="var(--color-accent-success)" radius={[2, 2, 0, 0]} />
@@ -78,6 +134,22 @@ export default function FyFinanceChart({ monthly }: Props) {
           </ResponsiveContainer>
         </div>
       </div>
+      {extremes.length > 0 ? (
+        <div
+          className="border border-accent-warn/40 bg-accent-warn/10 px-3 py-2 text-xs text-accent-warn"
+          role="status"
+        >
+          {extremes.map((e) => (
+            <p key={`${e.label}-${e.series}`}>
+              <span aria-hidden="true">⚠ </span>
+              <span className="font-semibold">Extreme value:</span> {e.label} {e.series}{' '}
+              {formatHkd(e.value)} is {e.basis}. The axis is scaled to it, so other
+              months look compressed — check for a keying error (e.g. an extra zero)
+              before reading the rest of the chart.
+            </p>
+          ))}
+        </div>
+      ) : null}
     </section>
   );
 }

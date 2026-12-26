@@ -12,6 +12,14 @@ import {
 } from '@/lib/grading/admin-api';
 import { opsCapabilities } from '@/lib/grading/ops-capabilities';
 import { OpsMeProvider } from './OpsMeContext';
+import ops from './ops.module.css';
+
+/** Same display names as Users/Account — never show raw role keys. */
+const ROLE_LABELS: Record<string, string> = {
+  super_admin: 'Super admin',
+  grader: 'Grader',
+  store_manager: 'Store manager',
+};
 
 type Props = {
   children: React.ReactNode;
@@ -107,16 +115,14 @@ export default function GradingAdminShell({ children }: Props) {
 
   useSubHeader(pregradeWorkspace ? null : {
     content: (
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p className="text-accent-brand text-[10px] uppercase tracking-[0.2em] font-semibold">
-            PSA Grading Ops
-          </p>
-          <p className="text-sm font-semibold leading-tight text-text-primary">
-            {me ? `${me.displayName} · ${me.role}` : 'Ops home'}
+      <div className={ops.shellBar} data-admin="true">
+        <div className={ops.shellBrand}>
+          <p className={ops.shellEyebrow}>PSA Grading Ops</p>
+          <p className={ops.shellUser}>
+            {me ? `${me.displayName} · ${ROLE_LABELS[me.role] ?? me.role}` : 'Ops home'}
           </p>
         </div>
-        <nav className="flex flex-wrap items-center gap-2" aria-label="PSA grading admin">
+        <nav className={ops.shellNav} aria-label="PSA grading admin">
           {nav.map((item) => {
             const href = withLocale(pathname, item.href);
             const active = isActive(pathKey, item.href, item.exact);
@@ -124,27 +130,25 @@ export default function GradingAdminShell({ children }: Props) {
               <Link
                 key={item.href}
                 href={href}
-                className={`px-3 py-2 text-sm border min-h-[40px] inline-flex items-center transition-colors ${
-                  active
-                    ? 'border-accent-brand bg-accent-brand/10 text-text-primary'
-                    : 'border-border-default bg-surface-bg text-text-secondary hover:text-text-primary'
-                }`}
+                className={active ? ops.shellLinkActive : ops.shellLink}
+                aria-current={active ? 'page' : undefined}
               >
                 {item.label}
               </Link>
             );
           })}
+          <span className={ops.shellDivider} aria-hidden="true" />
           {canCreateBatch && (
             <Link
               href={withLocale(pathname, '/admin/psa-grading/batches/new')}
-              className="btn btn-secondary text-sm min-h-[44px]"
+              className={ops.shellAction}
             >
               New Batch
             </Link>
           )}
           <button
             type="button"
-            className="px-3 py-2 text-sm border border-border-default min-h-[40px] text-text-secondary hover:text-text-primary"
+            className={ops.shellLink}
             onClick={() => {
               void logoutGradingOps().finally(() => {
                 window.location.href = withLocale(pathname, '/admin/psa-grading');
@@ -168,7 +172,9 @@ export default function GradingAdminShell({ children }: Props) {
         <div className="border border-border-default bg-surface-panel p-6 max-w-lg">
           <h1 className="text-lg font-semibold">Forbidden</h1>
           <p className="text-sm text-text-muted mt-2">
-            This page requires {neededRoles.join(' or ')}. Your role is {me.role}.
+            This page requires{' '}
+            {neededRoles.map((r) => ROLE_LABELS[r] ?? r).join(' or ')}. Your role is{' '}
+            {ROLE_LABELS[me.role] ?? me.role}.
           </p>
         </div>
       );
@@ -178,10 +184,11 @@ export default function GradingAdminShell({ children }: Props) {
   return (
     <OpsMeProvider me={me}>
       <div
+        data-admin="true"
         className={
           pregradeWorkspace
-            ? 'h-dvh overflow-hidden bg-surface-bg text-text-primary'
-            : 'min-h-dvh bg-surface-bg text-text-primary overflow-x-hidden'
+            ? 'admin-shell h-dvh overflow-hidden bg-surface-bg text-text-primary'
+            : 'admin-shell min-h-dvh bg-surface-bg text-text-primary overflow-x-hidden'
         }
       >
         <div

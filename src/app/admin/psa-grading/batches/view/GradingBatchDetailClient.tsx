@@ -46,6 +46,7 @@ import {
   parseServicePlanLabel,
 } from '@/lib/grading/admin-types';
 import { completedStepLabel, stepSelectOptions } from '@/lib/grading/admin-utils';
+import { formatHkd } from '@/lib/grading/admin-format';
 import { filterItemWritePayload, opsCapabilities } from '@/lib/grading/ops-capabilities';
 import {
   normalizePublicBoardStatus,
@@ -56,6 +57,25 @@ import {
 const DEFAULT_PARTNER_ID = '00000000-0000-4000-8000-000000000138';
 
 const GRADES_READY_STEP = 8;
+
+/** Progress step vs manual hub board status — clear contradictions only. */
+function statusConflict(step: number, hub: PublicBoardStatus): string | null {
+  const hubLabel =
+    PUBLIC_BOARD_STATUS_OPTIONS.find((opt) => opt.value === hub)?.label ?? hub;
+  if (step >= 10 && (hub === 'intake' || hub === 'atPsa' || hub === 'returning')) {
+    return `Progress is ready for pickup (step ${step}) but hub still says “${hubLabel}”.`;
+  }
+  if (step === 9 && hub === 'intake') {
+    return `Progress is completing (step 9) but hub still says “${hubLabel}”.`;
+  }
+  if (hub === 'pickup' && step < 9) {
+    return `Hub says “${hubLabel}” but progress is only step ${step} (${completedStepLabel(step)}).`;
+  }
+  if (hub === 'returning' && step <= 1) {
+    return `Hub says “${hubLabel}” but progress is only step ${step} (${completedStepLabel(step)}).`;
+  }
+  return null;
+}
 
 type Props = {
   referenceCode: string;
@@ -209,17 +229,51 @@ export default function GradingBatchDetailClient({ referenceCode }: Props) {
     [],
   );
 
-  const handleTogglePickedUp = useCallback(async (orderId: number, pickedUp: boolean) => {
-    try {
-      const updated = await setOrderPickedUp(orderId, pickedUp);
-      setCustomerOrders((prev) =>
-        prev.map((order) => (order.id === orderId ? { ...order, ...updated } : order)),
-      );
-      setOrdersError('');
-    } catch (e) {
-      setOrdersError(e instanceof Error ? e.message : String(e));
-    }
-  }, []);
+  const handleTogglePickedUp = useCallback(
+    async (orderId: number, pickedUp: boolean) => {
+      // Guard: never hand cards over on an unsettled order by a stray tap.
+      // Amounts are only shown to roles that may view payment money.
+      if (pickedUp) {
+        const order = customerOrders.find((o) => o.id === orderId);
+        const summary = order?.paymentSummary;
+        const unpaidCards = summary
+          ? Math.max(0, summary.totalCount - summary.paidCount)
+          : null;
+        const outstanding = summary
+          ? Math.max(0, summary.totalCostSum - summary.receivedCostSum)
+          : null;
+        const settled =
+          summary != null && summary.totalCount > 0 && unpaidCards === 0 && outstanding === 0;
+        if (!settled) {
+          const who = order
+            ? `Customer: ${order.customerName}\nOrder: #${order.id} (${order.batchReferenceCode})`
+            : `Order: #${orderId}`;
+          const money =
+            summary && summary.totalCount > 0
+              ? caps.canViewPaymentMoney
+                ? `Outstanding: ${formatHkd(outstanding ?? 0)} ` +
+                  `(received ${formatHkd(summary.receivedCostSum)} / ${formatHkd(summary.totalCostSum)}, ` +
+                  `${summary.paidCount}/${summary.totalCount} cards paid)`
+                : `${unpaidCards} of ${summary.totalCount} cards unpaid`
+              : 'Payment status unknown (no payment summary loaded).';
+          const ok = window.confirm(
+            `⚠ Unpaid pickup\n\n${who}\n${money}\n\nMark as picked up anyway?`,
+          );
+          if (!ok) return;
+        }
+      }
+      try {
+        const updated = await setOrderPickedUp(orderId, pickedUp);
+        setCustomerOrders((prev) =>
+          prev.map((order) => (order.id === orderId ? { ...order, ...updated } : order)),
+        );
+        setOrdersError('');
+      } catch (e) {
+        setOrdersError(e instanceof Error ? e.message : String(e));
+      }
+    },
+    [customerOrders, caps.canViewPaymentMoney],
+  );
 
   const loadItems = useCallback(
     async (ref: string, force = false) => {
@@ -499,6 +553,16 @@ export default function GradingBatchDetailClient({ referenceCode }: Props) {
   const orderCount = ordersLoaded ? customerOrders.length : (batch?.orderCount ?? 0);
   const cardCount = itemsLoaded ? draftItems.length : (batch?.cardCount ?? 0);
   const servicePlans = batch ? [parseServicePlanLabel(batch.referenceCode)] : [];
+  // Live check on the draft selection, so a conflict is flagged before saving.
+  const draftStatusConflict = statusConflict(completedStepIndex, publicBoardStatus);
+  const overpaidOrders = ordersLoaded
+    ? customerOrders.flatMap((order) => {
+        const summary = order.paymentSummary;
+        if (!summary) return [];
+        const over = summary.receivedCostSum - summary.totalCostSum;
+        return over > 0 ? [{ order, over }] : [];
+      })
+    : [];
 
   if (loading) return <p className="text-text-muted text-sm">Loading batch…</p>;
   if (!batch) {
@@ -523,6 +587,45 @@ export default function GradingBatchDetailClient({ referenceCode }: Props) {
           {`${completedStepLabel(batch.completedStepIndex)} · ${orderCount} orders · ${cardCount} cards`}
         </p>
       </div>
+
+      {draftStatusConflict ? (
+        <div
+          className="border border-accent-warn/40 bg-accent-warn/10 px-3 py-2 text-sm text-accent-warn whitespace-normal break-words"
+          role="status"
+        >
+          <span className="font-semibold">⚠ Status conflict</span>
+          <span className="text-text-secondary">
+            {' '}
+            — {draftStatusConflict}
+            {batchDirty ? ' (based on your unsaved selection)' : ''} Update progress or hub
+            board status so they agree.
+          </span>
+        </div>
+      ) : null}
+
+      {overpaidOrders.length > 0 ? (
+        <div
+          className="border border-accent-warn/40 bg-accent-warn/10 px-3 py-2 text-sm text-accent-warn whitespace-normal break-words"
+          role="status"
+        >
+          <span className="font-semibold">
+            ⚠ {overpaidOrders.length} overpaid order{overpaidOrders.length === 1 ? '' : 's'}
+          </span>
+          <span className="text-text-secondary">
+            {' '}
+            — received more than listed total (credit / refund to check):{' '}
+            {overpaidOrders
+              .slice(0, 5)
+              .map((row) =>
+                caps.canViewPaymentMoney
+                  ? `#${row.order.id} ${row.order.customerName} +${formatHkd(row.over)}`
+                  : `#${row.order.id} ${row.order.customerName}`,
+              )
+              .join(' · ')}
+            {overpaidOrders.length > 5 ? ` · +${overpaidOrders.length - 5} more` : ''}
+          </span>
+        </div>
+      ) : null}
 
       <div
         className="sticky z-20 -mx-[var(--space-page-x)] px-[var(--space-page-x)] py-3 border-b border-border-default bg-surface-bg/95 backdrop-blur-sm space-y-2"

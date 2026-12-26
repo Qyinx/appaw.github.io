@@ -166,7 +166,7 @@ const TrackLookupForm = forwardRef<TrackLookupFormHandle, Props>(function TrackL
             value={phone}
             onChange={(e) => onPhoneChange(e.target.value)}
             aria-invalid={state === 'not_found'}
-            className="grading-track-field w-full min-h-[40px] px-3 py-1.5 border border-border-default text-text-primary text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-secondary/50 transition-[box-shadow,border-color] duration-150"
+            className="grading-track-field w-full min-h-[44px] px-3 py-1.5 border border-border-default text-text-primary text-base focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-secondary/50 transition-[box-shadow,border-color] duration-150"
             placeholder={copy.phonePlaceholder}
           />
           <p className="mt-1 text-xs text-text-muted psa-grading-track-aeo-answer">{copy.phoneHelper}</p>
@@ -215,7 +215,7 @@ const TrackLookupForm = forwardRef<TrackLookupFormHandle, Props>(function TrackL
             type="submit"
             disabled={submitDisabled}
             onClick={handleSubmitClick}
-            className="btn btn-primary w-full min-h-[40px] inline-flex items-center justify-center gap-2 !whitespace-normal normal-case tracking-normal font-sans text-sm text-center disabled:opacity-50 disabled:cursor-not-allowed"
+            className="btn btn-primary w-full min-h-[44px] inline-flex items-center justify-center gap-2 !whitespace-normal normal-case tracking-normal font-sans text-sm text-center disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {state === 'loading' ? (
               <Refresh className="w-4 h-4 shrink-0 animate-spin" aria-hidden="true" />
@@ -228,7 +228,7 @@ const TrackLookupForm = forwardRef<TrackLookupFormHandle, Props>(function TrackL
             <button
               type="button"
               onClick={handleFillDemo}
-              className="btn btn-secondary w-full min-h-[40px] inline-flex items-center justify-center !whitespace-normal normal-case tracking-normal font-sans text-sm text-center"
+              className="btn btn-secondary w-full min-h-[44px] inline-flex items-center justify-center !whitespace-normal normal-case tracking-normal font-sans text-sm text-center"
             >
               {compact ? (
                 <>
@@ -242,7 +242,7 @@ const TrackLookupForm = forwardRef<TrackLookupFormHandle, Props>(function TrackL
           )}
           <LocalLink
             href="/business/psa-grading#pricing"
-            className="text-sm text-accent-secondary hover:underline min-h-[36px] inline-flex items-center justify-center"
+            className="text-sm text-accent-secondary hover:underline min-h-[44px] inline-flex items-center justify-center"
           >
             {copy.pricingLink}
           </LocalLink>

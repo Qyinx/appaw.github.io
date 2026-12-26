@@ -82,41 +82,64 @@ export default function StoresAdminClient() {
         <p className="text-sm text-text-muted mt-1">Create and activate intake locations.</p>
       </header>
 
-      {error && <p className="text-accent-danger text-sm">{error}</p>}
+      {error && (
+        <p className="admin-banner admin-banner--danger" role="alert">
+          {error}
+        </p>
+      )}
 
       <section className="border border-border-default bg-surface-panel p-4 space-y-3">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-text-secondary">New store</h2>
         <div className="grid gap-3 sm:grid-cols-2">
-          <input
-            className="border border-border-default bg-surface-bg px-3 py-2 min-h-[44px]"
-            placeholder="Name"
-            value={form.name}
-            onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-          />
-          <input
-            className="border border-border-default bg-surface-bg px-3 py-2 min-h-[44px]"
-            placeholder="Slug (optional)"
-            value={form.slug}
-            onChange={(e) => setForm((f) => ({ ...f, slug: e.target.value }))}
-          />
-          <input
-            className="border border-border-default bg-surface-bg px-3 py-2 min-h-[44px] sm:col-span-2"
-            placeholder="Address"
-            value={form.addressLine}
-            onChange={(e) => setForm((f) => ({ ...f, addressLine: e.target.value }))}
-          />
-          <input
-            className="border border-border-default bg-surface-bg px-3 py-2 min-h-[44px]"
-            placeholder="Maps URL"
-            value={form.mapsUrl}
-            onChange={(e) => setForm((f) => ({ ...f, mapsUrl: e.target.value }))}
-          />
-          <input
-            className="border border-border-default bg-surface-bg px-3 py-2 min-h-[44px]"
-            placeholder="Instagram URL"
-            value={form.instagramUrl}
-            onChange={(e) => setForm((f) => ({ ...f, instagramUrl: e.target.value }))}
-          />
+          <div>
+            <label htmlFor="store-name" className="admin-field-label">Name</label>
+            <input
+              id="store-name"
+              className="w-full border border-border-default bg-surface-bg px-3 py-2 min-h-[44px]"
+              placeholder="e.g. POKU"
+              value={form.name}
+              onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+            />
+          </div>
+          <div>
+            <label htmlFor="store-slug" className="admin-field-label">Slug (optional)</label>
+            <input
+              id="store-slug"
+              className="w-full border border-border-default bg-surface-bg px-3 py-2 min-h-[44px]"
+              placeholder="Auto from name if blank"
+              value={form.slug}
+              onChange={(e) => setForm((f) => ({ ...f, slug: e.target.value }))}
+            />
+          </div>
+          <div className="sm:col-span-2">
+            <label htmlFor="store-address" className="admin-field-label">Address</label>
+            <input
+              id="store-address"
+              className="w-full border border-border-default bg-surface-bg px-3 py-2 min-h-[44px]"
+              value={form.addressLine}
+              onChange={(e) => setForm((f) => ({ ...f, addressLine: e.target.value }))}
+            />
+          </div>
+          <div>
+            <label htmlFor="store-maps-url" className="admin-field-label">Maps URL</label>
+            <input
+              id="store-maps-url"
+              className="w-full border border-border-default bg-surface-bg px-3 py-2 min-h-[44px]"
+              placeholder="https://…"
+              value={form.mapsUrl}
+              onChange={(e) => setForm((f) => ({ ...f, mapsUrl: e.target.value }))}
+            />
+          </div>
+          <div>
+            <label htmlFor="store-instagram-url" className="admin-field-label">Instagram URL</label>
+            <input
+              id="store-instagram-url"
+              className="w-full border border-border-default bg-surface-bg px-3 py-2 min-h-[44px]"
+              placeholder="https://…"
+              value={form.instagramUrl}
+              onChange={(e) => setForm((f) => ({ ...f, instagramUrl: e.target.value }))}
+            />
+          </div>
         </div>
         <button type="button" className="btn btn-primary min-h-[44px]" disabled={busy || !form.name.trim()} onClick={() => void onCreate()}>
           {busy ? 'Saving…' : 'Create store'}

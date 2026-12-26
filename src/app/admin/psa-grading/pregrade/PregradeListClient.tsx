@@ -56,6 +56,13 @@ function nextStep(row: PregradeRecord) {
 
 const PHONE_HINT = 'Use an 8-digit HK mobile, or international number with country code, e.g. +86 138 0013 8000.';
 
+/** Queue list shows last 4 digits only; full number stays in the record. */
+function maskPhone(phone: string) {
+  const digits = phone.replace(/\D/g, '');
+  if (digits.length <= 4) return phone;
+  return `•••• ${digits.slice(-4)}`;
+}
+
 function CustomerUrlCell({
   row,
   url,
@@ -282,8 +289,10 @@ export default function PregradeListClient() {
         )}
       </div>
 
-      <div className="overflow-x-auto border border-border-default">
-        <table className="w-full text-sm">
+      <div className="overflow-x-auto border border-border-default min-w-0 max-w-full">
+        {/* min-width so auto layout cannot squeeze headers (Pickup)
+            into mid-word breaks; wrapper scrolls sideways instead. */}
+        <table className="w-full text-sm min-w-[1020px]">
           <thead className="bg-surface-panel text-left">
             <tr>
               <th className="p-2">Code</th>
@@ -291,9 +300,10 @@ export default function PregradeListClient() {
               <th className="p-2">Cards</th>
               <th className="p-2">Status</th>
               <th className="p-2">Next</th>
-              <th className="p-2">Custody</th>
-              <th className="p-2">Pickup</th>
-              <th className="p-2">Customer URL</th>
+              {/* Inline nowrap: globals .admin-shell th (unlayered)
+                  beats Tailwind whitespace utilities + anywhere. */}
+              <th className="p-2 w-[6rem]" style={{ whiteSpace: 'nowrap', overflowWrap: 'normal', wordBreak: 'normal' }}>Pickup</th>
+              <th className="p-2" style={{ whiteSpace: 'nowrap', overflowWrap: 'normal', wordBreak: 'normal' }}>Customer URL</th>
               <th className="p-2" />
             </tr>
           </thead>
@@ -303,7 +313,9 @@ export default function PregradeListClient() {
                 <td className="p-2 font-mono text-xs">{row.publicCode}</td>
                 <td className="p-2">
                   {row.customerName}
-                  <span className="block text-xs text-text-muted">{row.phoneNumber}</span>
+                  <span className="block text-xs text-text-muted tabular-nums">
+                    {maskPhone(row.phoneNumber)}
+                  </span>
                 </td>
                 <td className="p-2">
                   {row.dropoffCount > 0 ? `${row.photoCardCount}/${row.dropoffCount}` : `${row.photoCardCount}/—`}
@@ -345,7 +357,6 @@ export default function PregradeListClient() {
                   )}
                 </td>
                 <td className="p-2">{nextStep(row)}</td>
-                <td className="p-2">{row.custody === 'handed_to_appaw' ? 'Appaw' : 'Shop'}</td>
                 <td className="p-2">{row.pendingPickupCount}</td>
                 <td className="p-2 min-w-[220px]">
                   <CustomerUrlCell

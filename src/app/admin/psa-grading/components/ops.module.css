@@ -1,0 +1,393 @@
+/* ── PSA ops design system ─────────────────────────────────────────────
+   Self-contained: dashboard + shell use ONLY these classes (no .btn,
+   .panel, collection pills or Tailwind text utilities), so marketing
+   overrides in globals.css cannot shift admin text out of alignment.
+   One type scale, one spacing rhythm, one control height. */
+
+.root, .panel, .tableWrap, .kpiGrid, .chartGrid {
+  --ops-ink: #1b1a17;
+  --ops-ink-2: #45423b;
+  --ops-muted: #716c61;
+  --ops-faint: #6f6a5c; /* was #98917f (~2.9:1): AA for small labels */
+  --ops-line: #e4ded0;
+  --ops-line-soft: #efeade;
+  --ops-panel: #fffefb;
+  --ops-head: #faf7ef;
+  --ops-hover: #f7f3ea;
+  --ops-accent: #b93418;
+  --ops-accent-bg: #fbeae4;
+  --ops-warn: #8a4d08;
+  --ops-warn-bg: #fbf0d9;
+  --ops-warn-line: #e9d3a3;
+  --ops-ok: #1e7a46;
+  --ops-ok-bg: #e6f3ea;
+  --ops-radius: 12px;
+  --ops-radius-sm: 8px;
+}
+.root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans TC", "PingFang TC",
+    "Microsoft JhengHei", sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--ops-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  min-width: 0;
+}
+.root *, .root *::before, .root *::after { box-sizing: border-box; }
+.root h1, .root h2, .root h3, .root p { margin: 0; }
+.root button, .root input, .root select { font: inherit; letter-spacing: 0; }
+.root a { color: inherit; }
+
+/* ── Page header ── */
+.header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+}
+.title { font-size: 24px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.subtitle { margin-top: 4px; font-size: 13px; color: var(--ops-muted); }
+.headerActions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* ── Buttons (one height: 40; small: 34) ── */
+.btn, .btnPrimary, .btnSmall, .btnSmallDone {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 40px; padding: 0 16px; border-radius: var(--ops-radius-sm);
+  font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap;
+  border: 1px solid var(--ops-line); background: var(--ops-panel);
+  color: var(--ops-ink); cursor: pointer; text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+.btn:hover, .btnSmall:hover { background: var(--ops-hover); border-color: #d5cdb8; }
+.btnPrimary { background: var(--ops-ink); border-color: var(--ops-ink); color: #fdfbf5; }
+.btnPrimary:hover { background: var(--ops-accent); border-color: var(--ops-accent); }
+/* .root a { color: inherit } outranks .btnPrimary, so a primary LINK
+   (e.g. Dashboard "New batch") rendered ink-on-ink. Restate the label
+   colour at anchor specificity, hover included (globals a:hover too). */
+.root a.btnPrimary, .tableWrap a.btnPrimary,
+.root a.btnPrimary:hover, .tableWrap a.btnPrimary:hover { color: #fdfbf5; }
+.root a.btnSmallDone, .tableWrap a.btnSmallDone { color: var(--ops-ok); }
+.btnPrimary:disabled, .btnPrimary[aria-disabled='true'] { opacity: 0.55; cursor: not-allowed; }
+.btnSmall, .btnSmallDone { height: 34px; padding: 0 12px; font-size: 13px; }
+.btnSmallDone { background: var(--ops-ok-bg); border-color: #bcdcc6; color: var(--ops-ok); }
+.btn:focus-visible, .btnPrimary:focus-visible, .btnSmall:focus-visible,
+.tab:focus-visible, .kpi:focus-visible, .input:focus-visible, .select:focus-visible {
+  outline: 2px solid var(--ops-accent); outline-offset: 2px;
+}
+
+/* ── Alerts: one compact stack, left rule, links inline ── */
+.alerts { display: flex; flex-direction: column; gap: 8px; }
+.alert {
+  display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap;
+  padding: 10px 14px; border: 1px solid var(--ops-warn-line);
+  border-left: 3px solid var(--ops-warn); border-radius: var(--ops-radius-sm);
+  background: var(--ops-warn-bg); font-size: 13.5px; color: var(--ops-ink-2);
+}
+.alertStrong { font-weight: 700; color: var(--ops-warn); white-space: nowrap; }
+.alert a, .alertLink {
+  color: var(--ops-accent); font-weight: 600; text-decoration: underline;
+  text-underline-offset: 2px; background: none; border: 0; padding: 0;
+  cursor: pointer; font-size: inherit;
+}
+.alert a:hover, .alertLink:hover { text-decoration: none; }
+.mono { font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace; font-size: 13px; }
+/* Severity levels: default .alert is warn (amber). Danger/info/ok must
+   not share that colour, or urgency is unreadable at a glance. */
+.alertDanger { border-color: #f0c4b8; border-left-color: #b42318; background: #fdf0ec; }
+.alertDanger .alertStrong { color: #991b1b; }
+.alertInfo { border-color: #bfdbfe; border-left-color: #1d4ed8; background: #eff6ff; }
+.alertInfo .alertStrong { color: #1d4ed8; }
+.alertOk { border-color: #bcdcc6; border-left-color: var(--ops-ok); background: var(--ops-ok-bg); }
+.alertOk .alertStrong { color: var(--ops-ok); }
+/* Money: sans + tabular-nums, right-aligned. Mono gives the comma a
+   full cell ("HK$3, 661,100"); tabular sans aligns without the gap. */
+.money {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial,
+    "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  font-variant-numeric: lining-nums tabular-nums; letter-spacing: 0;
+  text-align: right; white-space: nowrap;
+}
+
+/* ── Tabs: segmented control, counts as badges ── */
+.tabs {
+  display: flex; gap: 4px; padding: 4px; width: fit-content; max-width: 100%;
+  overflow-x: auto; background: #ede8db; border-radius: 10px;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  display: inline-flex; align-items: center; gap: 8px; height: 36px;
+  padding: 0 14px; border: 0; border-radius: 7px; background: transparent;
+  font-size: 14px; font-weight: 600; color: var(--ops-muted);
+  white-space: nowrap; cursor: pointer; line-height: 1;
+}
+.tab:hover { color: var(--ops-ink); }
+.tabActive { background: var(--ops-panel); color: var(--ops-ink); box-shadow: 0 1px 3px rgba(27,26,23,0.14); }
+.tabCount {
+  min-width: 22px; padding: 2px 6px; border-radius: 999px; text-align: center;
+  background: #e0d9c6; color: var(--ops-ink-2);
+  font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.3;
+}
+.tabActive .tabCount { background: var(--ops-accent-bg); color: var(--ops-accent); }
+.tabCountWarn { background: var(--ops-warn-bg); color: var(--ops-warn); }
+
+/* ── Toolbar: description left, controls right, one baseline ── */
+.toolbar {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+}
+.toolbarText { font-size: 13.5px; color: var(--ops-muted); max-width: 640px; padding-bottom: 2px; }
+.toolbarControls { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; margin-left: auto; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.fieldLabel {
+  font-size: 12px; font-weight: 650; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--ops-muted); line-height: 1;
+}
+.input, .select {
+  height: 40px; padding: 0 12px; border: 1px solid var(--ops-line);
+  border-radius: var(--ops-radius-sm); background: var(--ops-panel);
+  color: var(--ops-ink); font-size: 14px; min-width: 0;
+}
+.input { width: 300px; max-width: 100%; }
+.input::placeholder { color: var(--ops-faint); }
+.select { min-width: 170px; }
+.resultCount { font-size: 13px; color: var(--ops-muted); font-variant-numeric: tabular-nums; padding-bottom: 11px; white-space: nowrap; }
+.subTabs { display: flex; gap: 4px; padding: 3px; background: #ede8db; border-radius: 9px; width: fit-content; }
+.subTab {
+  height: 32px; padding: 0 14px; border: 0; border-radius: 6px; background: transparent;
+  font-size: 13.5px; font-weight: 600; color: var(--ops-muted); cursor: pointer; line-height: 1;
+}
+.subTabActive { background: var(--ops-panel); color: var(--ops-ink); box-shadow: 0 1px 3px rgba(27,26,23,0.14); }
+
+/* ── Panels ── */
+.panel {
+  background: var(--ops-panel); border: 1px solid var(--ops-line);
+  border-radius: var(--ops-radius); overflow: hidden; min-width: 0;
+}
+.panelHead {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 16px; border-bottom: 1px solid var(--ops-line-soft); flex-wrap: wrap;
+}
+.panelTitle { font-size: 15px; font-weight: 650; line-height: 1.3; }
+.panelHint { font-size: 13px; color: var(--ops-muted); margin-top: 2px; }
+.panelBody { padding: 16px; }
+.headLink {
+  font-size: 13.5px; font-weight: 600; color: var(--ops-accent);
+  background: none; border: 0; padding: 4px 0; cursor: pointer; white-space: nowrap;
+}
+.headLink:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── KPI strip ── */
+.kpiGrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1180px) { .kpiGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .kpiGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kpi {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: 14px 16px; text-align: left; width: 100%;
+  background: var(--ops-panel); border: 1px solid var(--ops-line);
+  border-radius: var(--ops-radius); cursor: pointer; color: var(--ops-ink);
+  transition: border-color 0.15s, background 0.15s;
+}
+button.kpi:hover { border-color: #cfc6ae; background: #fffdf6; }
+.kpiWarn { border-left: 3px solid var(--ops-warn); }
+.kpiLabel {
+  font-size: 12px; font-weight: 650; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--ops-muted); line-height: 1.3;
+}
+.kpiValue {
+  font-size: 28px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.kpiWarn .kpiValue { color: var(--ops-warn); }
+.kpiHint { font-size: 13px; color: var(--ops-muted); line-height: 1.35; }
+
+/* ── Tables: fixed layout, aligned columns, sticky header only ── */
+.tableWrap {
+  overflow-x: auto; max-height: 70vh; overflow-y: auto;
+  min-width: 0; max-width: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial,
+    "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  font-size: 14px; line-height: 1.45; letter-spacing: 0; color: var(--ops-ink);
+}
+.tableWrap *, .tableWrap *::before, .tableWrap *::after { box-sizing: border-box; }
+.tableWrap button { font: inherit; letter-spacing: 0; }
+.tableWrap .table {
+  width: 100%; border-collapse: separate; border-spacing: 0;
+  table-layout: fixed; font-size: 14px;
+}
+.tableWrap .table th {
+  position: sticky; top: 0; z-index: 2; background: var(--ops-head);
+  padding: 10px 12px; text-align: left; vertical-align: middle;
+  font-size: 12px; font-weight: 650; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--ops-muted); line-height: 1.3;
+  border-bottom: 1px solid var(--ops-line); white-space: nowrap;
+  /* Counter globals .admin-shell th overflow-wrap:anywhere: headers
+     must never break mid-word (UPDATED, PSA SUBMISSION…). Columns are
+     sized in each table's colgroup and the wrap scrolls sideways. */
+  overflow-wrap: normal; word-break: normal;
+}
+.tableWrap .table td {
+  padding: 11px 12px; vertical-align: middle; line-height: 1.4;
+  border-bottom: 1px solid var(--ops-line-soft); color: var(--ops-ink);
+  overflow-wrap: anywhere;
+}
+.tableWrap .table tbody tr:last-child td { border-bottom: 0; }
+.tableWrap .table tbody tr:hover td { background: var(--ops-hover); }
+.tableWrap .table .num { text-align: right; letter-spacing: 0; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.tableWrap .table th.num { text-align: right; }
+.cellMain { font-weight: 600; line-height: 1.35; }
+.cellSub { display: block; margin-top: 1px; font-size: 13px; color: var(--ops-muted); line-height: 1.35; font-variant-numeric: tabular-nums; }
+.cellMuted { color: var(--ops-muted); font-size: 13.5px; white-space: nowrap; }
+.refLink {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+  font-size: 13px; font-weight: 650; color: var(--ops-accent, #b93418);
+  text-decoration: none; overflow-wrap: anywhere; line-height: 1.35;
+}
+.refLink:hover { text-decoration: underline; text-underline-offset: 3px; }
+.emptyCell { padding: 36px 16px !important; text-align: center; color: var(--ops-muted); font-size: 14px; }
+.badge, .badgeWarn, .badgeOk, .badgeDanger {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px;
+  border-radius: 999px; font-size: 12px; font-weight: 650; line-height: 1.45;
+  white-space: nowrap; background: #f0ebdd; color: var(--ops-ink-2);
+}
+.badgeWarn { background: var(--ops-warn-bg); color: var(--ops-warn); }
+.badgeOk { background: var(--ops-ok-bg); color: var(--ops-ok); }
+.badgeDanger { background: #fbe7e1; color: #a02c12; }
+.badgeRow { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.payMain { font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.tableWrap .table th.actionsHead { text-align: right; }
+
+/* ── Pipeline board ── */
+.pipelineScroll { overflow-x: auto; }
+.pipelineGrid { display: grid; gap: 8px; }
+.pipelineCol {
+  min-width: 0; border: 1px solid var(--ops-line-soft);
+  border-radius: 10px; background: #fcfaf4; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.pipelineColHead {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  padding: 9px 10px; border-bottom: 1px solid var(--ops-line-soft);
+  background: var(--ops-head);
+}
+.pipelineStage {
+  font-size: 12px; font-weight: 650; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--ops-ink-2); white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.pipelineCount {
+  min-width: 22px; padding: 1px 6px; border-radius: 999px; text-align: center;
+  background: #e9e2cf; font-size: 12px; font-weight: 700;
+  font-variant-numeric: tabular-nums; line-height: 1.4;
+}
+.pipelineCards { padding: 6px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; max-height: 420px; }
+.pipelineEmpty { padding: 14px 0; text-align: center; color: var(--ops-faint); font-size: 13px; }
+.batchCard {
+  display: block; padding: 8px 10px; border: 1px solid var(--ops-line);
+  border-radius: var(--ops-radius-sm); background: var(--ops-panel);
+  text-decoration: none; color: var(--ops-ink); min-width: 0;
+  transition: border-color 0.15s;
+}
+.batchCard:hover { border-color: #cfc6ae; }
+.batchCardTop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+.batchCardTop > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.batchRef {
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+  font-size: 12.5px; font-weight: 650; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; min-width: 0;
+}
+.batchMeta { margin-top: 3px; font-size: 12.5px; color: var(--ops-muted); line-height: 1.4; overflow-wrap: anywhere; }
+.batchMetaNums { font-variant-numeric: tabular-nums; }
+
+/* ── Charts ── */
+.chartGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1080px) { .chartGrid { grid-template-columns: minmax(0, 1fr); } }
+.chartBox { position: relative; height: 220px; width: 100%; min-width: 0; }
+.chartBoxInner { position: absolute; inset: 0; min-width: 0; }
+
+/* ── Sync disclosure ── */
+.syncSummary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 16px; cursor: pointer; list-style: none;
+  font-size: 15px; font-weight: 650;
+}
+.syncSummary::-webkit-details-marker { display: none; }
+.syncSummary::after { content: "＋"; color: var(--ops-muted); font-weight: 400; }
+details[open] > .syncSummary::after { content: "－"; }
+.syncBody { padding: 0 16px 16px; }
+
+.statusLine { font-size: 14px; color: var(--ops-muted); }
+.errorLine { font-size: 14px; color: #a02c12; font-weight: 600; }
+
+/* ── Admin shell nav (single row, never wraps to a second line) ── */
+.shellBar {
+  display: flex; align-items: center; gap: 20px; width: 100%; min-width: 0;
+}
+.root {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial,
+    "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  color: #1b1a17;
+}
+.shellBrand { flex: 0 0 auto; line-height: 1.25; }
+.shellEyebrow {
+  margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.09em;
+  text-transform: uppercase; color: #b93418;
+}
+.shellUser { margin: 1px 0 0; font-size: 13.5px; font-weight: 650; white-space: nowrap; }
+.shellNav {
+  display: flex; align-items: center; gap: 4px; margin-left: auto;
+  overflow-x: auto; scrollbar-width: none; min-width: 0; padding: 2px;
+}
+.shellNav::-webkit-scrollbar { display: none; }
+.shellLink, .shellLinkActive, .shellAction {
+  display: inline-flex; align-items: center; height: 36px; padding: 0 13px;
+  border-radius: 8px; font-size: 14px; font-weight: 600; line-height: 1;
+  white-space: nowrap; text-decoration: none; color: #716c61;
+  border: 1px solid transparent; background: transparent; cursor: pointer;
+  font-family: inherit; letter-spacing: 0;
+}
+.shellLink:hover { color: #1b1a17; background: #f3efe3; }
+.shellLinkActive { color: #1b1a17; background: #fffefb; border-color: #e4ded0; box-shadow: 0 1px 3px rgba(27,26,23,0.10); }
+.shellAction { border-color: #e4ded0; background: #fffefb; color: #1b1a17; }
+.shellAction:hover { background: #f7f3ea; }
+.shellDivider { flex: 0 0 auto; width: 1px; height: 22px; background: #e4ded0; margin: 0 4px; }
+
+/* ── Pipeline revamp: stage rows, wrapping cards, no overlap ── */
+.pipeSummary { display:grid; grid-template-columns:repeat(11,minmax(0,1fr)); gap:4px; padding:12px 16px 0; }
+.pipeSummaryOn,.pipeSummaryOff { display:flex; flex-direction:column; align-items:center; gap:1px; padding:6px 2px; border-radius:8px; font-size:12px; line-height:1.2; min-width:0; }
+.pipeSummaryOn { background:#f3ead2; color:var(--ops-ink); }
+.pipeSummaryOff { background:#f7f3ea; color:var(--ops-faint); }
+.pipeSummaryOn b,.pipeSummaryOff b { font-size:12px; font-weight:650; }
+.pipeSummaryOn i,.pipeSummaryOff i { font-style:normal; font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; }
+.pipeStages { display:flex; flex-direction:column; padding:8px 16px 16px; }
+.pipeStage,.pipeStageEmpty { display:grid; grid-template-columns:220px minmax(0,1fr); gap:16px; padding:12px 0; border-bottom:1px solid var(--ops-line-soft); align-items:start; }
+.pipeStage:last-child,.pipeStageEmpty:last-child { border-bottom:0; }
+.pipeStageEmpty { padding:7px 0; opacity:.62; }
+.pipeStageHead { display:flex; align-items:center; gap:9px; min-width:0; padding-top:2px; }
+.pipeStepNum { flex:0 0 auto; width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; background:var(--ops-ink); color:#fdfbf5; font-size:13px; font-weight:700; font-variant-numeric:tabular-nums; }
+.pipeStageEmpty .pipeStepNum { background:#e9e2cf; color:var(--ops-muted); }
+.pipeStageLabel { flex:1 1 auto; min-width:0; font-size:14px; font-weight:650; line-height:1.3; overflow-wrap:anywhere; }
+.pipeEmpty { font-size:13px; color:var(--ops-faint); padding-top:5px; }
+.pipeCards { display:flex; flex-wrap:wrap; gap:8px; min-width:0; }
+.pipeCard { flex:1 1 190px; max-width:280px; min-width:0; display:flex; flex-direction:column; gap:4px; padding:10px 12px; border:1px solid var(--ops-line); border-radius:10px; background:var(--ops-panel); text-decoration:none; color:var(--ops-ink); overflow:hidden; }
+.pipeCard:hover { border-color:#cfc6ae; background:#fffdf6; }
+.pipeCardRef { font-family:ui-monospace,"SF Mono",Consolas,monospace; font-size:13px; font-weight:700; line-height:1.35; overflow-wrap:anywhere; }
+.pipeCardPlan { display:block; min-width:0; max-width:100%; }
+.pipeCardPlan > span { max-width:100%; overflow:hidden; text-overflow:ellipsis; vertical-align:top; }
+.pipeCardMeta { font-size:13px; color:var(--ops-muted); line-height:1.4; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+@media (max-width:760px){ .pipeStage,.pipeStageEmpty{grid-template-columns:minmax(0,1fr);gap:8px} .pipeCard{max-width:none} .pipeSummary{grid-template-columns:repeat(6,minmax(0,1fr))} }
+
+@media (max-width: 720px) {
+  .title { font-size: 21px; }
+  .input { width: 100%; }
+  .toolbarControls, .field { width: 100%; }
+  .select { width: 100%; }
+  .headerActions { width: 100%; }
+  .headerActions > * { flex: 1; }
+}

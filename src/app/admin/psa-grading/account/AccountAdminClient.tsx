@@ -4,6 +4,13 @@ import React, { useState } from 'react';
 import { changeOwnOpsPassword } from '@/lib/grading/admin-api';
 import { useOpsMe } from '../components/OpsMeContext';
 
+/** Same display names as Users (ROLE_LABELS) — never show raw role keys. */
+const ROLE_LABELS: Record<string, string> = {
+  super_admin: 'Super admin',
+  grader: 'Grader',
+  store_manager: 'Store manager',
+};
+
 export default function AccountAdminClient() {
   const me = useOpsMe();
   const [currentPassword, setCurrentPassword] = useState('');
@@ -49,33 +56,46 @@ export default function AccountAdminClient() {
           </p>
           <p>
             <span className="text-text-muted">Role </span>
-            {me.role}
+            {ROLE_LABELS[me.role] ?? me.role}
           </p>
         </div>
       )}
 
       <div className="space-y-3">
-        <input
-          type="password"
-          className="w-full border border-border-default bg-surface-bg px-3 py-2 min-h-[44px]"
-          placeholder="Current password"
-          value={currentPassword}
-          onChange={(e) => setCurrentPassword(e.target.value)}
-        />
-        <input
-          type="password"
-          className="w-full border border-border-default bg-surface-bg px-3 py-2 min-h-[44px]"
-          placeholder="New password"
-          value={newPassword}
-          onChange={(e) => setNewPassword(e.target.value)}
-        />
-        <input
-          type="password"
-          className="w-full border border-border-default bg-surface-bg px-3 py-2 min-h-[44px]"
-          placeholder="Confirm new password"
-          value={confirm}
-          onChange={(e) => setConfirm(e.target.value)}
-        />
+        <div>
+          <label htmlFor="account-current-password" className="admin-field-label">Current password</label>
+          <input
+            id="account-current-password"
+            type="password"
+            autoComplete="current-password"
+            className="w-full border border-border-default bg-surface-bg px-3 py-2 min-h-[44px]"
+            value={currentPassword}
+            onChange={(e) => setCurrentPassword(e.target.value)}
+          />
+        </div>
+        <div>
+          <label htmlFor="account-new-password" className="admin-field-label">New password</label>
+          <input
+            id="account-new-password"
+            type="password"
+            autoComplete="new-password"
+            className="w-full border border-border-default bg-surface-bg px-3 py-2 min-h-[44px]"
+            placeholder="At least 6 characters"
+            value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)}
+          />
+        </div>
+        <div>
+          <label htmlFor="account-confirm-password" className="admin-field-label">Confirm new password</label>
+          <input
+            id="account-confirm-password"
+            type="password"
+            autoComplete="new-password"
+            className="w-full border border-border-default bg-surface-bg px-3 py-2 min-h-[44px]"
+            value={confirm}
+            onChange={(e) => setConfirm(e.target.value)}
+          />
+        </div>
         <button
           type="button"
           className="btn btn-primary w-full min-h-[44px]"
@@ -84,8 +104,16 @@ export default function AccountAdminClient() {
         >
           {busy ? 'Saving…' : 'Update password'}
         </button>
-        {error && <p className="text-accent-danger text-sm">{error}</p>}
-        {message && <p className="text-accent-brand text-sm">{message}</p>}
+        {error && (
+          <p className="admin-banner admin-banner--danger" role="alert">
+            {error}
+          </p>
+        )}
+        {message && (
+          <p className="admin-banner admin-banner--success" role="status">
+            {message}
+          </p>
+        )}
       </div>
     </div>
   );

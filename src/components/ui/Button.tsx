@@ -18,15 +18,15 @@ interface ButtonProps {
 const variantClasses = {
   primary: 'btn btn-primary',
   secondary: 'btn btn-secondary',
-  outline: 'btn btn-secondary',
+  outline: 'btn btn-outline',
   ghost: 'btn btn-ghost',
   destructive: 'btn btn-destructive',
 };
 
 const sizeClasses = {
-  sm: 'px-3 py-2',
+  sm: 'btn-sm',
   md: '',
-  lg: 'px-6',
+  lg: 'btn-lg',
 };
 
 export default function Button({

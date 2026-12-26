@@ -6,7 +6,6 @@ import React, { useEffect, useRef } from 'react';
 import { useLanguage } from '@/context/LanguageContext';
 import Reveal from '@/components/ui/Reveal';
 import { useRevealOnScroll } from '@/hooks/useRevealOnScroll';
-import { useHowToBackgroundScrub } from '@/hooks/useHowToBackgroundScrub';
 import ScrollChapter from '@/components/motion/ScrollChapter';
 import ChapterNav from '@/components/motion/ChapterNav';
 import LocalLink from '@/components/LocalLink';
@@ -16,7 +15,6 @@ import PsaGradingBookSection from './components/PsaGradingBookSection';
 import PsaGradingFaqSection from './components/PsaGradingFaqSection';
 import PsaAdvisorTeaser from './components/PsaAdvisorTeaser';
 import PsaBatchProgressBoard from './components/PsaBatchProgressBoard';
-import { PSA_HOW_TO_SCENES } from '@/lib/grading/how-to-scenes';
 import { PSA_DROP_OFF_SECTION_HREF } from '@/lib/grading/psa-booking';
 import { useSubHeader } from '@/hooks/useSubHeader';
 
@@ -25,8 +23,6 @@ export default function PsaGradingHubClient() {
   const copy = t.psaGradingPage;
   const pageRef = useRef<HTMLDivElement>(null);
   const pricingRef = useRevealOnScroll<HTMLDivElement>({ threshold: 0.08 });
-
-  useHowToBackgroundScrub(pageRef, PSA_HOW_TO_SCENES.length);
 
   useEffect(() => {
     const scrollToHash = () => {

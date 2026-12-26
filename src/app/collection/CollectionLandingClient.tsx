@@ -237,7 +237,7 @@ export default function CollectionLandingClient() {
                 {!isAuthenticated && !isLoading && (
                   <LocalLink
                     href="/collection/auth"
-                    className="text-text-muted hover:text-accent-link text-sm transition-colors duration-150 underline-offset-4 hover:underline"
+                    className="text-link text-sm"
                   >
                     {t.collection.learnAboutSignIn}
                   </LocalLink>
@@ -391,7 +391,7 @@ export default function CollectionLandingClient() {
             <button
               onClick={goToAuth}
               disabled={isLoading}
-              className="btn btn-secondary disabled:opacity-40"
+              className="btn btn-primary disabled:opacity-40"
             >
               {isLoading ? (
                 <Refresh className="w-4 h-4 animate-spin" />

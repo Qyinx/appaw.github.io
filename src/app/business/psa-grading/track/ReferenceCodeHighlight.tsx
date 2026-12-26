@@ -88,7 +88,7 @@ export default function ReferenceCodeHighlight({
         </span>
       </label>
       <div className="grading-track-sigil-field group relative border border-border-default transition-[border-color,box-shadow] duration-150 focus-within:border-accent-brand focus-within:shadow-[inset_3px_0_0_0_var(--accent-brand)]">
-        <div className="relative flex items-center gap-2 px-3 py-1.5 min-h-[40px]">
+        <div className="relative flex items-center gap-2 px-3 py-1.5 min-h-[44px]">
           <Hashtag className="w-4 h-4 shrink-0 text-accent-brand" aria-hidden="true" />
           <span
             className="font-mono text-base md:text-lg text-accent-brand tracking-[0.12em] shrink-0 select-none"

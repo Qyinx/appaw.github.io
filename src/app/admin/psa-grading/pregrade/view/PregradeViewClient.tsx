@@ -2,12 +2,9 @@
 
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import BatchReferencePicker from '../../components/BatchReferencePicker';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useOpsMe } from '../../components/OpsMeContext';
-import { listBatches } from '@/lib/grading/admin-api';
 import { formatPhoneDisplay, normalizePhone } from '@/lib/grading/phone';
-import type { AdminBatch } from '@/lib/grading/admin-types';
 import {
   ZH,
   ZH_STATUS,
@@ -19,12 +16,10 @@ import PregradeWorkbench from './PregradeWorkbench';
 import {
   cancelPregrade,
   clearStoredCustomerUrl,
-  convertPregrade,
   customerViewUrl,
   localizeCustomerViewUrl,
   fetchOpsImageBlob,
   getPregrade,
-  handoverPregrade,
   markPregradeWhatsappSent,
   patchPregrade,
   pickupPregradeCard,
@@ -56,8 +51,8 @@ import {
 
 type DraftCard = PregradeCard & { frontSrc?: string; backSrc?: string };
 
-type DrawerKind = 'intake' | 'photos' | 'pickup' | 'convert' | null;
-type PendingConfirm = 'cancel' | 'restore' | 'reissue' | 'unpublish' | 'convert';
+type DrawerKind = 'intake' | 'photos' | 'pickup' | null;
+type PendingConfirm = 'cancel' | 'restore' | 'reissue' | 'unpublish';
 
 function pendingConfirmCopy(kind: PendingConfirm): string {
   switch (kind) {
@@ -69,8 +64,6 @@ function pendingConfirmCopy(kind: PendingConfirm): string {
       return ZH.reissueConfirm;
     case 'unpublish':
       return ZH.unpublishConfirm;
-    case 'convert':
-      return ZH.convertConfirm;
     default: {
       const exhaustive: never = kind;
       throw new Error(`Unhandled confirm: ${exhaustive}`);
@@ -178,10 +171,6 @@ export default function PregradeViewClient() {
   const [record, setRecord] = useState<PregradeRecord | null>(null);
   const [cards, setCards] = useState<DraftCard[]>([]);
   const [activeId, setActiveId] = useState('');
-  const [batches, setBatches] = useState<AdminBatch[]>([]);
-  const [batchCode, setBatchCode] = useState('BAT-');
-  const [convertNames, setConvertNames] = useState<Record<string, string>>({});
-  const [convertCosts, setConvertCosts] = useState<Record<string, string>>({});
   const [customerUrl, setCustomerUrl] = useState('');
   const [driveUrl, setDriveUrl] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
@@ -322,24 +311,6 @@ export default function PregradeViewClient() {
     } else if (photosReady) {
       setDrawer((current) => (current === 'photos' ? null : current));
     }
-    setConvertNames((prev) => {
-      const names: Record<string, string> = {};
-      row.cards
-        .filter((card) => card.decision === 'GO' && !card.submissionItemId)
-        .forEach((card) => {
-          names[card.id] = prev[card.id] || ZH.card(card.index);
-        });
-      return names;
-    });
-    setConvertCosts((prev) => {
-      const costs: Record<string, string> = {};
-      row.cards
-        .filter((card) => card.decision === 'GO' && !card.submissionItemId)
-        .forEach((card) => {
-          costs[card.id] = prev[card.id] || '';
-        });
-      return costs;
-    });
   }, [id]);
 
   useEffect(() => {
@@ -349,9 +320,6 @@ export default function PregradeViewClient() {
 
   useEffect(() => {
     void load().catch((e) => setError(e instanceof Error ? e.message : String(e)));
-    void listBatches(undefined, true)
-      .then(setBatches)
-      .catch(() => setBatches([]));
     return () => {
       setCards((prev) => {
         prev.forEach((card) => {
@@ -365,10 +333,6 @@ export default function PregradeViewClient() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
-  const openBatches = useMemo(
-    () => batches.filter((batch) => batch.completedStepIndex === 0 && (!record || batch.partnerId === record.partnerId)),
-    [batches, record],
-  );
   const locked = record ? ['awaiting_customer', 'confirmed', 'converted', 'cancelled'].includes(record.status) : true;
   const goCards = cards.filter((card) => card.decision === 'GO' && !card.submissionItemId);
   const photosReady = Boolean(
@@ -519,20 +483,24 @@ export default function PregradeViewClient() {
             </button>
           ) : null}
           <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              className="btn btn-secondary min-h-[36px] px-2 text-sm"
-              disabled={Boolean(convertReason) || busy}
-              title={convertReason || ZH.convert}
-              onClick={() => {
-                if (convertReason) return;
-                setMenuOpen(false);
-                setPublishOpen(false);
-                setDrawer('convert');
-              }}
-            >
-              {ZH.convert}
-            </button>
+            {convertReason ? (
+              <button
+                type="button"
+                className="btn btn-secondary min-h-[36px] px-2 text-sm"
+                disabled
+                title={convertReason}
+              >
+                {ZH.convert}
+              </button>
+            ) : (
+              <Link
+                href={`${zh ? '/zh' : ''}/admin/psa-grading/intake/?pregrade=${encodeURIComponent(record.id)}`}
+                className="btn btn-secondary inline-flex min-h-[36px] items-center px-2 text-sm"
+                title={ZH.convertInIntake}
+              >
+                {ZH.convert}
+              </Link>
+            )}
             {convertReason ? (
               <span className="max-w-[11rem] text-[11px] leading-none text-text-secondary">{convertReason}</span>
             ) : null}
@@ -584,6 +552,21 @@ export default function PregradeViewClient() {
               }}
             >
               {ZH.customerLink}
+            </button>
+          ) : null}
+          {canGrade && record.status === 'awaiting_customer' ? (
+            <button
+              type="button"
+              className="btn btn-secondary min-h-[36px] px-2 text-sm"
+              disabled={busy}
+              onClick={() => {
+                setMenuOpen(false);
+                setDrawer(null);
+                setPublishOpen(false);
+                setPendingConfirm('unpublish');
+              }}
+            >
+              {ZH.editGrades}
             </button>
           ) : null}
           <div className="relative">
@@ -660,21 +643,6 @@ export default function PregradeViewClient() {
                     {ZH.photos}
                   </button>
                 ) : null}
-                <button
-                  type="button"
-                  className="block min-h-[40px] w-full px-3 text-left text-sm hover:bg-surface-raised"
-                  disabled={busy}
-                  onClick={() =>
-                    void run(async () => {
-                      const next = record.custody === 'at_shop' ? 'handed_to_appaw' : 'at_shop';
-                      await handoverPregrade(record.id, next);
-                      setMenuOpen(false);
-                      await load();
-                    })
-                  }
-                >
-                  {record.custody === 'at_shop' ? ZH.handedAppaw : ZH.stillAtShop}
-                </button>
                 {!['confirmed', 'converted', 'cancelled'].includes(record.status) ? (
                   <button
                     type="button"
@@ -708,6 +676,35 @@ export default function PregradeViewClient() {
           </div>
         </div>
       </header>
+
+      {locked ? (
+        <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-border-default bg-surface-raised px-3 py-2 text-sm text-text-secondary" role="status">
+          <span>
+            {record.status === 'awaiting_customer'
+              ? ZH.lockedAwaiting
+              : record.status === 'confirmed'
+                ? ZH.lockedConfirmed
+                : record.status === 'converted'
+                  ? ZH.lockedConverted
+                  : ZH.lockedCancelled}
+          </span>
+          {canGrade && record.status === 'awaiting_customer' ? (
+            <button
+              type="button"
+              className="btn btn-secondary min-h-[32px] px-2 text-sm"
+              disabled={busy}
+              onClick={() => {
+                setMenuOpen(false);
+                setDrawer(null);
+                setPublishOpen(false);
+                setPendingConfirm('unpublish');
+              }}
+            >
+              {ZH.editGrades}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
 
       {publishOpen ? (
         <div className="absolute right-2 top-12 z-50 max-h-[calc(100vh-4rem)] w-[26rem] overflow-auto border border-border-default bg-surface-panel p-3 shadow-lg">
@@ -844,9 +841,7 @@ export default function PregradeViewClient() {
                   ? ZH.intake
                   : drawer === 'photos'
                     ? ZH.photos
-                    : drawer === 'pickup'
-                      ? ZH.pickupBadge(record.pendingPickupCount)
-                      : ZH.convert}
+                    : ZH.pickupBadge(record.pendingPickupCount)}
               </p>
               <button type="button" className="btn btn-secondary min-h-[36px] px-2 text-sm" onClick={closeDrawer}>
                 {ZH.close}
@@ -942,41 +937,6 @@ export default function PregradeViewClient() {
                   ))}
                 </div>
               ) : null}
-              {drawer === 'convert' ? (
-                <div className="space-y-3">
-                  <BatchReferencePicker batches={openBatches} value={batchCode} onChange={setBatchCode} />
-                  {goCards.map((card) => (
-                    <div key={card.id} className="grid gap-2">
-                      <label className="text-sm">
-                        {ZH.cardName(card.index)}
-                        <input
-                          className="mt-1 w-full border border-border-default px-3 py-2 min-h-[44px]"
-                          value={convertNames[card.id] || ''}
-                          onChange={(e) => setConvertNames((prev) => ({ ...prev, [card.id]: e.target.value }))}
-                        />
-                      </label>
-                      <label className="text-sm">
-                        {ZH.totalCost}
-                        <input
-                          className="mt-1 w-full border border-border-default px-3 py-2 min-h-[44px]"
-                          value={convertCosts[card.id] || ''}
-                          onChange={(e) => setConvertCosts((prev) => ({ ...prev, [card.id]: e.target.value }))}
-                        />
-                      </label>
-                    </div>
-                  ))}
-                  <button
-                    type="button"
-                    className="btn btn-primary min-h-[44px]"
-                    disabled={busy}
-                    onClick={() => {
-                      setPendingConfirm('convert');
-                    }}
-                  >
-                    {ZH.convertGo}
-                  </button>
-                </div>
-              ) : null}
             </div>
           </aside>
         ) : null}
@@ -1045,22 +1005,8 @@ export default function PregradeViewClient() {
                         setPublishOpen(false);
                         setPendingConfirm(null);
                         await load({ keepImages: true });
+                        setMessage(ZH.unpublishedEdit);
                         break;
-                      case 'convert': {
-                        const result = await convertPregrade(record.id, {
-                          batchReferenceCode: batchCode,
-                          items: goCards.map((card) => ({
-                            cardId: card.id,
-                            cardName: convertNames[card.id] || ZH.card(card.index),
-                            totalCost: convertCosts[card.id] ? Number(convertCosts[card.id]) : null,
-                          })),
-                        });
-                        setPendingConfirm(null);
-                        setMessage(ZH.convertedOrder(result.orderId, result.batchReferenceCode));
-                        setDrawer(null);
-                        await load({ keepImages: true });
-                        break;
-                      }
                       default: {
                         const exhaustive: never = kind;
                         throw new Error(`Unhandled confirm: ${exhaustive}`);
