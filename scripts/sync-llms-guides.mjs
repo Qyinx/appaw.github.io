@@ -97,6 +97,10 @@ const TOPICS = {
     'Vintage cards: extra checks before grading — what counts as vintage, period printing and cutting, surface, corners, back and centering, authenticity and repair signs, grading versus keeping raw',
   'modern-chase-cards-grading-timing':
     'Modern chase cards: grading timing strategy — release attention, supply and population growth, grading now versus waiting, condition pre-checks, cost and time, keeping versus selling',
+  'how-to-read-psa-label-cert-number':
+    'How to read a PSA label and cert number — identification lines, grade and descriptor, qualifiers such as OC, ST and PD, and verifying the cert on PSA official lookup before buying',
+  'cross-grading-between-companies':
+    'Cross-grading between companies — crossover in the holder versus crack and resubmit, why grades may change or drop, fees, turnaround and damage risks, deciding from sold prices',
 };
 
 const registry = readFileSync(registryPath, 'utf8');

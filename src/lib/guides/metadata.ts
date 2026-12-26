@@ -433,6 +433,22 @@ const GUIDE_KEYWORDS: Partial<Record<GuideSlug, string[]>> = {
     '新卡即刻送評定等',
     'PSA population 增長',
   ],
+  'how-to-read-psa-label-cert-number': [
+    'how to read psa label cert number',
+    'psa cert number verification check',
+    'psa label qualifier oc st pd meaning',
+    'PSA 標籤點睇證書編號',
+    'PSA cert number 查詢核實',
+    'PSA 限定詞 OC 意思',
+  ],
+  'cross-grading-between-companies': [
+    'cross grading crossover psa cgc bgs',
+    'crack and resubmit vs crossover',
+    'will grade drop cross grading slab',
+    '跨公司轉評 crossover',
+    '拆殼重送定 crossover',
+    '鑑定卡轉公司等級會唔會跌',
+  ],
 };
 
 function guideOgImage(guide: GuideContent): string {

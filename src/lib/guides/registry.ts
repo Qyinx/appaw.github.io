@@ -42,6 +42,8 @@ import cardThickness35ptEn from './content/en/card-thickness-35pt-vs-thicker-cas
 import protectingAutographPatchEn from './content/en/protecting-autograph-and-patch-cards';
 import vintageCardsGradingEn from './content/en/vintage-cards-grading-checks';
 import modernChaseTimingEn from './content/en/modern-chase-cards-grading-timing';
+import psaLabelCertEn from './content/en/how-to-read-psa-label-cert-number';
+import crossGradingEn from './content/en/cross-grading-between-companies';
 import choose35ptZh from './content/zh/choose-35pt-slab-protector';
 import uvProtectionZh from './content/zh/uv-protection-graded-cards';
 import psa10CenteringZh from './content/zh/psa-10-centering-requirements';
@@ -86,6 +88,8 @@ import cardThickness35ptZh from './content/zh/card-thickness-35pt-vs-thicker-cas
 import protectingAutographPatchZh from './content/zh/protecting-autograph-and-patch-cards';
 import vintageCardsGradingZh from './content/zh/vintage-cards-grading-checks';
 import modernChaseTimingZh from './content/zh/modern-chase-cards-grading-timing';
+import psaLabelCertZh from './content/zh/how-to-read-psa-label-cert-number';
+import crossGradingZh from './content/zh/cross-grading-between-companies';
 
 export const GUIDE_SLUGS = [
   'choose-35pt-slab-protector',
@@ -131,6 +135,8 @@ export const GUIDE_SLUGS = [
   'protecting-autograph-and-patch-cards',
   'vintage-cards-grading-checks',
   'modern-chase-cards-grading-timing',
+  'how-to-read-psa-label-cert-number',
+  'cross-grading-between-companies',
 ] as const;
 
 export type GuideSlug = (typeof GUIDE_SLUGS)[number];
@@ -183,6 +189,8 @@ export const GUIDE_REGISTRY: GuideRegistryEntry[] = [
   { slug: 'protecting-autograph-and-patch-cards', published: '2026-12-24', updated: '2026-12-24' },
   { slug: 'vintage-cards-grading-checks', published: '2026-12-25', updated: '2026-12-25' },
   { slug: 'modern-chase-cards-grading-timing', published: '2026-12-25', updated: '2026-12-25' },
+  { slug: 'how-to-read-psa-label-cert-number', published: '2026-12-26', updated: '2026-12-26' },
+  { slug: 'cross-grading-between-companies', published: '2026-12-26', updated: '2026-12-26' },
 ];
 
 const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
@@ -230,6 +238,8 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'protecting-autograph-and-patch-cards': protectingAutographPatchEn,
     'vintage-cards-grading-checks': vintageCardsGradingEn,
     'modern-chase-cards-grading-timing': modernChaseTimingEn,
+    'how-to-read-psa-label-cert-number': psaLabelCertEn,
+    'cross-grading-between-companies': crossGradingEn,
   },
   zh: {
     'choose-35pt-slab-protector': choose35ptZh,
@@ -275,6 +285,8 @@ const CONTENT: Record<GuideLocale, Record<GuideSlug, GuideContent>> = {
     'protecting-autograph-and-patch-cards': protectingAutographPatchZh,
     'vintage-cards-grading-checks': vintageCardsGradingZh,
     'modern-chase-cards-grading-timing': modernChaseTimingZh,
+    'how-to-read-psa-label-cert-number': psaLabelCertZh,
+    'cross-grading-between-companies': crossGradingZh,
   },
 };
 
